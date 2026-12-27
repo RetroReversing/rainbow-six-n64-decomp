@@ -6,7 +6,7 @@ typedef struct {
 } Entry;
 void func_8001FCF0(void *, s32, s32);
 void func_8002E300(s32);
-extern s32 D_80083C30;
+extern s32 gActorCount;
 extern char gRenderState[];
 extern Entry D_800E93F0[6];
 
@@ -21,5 +21,5 @@ void func_80033028(void) {
     for (i = 0x3B; i >= 0; i--) {
         ((s32 *)(gRenderState + 0x351D0))[i] = 0;
     }
-    D_80083C30 = 0;
+    gActorCount = 0;
 }

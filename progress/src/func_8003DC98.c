@@ -17,8 +17,8 @@ s32 isActorAction(void *, s32);
 void func_80034500(void *);
 void func_8003D8D0(s32);
 
-extern s32 D_80083C30;
-extern Obj *D_800C4800[];
+extern s32 gActorCount;
+extern Obj *gActorList[];
 extern f32 D_800E61F8;
 void func_8003DC98(Obj *arg0) {
     s32 i;
@@ -27,11 +27,11 @@ void func_8003DC98(Obj *arg0) {
     arg0->timer += D_800E61F8;
     best = -1;
     if (!(arg0->timer < 60.0f)) {
-        for (i = 0; i < D_80083C30; i++) {
-            if (func_8002DAD0(D_800C4800[i]) != 0) {
-                Obj *o = D_800C4800[i];
-                if ((o->flags & 1) && !(o->z > arg0->z + 182.88) && !(1524.0 < func_8000EEA0(arg0, o)) && (isActorAction(D_800C4800[i], 0x2E) == 0)) {
-                    Obj *hit = D_800C4800[i];
+        for (i = 0; i < gActorCount; i++) {
+            if (func_8002DAD0(gActorList[i]) != 0) {
+                Obj *o = gActorList[i];
+                if ((o->flags & 1) && !(o->z > arg0->z + 182.88) && !(1524.0 < func_8000EEA0(arg0, o)) && (isActorAction(gActorList[i], 0x2E) == 0)) {
+                    Obj *hit = gActorList[i];
                     best = hit->id;
                     if (hit->m764 != 0) {
                         func_80034500(hit);

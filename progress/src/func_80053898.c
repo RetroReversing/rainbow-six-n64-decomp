@@ -13,8 +13,8 @@ extern void func_80053108(s32);
 extern f32 func_80053C84(void);
 extern f32 func_80053C94(f32 *, f32, f32);
 extern void func_80056FE4(ItemA *, f32);
-extern void func_800583E0(ItemB *, f32);
-extern void func_80058F34(f32);
+extern void drawMapPathNodes(ItemB *, f32);
+extern void drawHudBars(f32);
 extern void func_8005A23C(f32);
 extern void func_8005EF8C(f32);
 
@@ -58,12 +58,12 @@ void func_80053898(void) {
                 func_80056FE4(&D_800B4CE8[i], fade);
                 if (D_800E9910 == 2 || D_800E9910 == 3) {
                     func_80053108(i);
-                    func_800583E0(&D_800B4E10[i], fade * 0.25);
+                    drawMapPathNodes(&D_800B4E10[i], fade * 0.25);
                 }
             }
         }
         func_8005A23C(fade);
-        func_80058F34(fade);
+        drawHudBars(fade);
     } else {
         if (D_80084C48 != 0.0f) {
             fade = func_80053C94(&D_80084C48, 0.0f, 0.5f);
@@ -75,12 +75,12 @@ void func_80053898(void) {
             if (D_800C46D0 != 0) {
                 func_80056FE4(&D_800B4CE8[i], 1.0 - fade);
                 if (D_800E9910 == 2 || D_800E9910 == 3) {
-                    func_800583E0(&D_800B4E10[i], (1.0 - fade) * 0.2);
+                    drawMapPathNodes(&D_800B4E10[i], (1.0 - fade) * 0.2);
                 }
             }
         }
         func_8005A23C(1.0 - fade);
-        func_80058F34(1.0 - fade);
+        drawHudBars(1.0 - fade);
         func_8005EF8C(fade);
     }
 }

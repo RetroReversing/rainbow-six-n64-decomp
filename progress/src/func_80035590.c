@@ -16,8 +16,8 @@ extern f32 sinDeg(f32);
 extern f32 atan2Deg(f32, f32);
 extern f32 func_80030474(f32, f32);
 extern void func_80031E9C(Actor *);
-extern s32 D_80083C30;
-extern Actor *D_800C4800[];
+extern s32 gActorCount;
+extern Actor *gActorList[];
 
 s32 func_80035590(Actor *arg0, Actor *arg1) {
     f32 d1[3];
@@ -40,9 +40,9 @@ s32 func_80035590(Actor *arg0, Actor *arg1) {
     if (arg0->m74C == 2) {
         return 0;
     }
-    for (i = 0; i < D_80083C30; i++) {
-        func_80031E9C(D_800C4800[i]);
-        other = D_800C4800[i];
+    for (i = 0; i < gActorCount; i++) {
+        func_80031E9C(gActorList[i]);
+        other = gActorList[i];
         if (other == arg0) {
             continue;
         }
@@ -53,8 +53,8 @@ s32 func_80035590(Actor *arg0, Actor *arg1) {
             continue;
         }
         d2[0] = other->x - arg0->x;
-        d2[1] = D_800C4800[i]->y - arg0->y;
-        d2[2] = D_800C4800[i]->z - arg0->z;
+        d2[1] = gActorList[i]->y - arg0->y;
+        d2[2] = gActorList[i]->z - arg0->z;
         if (func_8000EF88(arg0->dir, d2) < 0.0) {
             continue;
         }

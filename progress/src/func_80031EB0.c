@@ -28,8 +28,8 @@ void setActorAction(Obj *, s32, s32);
 s32 isActorAction(Obj *, s32);
 void func_80034590(Obj *);
 
-extern s32 D_80083C30;
-extern Obj *D_800C4800[];
+extern s32 gActorCount;
+extern Obj *gActorList[];
 extern SubObj *D_800C20B0[];
 
 void func_80031EB0(Vec3f *arg0) {
@@ -39,31 +39,31 @@ void func_80031EB0(Vec3f *arg0) {
     s32 i;
     f64 dist;
 
-    for (i = 0; i < D_80083C30; i++) {
-        Obj *obj = D_800C4800[i];
+    for (i = 0; i < gActorCount; i++) {
+        Obj *obj = gActorList[i];
         if ((obj->flags & 1) && obj->state != 1 && !func_8002DA9C(obj)
-            && !isActorAction(D_800C4800[i], 0x17)
-            && !isActorAction(D_800C4800[i], 0x1B)
-            && !isActorAction(D_800C4800[i], 0x29)) {
+            && !isActorAction(gActorList[i], 0x17)
+            && !isActorAction(gActorList[i], 0x1B)
+            && !isActorAction(gActorList[i], 0x29)) {
             p0.x = arg0->x;
             p0.y = arg0->y;
             p0.z = arg0->z;
-            p1.x = D_800C4800[i]->pos.x;
-            p1.y = D_800C4800[i]->pos.y;
-            p1.z = D_800C4800[i]->pos.z + 152.4;
+            p1.x = gActorList[i]->pos.x;
+            p1.y = gActorList[i]->pos.y;
+            p1.z = gActorList[i]->pos.z + 152.4;
             dist = func_8000EEF0(&p0, &p1);
             if (!(dist > 914.4) && !func_80026508(&p0, &p1, &hit)) {
                 f32 falloff = (914.4 - dist) / 914.4;
-                if (D_800C4800[i]->f764 != 0) {
-                    s32 id = D_800C4800[i]->f764 - 1; D_800C20B0[id]->f90 = 0x7F;
-                    func_80034590(D_800C4800[i]);
+                if (gActorList[i]->f764 != 0) {
+                    s32 id = gActorList[i]->f764 - 1; D_800C20B0[id]->f90 = 0x7F;
+                    func_80034590(gActorList[i]);
                 } else {
-                    if (isActorAction(D_800C4800[i], 0x14)) {
-                        setActorAction(D_800C4800[i], 0x25, 0);
+                    if (isActorAction(gActorList[i], 0x14)) {
+                        setActorAction(gActorList[i], 0x25, 0);
                     }
-                    setActorAction(D_800C4800[i], 0x23, 0);
+                    setActorAction(gActorList[i], 0x23, 0);
                 }
-                D_800C4800[i]->f928 = falloff;
+                gActorList[i]->f928 = falloff;
             }
         }
     }

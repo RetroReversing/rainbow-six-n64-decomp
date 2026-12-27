@@ -64,8 +64,8 @@ typedef struct Actor {
     f32 unk954;      /* 0x954 */
 } Actor;
 
-extern s32 D_80083C30;
-extern Actor *D_800C4800[];
+extern s32 gActorCount;
+extern Actor *gActorList[];
 extern f32 D_800E61F8;
 
 f32 sinDeg(f32);
@@ -144,8 +144,8 @@ s32 func_8003C4C8(Actor *arg0) {
     case 1:
         func_80033290(arg0);
         blocked = 0;
-        for (i = 0; i < D_80083C30; i++) {
-            Actor *other = D_800C4800[i];
+        for (i = 0; i < gActorCount; i++) {
+            Actor *other = gActorList[i];
             if (other != arg0 && arg0->unk724 == other->unk724 &&
                 other->pos.x < arg0->unk94C + 91.44 && arg0->unk94C - 91.44 < other->pos.x &&
                 other->pos.y < arg0->unk950 + 91.44 && arg0->unk950 - 91.44 < other->pos.y &&

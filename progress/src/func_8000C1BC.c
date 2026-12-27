@@ -55,9 +55,9 @@ extern Hit *func_80025C1C(s32, Obj *, f32 *);
 extern s32 isLineClear(Obj *, Vec3f *, s32);
 
 extern s32 D_8007E5B0;
-extern ResMgr *D_8007E6A0;
+extern ResMgr *gCurLevel;
 extern Off3 D_80087510;
-extern Cam *D_800BDAF8[];
+extern Cam *gHudBarRects[];
 
 void func_8000C1BC(Obj *arg0, Obj *arg1) {
     f32 buf[4];
@@ -83,7 +83,7 @@ void func_8000C1BC(Obj *arg0, Obj *arg1) {
         arg0->m94 = 0;
         if (arg1->camIdx != 0) {
             idx = arg1->camIdx - 1;
-            cam = D_800BDAF8[idx];
+            cam = gHudBarRects[idx];
             cam->flag = 1;
             cam->mA4 = 35.0f;
             func_8001306C(cam);
@@ -111,7 +111,7 @@ void func_8000C1BC(Obj *arg0, Obj *arg1) {
                 arg0->pos.y = arg1->pos.y + dir[1] * 6.0 * 30.48;
                 hit = func_80025C1C(arg0->m18, arg0, dir);
                 if (hit != NULL) {
-                    arg0->m18 = D_8007E6A0->base + hit->idx * 0x60;
+                    arg0->m18 = gCurLevel->base + hit->idx * 0x60;
                 }
                 break;
             }

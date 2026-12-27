@@ -53,14 +53,14 @@ void func_8001C6C8(f32, f32);
 void func_8001C884(s8 *);
 s32 func_80031CE8(Actor *);
 s32 func_80031D20(Actor *);
-s8 *func_8003FD1C(s32);
+s8 *getActionName(s32);
 s8 *func_8007A770(s8 *, s8 *);
 s32 sprintf(s8 *, s8 *, ...);
 
 extern s32 D_8007C700;
 extern Cheat D_8007C808[];
 extern s32 D_8007C8F8;
-extern Obj7E6A0 *D_8007E6A0;
+extern Obj7E6A0 *gCurLevel;
 extern Actor *D_80081730;
 extern Vec3 *D_80083C90;
 extern f32 D_80083C94;
@@ -102,7 +102,7 @@ void func_80011FC8(void) {
     if (D_8007C8F8 == max - 1) {
         actor = D_80081730;
         if (actor != NULL) {
-            str = func_8003FD1C(func_80031CE8(actor));
+            str = getActionName(func_80031CE8(actor));
             sprintf(buf, D_80087780, actor->f748, actor->f75C, str, func_80031D20(actor), actor->f2C0);
         } else {
             sprintf(buf, D_8008779C);
@@ -113,7 +113,7 @@ void func_80011FC8(void) {
         } else {
             buf[0] = 0;
             if (gRenderState.m32A80->f18 != NULL) {
-                sprintf(tmp, D_800877B8, D_8007E6A0->id, gRenderState.m32A80->f18->f2);
+                sprintf(tmp, D_800877B8, gCurLevel->id, gRenderState.m32A80->f18->f2);
                 func_8007A770(buf, tmp);
             }
             if (D_80083C90->x < 0.0f) {

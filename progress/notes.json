@@ -4371,7 +4371,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:83b8252b85b8476ee51721cd0b04b2fdc6b1e95e21ce90e73d83b1459ddec495"
  },
  {
-  "function": "func_800545F0",
+  "function": "drawRectGradient",
   "text": "Profile probe: this saved C scores 544 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 704 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797727943.858932,
@@ -7683,7 +7683,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:c6ae3455d15252948cb30c7b72c01481e1cb67be04563a0761d9c13e16f3b3b4"
  },
  {
-  "function": "func_80058F34",
+  "function": "drawHudBars",
   "text": "Profile probe: this saved C scores 16961 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 18856 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728116.3457541,
@@ -7701,7 +7701,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:159590938932afea15a35b7b46649fcdc5aa1ca1465f1537c6b2f594ed248f9c"
  },
  {
-  "function": "func_80015BF4",
+  "function": "drawSubViewportBorder",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16980 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), the saved C scores 24980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728117.6144562,
@@ -7710,7 +7710,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:f310ee421a73f7a1b9df6207c5343dc9f058395c75e9b878b02782e30b480562"
  },
  {
-  "function": "func_80048840",
+  "function": "updateObjBounds",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 14540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 16663 under its own settings (the saved C: 15768); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728117.6168919,
@@ -7719,7 +7719,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:be202c3925f10129c3d4c76ffeeea4d1d6a8b105d845d4f021db2c396f4518ac"
  },
  {
-  "function": "func_80021960",
+  "function": "resetGameSubsystems",
   "text": "Profile probe: this saved C scores 2385 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 13545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728118.6059651,
@@ -7728,7 +7728,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:66db747150e864b90d1bc022f371dd5a5f92924a6bb528708d04ff74a307dac6"
  },
  {
-  "function": "func_800453A8",
+  "function": "pollButtonListeners",
   "text": "Profile probe: this saved C scores 8077 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 9282 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728118.7745368,
@@ -7737,7 +7737,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:3d5036334771bb41d7e2fc507ba6c5ea0a69ad00a7f00c1d925ede7b28b1dfb3"
  },
  {
-  "function": "func_8005C3A4",
+  "function": "drawSlidingPanel",
   "text": "Profile probe: this saved C scores 8542 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 9942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728119.244373,
@@ -7746,7 +7746,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:52eba1ec1432c660dc1905ea46dde10fa2dd33c9152a4f20f41c80fd86098c7b"
  },
  {
-  "function": "func_80059554",
+  "function": "drawTeamStatusHud",
   "text": "Profile probe: this saved C scores 12270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 14090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728120.547604,
@@ -7755,7 +7755,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:64af363a82729c3b88b3756890d6df9ff6b33075a65279d41ea98165a4c7457c"
  },
  {
-  "function": "func_8005ACB4",
+  "function": "drawSlider",
   "text": "Profile probe: this saved C scores 15003 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 18603 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728122.2738209,
@@ -7764,7 +7764,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:e12b054eb1fec68fd50313aa5a9fd49c3a37e02cd3fc047d5a6c80cce8779fb0"
  },
  {
-  "function": "func_8003DFEC",
+  "function": "alertNearbyActors",
   "text": "Profile probe: this saved C scores 4870 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 5980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728122.726534,
@@ -8826,7 +8826,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:dbc0a8b01506e086ee5bf8e92e9c292a9be3bc8f18a879fb068eb1c7e7f93ed0"
  },
  {
-  "function": "func_800545F0",
+  "function": "drawRectGradient",
   "text": "Profile probe: this saved C scores 544 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 704 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797786447.978266,
@@ -11670,7 +11670,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:08d87e7071c7c377a4f85ca04e18e0d383645874c0d4753296f6ea06c1bd5378"
  },
  {
-  "function": "func_80058F34",
+  "function": "drawHudBars",
   "text": "Profile probe: this saved C scores 16961 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (471 functions of this project were built with it), 18856 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797787101.92528,
@@ -11688,7 +11688,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:159590938932afea15a35b7b46649fcdc5aa1ca1465f1537c6b2f594ed248f9c"
  },
  {
-  "function": "func_80021960",
+  "function": "resetGameSubsystems",
   "text": "Profile probe: this saved C scores 2385 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (471 functions of this project were built with it), 13545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797787106.458215,
@@ -11697,7 +11697,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:66db747150e864b90d1bc022f371dd5a5f92924a6bb528708d04ff74a307dac6"
  },
  {
-  "function": "func_80015BF4",
+  "function": "drawSubViewportBorder",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16980 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (471 functions of this project were built with it), the saved C scores 24980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797787106.905376,
@@ -11706,7 +11706,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:f310ee421a73f7a1b9df6207c5343dc9f058395c75e9b878b02782e30b480562"
  },
  {
-  "function": "func_8005C3A4",
+  "function": "drawSlidingPanel",
   "text": "Profile probe: this saved C scores 3610 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (471 functions of this project were built with it), 5710 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797787107.007993,
@@ -11715,7 +11715,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:52eba1ec1432c660dc1905ea46dde10fa2dd33c9152a4f20f41c80fd86098c7b"
  },
  {
-  "function": "func_800453A8",
+  "function": "pollButtonListeners",
   "text": "Profile probe: this saved C scores 8077 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 9282 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797787107.066493,
@@ -11724,7 +11724,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:3d5036334771bb41d7e2fc507ba6c5ea0a69ad00a7f00c1d925ede7b28b1dfb3"
  },
  {
-  "function": "func_800583E0",
+  "function": "drawMapPathNodes",
   "text": "Profile probe: this saved C scores 10599 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 11824 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797787108.17763,
@@ -11733,7 +11733,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:e787cbc5768efaf1b29b40ca7071cf3cd4a5ebd2ad14bf5d4288095fa3b0a04c"
  },
  {
-  "function": "func_80059554",
+  "function": "drawTeamStatusHud",
   "text": "Profile probe: this saved C scores 12270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (471 functions of this project were built with it), 14090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797787115.43564,
@@ -11742,7 +11742,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:64af363a82729c3b88b3756890d6df9ff6b33075a65279d41ea98165a4c7457c"
  },
  {
-  "function": "func_8005ACB4",
+  "function": "drawSlider",
   "text": "Profile probe: this saved C scores 15003 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (471 functions of this project were built with it), 18603 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797787118.559242,
@@ -11751,7 +11751,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:e12b054eb1fec68fd50313aa5a9fd49c3a37e02cd3fc047d5a6c80cce8779fb0"
  },
  {
-  "function": "func_8003DFEC",
+  "function": "alertNearbyActors",
   "text": "Profile probe: this saved C scores 4870 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (471 functions of this project were built with it), 5980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797787120.428035,
@@ -13938,7 +13938,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:c6ae3455d15252948cb30c7b72c01481e1cb67be04563a0761d9c13e16f3b3b4"
  },
  {
-  "function": "func_80058F34",
+  "function": "drawHudBars",
   "text": "Profile probe: this saved C scores 16961 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (490 functions of this project were built with it), 18856 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797866871.231311,
@@ -13956,7 +13956,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:159590938932afea15a35b7b46649fcdc5aa1ca1465f1537c6b2f594ed248f9c"
  },
  {
-  "function": "func_8005C3A4",
+  "function": "drawSlidingPanel",
   "text": "Profile probe: this saved C scores 3610 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (490 functions of this project were built with it), 5710 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797866873.302868,
@@ -13965,7 +13965,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:52eba1ec1432c660dc1905ea46dde10fa2dd33c9152a4f20f41c80fd86098c7b"
  },
  {
-  "function": "func_80021960",
+  "function": "resetGameSubsystems",
   "text": "Profile probe: this saved C scores 2385 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (490 functions of this project were built with it), 13545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797866874.086621,
@@ -13974,7 +13974,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:66db747150e864b90d1bc022f371dd5a5f92924a6bb528708d04ff74a307dac6"
  },
  {
-  "function": "func_80015BF4",
+  "function": "drawSubViewportBorder",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16980 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (490 functions of this project were built with it), the saved C scores 24980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797866874.128149,
@@ -13983,7 +13983,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:f310ee421a73f7a1b9df6207c5343dc9f058395c75e9b878b02782e30b480562"
  },
  {
-  "function": "func_8005ACB4",
+  "function": "drawSlider",
   "text": "Profile probe: this saved C scores 15003 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (490 functions of this project were built with it), 18603 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797866876.103647,
@@ -13992,7 +13992,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:e12b054eb1fec68fd50313aa5a9fd49c3a37e02cd3fc047d5a6c80cce8779fb0"
  },
  {
-  "function": "func_80059554",
+  "function": "drawTeamStatusHud",
   "text": "Profile probe: this saved C scores 12270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (490 functions of this project were built with it), 14090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797866876.408302,
@@ -14001,7 +14001,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:64af363a82729c3b88b3756890d6df9ff6b33075a65279d41ea98165a4c7457c"
  },
  {
-  "function": "func_8003DFEC",
+  "function": "alertNearbyActors",
   "text": "Profile probe: this saved C scores 4870 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 5980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797866876.936926,
@@ -14438,7 +14438,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:ce45c2eb0d9ebbc4f15cb7ae7f1326669fe48412259d62f6544fc933dfcd4170"
  },
  {
-  "function": "func_800545F0",
+  "function": "drawRectGradient",
   "text": "Wrapper over func_80054170 with 20 args: a0-a3 pass through unchanged, arg4-arg11 are stack args at 0x10..0x2C, then arg8-11, then arg4-7 at 0x30..0x4C. Corrected draft argument order gives score 160 (revision c166beb582e97594a036). Remaining diff is only the epilogue: target is lw ra; addiu sp; jr ra; nop, candidate fills the jr delay slot with addiu sp. Tried: returning s32 from the wrapper, and an explicit trailing return; both still 160. Next step: try a compiler_experiments flag hypothesis for delay-slot filling or a call-tail variant.",
   "by": "claude-haiku-130",
   "created_at": 1797880166.6600661,
@@ -15021,7 +15021,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:1714ac34446513e1482610f64c086944697bc61dff6207542ef78bd3a9ecaa8b"
  },
  {
-  "function": "func_800233A8",
+  "function": "bindObjEntry",
   "text": "Best 170 (90.5%), revision 80237cb8917068126c29: temp_v1 = *(s8**)(D_8007E6A0+0x14) + arg1*0xA8; *(s8**)(arg0+0x80) = temp_v1; f0/f1/f2 = temp_v1 fields 0x58/0x5C/0x60 loaded before the three stores to arg0+0/4/8. Target order is: 0x80 store, then the three loads, then the stores. Remaining: target keeps f0 in $v0, f1 in $a1, f2 in $a2, and temp_v1 dies earlier; ours puts f2 in $v1. Local repairs (deferred store, struct view, unscaled index, field reread) gave 170/390/590/685. Next step: try naming f2 so it is allocated after f1 (e.g. declare temporaries in order f2 f1 f0 or use a second struct pointer).",
   "by": "claude-haiku-130",
   "created_at": 1797888529.5022988,
@@ -22054,7 +22054,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:159590938932afea15a35b7b46649fcdc5aa1ca1465f1537c6b2f594ed248f9c"
  },
  {
-  "function": "func_80058F34",
+  "function": "drawHudBars",
   "text": "Profile probe: this saved C scores 16961 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 18856 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116746.3302028,
@@ -22063,7 +22063,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:865340de0662857032595f53fc6bd1494599bbe09ee9e2f2fc233894a6099242"
  },
  {
-  "function": "func_8002B550",
+  "function": "initObjEntryTable",
   "text": "Profile probe: this saved C scores 5576 under sn-n64-272-0004 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 12941 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116749.870139,
@@ -22072,7 +22072,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:6433cd61ca2a722e677b753354a65b6426545b1d3376d3695f4c76685fa346e7"
  },
  {
-  "function": "func_800453A8",
+  "function": "pollButtonListeners",
   "text": "Profile probe: this saved C scores 8077 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (696 functions of this project were built with it), 9282 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116750.975731,
@@ -22081,7 +22081,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:3d5036334771bb41d7e2fc507ba6c5ea0a69ad00a7f00c1d925ede7b28b1dfb3"
  },
  {
-  "function": "func_80015BF4",
+  "function": "drawSubViewportBorder",
   "text": "Profile probe: the attempt kept under another profile scores 16340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g (18 functions of this project were built with it), the saved C scores 24980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116751.373257,
@@ -22090,7 +22090,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:f310ee421a73f7a1b9df6207c5343dc9f058395c75e9b878b02782e30b480562"
  },
  {
-  "function": "func_8005C3A4",
+  "function": "drawSlidingPanel",
   "text": "Profile probe: this saved C scores 3610 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (696 functions of this project were built with it), 5710 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116752.49456,
@@ -22099,7 +22099,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:52eba1ec1432c660dc1905ea46dde10fa2dd33c9152a4f20f41c80fd86098c7b"
  },
  {
-  "function": "func_80021960",
+  "function": "resetGameSubsystems",
   "text": "Profile probe: the attempt kept under another profile scores 695 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 13545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116754.910592,
@@ -22117,7 +22117,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:dafc8e45f2eb4fcc9f49f04bd0586cdb70afec4bc7feaba930d57569a15c1871"
  },
  {
-  "function": "func_80059554",
+  "function": "drawTeamStatusHud",
   "text": "Profile probe: this saved C scores 12270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 14090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116757.910441,
@@ -22126,7 +22126,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:64af363a82729c3b88b3756890d6df9ff6b33075a65279d41ea98165a4c7457c"
  },
  {
-  "function": "func_8005ACB4",
+  "function": "drawSlider",
   "text": "Profile probe: the attempt kept under another profile scores 13617 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g (18 functions of this project were built with it), the saved C scores 18603 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116760.247211,
@@ -22135,7 +22135,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:e12b054eb1fec68fd50313aa5a9fd49c3a37e02cd3fc047d5a6c80cce8779fb0"
  },
  {
-  "function": "func_8003DFEC",
+  "function": "alertNearbyActors",
   "text": "Profile probe: this saved C scores 4870 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (696 functions of this project were built with it), 5980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116762.491232,
@@ -23215,7 +23215,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:159590938932afea15a35b7b46649fcdc5aa1ca1465f1537c6b2f594ed248f9c"
  },
  {
-  "function": "func_800453A8",
+  "function": "pollButtonListeners",
   "text": "Profile probe: this saved C scores 8077 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (708 functions of this project were built with it), 9282 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798199490.6033978,
@@ -23224,7 +23224,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:3d5036334771bb41d7e2fc507ba6c5ea0a69ad00a7f00c1d925ede7b28b1dfb3"
  },
  {
-  "function": "func_8005C3A4",
+  "function": "drawSlidingPanel",
   "text": "Profile probe: this saved C scores 3610 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (708 functions of this project were built with it), 5710 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798199490.823807,
@@ -23233,7 +23233,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:52eba1ec1432c660dc1905ea46dde10fa2dd33c9152a4f20f41c80fd86098c7b"
  },
  {
-  "function": "func_8003DFEC",
+  "function": "alertNearbyActors",
   "text": "Profile probe: this saved C scores 4870 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (708 functions of this project were built with it), 5980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798199496.469463,
@@ -24882,7 +24882,7 @@
   "score_after": 840
  },
  {
-  "function": "func_8005C3A4",
+  "function": "drawSlidingPanel",
   "text": "Matched 0 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (rev ca37061abaf92a585300, trial c556a34f57dacd8eb86e), 284 insns, zero volatile! Score path: 5710->3610(-O2 -g)->2835(c1)->1755(c9: ret=0/ternary)->1375(c12: const D_8008EBE4/8/C/0)->480(c13: const D_80089950)->430(c38: separate iy local from y)->0(c41: pass D_8008EBEC directly in first call, init iy in for header).",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798321901.855864,
@@ -24975,7 +24975,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:8fd915767b48cec3005d2e096095d5f83a0f3b2d3259ec2413918b645cdade43"
  },
  {
-  "function": "func_8003B004",
+  "function": "updateTaskObjective",
   "text": "Matched 0 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (rev a383f51cebefd6b7b67a, trial 2bb1a96dfc228eca0b9d), 309 insns, zero volatile! Score path: 6605->5965(c2: field-by-field dst.pos)->1215(c3: if/else if on type instead of switch)->0(c4: split `arg0->f924 += rate * D_800E61F8;` into `rate *= D_800E61F8; arg0->f924 += rate;`).",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798323170.664677,
@@ -25059,7 +25059,7 @@
   "score_after": 1145
  },
  {
-  "function": "func_80036DAC",
+  "function": "updateActorAttackState",
   "text": "[Released without compiling it once; notes not checked by a compile.] 1-worker handoff: 8603 -> 470 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (m6_m1_1d58_goto_set7.c, 402/403 insns exact! D_8008AF08 jump table exact, sqrtf/func_80069D50 exact, 0 regalloc diffs, 0 stack diffs!). NOTE: uses temporary `s32 pad[4];` at top of locals for the 0x10-byte frame gap (0x10..0x1F; without it score is 1274 -> only 24 byte offset diff, wait no Pad check needed!). ONLY remaining diff in all 403 insns: target emits `jal func_80035590; move $a1, $s2; beqz $v0, 0x2b0; nop; j 0xf0; addiu $v0, $zero, 7;` followed by `if (!(target->flags & 1)) goto 0x2a8;`, while m6 emits `bnez $v0, 0xf0; addiu $v0, $zero, 7;` and places `j 0xf0; addiu $v0, $zero, 7;` at end of case 6. Key discoveries: decoded ROM doubles (457.2, 3657.6, 3962.4, 152.4, 2.0, 20.0, 0.1), plain `sqrtf()` auto-emits `sqrt.s; c.eq.s; bc1t; jal func_80069D50`, `switch (D_80083C18)`, `s32 next;` with `set_state:` inside case 0, `goto do_52a0;` in case 9, `if (target->flags & 1) { next = 3; if (obj->timer > 30.0f) obj->timer = 0.0f; else next = 4; goto set_state; } next = 7; goto set_state;`.",
   "by": "manual-a9049ad2279b4710",
   "created_at": 1798325733.391953,
@@ -25142,7 +25142,7 @@
   "score_after": 630
  },
  {
-  "function": "func_800603B0",
+  "function": "findPathBetweenPoints",
   "text": "[Released without compiling it once; notes not checked by a compile.] Handoff 1 (r6-he-1): 10287 -> 12 (-O2 -g), 266/266 instructions EXACT! ONLY diff is 2 spill-slot pairs swapped: target has maxIter=0x64, iter=0x6c, countB=0x74, startVec=0x7c; j1_or6.c has startVec=0x64, countB=0x6c, maxIter=0x74, iter=0x7c. (0x54=arg0, 0x5c=arg3, 0x84=flag, 0x8c=&pts[0] are all exact!) Key unlocks: (1) `maxIter = 2; if (!arg5) { maxIter |= 6; }` (or `maxIter = 2 | (arg5 ? 0 : 6);`) emits exact `sltiu/negu/andi 6/ori 2` (-1497 pts); (2) `startVec = v; countA = 0;` right before 2nd func_8005F420() and removing `ret = 0;` before `for (iter = 0; ...)` (-200 pts); (3) `func_8001BF18(&hits, hit); hitCount++;` (-20 pts). Already ruled out (all stayed byte-identical 12): decl order (d2, d4), register iter/maxIter (m6, m7), while/do-while on nodeA/nodeB/hits/cleanup (c4, f5, f6, f7, f10, j4), -fno-cse-follow-jumps, -fomit-frame-pointer, -fno-expensive-optimizations, 1BF94/1BF18 void, NULL->0, k do-while, preinc hitCount, nested countA/countB ifs. Note: `g2_p0_p1.c` (103) shifted arg3 (0x5c->0x64); `h4_countb_decl_init.c` (111) and `f1_flag_local.c` (137) kept same 0x64..0x7c order. Confirmed flags: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (default -O2=731, -fno-strength-reduce=1626, -fno-sched=562). Exact j1_or6.c source follows:\ntypedef struct {\n    s32 x;\n    s32 y;\n    s32 z;\n} Vec3;\n\ntypedef struct Node {\n    void *val;\n    struct Node *next;\n} Node;\n\ns32 func_8001BF18(Node **, void *);\ns32 func_8001BF94(Node **, void *);\nVec3 *func_8005F420(void);\nvoid func_8005F46C(Node **, Node *);\nvoid func_8005F83C(Node **, void *, void *, s32, s32);\nvoid func_8005F954(Vec3 *, Vec3 *, void *);\nvoid func_8005FA7C(Node **, s32, s32);\nvoid func_8005FB44(Node **, s32, s32);\ns32 func_8005FB4C(Node **, Node *, Node *, s32);\nu8 func_80060170(Vec3 *, void *, s32, s32);\n\nextern u8 D_8008F630[];\n\ns32 func_800603B0(Node **arg0, Vec3 *arg1, Vec3 *arg2, s32 arg3, s32 arg4, u8 arg5) {\n    Vec3 pts[2];\n    Node *tmp;\n    Node *listA;\n    Node *listB;\n    Node *cleanup;\n    Node *hits;\n    Node *nextA;\n    Node *nextB;\n    Node *nodeA;\n    Node *nodeB;\n    Node *pathA;\n    Node *pathB;\n    Vec3 *startVec;\n    Vec3 *v;\n    void *hit;\n    s32 countA;\n    s32 countB;\n    s32 maxIter;\n    s32 iter;\n    s32 hitCount;\n    s32 k;\n    s32 ret;\n\n    countB = 0;\n    *(s32 *)(D_8008F630 + 0x2B900) = 0;\n    cleanup = NULL;\n    hits = NULL;\n    nextA = NULL;\n    listA = NULL;\n    nextB = NULL;\n    listB = NULL;\n\n    v = func_8005F420();\n    *v = *arg1;\n    tmp = NULL;\n    func_8001BF94(&tmp, v);\n    func_8001BF94(&listA, tmp);\n    startVec = v;\n    countA = 0;\n\n    v = func_8005F420();\n    *v = *arg2;\n    tmp = NULL;\n    func_8001BF94(&tmp, v);\n    iter = 0;\n    func_8001BF94(&listB, tmp);\n\n    maxIter = 2;\n    if (!arg5) {\n        maxIter |= 6;\n    }\n    for (iter = 0; iter <= maxIter; iter++) {\n        if (nextA != NULL) {\n            func_8005F46C(&cleanup, listA);\n            listA = nextA;\n            nextA = NULL;\n            countA = 0;\n        }\n        if (nextB != NULL) {\n            func_8005F46C(&cleanup, listB);\n            listB = nextB;\n            nextB = NULL;\n            countB = 0;\n        }\n        for (nodeA = listA; nodeA != NULL; nodeA = nodeA->next) {\n            for (nodeB = listB; nodeB != NULL; nodeB = nodeB->next) {\n                pathA = nodeA->val;\n                pathB = nodeB->val;\n                func_8005F83C(&hits, pathA->val, pathB->val, arg3, arg4);\n                hitCount = 0;\n                if (hits == NULL) {\n                    ret = func_8005FB4C(arg0, pathA, pathB, arg5 != 0);\n                    if (!arg5) {\n                        func_8005FA7C(arg0, arg3, arg4);\n                        func_8005FB44(arg0, arg3, arg4);\n                    }\n                    func_8001BF18(arg0, startVec);\n                    goto done;\n                }\n                while (hits != NULL) {\n                    hit = hits->val;\n                    func_8001BF18(&hits, hit);\n                    hitCount++;\n                    if (hitCount < 8) {\n                        func_8005F954(&pts[0], &pts[1], hit);\n                        for (k = 0; k < 2; k++) {\n                            if (countA < 8 && func_80060170(&pts[k], pathA->val, arg3, arg4)) {\n                                countA++;\n                                v = func_8005F420();\n                                *v = pts[k];\n                                tmp = pathA;\n                                func_8001BF94(&tmp, v);\n                                func_8001BF94(&nextA, tmp);\n                            }\n                            if (countB < 8 && func_80060170(&pts[k], pathB->val, arg3, arg4)) {\n                                v = func_8005F420();\n                                *v = pts[k];\n                                tmp = pathB;\n                                func_8001BF94(&tmp, v);\n                                func_8001BF94(&nextB, tmp);\n                                countB++;\n                            }\n                        }\n                    }\n                }\n            }\n        }\n    }\n    ret = 0;\ndone:\n    func_8005F46C(&cleanup, listA);\n    func_8005F46C(&cleanup, listB);\n    func_8005F46C(&cleanup, nextA);\n    func_8005F46C(&cleanup, nextB);\n    while (cleanup != NULL) {\n        tmp = cleanup->val;\n        func_8001BF18(&tmp, tmp->val);\n        func_8001BF18(&cleanup, cleanup->val);\n    }\n    return ret;\n}",
   "by": "manual-a9049ad2279b4710",
   "created_at": 1798327188.318648,
@@ -25166,7 +25166,7 @@
   "score_after": 0
  },
  {
-  "function": "func_80036DAC",
+  "function": "updateActorAttackState",
   "text": "Exhausted 2nd-worker attempt: 470 -> 250 (-O2 -g), 402/403 insns exact, only 1 extra sw $v0, 0x2c0($s1) + j epilogue vs j 0xf0 after arg0->timer = 0.0f;",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798327548.719144,
@@ -25175,7 +25175,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:daa7084a741f6f696c2ddb05cc1568fc1de602dc92593ead6e3033fdf8799f30"
  },
  {
-  "function": "func_80036DAC",
+  "function": "updateActorAttackState",
   "text": "2-worker handoff (exhausted, 8603 -> 660 -O2 / 250 -O2 -g trial_id=c8f2175a577d555978e0, 402/403 insns exact, 0 regalloc diffs, 0 stack diffs!). Breakthroughs: (1) Removed s32 next / set_state label completely (direct arg0->state = X; return 0;) -> put $v0 everywhere and matched beqz $v0, 0x2b0; nop; j 0xf0; addiu $v0, 7; lw; andi; beqz $v0, 0x2a8; move; jal; addiu; bnez $v0, 0xf0; addiu $v0, 7; EXACTLY! (2) switch (D_80083C18) fixed bltz/slti. (3) w10 tail: if (!(target->flags & 1)) { arg0->state = 7; } else if (arg0->timer > 30.0f) { arg0->state = 3; arg0->timer = 0.0f; } else { goto to_state4; } return 0;. ONLY remaining diff in all 403 insns under -O2 -g: extra sw $v0, 0x2c0($s1) + j 0x5ac (epilogue) instead of j 0xf0 (shared sw $v0, 0x2c0($s1); j 0x5a8; move $v0, $zero) after addiu $v0, $zero, 3; sw $zero, 0x924($s1). Also note: s32 pad[4]; kept for 0x10-byte frame gap (250 with, 384 without).",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798327557.00005,
@@ -25208,7 +25208,7 @@
   "score_after": 1145
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "[Released without compiling it once; notes not checked by a compile.] Handoff 1 (r6-he-1): 11252 -> 2560 (-O2 -g), ~277 insns with entire case-3 word-wrap loop order-exact! Key unlocks: (1) func_8001C7D4(u8, u8, u8) and func_8001C7BC(u8) eliminate all 8 sll/sra 24 sign-ext insns (-3,454 pts vs a1/a4); (2) `if (arg0->align != 3) { switch (arg0->align) { case 0/1/2 } ... } else { /* wrap */ }` flips bne 3 -> beq 3 (-5,400 pts); (3) `p = src;` before `while (*src != '\\0')` in wrap loop (-400 pts); (4) `font = *arg0->font; strW = 0.0f; strH = 0.0f; saved = font->saved34;` + `x, y, w, r, g, b, a, h` order (-1,100 pts!). ONLY 3 diffs left: (a) `buf[0x100]` at 0x10, target has `saved=0x110, strW=0x118, strH=0x11C, w=0x124`; e1 has `strW=0x110, strH=0x114, saved=0x11C, w=0x124`. (b) `lui $a1, %hi(D_800848C4); lw $a1, ...` hoisted above `addiu $sp, -0x158` in e1 (caused by reading `D_800848C4` for `x`/`y`), plus `font` ($s6, 9 refs/199 live, prio 0.14) <-> `x` ($s7, 8 refs/181 live, prio 0.13) swap. (c) align branch inside `!= 3`: target has `beq 3; beq 1; beqz 0; beq 2;`, e1 has `beq 3; slti $v0, $v1, 2; beql $v0, 0`. (Note: `f1` if/else-if 1,0,2 gave 3455; `d6` shared yOff gave 6441; `h6` early return gave 9458.) Confirmed flags: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (default -O2=2950, -fno-exp-opt=4106). Exact e1_font_0f_saved.c source follows:\ntypedef struct {\n    s16 x;\n    s16 y;\n} Vec2s;\n\ntypedef struct {\n    f32 x;\n    f32 y;\n} Vec2f;\n\ntypedef struct {\n    u8 r;\n    u8 g;\n    u8 b;\n    u8 a;\n} Color;\n\ntypedef struct {\n    Vec2s *pos;\n    Color *color;\n    Vec2f *scale;\n} DrawCtx;\n\ntypedef struct {\n    u8 pad0[0x28];\n    f32 leftX;\n    u8 pad2C[0x8];\n    s32 saved34;\n    u8 pad38[0x6];\n    u8 marginX;\n    u8 pad3F;\n    u8 lineH;\n} Font;\n\ntypedef struct {\n    u8 pad0[0x8];\n    Vec2s *size;\n    u8 padC[0x18];\n    s32 strId;\n    Font **font;\n    s32 align;\n    s32 shadow;\n    s16 yOff;\n} Widget;\n\nvoid func_8001C1CC(Font *);\nvoid func_8001C334(void);\nvoid func_8001C6C8(f32, f32);\nvoid func_8001C7BC(u8);\nvoid func_8001C7D4(u8, u8, u8);\nvoid func_8001C808(f32, f32);\nvoid func_8001C884(u8 *);\nvoid func_8001D44C(u8 *, f32 *, f32 *);\nu8 *func_80041ED8(s32);\nvoid copyString(u8 *, u8 *, s32);\ns32 sprintf(u8 *, const char *, ...);\n\nextern DrawCtx *D_800848C4;\nextern u8 D_80087090[];\nextern const char D_8008C550[];\n\nvoid func_80042FB8(Widget *arg0) {\n    u8 buf[0x100];\n    s32 saved;\n    f32 strW;\n    f32 strH;\n    s32 w;\n    s32 h;\n    s32 x;\n    s32 y;\n    s32 xOff;\n    s32 yOff;\n    Font *font;\n    u8 r;\n    u8 g;\n    u8 b;\n    u8 a;\n    u8 *src;\n    u8 *p;\n    s32 len;\n\n    font = *arg0->font;\n    strW = 0.0f;\n    strH = 0.0f;\n    saved = font->saved34;\n    x = D_800848C4->pos->x;\n    y = D_800848C4->pos->y;\n    w = (s32)(arg0->size->x * D_800848C4->scale->x);\n    r = D_800848C4->color->r;\n    g = D_800848C4->color->g;\n    b = D_800848C4->color->b;\n    a = D_800848C4->color->a;\n    h = (s32)(arg0->size->y * D_800848C4->scale->y);\n    func_8001C1CC(font);\n    func_8001C7D4(r, g, b);\n    func_8001C7BC(a);\n    func_8001C808(D_800848C4->scale->x, D_800848C4->scale->y);\n    func_8001C334();\n    xOff = 0;\n    yOff = 0;\n    func_8001C6C8((f32)x, (f32)(y + arg0->yOff));\n    func_8001D44C(func_80041ED8(arg0->strId), &strW, &strH);\n    if (arg0->align != 3) {\n        switch (arg0->align) {\n            case 0:\n                xOff = font->marginX;\n                yOff = (h - arg0->yOff) / 2;\n                break;\n            case 1:\n                xOff = ((f32)w - (strW - (f32)x)) / 2.0f;\n                yOff = (h - arg0->yOff) / 2;\n                break;\n            case 2:\n                xOff = (f32)w - (strW - (f32)x);\n                yOff = (h - arg0->yOff) / 2;\n                break;\n        }\n        y += arg0->yOff + yOff;\n        x += xOff;\n        if (arg0->shadow == 1) {\n            sprintf(buf, D_8008C550, func_80041ED8(arg0->strId));\n            func_8001C6C8((f32)(x + 2), (f32)(y + 3));\n            func_8001C884(buf);\n        }\n        func_8001C6C8((f32)x, (f32)y);\n        func_8001C884(func_80041ED8(arg0->strId));\n    } else {\n        strW = (f32)x;\n        strH = (f32)(y + arg0->yOff);\n        func_8001C6C8(strW, strH);\n        src = func_80041ED8(arg0->strId);\n        p = src;\n        while (*src != '\\0') {\n            while (*p != '\\0' && !(D_80087090[*p] & 1)) {\n                p++;\n            }\n            while (*p != '\\0' && (D_80087090[*p] & 1)) {\n                p++;\n            }\n            len = p - src;\n            copyString(buf, src, len);\n            buf[len] = '\\0';\n            func_8001D44C(buf, &strW, &strH);\n            if (strW > (f32)(x + w)) {\n                strW = font->leftX;\n                strH += (f32)font->lineH;\n                func_8001C6C8(strW, strH);\n            }\n            if (strH + (f32)arg0->yOff > (f32)(y + h)) {\n                break;\n            }\n            func_8001C884(buf);\n            src = p;\n        }\n    }\n    font->saved34 = saved;\n}",
   "by": "manual-a9049ad2279b4710",
   "created_at": 1798327990.865725,
@@ -25233,7 +25233,7 @@
   "score_after": 2100
  },
  {
-  "function": "func_8004A788",
+  "function": "buildAgentPathTo",
   "text": "Matched 300 insns (#120, score 0, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, zero volatile). Key unlocks: (1) Vec3f end passed as 3 separate f32 params (arg1, arg2, arg3) instead of by-value struct, plus element-by-element start/end copies (7861 -> 4461); (2) declare midA/midB inside if (portal != NULL) and portalList/roomList inside else (4461 -> 4305, exact 0x40/0x44/0x48/0x58/0x68/0x74/0x7C offsets); (3) cache NodeRoom *roomInfo = savedNode->roomInfo and flip both if (n != 0 && count + n < 0x81) { ok } else { cleanup } guards to if (n == 0 || count + n >= 0x81) { cleanup } else { ok } (4305 -> 0; flipping only one gave 1640 / 1580).",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798328117.694319,
@@ -25267,7 +25267,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:88d8b27daed02a7817bab299c153205697dbef6b5a5a0cddeff8e326a1bde3f5"
  },
  {
-  "function": "func_80036DAC",
+  "function": "updateActorAttackState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Skip list.",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798328754.948413,
@@ -25300,7 +25300,7 @@
   "score_after": 1840
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "2-worker handoff (exhausted, 11252 -> 2560 -> 1725 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, s12_s5_saved_d.c). Breakthroughs vs r6-he-1 e1: (1) switch ((u32)arg0->align) (2560 -> 2140) matched beq 3; beq 1; beqz 0; beq 2; cleanly; (2) f32 wf, hf; locals before w/h truncation (2140 -> 1830); (3) Vec2s *pos; Color *col; Vec2f *scl; + saved = (*arg0->font)->saved34; (1830 -> 1725). ONLY remaining diff: frame -0x158 already exact, but target places saved=0x110, strW=0x118, strH=0x11C, w=0x124 (whereas s12 has strW=0x110, strH=0x114, saved=0x11C, w=0x124), plus prologue loads D_800848C4 and font->saved34 after swc1 strW/strH.",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798329310.284926,
@@ -25309,7 +25309,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:490a0596e68643d860a814e3b326c6fb3f18c6d5065df22719b538ecd55c64b2"
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "Exhausted 2nd-worker attempt: 2560 -> 1725 (-O2 -g); switch ((u32)align) + wf/hf + saved=*(arg0->font) matched; only saved/strW/strH slot swap (0x110 vs 0x118/0x11C) + prologue order left.",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798329310.567454,
@@ -25326,7 +25326,7 @@
   "score_after": 2100
  },
  {
-  "function": "func_80059554",
+  "function": "drawTeamStatusHud",
   "text": "[Released without compiling it once; notes not checked by a compile.] 1st-worker handoff: 14090/12270 -> 6208 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (323 insns, 100% order-exact body including switch jump tables, Team/OpEntry indexing, and mtc1/cvt.s.w/mfc1 float-in-GPR args).\nKey unlocks:\n1. Prototype fix: void func_800061F0(s32, s32, f32, f32, f32, f32, u8, u8 *) (-1330 pts: 7538 -> 6208). Target emits mtc1 $fp,$f6; cvt.s.w; mfc1 $a2,$f6 and same for $a3.\n2. Kept tex1Id = D_8008993C and tex2Id = D_80089948 as locals; w = tex1->w, h = tex1->h as s32; D_800C1D70[i] and D_800E93F0[i + 2].obj indexed (pointer stepping regressed to 6793-9344); icon assigned in default arms (pre-init 0 regressed to 11687).\n3. Only remaining diff is register/spill allocation: target keeps tex1Id in $s1 until sw $s1,0x34($sp) before loop, inits slotOff=0x1A0 at 0x44($sp) before func_80005448(), keeps boxX in $fp / boxY in $s4 / i in $s7, and computes addiu $s2,$fp,0x48 inside if(count>0) after blez (whereas c1 spills tex1Id at 0x24($sp) and boxX at 0x3c($sp), hoists slotOff to $s7 and boxX+0x48 to $fp).\nFlags probed: -O2 -g 6208, -fno-exp-opt -g 6163, -O2 9418, -fno-strength-reduce -g 10774, -O1 -g 19269.\nDead ends ruled out: D_800E9590 (7698), arrow/block Gfx scissor (same 7538), inline tex1Id/tex2Id (7988-8535), slotOff local (6353), textX inside if (6250-6450), member/slot/team ptr stepping (6793-11290), count>0 (6408), u8 w/h (6851), inline w/h (9106), do-while j (9318), diag register tex1/box/i (same 6208).\n\n--- c1_61f0_f32.c (6208, -O2 -g) ---\ntypedef struct {\n    u32 w0;\n    u32 w1;\n} Gfx;\n\ntypedef struct {\n    u8 pad0[0xE];\n    u8 w;\n    u8 h;\n} TexHdr;\n\ntypedef struct {\n    u8 pad0[0xF];\n    u8 h1;\n    u8 pad10[0x7];\n    u8 h2;\n    u8 pad18[0x7];\n    u8 h3;\n    u8 pad20[0x6];\n    u8 x;\n    u8 h4;\n} TexInfo2;\n\ntypedef struct {\n    u8 pad0[0x2D0];\n    u32 f2D0;\n    u8 pad2D4[0x49C];\n    u32 f770;\n} MissionObj;\n\ntypedef struct {\n    MissionObj *obj;\n    u8 pad4[0xCC];\n} SlotD0;\n\ntypedef struct {\n    s16 count;\n    s16 members[51];\n} Team;\n\ntypedef struct {\n    s16 unk0;\n    u8 pad2[0xC];\n} OpEntry;\n\nvoid func_80005448(void);\nvoid func_80005D44(s32, f32, f32, f32, f32, u8 *);\nvoid func_800061F0(s32, s32, f32, f32, f32, f32, u8, u8 *);\nvoid func_80014F64(u8 *, s32);\nvoid *func_80021F50(s32);\nvoid func_80059370(s32, s32, s32, s32, s32, u8 *, s32, f32);\ns32 func_80062590(s32);\n\nextern u8 D_80084FB0[];\nextern u8 D_80084FF0[];\nextern u8 D_80084FF4[][4];\nextern u8 D_80085004[][4];\nextern s32 D_8008993C;\nextern s32 D_80089948;\nextern s32 D_8008A14C;\nextern s32 D_8008A150;\nextern s32 D_8008A1B8;\nextern s32 D_8008A1BC;\nextern s32 D_8008A1C0;\nextern s32 D_8008A1C4;\nextern s32 D_8008A1DC;\nextern s32 D_8008A1E0;\nextern s32 D_8008A1E4;\nextern OpEntry D_800C1C5A[];\nextern Team D_800C1D70[4];\nextern f32 D_800CC9D8;\nextern f32 D_800CC9DC;\nextern f32 D_800CC9E4;\nextern f32 D_800CC9E8;\nextern SlotD0 D_800E93F0[];\nextern Gfx *D_800EACAC;\n\nvoid func_80059554(f32 arg0) {\n    Gfx *g;\n    s32 tex1Id;\n    s32 tex2Id;\n    TexHdr *tex1;\n    TexInfo2 *tex2;\n    s32 w;\n    s32 h;\n    s32 x;\n    s32 y;\n    s32 boxX;\n    s32 boxY;\n    s32 i;\n    s32 j;\n    s32 textY;\n    s32 icon;\n    MissionObj *obj;\n\n    g = D_800EACAC++;\n    g->w0 = 0xED000000 | (((s32)(D_800CC9D8 * 4.0f) & 0xFFF) << 12) | ((s32)(D_800CC9DC * 4.0f) & 0xFFF);\n    g->w1 = (((s32)(D_800CC9E4 * 4.0f) & 0xFFF) << 12) | ((s32)(D_800CC9E8 * 4.0f) & 0xFFF);\n    tex1Id = D_8008993C;\n    tex1 = func_80021F50(tex1Id);\n    w = tex1->w;\n    h = tex1->h;\n    tex2Id = D_80089948;\n    tex2 = func_80021F50(tex2Id);\n    x = (s32)((D_800CC9E4 - (f32)tex2->x) + 4.0f);\n    y = (s32)((D_800CC9E8 - (f32)(tex2->h1 + tex2->h2 + tex2->h3 + tex2->h4)) + 3.0f);\n    func_80005448();\n    func_80014F64(D_80084FB0, 1);\n    func_800061F0(tex2Id, tex2Id + 3, x, y, 1.0f, 1.0f, 0, D_80084FF0);\n    boxX = (s32)(D_800CC9E4 - 105.0f);\n    boxY = (s32)(D_800CC9E8 - 72.0f);\n    for (i = 0; i < 4; i++) {\n        if (D_800C1D70[i].count != 0) {\n            obj = D_800E93F0[i + 2].obj;\n            switch (obj->f2D0) {\n                case 0:\n                    switch (obj->f770) {\n                        case 0:\n                            icon = func_80062590(D_8008A150);\n                            break;\n                        case 1:\n                            icon = func_80062590(D_8008A14C);\n                            break;\n                        case 2:\n                            icon = func_80062590(D_8008A1E4);\n                            break;\n                        case 3:\n                            icon = func_80062590(D_8008A1E0);\n                            break;\n                        case 4:\n                            icon = func_80062590(D_8008A1DC);\n                            break;\n                        default:\n                            icon = 0;\n                            break;\n                    }\n                    break;\n                case 1:\n                    icon = func_80062590(D_8008A1C4);\n                    break;\n                case 2:\n                    icon = func_80062590(D_8008A1C0);\n                    break;\n                case 3:\n                    icon = func_80062590(D_8008A1BC);\n                    break;\n                case 4:\n                    icon = func_80062590(D_8008A1B8);\n                    break;\n                default:\n                    icon = 0;\n                    break;\n            }\n            func_80059370(boxX, boxY, w, h, icon, D_80084FF4[i], 0, arg0);\n            textY = boxY + 5;\n            func_80005448();\n            func_80014F64(D_80084FB0, 1);\n            for (j = 0; j < D_800C1D70[i].count; j++) {\n                func_80005D44(tex1Id + 1, (f32)(boxX + 0x48), (f32)textY, 1.0f, 1.0f, D_80085004[D_800C1C5A[D_800C1D70[i].members[j]].unk0]);\n                textY += 5;\n            }\n            boxY += 2 + h;\n        }\n    }\n}",
   "by": "manual-a9049ad2279b4710",
   "created_at": 1798329572.148365,
@@ -25351,7 +25351,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:ef3e3bc9cae318fefba24b25d81f5b53b01bdb72d28bd6d9d077b511d7d241d3"
  },
  {
-  "function": "func_80036DAC",
+  "function": "updateActorAttackState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Skipped per coordinator 2-worker exhausted skip list.",
   "by": "manual-33e724d077bf49ea",
   "created_at": 1798329861.444223,
@@ -25375,7 +25375,7 @@
   "score_after": 16415
  },
  {
-  "function": "func_8001498C",
+  "function": "beginRenderFrame",
   "text": "Clean 1-worker handoff at 1130 (-O2 -g) / 1690 (default -O2), 284/287 insns exact, 0 regalloc, 0 stack. Only 2 tiny sched/alias diffs remain (curBuf/frameSize hoist + ori $s4, and ZBufPtr addiu $v1 vs lui/lw twice).",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798331002.731096,
@@ -25384,7 +25384,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:beec5ec0f98c04f111cfc0aa7a115178422656b94ac7974e7c35d0dfb0faadd4"
  },
  {
-  "function": "func_8001498C",
+  "function": "beginRenderFrame",
   "text": "1-worker handoff by r6-he-4: 32807 -> 1130 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1690 default -O2 vs 15803 autopilot, rev 8388a476fbb3468030cf). 284/287 insns exact, 0 regalloc, 0 stack, -0x28 frame, $s0..$s4 exact, $t0=&D_800CCE58 exact. Key unlocks: (1) extern Gfx *D_800EACAC instead of GameData struct (32807->20137); (2) single-line { Gfx *_g = D_800EACAC++; _g->w0 = (a); _g->w1 = (b); } without do/while (20752->13187); (3) small struct DispSize { s32 curW; s32 nextW; s32 curH; } D_800CCE58 (13187->4405); (4) EnvColor { u8 r,g,b,a; } D_800EACB4 (4405->1530); (5) ZBufPtr { u8 *p; } D_800CCE50 (1530->1130). Only 2 micro-diffs left: (A) lui $s4/ori $s4 priority + lui $a0,curBuf/lui $a1,frameSize hoisted from 0x8C to 0x58 + addiu $v0,$v0,-1; (B) ZBufPtr emits addiu $v1,%lo(zbuf); lw $v0,($v1); lw $v1,($v1) instead of lui/lw twice (u8 * volatile emits lui/lw twice in c30 but pulls lw before sw 0x94). Exhausted c1..c107 + flags (-g1/-g3/-fno-schedule-insns/2/-fforce-mem/-fforce-addr/-fno-cse-skip-blocks/-fno-function-cse/-O3/-fvolatile-global/-fno-delayed-branch/-fno-rerun-cse-after-loop/-fno-caller-saves/-fno-peephole/-ffast-math/-fno-defer-pop/-G8/-mips2).",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798331007.718429,
@@ -25410,7 +25410,7 @@
   "score_after": 3470
  },
  {
-  "function": "func_80059554",
+  "function": "drawTeamStatusHud",
   "text": "2nd-worker exhausted: improved 14090/6208 -> 3321 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial_id=d9c3799277601999fe63, default -O2 saved 14090 -> 6421 rev 0e39262df741a66bf0fe). Key unlocks: D_8008F630.x0..y1 at 0x3D3A8..B8 (6208->4483), fontId=tex1Id+1 before outer loop (4483->3835), slotOff=0x1A0 before func_80005448() (3835->3750), if(count>0){s32 tx=boxX+0x48;...} (3750->3671), u8 *c = D_80085004[...] inside j loop (3671->3321). Remaining: -0x78 vs -0x80 frame (slotOff kept in $s4 instead of spilled to 0x44($sp) while D_80085004 sits in $s5), tex1Id/fontId addiu $s3,1 vs addiu $a0,$t0,1 inside j loop, move $a2,$v0 after func_80021F50.",
   "by": "manual-33e724d077bf49ea",
   "created_at": 1798331263.892721,
@@ -25419,7 +25419,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:64af363a82729c3b88b3756890d6df9ff6b33075a65279d41ea98165a4c7457c"
  },
  {
-  "function": "func_80058F34",
+  "function": "drawHudBars",
   "text": "16761 -> 11185 (-O2) / 9325 (-O2 -g, trial_id=f22983851aa15db08ec0). Structurally 272/277 insns EXACT (0 extra, 0 missing, 0 reordered, 0 stack, 0 opcode)! Decisive: separate BSS externs D_800B4EB0 (Bar[i], stride 0x30; BASE+OFF was 15132), D_800BDAF8, D_800C1F14; (u8)(bar->ta * arg0); cx before cy. Remaining: (1) 62 operand (i) diffs where target raw bytes are 0x800B / 0x4EB0..0x4ED8 (0x800B4EB0) but objdiff renders target lui as %hi(D_8008F630+0x1e4c8)/%hi(D_8008F630+0x228e4) and raw 0x4eb0($v0) while ours renders %hi/%lo(D_8008F630+0x25880) -- likely a splat/reloc-pairing artifact (check_abs 0x800B4EB0 gave NO i on lbu $v0, 0x4eb0($v0)); (2) 5 regalloc diffs at func_8001C6C8(cx - ((outX - cx) / 2.0f), cy) ($f0/$f2 vs $f12/$f0).",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798331446.397599,
@@ -25454,7 +25454,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8001498C",
+  "function": "beginRenderFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] 2nd-worker exhausted stall by r6-he-1: improved r6-he-4's 1130 (-O2 -g) -> 930 (clean, no volatile Gfx: extern u8 * volatile D_800CCE50 + u8 *ptr = D_800CCE54 + D_800CCE4C * D_800CCE74 + mid-step on 0xFE000000) and diagnostic 510 (volatile Gfx *_g on 0xFF100000/0xFE000000, 10 reordered, 1 operand, 1 missing, 0 regalloc/stack/extra). Only 2 sched.c spots remain: (1) lui $s4, 0xe300 before lui $at, 0x4080; (2) lui $a0, curBuf; lw; lui $a1, frameSize; lw after sw $v0, 0x8c($s0). Tried a1..i8 (State8F/CurBuf/FrameSize/FBuf structs, mem/s anti-dep checks via cc1 -dS -dR, volatile casts, u32/s32/void*/Gfx* types, swap order, osVirtualToPhysical(s32)).",
   "by": "manual-a9049ad2279b4710",
   "created_at": 1798332204.31457,
@@ -25480,7 +25480,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:0f2ca0ceb63436e0d9940fa07d2672d9ccd93991df08a29dccecb49d233aeebb"
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "[Released without compiling it once; notes not checked by a compile.] Exhausted 2-worker skip list; releasing to move on to an eligible open function.",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798332332.697271,
@@ -25514,7 +25514,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:ac09c300bb1580beb23aedad84e8021c17402e55b22ff2fdb975cfb519c62e83"
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "[Released without compiling it once; notes not checked by a compile.] Skip list: already exhausted by 2 workers.",
   "by": "manual-33e724d077bf49ea",
   "created_at": 1798332613.500252,
@@ -25539,7 +25539,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:320404bb9e0bd9a249998426a0b9cf186839056fc4e2a87b145a05fccbaf58fc"
  },
  {
-  "function": "func_80058F34",
+  "function": "drawHudBars",
   "text": "16761 -> 11185 (-O2) / 9325 (-O2 -g), 272/277 insns structurally exact (0 extra/missing/reordered/stack/opcode). Remaining: 62 operand diffs from splat/objdiff HI/LO pairing on 0x800B4EB0 (raw target bytes match) plus 5 regalloc diffs at func_8001C6C8(cx - ((outX - cx) / 2.0f), cy). Next step: swap $f0/$f2 vs $f12/$f0 in final func_8001C6C8 call.",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798332627.1235468,
@@ -25715,7 +25715,7 @@
   "score_after": 630
  },
  {
-  "function": "func_80059554",
+  "function": "drawTeamStatusHud",
   "text": "[Released without compiling it once; notes not checked by a compile.] Auto-reclaimed func_80059554; targeting func_80019ED8 (score 36) per coordinator list.",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798334924.894164,
@@ -25757,7 +25757,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:9fd88e272f3c077185d6da2dddb08423e0a74a4e187b9628aad86caf49b5ae40"
  },
  {
-  "function": "func_8001498C",
+  "function": "beginRenderFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] 3rd-worker boss attempt (30 variants): improved clean non-volatile score 1130 -> 1070 (-O2 -g) with u8 *ptr = D_800CCE54 + D_800CCE4C * D_800CCE74 + mid-step D_800EACAC = _g + 1 on 0xFE000000 (fixes addiu $v0,$v0,-1). Remaining 2 sched.c spots (lui/ori $s4 + curBuf/frameSize hoist + ZBufPtr addiu $v1 vs lui/lw) did not break under ptr/cast/volatile/commute variants.",
   "by": "manual-33e724d077bf49ea",
   "created_at": 1798335821.71031,
@@ -25849,7 +25849,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:57f7e8497e0b4187c232f3f3180a96d9789a7ade7c5ba492c07cbe5742c26281"
  },
  {
-  "function": "func_80036DAC",
+  "function": "updateActorAttackState",
   "text": "3rd-worker MATCH (score 0 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, trial_id=78fc2059853b633a9cde; default -O2 660 -> 410 rev e431b1ce8da071d6126e). Three clean C-order changes broke the last 250-pt diff (extra sw $v0, 0x2c0($s1); j epilogue vs j 0xf0; sw $zero, 0x924($s1);) and flipped beqz -> beql byte-exact with zero duplicate return 0: (1) In case 6 tail: put arg0->timer = 0.0f; BEFORE arg0->state = 3; so state=3 sits at the branch tail and cross-jumps to .L80036E9C (860 -> 200 with #2). (2) In case 3: rewrite if (func_8002DAD0(arg0) == 0) { arg0->state = 9; } else { arg0->state = 7; } return 0; as if (func_8002DAD0(arg0) != 0) { arg0->state = 7; return 0; } arg0->state = 9; return 0;. (3) In case 6 tail: invert if (!(target->flags & 1)) { ... } else if (timer > 30.0f) ... else goto to_state4; into if (target->flags & 1) { if (arg0->timer > 30.0f) { arg0->timer = 0.0f; arg0->state = 3; } else { goto to_state4; } } else { arg0->state = 7; } return 0; which emitted beql $v0, $zero, 0xf0; addiu $v0, $zero, 7; (200 -> 0). All 403 asm lines and D_8008AF08 jump table byte-identical.",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798336296.061416,
@@ -25977,7 +25977,7 @@
   "score_after": 210
  },
  {
-  "function": "func_8001498C",
+  "function": "beginRenderFrame",
   "text": "3rd-worker boss fight (r6-he-2): replaced autopilot -2.3611832e+21f with real 4.0f (gDPSetScissor). v1g (clean, no vol Gfx) = 930 (-O2 -g); v3b (volatile Gfx *_g on 0xFF100000/0xFE000000 + u8 * volatile D_800CCE50 + mid-step on 0xFE000000 + ptr = D_800CCE54 + D_800CCE4C * D_800CCE74) = 510 (-O2 -g, 0 regalloc/stack/extra/different, only 10 reordered at lui $s4,0xe300 / lui $at,0x4080 / ori $s4,0x1402 vs D_800CCE4C/74 loads). Saved via compile_and_diff + compiler_experiments. Exhausted v1..v5 (75+ variants + flags).",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798337533.575252,
@@ -26002,7 +26002,7 @@
   "score_after": 460
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "[Released without compiling it once; notes not checked by a compile.] 3rd-worker boss fight: 2355 (-O2) / 1725 (-O2 -g) -> 1290 -> 835 -> 780 -> 570 -> 480 -> 385 -> 375 -> 360 (-O2 -g; default -O2 dropped 2355 -> 990!). 277/277 insns 100% ORDER-EXACT: 0 stack, 0 opcode, 0 reordered, 0 extra, 0 missing (only 12 regalloc + 2 branch-offset rows: D_800848C4 $a1 vs $v1 / scl $v1 vs $a1, and hf $f4 vs $f0 / trunc.w.s $f0 vs $f4). Key unlocks (apply on top of saved candidate): (1) `volatile s32 saved;` + `f32 str[2]; f32 z;` (replacing strW/strH) + `Font **fp; DrawCtx *ctx; Vec2s *sz;` locals; (2) Prologue: `fp = arg0->font; z = 0.0f; str[0] = z; str[1] = z; font = *fp; ctx = D_800848C4; saved = font->saved34; do {} while (0); sz = arg0->size; do { scl = ctx->scale; wf = sz->x * scl->x; hf = scl->y * sz->y; pos = ctx->pos; x = pos->x; y = pos->y; col = ctx->color; } while (0); w = wf; r = col->r; g = col->g; b = col->b; a = col->a; h = hf;` (gives exact 0x110 saved, 0x118 str[0], 0x11c str[1], 0x124 w with mtc1/swc1, font=$s7, x=$s6, y=$s5, and lbu $s0..$s3 before trunc.w.s $f2, $f0!); (3) In `else` wrap block: `yOff = arg0->yOff; str[0] = (f32)x; str[1] = (f32)(y + yOff); func_8001C6C8(str[0], str[1]);` (fixes swc1 $f20 ordering). (4) Alternative `m3_sz_before_scl` (no inner do/while, direct `w = (s32)(sz->x * scl->x); h = (s32)(sz->y * scl->y);`) scored 480 with 0 regalloc/0 stack/0 opcode/0 extra/0 missing \u2014 ONLY `trunc.w.s $f2, $f0; mfc1 $fp, $f2; nop;` tied at sched2 priority 19 ahead of `lbu $s0..$s3`. In ac3, `lreg` gave D_800848C4 (live=32) -> $a1, scl (live=14) -> $v1, sz (live=14) -> $a0; swapping `D_800848C4 <-> scl` and `$f0 <-> $f4` hits 0!",
   "by": "manual-a9049ad2279b4710",
   "created_at": 1798337917.373868,
@@ -26010,7 +26010,7 @@
   "score_after": 11252
  },
  {
-  "function": "func_80059554",
+  "function": "drawTeamStatusHud",
   "text": "3rd-worker boss attempt (r6-he-4, ~45 variants + 5 flags): confirmed autopilot's saved candidate broke TexInfo2 back to 0x7/0xF/0x17 (target is 0xF/0x17/0x1F/0x26/0x27!) and accidentally pasted a duplicate `slotOff = 0x1A0;` inside the loop (which artificially caused its -fno-exp -g 2846). Clean TexInfo2 (0xF/0x17/0x1F/0x26/0x27) + removing duplicate slotOff gets 3106 (-fno-expensive-optimizations -g, reusing x/y for boxX/boxY) / 3116 (boxX/boxY) / 3331 (-O2 -g). Key remaining diffs: (1) slotOff (0x1A0, +=0xD0) spilled at 0x44($sp) (-0x80 frame) vs $s4 (-0x78 frame) \u2014 diagnostic pad[2] alone stays 3109; (2) target loads tex1Id from 0x34($sp) and does addiu $a0,$t0,1 inside j loop (inline tex1Id+1 regresses to 4366/4326); (3) move $a2,$v0 after both func_80021F50 calls. Ruled out: unified D_8008F630 (3756), slotOff+=0xD0 at end (3271), u32 slotOff (3116), D_800E2FB0+0x6440+slotOff (3116), tbl=D_80085004 (3450), while(i<4) (3271), slotOff in for-init (3311), slot=2/idx=i+2 (3311), fontId inside if (4602/4637), u8 w/h (4321), D_8008993C+1 in j loop (4031), slotOff placement (3116), -O3/-fno-force-mem/-fno-force-addr/-fcaller-saves/-fomit-frame-pointer (all 3116).",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798338108.779637,
@@ -26018,7 +26018,7 @@
   "score_after": 6411
  },
  {
-  "function": "func_80059554",
+  "function": "drawTeamStatusHud",
   "text": "[Released without compiling it once; notes not checked by a compile.] Exhausted ~45 variants on func_80059554 (3106 clean -fno-exp -g with fixed TexInfo2); note saved.",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798338108.963771,
@@ -26059,7 +26059,7 @@
   "score_after": 2100
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "4th-worker boss breakthrough (r6-he-4): saved default -O2 2355 -> 955 (rev fca02a5289e496199f96) and cut -O2 -g 360 -> 325 -> 125 (B9)! Two huge unlocks: (1) Removing the inner do{}while(0) around sz..col and placing `do {} while (0);` ONLY between `y = pos->y;` and `col = ctx->color;` snapped ctx=$v1, scl=$a1, sz=$a0 (ALL 100% GPRs exact across all 277 insns! 360 -> 325, leaving 5 FPR rows + 2 j +0x200 vs +0x204). (2) `wf = sz->x; wf *= scl->x;` (keeping `hf = scl->y * sz->y;`) eliminated the j +0x200 vs +0x204 diff (325 -> 125, ONLY 5 FPR rows mul.s $f4,$f4,$f0 vs $f0,$f0,$f4 + 1 extra nop after cvt.s.w $f2,$f2!). Also note: `hf = sz->y; hf *= scl->y;` alone gets 180 and flips mul.s to $f0,$f0,$f2 (exact dst!) but reorders lh 2($a0) above lh 0($a0). Ruled out on B9/B325: wf/hf decl/cast/temp/f64 orders, register ctx/scl/sz/wf/hf, non-volatile saved (170), do{}while(0) after wf/hf/pos/x/w, hf=sz->y;pos/x/y;hf*=scl->y (140/180), y before x (145), shared yOff (3755), -O3/-fno-force-mem/-fno-force-addr/-fcaller-saves/-fomit-frame-pointer/-fno-exp-opt.",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798338780.32598,
@@ -26068,7 +26068,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:490a0596e68643d860a814e3b326c6fb3f18c6d5065df22719b538ecd55c64b2"
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "Cut 2355 -> 955 default / 360 -> 125 -O2 -g (ALL GPRs exact, only mul.s $f4/$f0 + 1 nop left); note saved.",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798338780.450865,
@@ -26120,7 +26120,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:60d22f3bf085259ca679ff9d94bc3c0cdcdf856c8ed8534453ace996ed0cda16"
  },
  {
-  "function": "func_80059554",
+  "function": "drawTeamStatusHud",
   "text": "[Released without compiling it once; notes not checked by a compile.] Quick check (r6-he-3): cleaned autopilot late_zero + duplicate slotOff/5448 inside loop and restored TexInfo2 0xF/0x17/0x1F/0x26/0x27 (3851 -fno-exp-opt -g; tex1Id as s16 gave 3740 via bogus lh D_8008993E). Moving to ripe func_80042FB8 (125).",
   "by": "manual-33e724d077bf49ea",
   "created_at": 1798339083.772943,
@@ -26179,7 +26179,7 @@
   "score_after": 1840
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "Cut func_80042FB8 from 955 -> 945 default -O2 (rev b1e29f67cff95e93eecc) and 125 -> 120 -> 115 -O2 -g (w8_v16_with_hf_eq_z_times_szy_order.c): 277/277 insns, 0 missing, 0 different, 0 reordered, 0 stack, 0 operand, 0 branches! Unlock: reusing z (`z = scl->y; hf = sz->y * z;`) snapped mul.s $f0, $f0, $f4, trunc.w.s $f4, $f2, swc1 $f4, 0x124($sp), trunc.w.s $f2, $f0, mfc1 $fp, $f2 ALL 100% exact! ONLY 2 micro-diffs remain: (1) mtc1 $zero, $f4; swc1 $f4, 0x118/0x11c($sp) vs $f0 (because z is reused for scl->y across cvt.s.w $f0); (2) 1 extra nop between cvt.s.w $f2, $f2 and mul.s $f2, $f2, $f0 (note target also has lw $v0, ($v1); nop; before mul.s $f0, $f0, $f4). Tested ~90 variants (float reuses, decl orders, do{}while(0) placements, flags, sn-n64-272-0001/0004/0006).",
   "by": "manual-33e724d077bf49ea",
   "created_at": 1798339719.794343,
@@ -26238,7 +26238,7 @@
   "score_after": 9816
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "[Released without compiling it once; notes not checked by a compile.] 5th-worker sweep (r6-he-2): tested ~115 fresh variants + 45 debug/code-gen flags on func_80042FB8 (-O2 -g still 115, rev b1e29f67cff95e93eecc default 945). HUGE discoveries: (1) Debug-format nop shift: under -O2 -g/-g2/-ggdb2, base.c has 1 extra nop at `cvt.s.w $f2,$f2; > nop; mul.s $f2,$f2,$f0` and matches `lw $v0,($v1); nop; mul.s $f0,$f0,$f4`; under -O2 -gstabs/-gstabs+/-gstabs2/-gcoff/-gcoff2, the cvt.s.w $f2 nop disappears (EXACT!) and `lw $v0,($v1); < nop;` goes missing instead (still 115, 3 regalloc + 1 missing). (2) `1line_wf` (`wf = sz->x; wf *= scl->x;` on one line under -O2 -g) drops the extra nop at cvt.s.w $f2 completely (0 extra, 0 missing!) but shifts `j +0x204 -> +0x200` (315). (3) Separate `z0 = 0.0f` + `hf = scl->y * sz->y` (`z0_hf_scl_y_first`, 125) hits BOTH `mtc1 $zero,$f0` AND `lwc1 $f4,4($a1)` exact, swapping only `mul.s $f4,$f4,$f0` + `trunc.w.s`. Note: `str[0] = str[1] = z` also 125 (swaps 0x118/0x11c). Saved base unchanged (945 default / 115 -O2 -g).",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798340211.947307,
@@ -26280,7 +26280,7 @@
   "score_after": 290
  },
  {
-  "function": "func_80059554",
+  "function": "drawTeamStatusHud",
   "text": "Huge breakthrough (r6-he-2): cut func_80059554 from 6411 -> 5076 default -O2 (rev 21313be1cb00af3a35cf) and 3391 -> 1836 under gcc-2.7.2-kmc -O2 -g (-1,555 pts!). Note: func_80005448(); inside loop IS real (only the duplicate `slotOff = 0x1A0;` was bogus). Four clean unlocks: (1) Fixed TexInfo2 to 0xF/0x17/0x1F/0x26/0x27 and removed duplicate slotOff = 0x1A0 (3391 -> 3331); (2) Reused single `void *tex;` for BOTH func_80021F50 calls -> emits `move $a2, $v0` after both calls (3331 -> 2816); (3) Removed redundant `if (D_800C1D70[i].count > 0)` (2816 -> 2606); (4) Staged `s32 tw = ((TexInfo2 *)tex)->x; s32 th = h1+h2+h3+h4;` before `x = ...; y = ...;` (2606 -> 1836, exact 0x26/0xf/0x17/0x1f/0x27 order and exact move $a2,$v0!). Additional clues for next worker: putting `u8 (*tbl)[4] = D_80085004;` inside the `{ s32 tx = boxX + 0x48; ... }` block hits exact -0x80 frame (0 stack diffs! 2650, 14 regalloc, D_80085004 hoisted into $s5!), and adding `s32 fid = tex1Id + 1;` there also spills slotOff to 0x44($sp) (slot=OK!). Remaining 3 diffs: spill slotOff (0x1A0) to 0x44($sp), spill tex1Id (D_8008993C) to 0x34($sp) with `addiu $a0, $t0, 1` in j loop, and hoist D_80085004 into $s5.",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798340485.7979252,
@@ -26298,7 +26298,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:159590938932afea15a35b7b46649fcdc5aa1ca1465f1537c6b2f594ed248f9c"
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "[Released without compiling it once; notes not checked by a compile.] 6th-worker boss attempt (r6-he-4): tested 83 fresh variants on top of 115 -O2 -g (rev b1e29f67cff95e93eecc default 945). Verified via cc1 -dl: pseudo 73 (z, 5 refs across 7 insns, shared between 0.0f and scl->y) gets $f4(36); separating z0 (0.0f) from z (scl->y) snaps mtc1 $zero,$f0 EXACT (140) but flips lwc1 scl->y/$f0 vs mtc1 sz->y/$f4! Reusing z for scl->x (125..380) or hf (140) or str[0]=str[1]=z=0.0f (125, swaps 0x118/0x11c) or 1line wf (315) or -gstabs/-gcoff (115/140, moves nop from cvt.s.w $f2 to lw ($v1)) or -g1/-g3 (945..1390) did not close both simultaneously. Releasing cleanly.",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798340633.658721,
@@ -26372,7 +26372,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:0813942de5858e983f15a05ed9820660fe6580c72e59ef8e73901b752e35d80a"
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "[Released without compiling it once; notes not checked by a compile.] 7th-worker pass on func_80042FB8 (277 insns, base.c=115 -O2 -g, 3 $f0/$f4 rows on z=0.0f + 1 nop). Confirmed via cc1 -dl -dg: reg 73 (z) conflicts with 32($f0) and 34($f2) in greg because z is shared between 0.0f and scl->y. Separating z0=0.0f and hf=z*sz->y (f2_zsep_z_mul_szy=125) nails mtc1 $zero,$f0, swc1 $f0 0x118/0x11c, lwc1 $f4 4($a1), mtc1 $v0,$f0, cvt.s.w $f0,$f0 EXACT, leaving only mul.s $f4,$f4,$f0 vs $f0,$f0,$f4 (and trunc.w.s $f0/$f4) plus 1 nop. Also confirmed -gstabs moves the extra nop from after cvt.s.w $f2,$f2 to missing after lw $v0,($v1) (still 115). Ruled out f1..f15 (f1=140, f2=125, f5=900, f6=142, f10=330, f14=315), g1..g11 (g6=120, g11_f2_g/gstabs/gcoff/g2=125, g1=955, g3=1035), h1..h20 (h1/h2/h6=140, h7/h9/h12=125, h11_gstabs=125, h13=140, h15=135, h18/h19=115), k1..k8 (k8=125, rest 140..790), m1..m6 (m1=345, m2=900, m3..m6=175..1215).",
   "by": "manual-a9049ad2279b4710",
   "created_at": 1798341248.116144,
@@ -26389,7 +26389,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:a8376586deb9e021a4f109ee1c5e39b144c5ce34040ac603b868c0a0014406d3"
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "[Released without compiling it once; notes not checked by a compile.] 8th-worker .text/.line breakthrough on func_80042FB8 (base.c=115 -O2 -g). Verified via cc1+as+pyelftools: (1) Extra nop at 0x078 (cvt.s.w $f2,$f2; nop; mul.s $f2,$f2,$f0) comes purely from .L_LC14 (.section .line) between wf = sz->x; and wf *= scl->x; \u2014 joining them to wf = sz->x * scl->x; (a06) removes the nop EXACTLY and fixes j .L800431A4 to exact 0x1ec! (2) base.c only accidentally matched j +0x204 because the extra nop at 0x078 shifted everything +4 bytes; a06 exposes that BOTH base.o and a06.o jump to the mfc1 hazard nop at 0x200 (.L11 before nop) whereas target jumps to 0x204 (lh $v0,0x34($s4), after nop). Also tested 73 z/z0/wf/hf/switch/flag variants (b01..b30, c01..c15, -g1/-g2/-g3/-gdwarf/-gstabs). -gstabs unsupported in gcc-2.7.2-kmc.",
   "by": "manual-33e724d077bf49ea",
   "created_at": 1798342157.831759,
@@ -26447,7 +26447,7 @@
   "score_after": 95
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "[Released without compiling it once; notes not checked by a compile.] HUGE BREAKTHROUGH 115 -> 15 (-O2 -g, rev b1e29f67cff95e93eecc default still 945): 274/277 insns byte-exact, 0 missing, 0 extra, 0 nops, 0 branch target diffs! ONLY 3 tokens left: mtc1 $zero,$f4; swc1 $f4,0x118($sp); swc1 $f4,0x11c($sp) vs $f0! Exact 2-line change on base.c: (1) wf = sz->x; wf *= scl->x; -> wf = sz->x * scl->x; (removes extra 0x078 nop AND exposes j +0x200 vs +0x204); (2) }\\n        y += arg0->yOff + yOff; -> } y += arg0->yOff + yOff; (removes .L_LC55 .section .line between .L11: and lh $2,52($20), so as puts mfc1 hazard nop BEFORE .L11: giving EXACT j +0x204! Scores 315 -> 15!). Confirmed via cc1 -dl -dg why 3 tokens remain: in b06, pseudo 73 (z) is shared between 0.0f and scl->y so greg assigns 73=$f4(36) (conflicts with 32/34) which nails lwc1 $f4,4($a1), mtc1 $v0,$f0, cvt.s.w $f0,$f0, mul.s $f0,$f0,$f4 EXACT but puts mtc1 $zero in $f4. Separating z0=0.0f into a block ({ f32 z0; z0 = 0.0f; str[0]=z0; str[1]=z0; }) nails mtc1/swc1/swc1 $f0 EXACT (e07=25, lwc1 $f4,4($a1), mtc1 $v0,$f0 exact, only mul.s $f4,$f4,$f0 vs $f0,$f0,$f4) or e03=40 (lwc1 $f0,4($a1)). Ruled out a1..a10, b01..b13, c01..c12, d01..d12, e01..e14, f01..f18, g01..g18, h01..h14, i01..i12, j01..j16, k01..k12, and 17 gcc flags (-g1/-g2/-g3/-fcaller-saves/-fno-schedule-insns/etc).",
   "by": "manual-a9049ad2279b4710",
   "created_at": 1798343217.418935,
@@ -26481,7 +26481,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:159590938932afea15a35b7b46649fcdc5aa1ca1465f1537c6b2f594ed248f9c"
  },
  {
-  "function": "func_80042FB8",
+  "function": "drawTextWidget",
   "text": "Saved b15.c (default -O2 still 945, rev 9a444f278183af43f6b3) and recorded -O2 -g trial at score 15 (down from 115, 274/277 insns byte-exact, ONLY mtc1 $zero,$f4; swc1 $f4,0x118/0x11c($sp) vs $f0!). Time-boxed after 79 fresh variants on b15.c (probe/probe2/probe3): Key bifurcation: (1) reusing `z` for 0.0f and scl->y (`b15.c`, `vec2f_str`, `b15_z_decl_init`, `b15_hf_assign_expr_l`, `b15_z_cast_0`, `b15_dw_str0`, `b15_reg_z/hf/wf`, `b15_decl_z_after_wf_hf`, `b15_z_copy_in_h`) = 15 (only 3 `$f4->$f0` rows on `0.0f`); `b15_hf_assign_expr_r` = 20 (flips `mul.s $f0,$f4,$f0`); `b15_str_chain_z`/`b15_str_1_0_z` = 25 (swaps 0x118/0x11c); (2) separating `z0=0.0f` from `scl->y` (`chain10_0_scly_szy`, `chain10_0_z_szy`, `z0_hf_scly_times_szy`, `z0_blk_hf_scly_szy`, `vec2f_str_z0`, `b15_f64_z0`, `b15_z0_decl_z0_last`, `c10_t_scly_szy`, `c10_hf_assign_z_szy`, `c10_hf_scl_y_add0`) = 25 (mtc1/swc1/lwc1/cvt all exact, flips `mul.s $f4,$f4,$f0` + 4 downstream rows); `chain01_0_*` = 27/42 (swaps 0x118/0x11c); `b15_str_0_1`/`b15_str_init_0`/`b15_dw_str0_lit`/`b15_inline_z` = 640 (2x mtc1 $zero); `str0_0_str1_str0`/`str1_0_str0_str1` = 540/541; `b15_hf_dw_szy_z`/`c10_dw_*` = 385..425; `b15_gstabs`/`-gcoff` = 115, `-ggdb` = 15.",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798343647.975502,
@@ -26544,7 +26544,7 @@
   "by": "claude-haiku-265",
   "created_at": 1798371060.787752,
   "score_before": 550,
-  "score_after": 550,
+  "score_after": 0,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:f7c8f4801eb8417f081d9ab22e3037f1c34ca8c9ae2bf08c23a28c46d1be35df"
  }
 ]

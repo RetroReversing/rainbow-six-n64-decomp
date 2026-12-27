@@ -22,7 +22,7 @@ void *func_80027CB0(s32, void *, void *);           /* extern */
 M2C_UNK setActorAction(void *, M2C_UNK, M2C_UNK);    /* extern */
 s32 isActorAction(void *, M2C_UNK);                 /* extern */
 M2C_UNK func_80034530(void *);                      /* extern */
-extern void *D_8007E6A0;
+extern void *gCurLevel;
 extern f64 D_8008ABB8;
 
 void func_8002FD98(void *arg0, s32 arg1) {
@@ -44,7 +44,7 @@ void func_8002FD98(void *arg0, s32 arg1) {
     } else {
         temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x114);
         if (temp_v0 != NULL) {
-            M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(D_8007E6A0, s32 *, 0x1C) + (M2C_FIELD(temp_v0, u8 *, 0xF) * 0x60));
+            M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(gCurLevel, s32 *, 0x1C) + (M2C_FIELD(temp_v0, u8 *, 0xF) * 0x60));
         }
         if (M2C_FIELD(arg0, s32 *, 0x74C) == 1) {
             temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0x114);

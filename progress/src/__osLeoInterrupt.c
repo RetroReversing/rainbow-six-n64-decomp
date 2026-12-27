@@ -42,14 +42,14 @@ extern void __osLeoResume(void),__osLeoAbnormalResume(void);
  * starts the next DMA into the block's DRAM buffer, and marks the block's
  * errStatus. Returns 1 while the transfer is still running, 0 when the drive
  * has finished, and resumes or aborts the LEO command when it is done. */
-s32 __osLeoInterrupt(void) {
+/* Disk drive (LEO) interrupt step: advances the current read or seek transfer by one step and returns 1 while it runs, 0 when the drive is done. */ s32 __osLeoInterrupt(void) {
     volatile s32 pi_status;
     s32 status;
     u32 bm_ctl;
     DiskXfer *xfer;
     DiskBlock *blk;
-    DiskBlock *blk0;
-    s32 *c2;
+    DiskBlock *prevBlock;
+    s32 *c2Words;
 
     xfer = (DiskXfer *)(D_800C4160 + 0x14);
     blk = &xfer->block[xfer->blockNum];
@@ -144,16 +144,16 @@ s32 __osLeoInterrupt(void) {
             return 1;
         }
         if (xfer->sectorNum == -1 && xfer->transferMode == 2 && xfer->blockNum == 1) {
-            blk0 = &xfer->block[0];
-            if (blk0->C1ErrNum == 0) {
-                c2 = (s32 *)blk0->C2Addr;
-                if (c2[0] | c2[1] | c2[2] | c2[3]) {
-                    blk0->errStatus = 24;
+            prevBlock = &xfer->block[0];
+            if (prevBlock->C1ErrNum == 0) {
+                c2Words = (s32 *)prevBlock->C2Addr;
+                if (c2Words[0] | c2Words[1] | c2Words[2] | c2Words[3]) {
+                    prevBlock->errStatus = 24;
                     __osLeoAbnormalResume();
                     return 1;
                 }
             }
-            blk0->errStatus = 0;
+            prevBlock->errStatus = 0;
             __osLeoResume();
         }
         xfer->sectorNum++;

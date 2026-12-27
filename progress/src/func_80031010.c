@@ -124,7 +124,7 @@ void func_80034A50(Actor *);
 void func_800352A0(Actor *);
 void func_800357E4(Actor *);
 void beginActorMove(Actor *, s32);
-s32 func_80036DAC(Actor *);
+s32 updateActorAttackState(Actor *);
 void func_80037388(Actor *, Actor *);
 void func_800377F0(Actor *);
 void func_80037A18(Actor *);
@@ -406,7 +406,7 @@ void func_80031010(Actor *arg0) {
         setActorAction(arg0, 0xE, 0);
         break;
     case 0xE:
-        if (func_80036DAC(arg0) != 0) {
+        if (updateActorAttackState(arg0) != 0) {
             func_8002DDBC(arg0);
         }
         break;

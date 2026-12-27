@@ -16,9 +16,9 @@ typedef struct {
     void (*cb)(s32, s32, s32, s32, s32, s32, s32, s32, f32);
 } Obj;
 
-void func_80054420(u32, s32, s32, s32, s32, s32, s32, s32, s32);
+void drawRectOutline(u32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8005459C(s32, s32, s32, s32, s32, s32, s32, s32);
-extern DrawCtx *D_800848C4;
+extern DrawCtx *gDrawCtx;
 
 void func_80043528(Obj *obj) {
     Pos *size = obj->size;
@@ -30,7 +30,7 @@ void func_80043528(Obj *obj) {
     if (size == NULL) {
         return;
     }
-    ctx = D_800848C4;
+    ctx = gDrawCtx;
     wf = size->x * ctx->scale->sx;
     do { hf = ctx->scale->sy * size->y; } while (0);
     x = ctx->pos->x;
@@ -43,13 +43,13 @@ void func_80043528(Obj *obj) {
     a = ctx->col->a;
     switch (obj->mode) {
     case 0:
-        func_80054420(x, y, w, h, 2, r, g, b, a);
+        drawRectOutline(x, y, w, h, 2, r, g, b, a);
         break;
     case 1:
-        func_80054420(x, y, w, h, 4, r, g, b, a);
+        drawRectOutline(x, y, w, h, 4, r, g, b, a);
         break;
     case 3:
-        func_80054420(x, y, w, h, 4, r, g, b, a);
+        drawRectOutline(x, y, w, h, 4, r, g, b, a);
     case 2:
         a = a >> 1;
         func_8005459C(x, y, w, h, r, g, b, a);

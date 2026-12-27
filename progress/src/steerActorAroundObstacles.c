@@ -9,15 +9,15 @@ typedef struct {
     u8 pad00C[0x2B8];
     s32 f2C4;           /* 0x2C4 */
     u8 pad2C8[0x434];
-    f32 f6FC;           /* 0x6FC */
-    f32 f700;           /* 0x700 */
+    f32 heading;        /* 0x6FC */
+    f32 steerAng;       /* 0x700 */
     u8 pad704[0x4];
-    f32 f708;           /* 0x708 */
-    f32 f70C;           /* 0x70C */
+    f32 dirX;           /* 0x708 */
+    f32 dirY;           /* 0x70C */
     u8 pad710[0x54];
     s32 f764;           /* 0x764 */
     u8 pad768[0x1B8];
-    void *f920;         /* 0x920 */
+    void *moveTarget;   /* 0x920 */
     u8 pad924[0x4];
     f32 f928;           /* 0x928 */
     u8 pad92C[0x10];
@@ -42,92 +42,94 @@ f32 func_8003BD38(Actor *);
 
 extern s32 D_800895D0;
 
-void steerActorAroundObstacles(Actor *arg0, Vec3f *arg1, s32 arg2) {
-    f32 start[3];
-    f32 end[3];
-    f32 dir[3];
-    f32 offsets[3] = { -8.0f, 0.0f, 8.0f };
-    f32 angOffset;
+/* Turns the actor toward the nearest clear heading: probes 36 headings 10 degrees apart around its facing,
+   picks the clear one closest to the facing, then starts the matching walk animation. */
+void steerActorAroundObstacles(Actor *actor, Vec3f *goal, s32 mode) {
+    f32 probeStart[3];
+    f32 probeEnd[3];
+    f32 probeDir[3];
+    f32 rayOffsets[3] = { -8.0f, 0.0f, 8.0f };
+    f32 sectorAng;
     f32 baseAng;
-    f32 ang;
+    f32 probeAng;
     f32 bestAng;
-    f32 tmp;
-    f32 d2;
-    s32 dirIdx;
-    s32 i;
-    s32 j;
+    f32 angle;
+    f32 bestDist;
+    s32 sector;
+    s32 probe;
+    s32 ray;
     s32 blocked;
     s32 anim;
 
-    arg0->f6FC = atan2Deg(arg0->f70C, arg0->f708);
-    if (getActorVar(arg0, 3) == 0x20000) {
-        beginActorMove(arg0, arg0->f920);
-        setActorAnim(arg0, 0x10F013);
-        arg0->f700 = arg0->f6FC;
+    actor->heading = atan2Deg(actor->dirY, actor->dirX);
+    if (getActorVar(actor, 3) == 0x20000) {
+        beginActorMove(actor, actor->moveTarget);
+        setActorAnim(actor, 0x10F013);
+        actor->steerAng = actor->heading;
         return;
     }
 
-    angOffset = 0.0f;
-    dirIdx = 0;
-    if (arg1 != NULL) {
-        tmp = arg0->f6FC;
-        angOffset = atan2Deg(arg1->y, arg1->x) - tmp + 45.0;
-        if (angOffset < 0.0) {
-            angOffset += 360.0;
+    sectorAng = 0.0f;
+    sector = 0;
+    if (goal != NULL) {
+        angle = actor->heading;
+        sectorAng = atan2Deg(goal->y, goal->x) - angle + 45.0;
+        if (sectorAng < 0.0) {
+            sectorAng += 360.0;
         }
-        if (angOffset > 360.0) {
-            angOffset -= 360.0;
+        if (sectorAng > 360.0) {
+            sectorAng -= 360.0;
         }
-        dirIdx = (s32)(angOffset / 90.0);
-        angOffset = dirIdx * 90.0;
+        sector = (s32)(sectorAng / 90.0);
+        sectorAng = sector * 90.0;
     }
 
-    ang = arg0->f6FC + angOffset;
-    baseAng = ang;
-    bestAng = ang + 180.0;
-    start[0] = arg0->pos[0];
-    start[1] = arg0->pos[1];
-    start[2] = arg0->pos[2] + 30.48;
+    probeAng = actor->heading + sectorAng;
+    baseAng = probeAng;
+    bestAng = probeAng + 180.0;
+    probeStart[0] = actor->pos[0];
+    probeStart[1] = actor->pos[1];
+    probeStart[2] = actor->pos[2] + 30.48;
 
-    for (i = 0; i < 36; i++) {
+    for (probe = 0; probe < 36; probe++) {
         blocked = 0;
-        for (j = 0; j < 3; j++) {
-            dir[0] = cosDeg(ang + offsets[j]);
-            dir[1] = sinDeg(ang + offsets[j]);
-            end[0] = start[0] + dir[0] * 8.0 * 30.48;
-            end[1] = start[1] + dir[1] * 8.0 * 30.48;
-            end[2] = start[2];
-            if (isLineClear(start, end, 2) == 0) {
+        for (ray = 0; ray < 3; ray++) {
+            probeDir[0] = cosDeg(probeAng + rayOffsets[ray]);
+            probeDir[1] = sinDeg(probeAng + rayOffsets[ray]);
+            probeEnd[0] = probeStart[0] + probeDir[0] * 8.0 * 30.48;
+            probeEnd[1] = probeStart[1] + probeDir[1] * 8.0 * 30.48;
+            probeEnd[2] = probeStart[2];
+            if (isLineClear(probeStart, probeEnd, 2) == 0) {
                 blocked++;
                 break;
             }
         }
         if (blocked == 0) {
-            tmp = ang - baseAng;
-            if (tmp < 0.0) {
-                tmp += 360.0;
+            angle = probeAng - baseAng;
+            if (angle < 0.0) {
+                angle += 360.0;
             }
-            if (tmp > 180.0) {
-                tmp = 360.0 - tmp;
+            if (angle > 180.0) {
+                angle = 360.0 - angle;
             }
-            d2 = bestAng - baseAng;
-            if (d2 < 0.0) {
-                d2 += 360.0;
+            bestDist = bestAng - baseAng;
+            if (bestDist < 0.0) {
+                bestDist += 360.0;
             }
-            if (d2 > 180.0) {
-                d2 = 360.0 - d2;
+            if (bestDist > 180.0) {
+                bestDist = 360.0 - bestDist;
             }
-            if (tmp < d2) {
-                bestAng = ang;
+            if (angle < bestDist) {
+                bestAng = probeAng;
             }
         }
-        ang += 10.0;
+        probeAng += 10.0;
     }
 
-    arg0->f700 = bestAng - angOffset;
-    if (arg2 == 3 || arg2 == 4) {
-        func_8000DE50(arg0);
-        switch (dirIdx) {
+    actor->steerAng = bestAng - sectorAng;
+    if (mode == 3 || mode == 4) {
+        func_8000DE50(actor);
+        switch (sector) {
             case 0:
                 anim = 0x10F008;
                 break;
@@ -142,9 +144,9 @@ void steerActorAroundObstacles(Actor *arg0, Vec3f *arg1, s32 arg2) {
                 break;
         }
     } else {
-        func_8000DE50(arg0);
-        func_8000DEB0(arg0);
-        switch (dirIdx) {
+        func_8000DE50(actor);
+        func_8000DEB0(actor);
+        switch (sector) {
             case 0:
                 anim = 0x10F004;
                 break;
@@ -160,26 +162,26 @@ void steerActorAroundObstacles(Actor *arg0, Vec3f *arg1, s32 arg2) {
         }
     }
 
-    if (arg0->f764 != 0) {
-        if (arg0->f2C4 == 1 || arg0->f2C4 == 2) {
-            func_80034560(arg0);
-            arg0->f928 = func_8003BD38(arg0);
-            arg0->f93C = 0x10F005;
+    if (actor->f764 != 0) {
+        if (actor->f2C4 == 1 || actor->f2C4 == 2) {
+            func_80034560(actor);
+            actor->f928 = func_8003BD38(actor);
+            actor->f93C = 0x10F005;
             return;
         }
-        if (arg0->f2C4 == 0xD) {
+        if (actor->f2C4 == 0xD) {
             return;
         }
-    } else if (isActorAction(arg0, 0x1B) || isActorAction(arg0, 0x29) || isActorAction(arg0, 0x2B) || isActorAction(arg0, 0x32)) {
-        setActorAction(arg0, 0x32, 0);
-        arg0->f928 = func_8003BD38(arg0);
-        arg0->f93C = 0x10F005;
+    } else if (isActorAction(actor, 0x1B) || isActorAction(actor, 0x29) || isActorAction(actor, 0x2B) || isActorAction(actor, 0x32)) {
+        setActorAction(actor, 0x32, 0);
+        actor->f928 = func_8003BD38(actor);
+        actor->f93C = 0x10F005;
         return;
     }
 
-    beginActorMove(arg0, arg0->f920);
-    setActorAnim(arg0, anim);
-    if (arg0->f764 != 0) {
+    beginActorMove(actor, actor->moveTarget);
+    setActorAnim(actor, anim);
+    if (actor->f764 != 0) {
         func_8000CB5C(D_800895D0 + ((func_8001983C(2) & 0x1FFF) << 8), 0x80);
     }
 }

@@ -35,7 +35,7 @@ extern s32 D_80084B80;
 extern const s32 D_80089938;
 extern Vec3f D_8008CA7C;
 extern Vec3f D_8008CA88;
-extern Gfx *D_800EACAC;
+extern Gfx *gGfxPtr;
 
 void func_80049B2C(Widget *arg0) {
     Vec3f v1;
@@ -64,7 +64,7 @@ void func_80049B2C(Widget *arg0) {
                     alpha = D_80084B80;
                 }
             }
-            { Gfx *_g = D_800EACAC++; _g->w0 = 0xFA000000; _g->w1 = 0xFFFFFF00 | alpha; }
+            { Gfx *_g = gGfxPtr++; _g->w0 = 0xFA000000; _g->w1 = 0xFFFFFF00 | alpha; }
             switch (m->type) {
                 case 0:
                     icon = D_80089938;

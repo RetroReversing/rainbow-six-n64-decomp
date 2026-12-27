@@ -32,7 +32,7 @@ void func_80010D3C(void *, s32, s32, s32);
 f32 sinDeg(f32);
 
 extern u32 D_8007C6B0;
-extern Level *D_800CC9CC;
+extern Level *gObjEntryTable;
 
 void func_8002BA18(void) {
     s32 i;
@@ -48,33 +48,33 @@ void func_8002BA18(void) {
     sway = sinDeg((f32)(D_8007C6B0 * 3.0)) * 15.0;
     spin = D_8007C6B0 * 2.0;
 
-    lvl = D_800CC9CC;
+    lvl = gObjEntryTable;
     obj = lvl->extra[0].obj;
     obj = (Obj *)((u8 *)obj + 0x68);
     func_80010768(obj, sway);
     func_80010D3C(obj, lvl->extra[0].a, lvl->extra[0].b, lvl->extra[0].c);
 
-    lvl = D_800CC9CC;
+    lvl = gObjEntryTable;
     obj = lvl->extra[1].obj;
     obj = (Obj *)((u8 *)obj + 0x68);
     func_800105E8(obj, sway);
     func_80010D3C(obj, lvl->extra[1].a, lvl->extra[1].b, lvl->extra[1].c);
 
-    lvl = D_800CC9CC;
+    lvl = gObjEntryTable;
     obj = lvl->extra[2].obj;
     obj = (Obj *)((u8 *)obj + 0x68);
     func_80010768(obj, sway);
     func_80010D3C(obj, lvl->extra[2].a, lvl->extra[2].b, lvl->extra[2].c);
 
-    lvl = D_800CC9CC;
+    lvl = gObjEntryTable;
     obj = lvl->extra[3].obj;
     obj = (Obj *)((u8 *)obj + 0x68);
     func_80010768(obj, sway);
     func_80010D3C(obj, lvl->extra[3].a, lvl->extra[3].b, lvl->extra[3].c);
 
     for (i = 0; i < 0x1D; i++) {
-        t = D_800CC9CC->types[i];
-        p = &D_800CC9CC->props[i];
+        t = gObjEntryTable->types[i];
+        p = &gObjEntryTable->props[i];
         obj = p->obj;
         at = (t >= 0) ? t : -t;
         ang = (t > 0) ? spin : -spin;
@@ -89,20 +89,20 @@ void func_8002BA18(void) {
     }
 
     for (i = 0; i < 0xC; i++) {
-        p = &D_800CC9CC->lights[i];
+        p = &gObjEntryTable->lights[i];
         obj = p->obj;
-        if (D_800CC9CC->timers[i] > 0.0) {
-            D_800CC9CC->timers[i] -= 0.01;
-            func_80010768(obj->mat, (f32)(D_800CC9CC->timers[i] * 10.0 * sinDeg((f32)(D_8007C6B0 * 5.0))));
+        if (gObjEntryTable->timers[i] > 0.0) {
+            gObjEntryTable->timers[i] -= 0.01;
+            func_80010768(obj->mat, (f32)(gObjEntryTable->timers[i] * 10.0 * sinDeg((f32)(D_8007C6B0 * 5.0))));
             func_80010D3C(obj->mat, p->a, p->b, p->c);
             obj->flags &= ~4;
         } else if (obj->flags & 4) {
-            D_800CC9CC->timers[i] = 1.0f;
+            gObjEntryTable->timers[i] = 1.0f;
         }
     }
 
     for (i = 0; i < 3; i++) {
-        p = &D_800CC9CC->triggers[i];
+        p = &gObjEntryTable->triggers[i];
         obj = p->obj;
         if (obj->flags & 4) {
             obj->flags &= ~4;

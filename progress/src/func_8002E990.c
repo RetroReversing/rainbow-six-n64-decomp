@@ -71,7 +71,7 @@ void func_8001BB8C(void *, Skel *);
 void func_80021F50(s32);
 void func_80024F4C(Obj *, void *);
 
-extern s32 D_8007E2F0;
+extern s32 gFrameCount;
 
 void func_8002E990(Obj *arg0) {
     MtxF rot;
@@ -107,7 +107,7 @@ void func_8002E990(Obj *arg0) {
     }
     func_8001A7F8(m2, arg0->m10C);
     func_8001A7F8(m3, arg0->m10C);
-    if (D_8007E2F0 - arg0->frame >= 3) {
+    if (gFrameCount - arg0->frame >= 3) {
         return;
     }
     arg0->flags &= ~2;

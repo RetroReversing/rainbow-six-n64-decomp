@@ -55,7 +55,7 @@ void func_8003E948(void *, f32, f32, f32);
 void func_80074710(void *, void *, void *, s32);
 
 extern Info D_8007E6B4[];
-extern s32 D_80083C30;
+extern s32 gActorCount;
 extern s32 D_80089398;
 extern char D_8008AAE8[];
 extern char D_8008AB14[];
@@ -109,8 +109,8 @@ Obj *func_8002E058(s32 arg0, s32 arg1, s32 arg2, Arg3 *arg3) {
     }
     s0->f738 = arg3;
     s0->f77C = 0x64;
-    gRenderState.list[D_80083C30++] = s0;
-    if (D_80083C30 >= 0x3D) {
+    gRenderState.list[gActorCount++] = s0;
+    if (gActorCount >= 0x3D) {
         func_80074710(D_8008AAE8, D_8008AB28, D_8008AB14, 0x224);
         while (1) {
         }

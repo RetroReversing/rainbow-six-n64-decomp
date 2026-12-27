@@ -1,10 +1,10 @@
 
 f32 func_80053C84(void);
 void func_800391C8(s32);
-void func_800545F0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8005BEF0(s32, s32, s32, s32, f32);
 void func_8005C284(void *, f32);
-s32 func_8005C3A4(void *, f32);
+s32 drawSlidingPanel(void *, f32);
 
 extern u32 D_8008555C;
 extern u32 D_80085590;
@@ -55,13 +55,13 @@ void func_8005E40C(Obj *arg0, f32 arg1) {
                 break;
         }
     }
-    if (func_8005C3A4(arg0, arg1) & 0xFF) {
+    if (drawSlidingPanel(arg0, arg1) & 0xFF) {
         x = D_8008EBE4;
         y = D_8008EBEC;
         w = D_8008EBE8;
         h = D_8008EBF0 - y;
-        func_800545F0(x, y, w - x, h, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
-        func_800545F0(w, y, 0x3C, h, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
+        drawRectGradient(x, y, w - x, h, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
+        drawRectGradient(w, y, 0x3C, h, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
         func_8005C284(arg0, arg1);
         func_8005BEF0(0xAF, 0, D_8008A274, D_8008A26C, arg1);
     }

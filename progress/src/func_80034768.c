@@ -24,7 +24,7 @@ void beginActorMove(Actor *, s32);
 s32 func_8003A890(Actor *, s32);
 s32 func_8003AB4C(Actor *);
 s32 func_8003AD04(Actor *);
-s32 func_8003B004(Actor *);
+s32 updateTaskObjective(Actor *);
 s32 func_8003BDEC(Actor *);
 void func_8003C4C8(Actor *);
 s32 func_8003D7D4(Actor *);
@@ -54,7 +54,7 @@ s32 func_80034768(Actor *arg0, s32 arg1, s32 arg2) {
     case 4:
     case 5:
     case 6:
-        if (func_8003B004(arg0) != 0) {
+        if (updateTaskObjective(arg0) != 0) {
             arg0->action = 0;
         }
         return 1;

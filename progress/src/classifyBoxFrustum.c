@@ -10,134 +10,134 @@ typedef struct {
 
 extern State8F gRenderState;
 
-s32 classifyBoxFrustum(AABB *arg0, s32 arg1) {
-    f32 cx[2][3];
-    f32 cy[2][3];
-    f32 cz[2][3];
-    f32 cw[2][3];
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-    s32 i;
-    s16 side;
-    s16 inX;
-    s16 inY;
-    s16 inZ;
-    s16 outX;
-    s16 outY;
-    s16 outZ;
+/* Classifies an AABB against the view frustum by projecting its 8 corners: returns 0 if outside, 2 if fully inside, 1 if it intersects. assumeInside starts every axis as inside. */ s32 classifyBoxFrustum(AABB *box, s32 assumeInside) {
+    f32 cornerX[2][3];
+    f32 cornerY[2][3];
+    f32 cornerZ[2][3];
+    f32 cornerW[2][3];
+    f32 clipX;
+    f32 clipY;
+    f32 clipZ;
+    f32 clipW;
+    s32 corner;
+    s16 planeSide;
+    s16 insideX;
+    s16 insideY;
+    s16 insideZ;
+    s16 outsideX;
+    s16 outsideY;
+    s16 outsideZ;
 
-    if (arg0->min[0] > arg0->max[0] || arg0->min[1] > arg0->max[1] || arg0->min[2] > arg0->max[2]) {
+    if (box->min[0] > box->max[0] || box->min[1] > box->max[1] || box->min[2] > box->max[2]) {
         return 0;
     }
 
-    cx[0][0] = arg0->min[0] * gRenderState.m[0][0];
-    cx[0][1] = arg0->min[1] * gRenderState.m[1][0];
-    cx[0][2] = arg0->min[2] * gRenderState.m[2][0];
-    cx[1][0] = arg0->max[0] * gRenderState.m[0][0];
-    cx[1][1] = arg0->max[1] * gRenderState.m[1][0];
-    cx[1][2] = arg0->max[2] * gRenderState.m[2][0];
+    cornerX[0][0] = box->min[0] * gRenderState.m[0][0];
+    cornerX[0][1] = box->min[1] * gRenderState.m[1][0];
+    cornerX[0][2] = box->min[2] * gRenderState.m[2][0];
+    cornerX[1][0] = box->max[0] * gRenderState.m[0][0];
+    cornerX[1][1] = box->max[1] * gRenderState.m[1][0];
+    cornerX[1][2] = box->max[2] * gRenderState.m[2][0];
 
-    cy[0][0] = arg0->min[0] * gRenderState.m[0][1];
-    cy[0][1] = arg0->min[1] * gRenderState.m[1][1];
-    cy[0][2] = arg0->min[2] * gRenderState.m[2][1];
-    cy[1][0] = arg0->max[0] * gRenderState.m[0][1];
-    cy[1][1] = arg0->max[1] * gRenderState.m[1][1];
-    cy[1][2] = arg0->max[2] * gRenderState.m[2][1];
+    cornerY[0][0] = box->min[0] * gRenderState.m[0][1];
+    cornerY[0][1] = box->min[1] * gRenderState.m[1][1];
+    cornerY[0][2] = box->min[2] * gRenderState.m[2][1];
+    cornerY[1][0] = box->max[0] * gRenderState.m[0][1];
+    cornerY[1][1] = box->max[1] * gRenderState.m[1][1];
+    cornerY[1][2] = box->max[2] * gRenderState.m[2][1];
 
-    cz[0][0] = arg0->min[0] * gRenderState.m[0][2];
-    cz[0][1] = arg0->min[1] * gRenderState.m[1][2];
-    cz[0][2] = arg0->min[2] * gRenderState.m[2][2];
-    cz[1][0] = arg0->max[0] * gRenderState.m[0][2];
-    cz[1][1] = arg0->max[1] * gRenderState.m[1][2];
-    cz[1][2] = arg0->max[2] * gRenderState.m[2][2];
+    cornerZ[0][0] = box->min[0] * gRenderState.m[0][2];
+    cornerZ[0][1] = box->min[1] * gRenderState.m[1][2];
+    cornerZ[0][2] = box->min[2] * gRenderState.m[2][2];
+    cornerZ[1][0] = box->max[0] * gRenderState.m[0][2];
+    cornerZ[1][1] = box->max[1] * gRenderState.m[1][2];
+    cornerZ[1][2] = box->max[2] * gRenderState.m[2][2];
 
-    cw[0][0] = arg0->min[0] * gRenderState.m[0][3];
-    cw[0][1] = arg0->min[1] * gRenderState.m[1][3];
-    cw[0][2] = arg0->min[2] * gRenderState.m[2][3];
-    cw[1][0] = arg0->max[0] * gRenderState.m[0][3];
-    cw[1][1] = arg0->max[1] * gRenderState.m[1][3];
-    cw[1][2] = arg0->max[2] * gRenderState.m[2][3];
+    cornerW[0][0] = box->min[0] * gRenderState.m[0][3];
+    cornerW[0][1] = box->min[1] * gRenderState.m[1][3];
+    cornerW[0][2] = box->min[2] * gRenderState.m[2][3];
+    cornerW[1][0] = box->max[0] * gRenderState.m[0][3];
+    cornerW[1][1] = box->max[1] * gRenderState.m[1][3];
+    cornerW[1][2] = box->max[2] * gRenderState.m[2][3];
 
-    if (arg1 != 0) {
-        inX = -1;
-        inY = -1;
-        inZ = -1;
+    if (assumeInside != 0) {
+        insideX = -1;
+        insideY = -1;
+        insideZ = -1;
     } else {
-        inX = 0;
-        inY = 0;
-        inZ = 0;
+        insideX = 0;
+        insideY = 0;
+        insideZ = 0;
     }
-    outX = -2;
-    outY = -2;
-    outZ = -2;
+    outsideX = -2;
+    outsideY = -2;
+    outsideZ = -2;
 
-    for (i = 0; i < 8; i++) {
-        w = cw[(i & 4) >> 2][0] + cw[(i & 2) >> 1][1] + cw[i & 1][2] + gRenderState.m[3][3];
-        if (inX || outX) {
-            x = cx[(i & 4) >> 2][0] + cx[(i & 2) >> 1][1] + cx[i & 1][2] + gRenderState.m[3][0]; if (w > 0.0f) { if (x > w) side = 1; else if (x < -w) side = -1; else side = 0; } else { if (x > -w) side = 1; else if (x < w) side = -1; else side = 0; }
-            if (side == 0) {
-                if (inX) {
-                    inX = 1;
+    for (corner = 0; corner < 8; corner++) {
+        clipW = cornerW[(corner & 4) >> 2][0] + cornerW[(corner & 2) >> 1][1] + cornerW[corner & 1][2] + gRenderState.m[3][3];
+        if (insideX || outsideX) {
+            clipX = cornerX[(corner & 4) >> 2][0] + cornerX[(corner & 2) >> 1][1] + cornerX[corner & 1][2] + gRenderState.m[3][0]; if (clipW > 0.0f) { if (clipX > clipW) planeSide = 1; else if (clipX < -clipW) planeSide = -1; else planeSide = 0; } else { if (clipX > -clipW) planeSide = 1; else if (clipX < clipW) planeSide = -1; else planeSide = 0; }
+            if (planeSide == 0) {
+                if (insideX) {
+                    insideX = 1;
                 }
-                outX = 0;
+                outsideX = 0;
             } else {
-                inX = 0;
-                if (outX == -side) {
-                    outX = 0;
-                } else if (outX == -2) {
-                    outX = side;
+                insideX = 0;
+                if (outsideX == -planeSide) {
+                    outsideX = 0;
+                } else if (outsideX == -2) {
+                    outsideX = planeSide;
                 }
             }
         }
-        if (inY || outY) {
-            y = cy[(i & 4) >> 2][0] + cy[(i & 2) >> 1][1] + cy[i & 1][2] + gRenderState.m[3][1]; if (w > 0.0f) { if (y > w) side = 1; else if (y < -w) side = -1; else side = 0; } else { if (y > -w) side = 1; else if (y < w) side = -1; else side = 0; }
-            if (side == 0) {
-                if (inY) {
-                    inY = 1;
+        if (insideY || outsideY) {
+            clipY = cornerY[(corner & 4) >> 2][0] + cornerY[(corner & 2) >> 1][1] + cornerY[corner & 1][2] + gRenderState.m[3][1]; if (clipW > 0.0f) { if (clipY > clipW) planeSide = 1; else if (clipY < -clipW) planeSide = -1; else planeSide = 0; } else { if (clipY > -clipW) planeSide = 1; else if (clipY < clipW) planeSide = -1; else planeSide = 0; }
+            if (planeSide == 0) {
+                if (insideY) {
+                    insideY = 1;
                 }
-                outY = 0;
+                outsideY = 0;
             } else {
-                inY = 0;
-                if (outY == -side) {
-                    outY = 0;
-                } else if (outY == -2) {
-                    outY = side;
+                insideY = 0;
+                if (outsideY == -planeSide) {
+                    outsideY = 0;
+                } else if (outsideY == -2) {
+                    outsideY = planeSide;
                 }
             }
         }
-        if (inZ || outZ) {
-            if (w > 0.0f) {
-                z = cz[(i & 4) >> 2][0] + cz[(i & 2) >> 1][1] + cz[i & 1][2] + gRenderState.m[3][2];
-                if (z > w) {
-                    side = 1;
+        if (insideZ || outsideZ) {
+            if (clipW > 0.0f) {
+                clipZ = cornerZ[(corner & 4) >> 2][0] + cornerZ[(corner & 2) >> 1][1] + cornerZ[corner & 1][2] + gRenderState.m[3][2];
+                if (clipZ > clipW) {
+                    planeSide = 1;
                 } else {
-                    side = 0;
+                    planeSide = 0;
                 }
             } else {
-                side = -1;
+                planeSide = -1;
             }
-            if (side == 0) {
-                if (inZ) {
-                    inZ = 1;
+            if (planeSide == 0) {
+                if (insideZ) {
+                    insideZ = 1;
                 }
-                outZ = 0;
+                outsideZ = 0;
             } else {
-                inZ = 0;
-                if (outZ == -side) {
-                    outZ = 0;
-                } else if (outZ == -2) {
-                    outZ = side;
+                insideZ = 0;
+                if (outsideZ == -planeSide) {
+                    outsideZ = 0;
+                } else if (outsideZ == -2) {
+                    outsideZ = planeSide;
                 }
             }
         }
     }
 
-    if (inX && inY && inZ) {
+    if (insideX && insideY && insideZ) {
         return 2;
     }
-    if (outX || outY || outZ) {
+    if (outsideX || outsideY || outsideZ) {
         return 0;
     }
     return 1;
