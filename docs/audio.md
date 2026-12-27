@@ -41,7 +41,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x80069B9C` | `func_80069B9C` |  | Calls alHeapDBAlloc | Matched C |
 | `0x8006D580` | [\_pullSubFrame](../progress/src/_pullSubFrame.c "[[_pullSubFrame]]") |  | Calls _getRate | Matched C |
 | `0x8006EF60` | `func_8006EF60` |  | Calls alAuxBusNew, alEnvmixerNew, alEnvmixerParam and 9 more | Matched C |
-| `0x8006FBC0` | [func\_8006FBC0](../src/code_8005D740/func_8006FBC0.c "[[func_8006FBC0]]") |  | Calls alFxNew | Matched C |
+| `0x8006FBC0` | `func_8006FBC0` |  | Calls alFxNew | Matched C |
 
 ## Library functions
 
@@ -71,7 +71,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8006E684` | [\_loadOutputBuffer](../progress/src/_loadOutputBuffer.c "[[_loadOutputBuffer]]") | naudio | Effect helper: emits commands that load a delay tap into DMEM, resampling it when the tap is modulated. | Its name |
 | `0x8006E89C` | [\_loadBuffer](../progress/src/_loadBuffer.c "[[_loadBuffer]]") | naudio | Effect helper: emits commands that load a section of a delay line from RDRAM into DMEM, handling wraparound. | Its name |
 | `0x8006EA0C` | [\_saveBuffer](../progress/src/_saveBuffer.c "[[_saveBuffer]]") | naudio | Effect helper: emits commands that store DMEM samples back into a delay line, handling wraparound. | Its name |
-| `0x8006EB7C` | [\_filterBuffer](../progress/src/_filterBuffer.c "[[_filterBuffer]]") | naudio | Effect helper: emits the commands that run a low-pass filter over a delay line's buffer. | Its name |
+| `0x8006EB7C` | `_filterBuffer` | naudio | Effect helper: emits the commands that run a low-pass filter over a delay line's buffer. | Its name |
 | `0x8006ECB0` | [alSavePull](../progress/src/alSavePull.c "[[alSavePull]]") | naudio | Save stage pull: emits commands that write the final interleaved samples to RDRAM. | Its name |
 | `0x8006EDB0` | [alSaveParam](../progress/src/alSaveParam.c "[[alSaveParam]]") | naudio | Sets a parameter on the save stage, such as its source or output address. | Its name |
 | `0x8006EDE0` | [alInit](../progress/src/alInit.c "[[alInit]]") | naudio | Initialises the audio library and its synthesizer from a configuration. | Its name |

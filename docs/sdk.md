@@ -107,7 +107,7 @@ None recognised.
 | `0x8006E684` | [\_loadOutputBuffer](../progress/src/_loadOutputBuffer.c "[[_loadOutputBuffer]]") | `_loadOutputBuffer` | naudio | Effect helper: emits commands that load a delay tap into DMEM, resampling it when the tap is modulated. | Its name |
 | `0x8006E89C` | [\_loadBuffer](../progress/src/_loadBuffer.c "[[_loadBuffer]]") | `_loadBuffer` | naudio | Effect helper: emits commands that load a section of a delay line from RDRAM into DMEM, handling wraparound. | Its name |
 | `0x8006EA0C` | [\_saveBuffer](../progress/src/_saveBuffer.c "[[_saveBuffer]]") | `_saveBuffer` | naudio | Effect helper: emits commands that store DMEM samples back into a delay line, handling wraparound. | Its name |
-| `0x8006EB7C` | [\_filterBuffer](../progress/src/_filterBuffer.c "[[_filterBuffer]]") | `_filterBuffer` | naudio | Effect helper: emits the commands that run a low-pass filter over a delay line's buffer. | Its name |
+| `0x8006EB7C` | `_filterBuffer` | `_filterBuffer` | naudio | Effect helper: emits the commands that run a low-pass filter over a delay line's buffer. | Its name |
 | `0x8006ECB0` | [alSavePull](../progress/src/alSavePull.c "[[alSavePull]]") | `alSavePull` | naudio | Save stage pull: emits commands that write the final interleaved samples to RDRAM. | Its name |
 | `0x8006EDB0` | [alSaveParam](../progress/src/alSaveParam.c "[[alSaveParam]]") | `alSaveParam` | naudio | Sets a parameter on the save stage, such as its source or output address. | Its name |
 | `0x8006EDE0` | [alInit](../progress/src/alInit.c "[[alInit]]") | `alInit` | naudio | Initialises the audio library and its synthesizer from a configuration. | Its name |
@@ -123,7 +123,7 @@ None recognised.
 | `0x8006F474` | [\_freePVoice](../progress/src/_freePVoice.c "[[_freePVoice]]") | `_freePVoice` | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
 | `0x8006F4B4` | [\_timeToSamplesNoRound](../progress/src/_timeToSamplesNoRound.c "[[_timeToSamplesNoRound]]") | `_timeToSamplesNoRound` | naudio | Helper: converts microseconds to an output sample count without rounding. | Its name |
 | `0x8006F4FC` | `_timeToSamples` | `_timeToSamples` | naudio | Helper: converts microseconds to an output sample count, rounded to the frame granularity. | Its name |
-| `0x8006F548` | [\_\_nextSampleTime](../progress/src/__nextSampleTime.c "[[__nextSampleTime]]") | `__nextSampleTime` | libultra | Computes the sample time of the synthesizer's next client callback. | Its name |
+| `0x8006F548` | `__nextSampleTime` | `__nextSampleTime` | libultra | Computes the sample time of the synthesizer's next client callback. | Its name |
 | `0x8006F600` | [alSynAddPlayer](../progress/src/alSynAddPlayer.c "[[alSynAddPlayer]]") | `alSynAddPlayer` | libultra | Adds a client player (sequence or sound player) to the synthesizer's list of players called each audio frame. | Its name |
 | `0x8006F650` | [alSynAllocVoice](../progress/src/alSynAllocVoice.c "[[alSynAllocVoice]]") | `alSynAllocVoice` | libultra | Allocates a physical voice for a player, stealing a lower-priority one if needed; returns true on success. | Its name |
 | `0x8006F778` | `_allocatePVoice` | `_allocatePVoice` | naudio | Synthesizer helper: takes a physical voice from the free list (or steals a lower-priority one); returns success. | Its name |
