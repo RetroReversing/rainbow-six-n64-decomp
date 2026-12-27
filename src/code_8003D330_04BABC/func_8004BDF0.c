@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839107.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,12 +19,11 @@ extern f32 m2c_fbits;
 #endif
 
 void func_800418D0(char *, int); /* matched callee */
-M2C_UNK func_800417EC(s8 *);                        /* extern */
+M2C_UNK restartTimedEffect(s8 *);                        /* extern */
 
 void func_8004BDF0(s8 *arg0, s32 arg1) {
     if (arg1 != 0) {
         func_800418D0(arg0, arg1);
     }
-    func_800417EC(arg0);
+    restartTimedEffect(arg0);
 }
-

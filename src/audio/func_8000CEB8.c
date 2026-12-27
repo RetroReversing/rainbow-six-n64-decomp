@@ -16,7 +16,7 @@ s32 randomUpTo(s32);
 void *func_80065DC0(void *);
 void func_80065FE4(s32);
 s32 playBankVoice(s32, s32, s32, s32, s32);
-s32 func_80065C00(s32, f32);
+s32 setOwnerVoiceValue(s32, f32);
 
 /* Starts a sound from a bank. soundId packs the bank index in bits 12-15 and the sample index in bits 0-11; a negative soundId is a pointer to a variant list whose first word is the count and one entry is picked at random. Returns the voice handle, or 0 if the sample is out of range. */
 s32 playBankSound(s32 soundId, s32 volume, s32 pan, f32 pitchOffset) {
@@ -36,7 +36,7 @@ s32 playBankSound(s32 soundId, s32 volume, s32 pan, f32 pitchOffset) {
         voice = playBankVoice(soundId, volume, pan, 0, -1);
         pitchOffset += gRenderState.banks[bank].unkC;
         if (pitchOffset != 0.0) {
-            func_80065C00(voice, pitchOffset);
+            setOwnerVoiceValue(voice, pitchOffset);
         }
     }
     return voice;

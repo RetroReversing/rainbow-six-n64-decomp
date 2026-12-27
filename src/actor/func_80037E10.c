@@ -23,7 +23,7 @@ typedef struct {
 f32 angleDiffDeg(f32, f32);
 s32 randomUpTo(s32);
 s32 turnActorToYaw(Obj *, f32, f32);
-void func_80033290(Obj *);
+void startActorPartAnims(Obj *);
 extern f32 gFrameTime;
 
 /* Idle head/body glance: picks a new yaw about 30 degrees off the base heading
@@ -34,7 +34,7 @@ void updateActorIdleLook(Obj *actor) {
 
     switch (actor->state) {
     case 0:
-        func_80033290(actor);
+        startActorPartAnims(actor);
         actor->f92C = actor->f928 = (f32)actor->arr[actor->idx].u0;
         actor->state = 2;
         break;

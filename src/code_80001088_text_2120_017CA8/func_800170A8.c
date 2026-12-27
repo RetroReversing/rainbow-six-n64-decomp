@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838138.h"
+
 typedef struct {
     f32 min[3];
     f32 max[3];
@@ -20,7 +20,7 @@ typedef struct {
 } State8F;
 
 void func_80016CD0(void *);
-void func_80016DF0(void *, f32, f32);
+void boundsAddPoint2d(void *, f32, f32);
 
 extern Cam *gCurViewport;
 extern State8F gRenderState;
@@ -32,18 +32,18 @@ extern State8F gRenderState;
     if (w <= 0.0) {                                                           \
         px = midX + x * halfW;                                                \
         py = midY - y * halfH;                                                \
-        func_80016DF0(arg1, px, py);                                          \
+        boundsAddPoint2d(arg1, px, py);                                          \
         outCount++;                                                           \
     } else {                                                                  \
         px = midX + (x / w) * halfW;                                          \
         py = midY - (y / w) * halfH;                                          \
-        func_80016DF0(arg1, px, py);                                          \
+        boundsAddPoint2d(arg1, px, py);                                          \
         if (((w < 0.0f) ? -w : w) > arg2) {                                   \
             outCount++;                                                       \
         }                                                                     \
     }
 
-s32 func_800170A8(AABB *arg0, void *arg1, f32 arg2) {
+s32 projectBoxToScreen(AABB *arg0, void *arg1, f32 arg2) {
     f32 cx[2][3];
     f32 cy[2][3];
     f32 cw[2][3];
@@ -101,4 +101,3 @@ s32 func_800170A8(AABB *arg0, void *arg1, f32 arg2) {
     }
     return outCount;
 }
-

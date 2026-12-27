@@ -55,8 +55,8 @@ typedef struct {
 } Obj;
 
 extern void drawObjModel(Obj *, void *);
-extern void func_800170A8(Box *, f32 *, f32);
-extern s32 func_80016F08(f32 *, void *);
+extern void projectBoxToScreen(Box *, f32 *, f32);
+extern s32 aabbOverlapXY(f32 *, void *);
 extern Model *getObjPart(Obj *, s16);
 extern void *func_80014580(s32);
 extern void floatMtxToFixed(f32 *, void *);
@@ -88,8 +88,8 @@ void drawActorModel(Obj *actor, void *camera) {
     box.max.y = actor->bbMax.y + actor->pos.y;
     box.min.z = actor->bbMin.z + actor->pos.z;
     box.max.z = actor->bbMax.z + actor->pos.z;
-    func_800170A8(&box, screenRect, 4000.0f);
-    if (func_80016F08(screenRect, camera)) {
+    projectBoxToScreen(&box, screenRect, 4000.0f);
+    if (aabbOverlapXY(screenRect, camera)) {
         flags = actor->flags | 1;
         actor->flags = flags;
         actor->frame = gFrameCount;

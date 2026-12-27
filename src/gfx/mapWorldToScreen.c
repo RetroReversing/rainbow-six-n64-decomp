@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839268.h"
+
 typedef struct {
     u8 pad0[0x1C];
     f32 x0;
@@ -35,4 +35,3 @@ extern s32 gScreenHeight;
     *screenY = (s32) y;
     return 1;
 }
-

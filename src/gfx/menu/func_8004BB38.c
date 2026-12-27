@@ -21,9 +21,9 @@ extern f32 m2c_fbits;
 M2C_UNK setRgbaColor(s32, u8, u8, u8, s32);        /* extern */
 M2C_UNK setTextFontEntry(s32, void *);                 /* extern */
 void *findNamedObj();    /* extern */
-extern M2C_UNK sFntFocused3;
-extern M2C_UNK D_8008CB78;
-extern M2C_UNK D_8008CB84;
+extern M2C_UNK kFocusedFontName;
+extern M2C_UNK kCommonColorName;
+extern M2C_UNK kCommonColor2Name;
 
 /* Refreshes a menu entry: sets the label and value colours from the named colour objects, then re-points the entry at its handle. */ void menuRefreshEntry(void *menu) {
     s32 entryHandle;
@@ -39,9 +39,9 @@ extern M2C_UNK D_8008CB84;
     entryLabel = M2C_FIELD(entry, M2C_UNK **, 0);
     entryHandle = M2C_FIELD(entryData, s32 *, 0);
     entryValue = *M2C_FIELD(entryData, void ***, 4);
-    labelColor = findNamedObj(&D_8008CB78, 5, entryData);
-    valueColor = findNamedObj(&D_8008CB84, 5);
+    labelColor = findNamedObj(&kCommonColorName, 5, entryData);
+    valueColor = findNamedObj(&kCommonColor2Name, 5);
     setRgbaColor(M2C_FIELD(entryLabel, s32 *, 0xC), M2C_FIELD(labelColor, u8 *, 0), M2C_FIELD(labelColor, u8 *, 1), M2C_FIELD(labelColor, u8 *, 2), (s32) M2C_FIELD(labelColor, u8 *, 3));
     setRgbaColor(M2C_FIELD(entryValue, s32 *, 0xC), M2C_FIELD(valueColor, u8 *, 0), M2C_FIELD(valueColor, u8 *, 1), M2C_FIELD(valueColor, u8 *, 2), (s32) M2C_FIELD(valueColor, u8 *, 3));
-    setTextFontEntry(entryHandle, findNamedObj(&sFntFocused3, 7));
+    setTextFontEntry(entryHandle, findNamedObj(&kFocusedFontName, 7));
 }

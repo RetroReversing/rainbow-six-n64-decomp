@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80077100 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartReadData in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006E180 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
@@ -35,4 +35,3 @@ s32 __osSiRawStartDma(s32, void *);
     __osSiRelAccess();
     return ret;
 }
-

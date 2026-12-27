@@ -24,8 +24,8 @@ extern M2C_UNK sFntNormal1;
 extern M2C_UNK sFntFocused1;
 extern M2C_UNK sFntNormal2;
 extern M2C_UNK sFntFocused2;
-extern M2C_UNK sFntNormal3;
-extern M2C_UNK sFntFocused3;
+extern M2C_UNK kNormalFontName;
+extern M2C_UNK kFocusedFontName;
 
 /* If the menu item's text object uses a normal font, switch it to the matching focused font and rebuild its font entry. */ void highlightMenuItemFont(void *menuItem) {
     M2C_UNK *focusedFont;
@@ -40,8 +40,8 @@ extern M2C_UNK sFntFocused3;
         focusedFont = &sFntFocused2;
         goto block_6;
     }
-    if (M2C_FIELD(textObj, s32 *, 0x28) == findNamedObj(&sFntNormal3, 7)) {
-        focusedFont = &sFntFocused3;
+    if (M2C_FIELD(textObj, s32 *, 0x28) == findNamedObj(&kNormalFontName, 7)) {
+        focusedFont = &kFocusedFontName;
 block_6:
         setTextFontEntry(textObj, findNamedObj(focusedFont, 7));
     }

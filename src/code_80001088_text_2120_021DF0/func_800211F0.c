@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838371.h"
+
 typedef struct {
     f32 x;
     f32 y;
@@ -40,8 +40,8 @@ void resetItemTable(s32);
 CamObj *createCameraObj(char *, s32);
 void func_8000B7C0(CamObj *, s32);
 void updateChaseCamera(void);
-void func_8000D478(void);
-void func_8000D970(void);
+void updateSfxEmitterPans(void);
+void resetWorldSlots(void);
 void updateDebugMenu(void);
 void func_80012F60(void);
 View *allocCamera(s32, s32, s32, s32);
@@ -49,14 +49,14 @@ void func_800135E4(View *, void *);
 void func_800140E4(s32, s32, s32, s32);
 void reallocRenderBuffers(s32);
 void initVideoMode(void);
-void func_800144E0(void);
-s32 func_80014644(s32);
-void func_800146E4(s32, s32, void (*)(void), s32);
+void clearFrameBuffer(void);
+s32 allocNodePool(s32);
+void insertFrameTask(s32, s32, void (*)(void), s32);
 void setVec3IfValid(CamObj *, f32, f32, f32);
 void nodeListPush(void **, CamObj *);
 void func_8001C094(void (*)(void), CamObj *);
-void func_8001C148(void);
-void func_8001D850(s32);
+void runCallbackList(void);
+void yieldCurrentTask(s32);
 void heapScan(s32);
 s32 hasExpansionRam(void);
 void initControllerPaks(void);
@@ -65,7 +65,7 @@ void acquireTexture(s32);
 void startMission(s16);
 void drawLevelFrame(void);
 s32 findZoneContainingPoint(CamObj *);
-void func_80024B08(s32, Vec3f *);
+void getLevelEntryCenter(s32, Vec3f *);
 void updateTargetReticle(void);
 void func_80029DD8(s32);
 void initTeamSpawn(s16, Vec3f *);
@@ -129,8 +129,8 @@ void func_800211F0(void) {
 
     while (gRdpPending != 0) {
     }
-    func_8001D850(2);
-    func_800144E0();
+    yieldCurrentTask(2);
+    clearFrameBuffer();
     if (missionIndex.f4 == 2) {
         if (hasExpansionRam() != 0) {
             func_800140E4(3, 0x200, 0xF0, 1);
@@ -141,8 +141,8 @@ void func_800211F0(void) {
         func_800140E4(3, 0x200, 0xF0, 1);
     }
     reallocRenderBuffers(0);
-    func_800144E0();
-    func_8001D850(2);
+    clearFrameBuffer();
+    yieldCurrentTask(2);
     initVideoMode();
     D_800EAC30 = heapBytesFree;
     D_800C4904 = gFilesOpen;
@@ -161,15 +161,15 @@ void func_800211F0(void) {
     acquireTexture(D_8008A040);
     initNodePool(0x80);
     resetItemTable(0x40);
-    func_8000D970();
-    D_800C1BEC = func_80014644(0x19);
-    D_800EACB0 = func_80014644(0xA);
+    resetWorldSlots();
+    D_800C1BEC = allocNodePool(0x19);
+    D_800EACB0 = allocNodePool(0xA);
     startMission(missionIndex.f0);
 
     if (gCurLevel->hasSpawn != 0) {
         spawn = *gCurLevel->spawnPos;
     } else {
-        func_80024B08(0, &spawn);
+        getLevelEntryCenter(0, &spawn);
     }
 
     for (i = 0; i < 4; i++) {
@@ -264,12 +264,12 @@ void func_800211F0(void) {
     func_8001C094(updateTeamSkeletons, NULL);
     initTeamSpawn(missionIndex.f0, &spawn);
     func_8002D378(D_800C1BEC);
-    func_800146E4(D_800C1BEC, 0x5A, drawLevelFrame, 0);
-    func_800146E4(D_800C1BEC, 0x1E, updateDebugMenu, 0);
-    func_800146E4(D_800C1BEC, 0x14, updateTargetReticle, 0);
-    func_800146E4(D_800C1BEC, 0, func_8000D478, 0);
-    func_800146E4(D_800EACB0, 0xA, drawHudFrame, 0);
-    func_8001C148();
+    insertFrameTask(D_800C1BEC, 0x5A, drawLevelFrame, 0);
+    insertFrameTask(D_800C1BEC, 0x1E, updateDebugMenu, 0);
+    insertFrameTask(D_800C1BEC, 0x14, updateTargetReticle, 0);
+    insertFrameTask(D_800C1BEC, 0, updateSfxEmitterPans, 0);
+    insertFrameTask(D_800EACB0, 0xA, drawHudFrame, 0);
+    runCallbackList();
     initControllerPaks();
 
     if (gHudMode == 4) {
@@ -280,4 +280,3 @@ void func_800211F0(void) {
         updatesPaused = 1;
     }
 }
-

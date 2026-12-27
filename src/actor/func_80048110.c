@@ -10,8 +10,8 @@ s32 func_80043A30();
 s32 newLayoutNode();
 s32 appendWidgetChild();
 void *slabAlloc();
-extern s32 D_80084AB0;
-extern u8 *D_80084B34;
+extern s32 gSelectionEntries;
+extern u8 *gNameCharMap;
 extern s32 D_80084B38;
 extern s32 func_8004232C;
 extern s32 func_8004827C;
@@ -44,10 +44,10 @@ s16 *createSlotList(s32 count, s32 seed) {
     i = 0;
     if (count > 0) {
         do {
-            *(u8 *)(list + i + 0x34) = *D_80084B34;
+            *(u8 *)(list + i + 0x34) = *gNameCharMap;
             node = createEventObj(&D_80084B38);
             *(s32 *)((u8 *)node + 0x28) = 0;
-            func_80043A30(node, createTextWidget(&D_80084B38, &D_80084AB0, seed, 1));
+            func_80043A30(node, createTextWidget(&D_80084B38, &gSelectionEntries, seed, 1));
             i++;
             appendWidgetChild(*(s32 *)(list + 0x28), node);
         } while (i < count);

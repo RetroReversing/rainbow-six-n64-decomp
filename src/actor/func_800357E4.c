@@ -26,7 +26,7 @@ typedef struct {
 } Obj;
 
 void func_8002E00C(Obj *, s32);
-void func_80030F90(Obj *);
+void clearWaypoints(Obj *);
 void *peekWaypoint(Obj *);
 void func_80037378(Obj *);
 s32 replaceActorAction(Obj *, s32, s32);
@@ -55,7 +55,7 @@ void updateActorPathState(Obj *actor) {
             actor->state = 2;
             break;
         }
-        func_80030F90(actor);
+        clearWaypoints(actor);
         pushTarget = 1;
         if ((gTargetSightTimer <= 0.0f) && (tryBuildObstacleRoute(actor, target) != 0)) {
             pushTarget = 0;

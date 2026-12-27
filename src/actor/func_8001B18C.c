@@ -26,7 +26,7 @@ typedef struct ModelObj {
 
 s32 func_80011BEC(ModelObj *);
 ModelObj *func_8001A598(void);
-void func_8001A5D8(void **);
+void freeNodeList(void **);
 void func_8001A62C(void **, ModelObj *);
 void initModelPart(ModelObj *, s16, s32, s16, void *, void *, void *);
 void pushHeapMode(s32);
@@ -46,7 +46,7 @@ void loadModelParts(void **list, ModelSlot *slots, s32 id) {
     void *p1;
     void *p2;
 
-    func_8001A5D8(list);
+    freeNodeList(list);
     pushHeapMode(0x14);
     table = getTexTable(id);
     func_8001E230();

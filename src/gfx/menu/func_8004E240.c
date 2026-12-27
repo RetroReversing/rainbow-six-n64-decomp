@@ -4,7 +4,7 @@
 extern int gRepairResultObj;
 s32 getCurrentSceneObj();
 s32 nodeListAppend();
-s32 setRenderFlag();
+s32 setButtonSuppressed();
 s32 findNamedObj();
 extern char D_8008DB58[];
 extern char D_8008DB6C[];
@@ -19,9 +19,9 @@ extern char gRenderState[];
     }
     gRepairResultObj = findNamedObj(labelName, 0xF);
     nodeListAppend(getCurrentSceneObj(), gRepairResultObj);
-    setRenderFlag(6, 1);
-    setRenderFlag(7, 1);
-    setRenderFlag(0xA, 1);
-    setRenderFlag(0xB, 1);
-    setRenderFlag(2, 1);
+    setButtonSuppressed(6, 1);
+    setButtonSuppressed(7, 1);
+    setButtonSuppressed(0xA, 1);
+    setButtonSuppressed(0xB, 1);
+    setButtonSuppressed(2, 1);
 }

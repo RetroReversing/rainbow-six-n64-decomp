@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839292.h"
+
 typedef struct {
     u8 pad0[0x38];
     f32 ulx;
@@ -41,13 +41,13 @@ void gfxSetScissor(Rect *);
 void setFont(s32);
 void setTextStateAndScissor(void);
 void setTextPos(f32, f32);
-void func_8001C74C(s32, s32, s32, s32);
+void setTextRect(s32, s32, s32, s32);
 void setTextAlpha(u8);
 void setTextColor(u8, u8, u8);
 void drawText(s32);
-void func_8001D44C(s32, f32 *, f32 *);
+void getTextEndPos(s32, f32 *, f32 *);
 void drawRectOutline(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void drawRectHorizontalGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 getTextById(s32);
 
 extern Bar gHudBars[];
@@ -71,7 +71,7 @@ void drawHudBars(f32 fade) {
         for (i = 0; i < gSlotPool; i++) {
             if (gHudBars[i].active) {
                 gfxSetScissor(gCamViews[i]);
-                drawRectGradient(
+                drawRectHorizontalGradient(
                     gHudBars[i].x,
                     gHudBars[i].y,
                     (s32)(gHudBars[i].w * gHudBars[i].ratio),
@@ -99,7 +99,7 @@ void drawHudBars(f32 fade) {
                 centerX = gHudBars[i].x + (gHudBars[i].w / 2);
                 textY = gHudBars[i].y + gHudBars[i].h + 0xA;
                 setFont(gHudBars[i].font);
-                func_8001C74C(
+                setTextRect(
                     (s32)gCamViews[i]->ulx,
                     (s32)gCamViews[i]->uly,
                     (s32)gCamViews[i]->lrx,
@@ -109,7 +109,7 @@ void drawHudBars(f32 fade) {
                 setTextAlpha((u8)(gHudBars[i].ta * fade));
                 setTextStateAndScissor();
                 setTextPos(centerX, textY);
-                func_8001D44C(getTextById(gHudBars[i].textId), &textW, &textH);
+                getTextEndPos(getTextById(gHudBars[i].textId), &textW, &textH);
                 halfOffset = (textW - centerX) / 2.0f;
                 setTextPos(centerX - halfOffset, textY);
                 drawText(getTextById(gHudBars[i].textId));

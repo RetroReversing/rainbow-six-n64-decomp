@@ -34,7 +34,7 @@ extern Glass *getTexTable(s32);
 extern f32 randomFloat(void);
 extern void spawnGlassShard(Vec3f *, Vec3f *, Vec3f *);
 
-extern s32 gSweepSeed;
+extern s32 gSwaySeed;
 extern s32 gBounceEffectType;
 
 /* Plays a glass break effect at hitPos and splits each edge of the pane's polygon into shards, fanning triangles from random points along the edges. */ void shatterGlassPane(Obj *pane, Vec3f *hitPos) {
@@ -55,7 +55,7 @@ extern s32 gBounceEffectType;
     Vtx *verts;
     f32 jitter;
 
-    queueEffect(hitPos, gBounceEffectType, 0.0f, (gSweepSeed & 1) + 0x53);
+    queueEffect(hitPos, gBounceEffectType, 0.0f, (gSwaySeed & 1) + 0x53);
     updateObjTextureRefs(pane);
     if (pane->flags & 1) {
         glassTex = getTexTable(pane->id + 0x200000);

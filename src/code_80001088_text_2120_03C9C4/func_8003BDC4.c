@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8003BDC4(u8 *arg0) {
     u16 *temp_v0;
     s32 bits;
@@ -11,4 +11,3 @@ s32 func_8003BDC4(u8 *arg0) {
     }
     return 0;
 }
-

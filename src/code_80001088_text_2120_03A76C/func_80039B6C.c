@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
-s32 func_80039B6C(void *arg0) {
+#include "common.h"
+
+s32 memberHasState4Slot(void *arg0) {
     s32 i;
     u8 *p;
 
@@ -16,4 +16,3 @@ s32 func_80039B6C(void *arg0) {
     } while (i < 4);
     return 0;
 }
-

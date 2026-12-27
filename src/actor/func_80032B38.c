@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 isActorAction(void *, M2C_UNK);
-void *getNextGroupActor(void *);
+void *getNextGroupMember(void *);
 extern M2C_UNK gWorld;
 
 /* Returns 1 if no active actor in the team's group list is still engaged, ignoring actors that are in action 0x17. */ s32 isTeamIdle(s32 teamIndex) {
@@ -23,9 +23,9 @@ extern M2C_UNK gWorld;
     actor = *((void **)((s8 *)&gWorld + 0x6440 + (teamIndex * 0xD0)));
     while (actor != NULL) {
         if (M2C_FIELD(actor, s32 *, 0x74C) != 0 || !(M2C_FIELD(actor, s32 *, 0x758) & 1)) {
-            actor = getNextGroupActor(actor);
+            actor = getNextGroupMember(actor);
         } else if (isActorAction(actor, 0x17) != 0) {
-            actor = getNextGroupActor(actor);
+            actor = getNextGroupMember(actor);
         } else {
             return 0;
         }

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800796A0 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80099DE0_code_8006BD80 in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80071CC0 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
@@ -42,9 +42,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_800EBCE0;
+extern M2C_UNK gContQueue;
 
-void func_80076820(void) {
-    osSendMesg(&D_800EBCE0, 0, 0);
+void __osSiRelAccess(void) {
+    osSendMesg(&gContQueue, 0, 0);
 }
-

@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 getCurrentSceneObj();                                /* extern */
 M2C_UNK nodeListAppend(s32, s32);                    /* extern */
-M2C_UNK setRenderFlag(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setButtonSuppressed(M2C_UNK, M2C_UNK);            /* extern */
 s32 findNamedObj(M2C_UNK *, M2C_UNK);              /* extern */
 extern M2C_UNK kDeleteConfirmLabel;
 extern M2C_UNK gRenderState;
@@ -31,9 +31,9 @@ extern M2C_UNK gRenderState;
     M2C_FIELD(&gRenderState, s8 *, 0x253CC) = 1;
     sceneObj = getCurrentSceneObj();
     nodeListAppend(sceneObj, findNamedObj(&kDeleteConfirmLabel, 0xF));
-    setRenderFlag(6, 1);
-    setRenderFlag(7, 1);
-    setRenderFlag(0xA, 1);
-    setRenderFlag(0xB, 1);
-    setRenderFlag(0, 1);
+    setButtonSuppressed(6, 1);
+    setButtonSuppressed(7, 1);
+    setButtonSuppressed(0xA, 1);
+    setButtonSuppressed(0xB, 1);
+    setButtonSuppressed(0, 1);
 }

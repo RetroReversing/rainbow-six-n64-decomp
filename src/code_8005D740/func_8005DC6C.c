@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839321.h"
+
 typedef struct {
     u8 raw[4];
 } Raw4;
@@ -44,11 +44,11 @@ void setTextColor(u8, u8, u8);
 void spriteSetScale(f32, f32);
 void drawText(s32);
 f32 getAnimClock(void);
-void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void drawRectHorizontalGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void drawTableTexture(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void drawButtonRow(s32, s32, s32, s32, f32);
 u8 drawSlidingPanel(Panel *, f32);
-void func_8005DBF0(s16 *, s32 *, s32 *);
+void popFlaggedMarkerPos(s16 *, s32 *, s32 *);
 s32 getTextById(s32);
 
 extern MapEntry gPadBindingProfiles[][13];
@@ -110,8 +110,8 @@ void func_8005DC6C(Panel *arg0, f32 arg1) {
         y0 = gPanelTopY;
         x0 = gPanelMidX + 0x37;
         h = gPanelBottomY - y0;
-        drawRectGradient(gPanelLeftX, y0, x0 - gPanelLeftX, h, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
-        drawRectGradient(x0, y0, 0x3C, h, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
+        drawRectHorizontalGradient(gPanelLeftX, y0, x0 - gPanelLeftX, h, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
+        drawRectHorizontalGradient(x0, y0, 0x3C, h, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
         drawTableTexture(D_80089960, 0, 0, 0, gScreenWidth, gScreenHeight, 0xFF, 0xFF, 0xFF, (s32)(arg1 * 255.0f));
         drawTableTexture(D_80089964, 0, 0, 0, gScreenWidth, gScreenHeight, 0xFF, 0xFF, 0xFF, (s32)(arg1 * 32.0f));
         obj = p->items[p->sel];
@@ -161,7 +161,7 @@ void func_8005DC6C(Panel *arg0, f32 arg1) {
                         setTextStateAndScissor();
                         sp38 = gPadBindingProfiles[p->sel][i].maskIdx;
                         while (sp38 != 0) {
-                            func_8005DBF0(&sp38, &sp3C, &sp40);
+                            popFlaggedMarkerPos(&sp38, &sp3C, &sp40);
                             setTextPos((f32)(p->x + sp3C), (f32)(p->y + sp40));
                             drawText(getTextById(*D_80085464[i]));
                         }
@@ -179,4 +179,3 @@ void func_8005DC6C(Panel *arg0, f32 arg1) {
         drawButtonRow(0xCC, 0, gPanelMidLabel, D_8008A270, arg1);
     }
 }
-

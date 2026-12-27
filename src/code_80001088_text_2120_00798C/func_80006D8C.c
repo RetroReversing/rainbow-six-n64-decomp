@@ -75,13 +75,13 @@ void setMatrixTranslation(void *, f32, f32, f32);
 void floatMtxToFixed(void *, void *);
 void func_80011150(void *, Vec3f *);
 f32 randomFloat(void);
-f32 func_800197F4(void);
+f32 randomCenteredFloat(void);
 s32 randomRange(s32, s32);
 void alertNearbyActors(s32, Vec3f *, f32, s32);
 
 extern Decal *gItems;
 extern s32 D_8007C5F4;
-extern s32 gSweepSeed;
+extern s32 gSwaySeed;
 extern Level *gCurLevel;
 extern s32 D_800871E0;
 extern s32 D_8008948C;
@@ -98,11 +98,11 @@ extern s32 gItemNextSlot;
 extern s32 gItemCount;
 
 extern s32 particleStep;
-extern s32 func_80007C70;
+extern s32 drawParticleQuad;
 extern s32 updateParticle;
-extern s32 func_8000838C;
+extern s32 drawSparkQuad;
 extern s32 func_8000B630;
-extern s32 func_8000B648;
+extern s32 drawParticleTexQuad;
 
 void handleBulletImpact(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
     u8 mtx[0x40];
@@ -208,11 +208,11 @@ void handleBulletImpact(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
         decalTex = 0;
     }
 
-    if (sfx != 0 && D_8007C5F4 != gSweepSeed) {
-        D_8007C5F4 = gSweepSeed;
+    if (sfx != 0 && D_8007C5F4 != gSwaySeed) {
+        D_8007C5F4 = gSwaySeed;
         alertNearbyActors(arg3, arg1, 60.0f, 1);
-        queueEffect(arg1, gBounceEffectType, func_800197F4() * 2.0, sfx);
-        if (gSweepSeed & 1) {
+        queueEffect(arg1, gBounceEffectType, randomCenteredFloat() * 2.0, sfx);
+        if (gSwaySeed & 1) {
             queueEffect(arg1, gBounceEffectType, 0.0f, 0x2F);
         } else {
             queueEffect(arg1, gBounceEffectType, 0.0f, 0x30);
@@ -240,7 +240,7 @@ void handleBulletImpact(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
         p->pos.y = arg1->y + norm.y * 10.16;
         p->pos.z = arg1->z + norm.z * 10.16;
         p->update = &func_8000B630;
-        p->draw = &func_8000B648;
+        p->draw = &drawParticleTexQuad;
         tex = D_800894D0;
         p->unk0 = 3;
         p->r = 0xFF;
@@ -258,7 +258,7 @@ void handleBulletImpact(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
         p->pos.z = arg1->z + norm.z * 15.24;
         p->vel.z = 0.3175f;
         p->update = &particleStep;
-        p->draw = &func_80007C70;
+        p->draw = &drawParticleQuad;
         p->unk0 = 0x3F;
         { s32 t = D_800894C4;
         p->r = 0xFF;
@@ -277,7 +277,7 @@ void handleBulletImpact(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
             if (p != NULL) {
                 vec3fCopy(&p->pos, &off);
                 p->update = &updateParticle;
-                p->draw = &func_8000838C;
+                p->draw = &drawSparkQuad;
                 p->unk0 = 0x1F;
                 p->r = 0xFF;
                 p->g = 0xFF;
@@ -288,9 +288,9 @@ void handleBulletImpact(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
                 p->rotX = randomFloat() * 360.0;
                 p->rotY = randomFloat() * 360.0;
                 p->rotZ = randomFloat() * 360.0;
-                p->vel.x = norm.x * 4.0 + func_800197F4() * 4.0;
-                p->vel.y = norm.y * 4.0 + func_800197F4() * 4.0;
-                p->vel.z = norm.z * 4.0 + func_800197F4() * 4.0;
+                p->vel.x = norm.x * 4.0 + randomCenteredFloat() * 4.0;
+                p->vel.y = norm.y * 4.0 + randomCenteredFloat() * 4.0;
+                p->vel.z = norm.z * 4.0 + randomCenteredFloat() * 4.0;
             }
         }
     }

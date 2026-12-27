@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800184B4 in NHL_BREAKAWAY_98 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,14 +19,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001D850(M2C_UNK);                     /* extern */
+M2C_UNK yieldCurrentTask(M2C_UNK);                     /* extern */
 extern s32 gTaskList;
 
 void func_80018EEC(void *arg0) {
     if (arg0 == gTaskList) {
-        func_8001D850(-1);
+        yieldCurrentTask(-1);
         return;
     }
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
 }
-

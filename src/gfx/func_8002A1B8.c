@@ -45,7 +45,7 @@ u8 *getTexTable(s32);
 void scrollTexCoords(u8 *, s16 *, s32);
 
 extern s32 gFrameCount;
-extern s32 gSweepSeed;
+extern s32 gSwaySeed;
 extern Level *gCurLevel;
 extern s16 gScanRoomIds[];
 extern Player *gPlayer;
@@ -62,7 +62,7 @@ void updateRoomScanEffect(void) {
         room = &gCurLevel->rooms[gScanRoomIds[i]];
         if (ABS(room->scanFrame - gFrameCount) < 5) {
             if (advanceRandom() == 0) {
-                if (gSweepSeed & 1) {
+                if (gSwaySeed & 1) {
                     start.x = room->x0 + (room->x1 - room->x0) * randomFloat();
                     start.y = room->y0;
                     start.z = room->z + 2.54;

@@ -15,14 +15,14 @@ void func_8000CC20(s32, s32);
 s32 playBankSound(s32, s32, s32, s32);
 void setSoundPan(s32, s32);
 void setSoundVolume(s32, s32);
-extern SndSlot D_800E9930[0x18];
+extern SndSlot sfxEmitters[0x18];
 
 /* Per-frame update of the 24 sound slots: starts a pending sound (or clears a slot with no volume), updates volume and pan of a playing sound, and stops and frees it when it has ended or its volume drops to zero. */ void updateSoundSlots(void) {
     s32 slotIdx;
     SndSlot *slot;
 
     for (slotIdx = 0; slotIdx < 0x18; slotIdx++) {
-        slot = &D_800E9930[slotIdx];
+        slot = &sfxEmitters[slotIdx];
         if (slot->id != 0) {
             if (slot->handle == 0) {
                 if (slot->vol != 0) {

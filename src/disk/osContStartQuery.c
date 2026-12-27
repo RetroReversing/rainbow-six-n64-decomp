@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osContStartQuery in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80024FE0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006ADD0 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -32,4 +32,3 @@ extern u8 gPfsReqState;
     __osSiRelAccess();
     return status;
 }
-

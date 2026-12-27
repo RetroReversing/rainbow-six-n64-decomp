@@ -19,7 +19,7 @@ typedef struct {
 void audioDmaStart(s32, s32);
 Acmd *alAudioFrame(Acmd *, s32 *, s32, s32);
 void updateDmaCache(void);
-s32 func_80069D08(u32);
+s32 getAudioBytesAvailable(u32);
 u32 func_8006FC60(void);
 s32 func_8006FC70(void);
 s32 osVirtualToPhysical(s32);
@@ -56,7 +56,7 @@ void audioThreadMain(void) {
             audioDmaStart(gAudPrevBuf->addr, gAudPrevBuf->len << 2);
         }
         frameBuf = &gAudFrameBufs[bufIndex];
-        frameBuf->len = func_80069D08(frameLen);
+        frameBuf->len = getAudioBytesAvailable(frameLen);
         cmdEnd = alAudioFrame(gAudCmdList, &cmdBytes, osVirtualToPhysical(frameBuf->addr), frameBuf->len);
         if (cmdBytes != 0) {
             audMsg.size = (cmdEnd - gAudCmdList) * sizeof(Acmd);

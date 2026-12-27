@@ -21,7 +21,7 @@ typedef struct {
 
 void func_80005448(void);
 void drawTexEntry(s32, f32, f32, f32, f32);
-void func_80005D44(s32, f32, f32, f32, f32, u8 *);
+void drawTexEntryTinted(s32, f32, f32, f32, f32, u8 *);
 void applyMaterialState(u8 *, s32);
 void setFont(s32);
 void setTextStateAndScissor(void);
@@ -31,7 +31,7 @@ void setTextColor(u8, u8, u8);
 void drawText(s32);
 Tex *getTexTable(s32);
 void drawRectFill(s32, s32, s32, s32, s32, s32, s32, s32);
-void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void drawRectHorizontalGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 getTextById(s32);
 
 extern s32 gHudFont;
@@ -94,10 +94,10 @@ void drawSlider(Slider *slider, f32 x, f32 y, u8 highlighted, f32 alpha0) {
     drawText(getTextById(*slider->str));
     x = (f32)barX;
     y += (f32)(s32)(slider->h - barH);
-    drawRectGradient((s32)(x + 2.0f), (s32)(y + 6.0f), fillW, barH - 0xA, D_80084C28, D_80084C29, D_80084C2A, (s32)((f32)D_80084C2B * alpha0), D_80084C2C, D_80084C2D, D_80084C2E, (s32)((f32)D_80084C2F * alpha0));
+    drawRectHorizontalGradient((s32)(x + 2.0f), (s32)(y + 6.0f), fillW, barH - 0xA, D_80084C28, D_80084C29, D_80084C2A, (s32)((f32)D_80084C2B * alpha0), D_80084C2C, D_80084C2D, D_80084C2E, (s32)((f32)D_80084C2F * alpha0));
     func_80005448();
     applyMaterialState(gHudMaterial, 1);
     texId = D_80089950;
-    func_80005D44(texId + 6, x, y, 1.0f, 1.0f, D_80085060);
+    drawTexEntryTinted(texId + 6, x, y, 1.0f, 1.0f, D_80085060);
     drawTexEntry(texId, x + (f32)(s32)(fillW - (texW >> 1)), y + (f32)(s32)((barH >> 1) - (texH >> 1)), 1.0f, 1.0f);
 }

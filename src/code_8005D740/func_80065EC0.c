@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8002BEC0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019C030 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800CE810 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -12,7 +12,7 @@
 /* identical to func_80087B80 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D8E0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80096340 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80065B90 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to setVoiceChannelsByOwner in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -41,4 +41,3 @@ void func_80065EC0(s32 arg0) {
     __repair_frame.f10 = 2;
     ringBufferPush(&__repair_frame);
 }
-

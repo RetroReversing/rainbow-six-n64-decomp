@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to guRandom in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guRandom in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -14,4 +14,3 @@ s32 guRandom(void) {
     D_80085DA0 = temp_v0;
     return (s32) temp_v0;
 }
-

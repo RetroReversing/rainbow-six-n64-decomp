@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839326.h"
+
 typedef struct {
     u8 pad0[8];
     u16 min;
@@ -56,7 +56,7 @@ typedef struct {
 } FbInfo;
 
 extern void sweepStaleAssets(s32);
-extern void func_8001D850(s32);
+extern void yieldCurrentTask(s32);
 extern void saveScreenshotBmp(u16 *, s32, s32);
 extern void pollPads(void);
 extern s32 playSound(s32);
@@ -91,7 +91,7 @@ extern Pad *gPadState[4];
             playSound(0x87);
         }
         while (!menu->done) {
-            func_8001D850(1);
+            yieldCurrentTask(1);
             if (gPadState[3]->pressed & 0x8000) {
                 saveScreenshotBmp((u16 *)(gDisp.buf + gDisp.frameIndex * gDisp.stride), gDisp.width, gDisp.height);
             }
@@ -140,4 +140,3 @@ extern Pad *gPadState[4];
     } while (1);
     return menu->cancel;
 }
-

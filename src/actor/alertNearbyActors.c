@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838814.h"
+
 typedef struct {
     f32 x;
     f32 y;
@@ -48,7 +48,7 @@ void setActorAction(Obj *, s32, Vec3 *);
 void replaceActorAction(Obj *, s32, s32);
 void func_8002E00C(Obj *, s32);
 void pushWaypoint(Obj *, Vec4 *);
-void func_80030F90(Obj *);
+void clearWaypoints(Obj *);
 s32 isActorAction(Obj *, s32);
 void nullActorHook(Obj *);
 s32 actorHasSightLine(Obj *, Obj *, s32);
@@ -138,7 +138,7 @@ void alertNearbyActors(Obj *noiseSrc, Obj *origin, f32 loudness0, s32 mode) {
                             pt.z = gActorList[i]->z;
                             pt.w = 0;
                             replaceActorAction(gActorList[i], 0x35, (s32)src->heading);
-                            func_80030F90(gActorList[i]);
+                            clearWaypoints(gActorList[i]);
                             pushWaypoint(gActorList[i], &pt);
                         } else {
                             replaceActorAction(gActorList[i], 0x16, (s32)target);
@@ -168,4 +168,3 @@ void alertNearbyActors(Obj *noiseSrc, Obj *origin, f32 loudness0, s32 mode) {
         }
     }
 }
-

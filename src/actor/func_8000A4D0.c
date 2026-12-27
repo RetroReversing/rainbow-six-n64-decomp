@@ -3,7 +3,7 @@
 extern s32 queueEffect(void *, s32, f32, s32);
 extern void vec3fCopy(void *, void *);
 extern f32 randomFloat(void);
-extern f32 func_800197F4(void);
+extern f32 randomCenteredFloat(void);
 extern void *allocEffect(s32);
 extern s32 addGroundDecal(void *, s32);
 extern void *spawnTrailEffect(void *, void *);
@@ -16,7 +16,7 @@ extern f64 D_800873F8;
 extern f64 D_80087400;
 extern s32 D_800894C8;
 extern void updateDebrisParticle(void);
-extern void func_80009074(void);
+extern void drawTexEntryObj(void);
 extern void func_800090C0(void);
 extern u8 gRenderState[];
 
@@ -52,7 +52,7 @@ extern u8 gRenderState[];
         *(s32 *)((u8 *)flash + 0x14) = D_800894C8;
         *(f32 *)((u8 *)flash + 0x18) = 1.0f;
         *(void **)((u8 *)flash + 4) = updateDebrisParticle;
-        *(void **)((u8 *)flash + 8) = func_80009074;
+        *(void **)((u8 *)flash + 8) = drawTexEntryObj;
         *(void **)((u8 *)flash + 0xC) = func_800090C0;
         *(s16 *)((u8 *)flash + 0) = 0x12;
         *(u8 *)((u8 *)flash + 0x1C) = 0xFF;
@@ -69,8 +69,8 @@ extern u8 gRenderState[];
         debris = spawnTrailEffect(temp_s2, temp_s2);
         debrisCount += 1;
         if (debris != NULL) {
-            *(f32 *)((u8 *)debris + 0x14) = (f32)((f64)func_800197F4() * temp_fs1 * temp_fs0);
-            *(f32 *)((u8 *)debris + 0x18) = (f32)((f64)func_800197F4() * temp_fs1 * temp_fs0);
+            *(f32 *)((u8 *)debris + 0x14) = (f32)((f64)randomCenteredFloat() * temp_fs1 * temp_fs0);
+            *(f32 *)((u8 *)debris + 0x18) = (f32)((f64)randomCenteredFloat() * temp_fs1 * temp_fs0);
             *(f32 *)((u8 *)debris + 0x1C) = (f32)((f64)randomFloat() * temp_fs1 * temp_fs0);
         }
     } while (debrisCount < 0x40);

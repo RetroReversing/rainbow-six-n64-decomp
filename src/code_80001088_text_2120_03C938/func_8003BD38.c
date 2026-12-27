@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838791.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8002FD54();                                /* extern */
+f32 snapActorToFloor();                                /* extern */
 
 f32 func_8003BD38(void *arg0) {
     void *temp_v0;
@@ -27,6 +27,5 @@ f32 func_8003BD38(void *arg0) {
     if (temp_v0 != NULL) {
         return M2C_FIELD(temp_v0, f32 *, 0x1C);
     }
-    return func_8002FD54();
+    return snapActorToFloor();
 }
-

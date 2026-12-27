@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839095.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,7 +24,7 @@ void *findNamedObj(M2C_UNK *, M2C_UNK);            /* extern */
 extern M2C_UNK kNormalFontName;
 extern M2C_UNK kCommonColor2Name;
 
-/* Applies the normal (unfocused) text style to a widget: the color from the common color object and the font entry from the widget's data. */ void func_8004B9AC(void *widget) {
+/* Applies the normal (unfocused) text style to a widget: the color from the common color object and the font entry from the widget's data. */ void applyNormalTextStyle(void *widget) {
     s32 fontId;
     void *colorObj;
     void *data;
@@ -37,4 +37,3 @@ extern M2C_UNK kCommonColor2Name;
     setRgbaColor(M2C_FIELD(colorObj, s32 *, 0xC), M2C_FIELD(colorSrc, u8 *, 0), M2C_FIELD(colorSrc, u8 *, 1), M2C_FIELD(colorSrc, u8 *, 2), (s32) M2C_FIELD(colorSrc, u8 *, 3));
     setTextFontEntry(fontId, findNamedObj(&kNormalFontName, 7));
 }
-

@@ -34,8 +34,8 @@ s32 *func_80074970(s32);
 s32 osRecvMesg(s32 *, void *, s32);
 s32 osSendMesg(s32 *, void *, s32);
 extern u8 gRspBootCodeEnd[];
-extern s32 D_800BB300;
-extern u8 *D_800BB304;
+extern s32 gAudioSched;
+extern u8 *gAudioSchedClient;
 extern u8 D_80000444[];
 
 /* Builds an RSP task from the given data and microcode, sends it to the task queue, and waits for the reply. */ /* Builds an RSP task from the given data and microcode, sends it to the task queue, and waits for the reply. */ void submitRspTaskSync(Arg *taskArgs) {
@@ -44,7 +44,7 @@ extern u8 D_80000444[];
     void *msg[8];
 
     rspTask.next = 0;
-    rspTask.msgQ = (s32 *)(D_800BB304 + 0x30);
+    rspTask.msgQ = (s32 *)(gAudioSchedClient + 0x30);
     rspTask.msg = msg;
     rspTask.flags = 2;
     rspTask.t.data_ptr = taskArgs->data;
@@ -63,6 +63,6 @@ extern u8 D_80000444[];
     rspTask.t.output_buff_size = 0;
     rspTask.t.yield_data_ptr = 0;
     rspTask.t.yield_data_size = 0;
-    osSendMesg(func_80074970(D_800BB300), &rspTask, 1);
-    osRecvMesg((s32 *)(D_800BB304 + 0x30), 0, 1);
+    osSendMesg(func_80074970(gAudioSched), &rspTask, 1);
+    osRecvMesg((s32 *)(gAudioSchedClient + 0x30), 0, 1);
 }

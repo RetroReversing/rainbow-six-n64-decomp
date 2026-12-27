@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839317.h"
+
 typedef struct {
     u32 w0;
     u32 w1;
@@ -117,7 +117,7 @@ extern s32 func_80039200(void);
 extern s32 getDoneActionHiFlags(void);
 extern f32 getAnimClock(void);
 extern f32 getAnimRampFraction(f32 *, f32, f32);
-extern void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void drawRectHorizontalGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void drawTableTexture(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void drawButtonRow(s32, s32, s32, s32, f32);
 extern u8 drawSlidingPanel(Obj *, f32);
@@ -172,8 +172,8 @@ void func_8005C814(Obj *arg0, f32 arg1) {
     if (!isMission) {
         if (drawSlidingPanel(arg0, arg1) != 0) {
             showBody = 1;
-            drawRectGradient(gPanelLeftX, gPanelTopY, gPanelMidX - gPanelLeftX, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
-            drawRectGradient(gPanelMidX, gPanelTopY, 0x3C, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
+            drawRectHorizontalGradient(gPanelLeftX, gPanelTopY, gPanelMidX - gPanelLeftX, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
+            drawRectHorizontalGradient(gPanelMidX, gPanelTopY, 0x3C, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
         }
     } else {
         if (getAnimRampFraction(&obj->f24, 0.0f, 2.0f) == 1.0) {
@@ -189,9 +189,9 @@ void func_8005C814(Obj *arg0, f32 arg1) {
                 arg1 *= t2;
                 pulse = arg1 * 192.0f;
                 alpha = (s32)pulse;
-                drawRectGradient(gPanelLeftX - 0x3C, gPanelTopY, 0x3C, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, 0, 5, 8, 0x1F, alpha);
-                drawRectGradient(gPanelLeftX, gPanelTopY, gPanelMidX - gPanelLeftX, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, alpha, 5, 8, 0x1F, alpha);
-                drawRectGradient(gPanelMidX, gPanelTopY, 0x3C, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, alpha, 5, 8, 0x1F, 0);
+                drawRectHorizontalGradient(gPanelLeftX - 0x3C, gPanelTopY, 0x3C, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, 0, 5, 8, 0x1F, alpha);
+                drawRectHorizontalGradient(gPanelLeftX, gPanelTopY, gPanelMidX - gPanelLeftX, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, alpha, 5, 8, 0x1F, alpha);
+                drawRectHorizontalGradient(gPanelMidX, gPanelTopY, 0x3C, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, alpha, 5, 8, 0x1F, 0);
             }
         }
     }
@@ -338,4 +338,3 @@ void func_8005C814(Obj *arg0, f32 arg1) {
         }
     }
 }
-

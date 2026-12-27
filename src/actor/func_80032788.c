@@ -17,7 +17,7 @@ extern Group gTeamLists[];
 extern char D_80063820[];
 extern char D_80064140[];
 extern char D_800646B0[];
-void func_80019B14(Obj *, s16, char *);
+void setObjPartTexId(Obj *, s16, char *);
 s32 setObjPartAnim(Obj *, s16, s32);
 Obj *spawnAiActor(s32, s32, s32, void *);
 
@@ -40,16 +40,16 @@ Obj *spawnTeamMember(s32 team, s32 entryIdx, s32 kind, void *spawnData) {
     gTeamLists[team].count2++;
     switch (obj->kind) {
     case 0:
-        func_80019B14(obj, 3, D_800646B0);
-        func_80019B14(obj, 2, D_800646B0);
+        setObjPartTexId(obj, 3, D_800646B0);
+        setObjPartTexId(obj, 2, D_800646B0);
         break;
     case 1:
-        func_80019B14(obj, 3, D_80064140);
-        func_80019B14(obj, 2, D_80064140);
+        setObjPartTexId(obj, 3, D_80064140);
+        setObjPartTexId(obj, 2, D_80064140);
         break;
     default:
-        func_80019B14(obj, 3, D_80063820);
-        func_80019B14(obj, 2, D_80063820);
+        setObjPartTexId(obj, 3, D_80063820);
+        setObjPartTexId(obj, 2, D_80063820);
         break;
     }
     setObjPartAnim(obj, 2, 0x10001);

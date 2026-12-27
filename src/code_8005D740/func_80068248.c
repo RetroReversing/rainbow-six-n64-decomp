@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80004964 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80099F18 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006FFC4 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
@@ -49,4 +49,3 @@ void *func_80068248(void *arg0, const u8 *arg1) {
     M2C_FIELD(arg0, s16 *, 0xB4) = (s16) *arg1;
     return arg1 + 1;
 }
-

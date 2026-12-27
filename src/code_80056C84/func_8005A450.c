@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839300.h"
+
 extern f32 getAnimClock();
 extern f32 gRenderState;
 

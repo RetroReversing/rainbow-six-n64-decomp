@@ -6,7 +6,7 @@ extern s32 drawKitSlot;
 void *createEffectTimer(void);
 void func_800425E8(void *, s16);
 s32 acquireTexture(s32);
-void func_80042C34(void *, s32);
+void skipKitSlotEntries(void *, s32);
 void *slabAlloc(s32, void *);
 
 typedef struct {
@@ -39,7 +39,7 @@ typedef struct {
     func_800425E8(slot, 0);
     slot->f24 = textureId;
     slot->f28 = acquireTexture(textureId);
-    func_80042C34(slot, 0);
+    skipKitSlotEntries(slot, 0);
     if (coords != NULL) {
         slot->f8 = coords;
     } else {

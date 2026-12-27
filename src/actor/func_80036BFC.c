@@ -17,7 +17,7 @@ M2C_UNK func_8000DCE4();
 s32 isNonPlayerActorIdle(void *);
 M2C_UNK setActorAction(void *, M2C_UNK, M2C_UNK);
 M2C_UNK nullActorHook();
-M2C_UNK func_80034710(void *);
+M2C_UNK finishActorMove(void *);
 M2C_UNK alertAlliesToTarget(void *);
 M2C_UNK tryReassignActor(void *);
 M2C_UNK setDoneActionFlags(M2C_UNK);
@@ -55,7 +55,7 @@ extern M2C_UNK gWorld;
             if (M2C_FIELD(actor, s32 *, 0x764) == 0) {
                 tryReassignActor(actor);
             }
-            func_80034710(actor);
+            finishActorMove(actor);
         }
     }
 }

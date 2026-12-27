@@ -47,7 +47,7 @@ extern void osViSwapBuffer(void *);
 extern void schedWaitForTaskDone(Sched *, Task *);
 extern void profileStart(s32, void *);
 extern void profileStop(s32);
-extern void func_80016B4C(void);
+extern void runScreenWipe(void);
 
 extern volatile s32 gRdpPending;
 extern volatile s32 gRspPending;
@@ -85,7 +85,7 @@ extern u8 gProfileNameRdp[];
                 osViSwapBuffer(task->fb);
                 break;
             case 0x41:
-                func_80016B4C();
+                runScreenWipe();
                 break;
         }
         osSendMesg(task->mq, task->msg, 1);

@@ -13,7 +13,7 @@ typedef struct {
 
 extern s32 randomUpTo(s32);
 extern s32 turnActorToYaw(Obj *, f32, f32);
-extern void func_80033290(Obj *);
+extern void startActorPartAnims(Obj *);
 extern f32 gFrameTime;
 
 /* Idle wandering state machine: pauses, turns left or right for random times, then rests before choosing again. Returns nonzero when the final step reports done. */ s32 updateIdleWander(Obj *obj) {
@@ -22,7 +22,7 @@ extern f32 gFrameTime;
     switch (obj->state) {
         case 0:
             obj->timer = randomUpTo(0x3C) + 0x1E;
-            func_80033290(obj);
+            startActorPartAnims(obj);
             obj->state = 3;
         case 3:
             obj->timer -= gFrameTime;

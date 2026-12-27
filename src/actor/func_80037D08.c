@@ -22,14 +22,14 @@ typedef struct {
 } GfxCtx;
 
 s32 turnActorToYaw(Obj *, f32, f32);
-void func_80033290(Obj *);
+void startActorPartAnims(Obj *);
 
 extern GfxCtx gWorld;
 
 /* One step of a look-around: turns the actor to its current look-around yaw, holds there for 300 time units, then returns 1 when finished. */ s32 updateLookAroundTurn(Obj *actor) {
     switch (actor->state) {
     case 0:
-        func_80033290(actor);
+        startActorPartAnims(actor);
         actor->f928 = actor->entries[actor->idx].val;
         actor->f924 = 0.0f;
         actor->state = 1;

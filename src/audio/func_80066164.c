@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8002C164 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019C2D4 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800CEAB4 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -30,7 +30,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK setVoiceChannelFlags(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK startSynFx(s32);                         /* extern */
 
-/* Runs one queued audio command: types 0 and 1 set or clear bit 0 of a voice channel's flags, type 2 starts a synth effect. */ void func_80066164(void *cmd) {
+/* Runs one queued audio command: types 0 and 1 set or clear bit 0 of a voice channel's flags, type 2 starts a synth effect. */ void runAudioCommand(void *cmd) {
     u8 cmdType;
 
     cmdType = M2C_FIELD(cmd, u8 *, 0);
@@ -46,4 +46,3 @@ M2C_UNK startSynFx(s32);                         /* extern */
         return;
     }
 }
-

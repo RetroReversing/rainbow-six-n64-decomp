@@ -21,12 +21,12 @@ extern f32 m2c_fbits;
 M2C_UNK nodeListPush(void *, void *);              /* extern */
 void *slabAlloc(M2C_UNK, M2C_UNK *);            /* extern */
 extern M2C_UNK gRenderState;
-extern M2C_UNK func_8004588C;
+extern M2C_UNK removeButtonListener;
 
 /* Allocates a button listener record and pushes it onto the list for buttonId. */ void *addButtonListener(s32 buttonId, s32 userData, s8 flagA, s8 flagB) {
     void *listener;
 
-    listener = slabAlloc(0xC, &func_8004588C);
+    listener = slabAlloc(0xC, &removeButtonListener);
     M2C_FIELD(listener, s32 *, 0) = buttonId;
     M2C_FIELD(listener, s32 *, 4) = userData;
     M2C_FIELD(listener, s8 *, 8) = flagA;

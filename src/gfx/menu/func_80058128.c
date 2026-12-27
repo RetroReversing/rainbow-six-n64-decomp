@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80058018(void *, void *, void *, s32); /* extern */
+M2C_UNK emitPathSegment(void *, void *, void *, s32); /* extern */
 
 /* Resets the line counter and walks the owner's node list, emitting a quad for each node whose data flag is set. */ void hudPanelBuildLines(void *arg0) {
     void *owner;
@@ -36,7 +36,7 @@ M2C_UNK func_80058018(void *, void *, void *, s32); /* extern */
             entryData = M2C_FIELD(nextNode, M2C_UNK **, 0x28);
             M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) + 1);
             if (M2C_FIELD(entryData, s32 *, 8) != 0) {
-                func_80058018(arg0, node, nextNode, M2C_FIELD(entryData, s32 *, 4));
+                emitPathSegment(arg0, node, nextNode, M2C_FIELD(entryData, s32 *, 4));
             }
             node = nextNode;
             nextNode = M2C_FIELD(node, M2C_UNK **, 0x20);

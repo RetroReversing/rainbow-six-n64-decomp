@@ -80,7 +80,7 @@ s32 pushOutOfWalls(Room *, Vec3f *, Obj *);
 Hit *snapToFloor(Room *, Vec3f *, Obj *);
 s16 func_800296D4(s32);
 s16 getPadStickY(s32);
-f32 func_80039A60(Obj *);
+f32 getCurrentEntryValue(Obj *);
 
 extern u32 gObjAnimTick;
 extern World *gCurLevel;
@@ -167,7 +167,7 @@ extern f32 gFrameTime;
         targetFov = 110.0f;
         minFov = 30.0f;
         if (target != NULL) {
-            targetFov = func_80039A60(target) * 30.0;
+            targetFov = getCurrentEntryValue(target) * 30.0;
             if (targetFov < 30.0) {
                 targetFov = minFov;
             }

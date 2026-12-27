@@ -35,14 +35,14 @@ extern s32 gDebugOverlayOn;
 extern s32 gCurObj;
 extern s32 menuFont;
 extern s32 gCurLevel;
-extern s32 D_80083F38;
+extern s32 sequenceDone;
 extern State8F gRenderState;
 extern StateE2 gWorld;
 
 /* Handles the debug menu while a debug object is active: toggles the overlay and cycles the page on button presses, then draws the selected page. */ void updateDebugMenu(void) {
     s32 idx;
 
-    if ((gCurLevel != 0) && (gRenderState.m32A80 == gCurObj) && (D_80083F38 != 0)) {
+    if ((gCurLevel != 0) && (gRenderState.m32A80 == gCurObj) && (sequenceDone != 0)) {
         if (gWorld.m3104->button & 0x2000) {
             gDebugOverlayOn ^= 1;
         }

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838818.h"
+
 typedef struct Node {
     f32 x;
     f32 y;
@@ -38,16 +38,16 @@ typedef struct {
 } Vec;
 
 void func_8002E2B8(Obj *);
-void func_80030F90(Obj *);
+void clearWaypoints(Obj *);
 void func_8003E668(Obj *);
 void func_8003E694(Path *);
 void queueTeamStatusEvent(Obj *, s32);
 void setActorAction(Obj *, s32, s32);
 void replaceActorAction(Obj *, s32, s32);
-void func_8002DEEC(Obj *, s32);
+void setActorGroupValue(Obj *, s32);
 void setActorMoveSpeed(Obj *, s32);
 void pushWaypoint(Obj *, Vec *);
-void func_80033290(Obj *);
+void startActorPartAnims(Obj *);
 
 /* Steps an actor one node along its path (forward or reverse, looping or stopping at the end), applies that node's settings, and pushes the next target as a waypoint. */ void advancePathNode(Obj *obj) {
     Vec waypoint;
@@ -59,7 +59,7 @@ void func_80033290(Obj *);
             if (path->loop) {
                 func_8003E668(obj);
             } else {
-                func_80033290(obj);
+                startActorPartAnims(obj);
                 replaceActorAction(obj, 0, 0);
                 return;
             }
@@ -82,13 +82,13 @@ void func_80033290(Obj *);
         }
     }
     replaceActorAction(obj, path->cur->f14, path->cur->f1C);
-    func_8002DEEC(obj, path->cur->fC);
+    setActorGroupValue(obj, path->cur->fC);
     setActorMoveSpeed(obj, path->cur->f10);
     queueTeamStatusEvent(obj, path->cur->f18);
     if (obj->f2D0 != 0) {
         setActorAction(obj, 5, 0);
     }
-    func_80030F90(obj);
+    clearWaypoints(obj);
     func_8002E2B8(obj);
     if (path->target == NULL) {
         path->target = path->cur;
@@ -102,4 +102,3 @@ void func_80033290(Obj *);
     waypoint.w = 1;
     pushWaypoint(obj, &waypoint);
 }
-

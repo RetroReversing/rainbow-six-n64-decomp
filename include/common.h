@@ -120,3 +120,25 @@ typedef struct Aabb {
     Vec3 min;
     Vec3 max;
 } Aabb;
+
+/* One level entry, 0x60 bytes each. Its bounds sit at 0x1C. */
+typedef struct LevelEntry {
+    u8 pad00[0x1C];
+    Aabb bounds;     /* 0x1C */
+    u8 pad34[0x2C];
+} LevelEntry;
+
+/* Current level state: the entry table is at 0x1C. */
+typedef struct LevelState {
+    u8 pad00[0x1C];
+    LevelEntry *entries;  /* 0x1C */
+} LevelState;
+
+/* Audio voice slot, 0x13C bytes each, in the gAudioVoices array. */
+typedef struct AudioVoiceSlot {
+    s32 flags;
+    s32 active;      /* 0x04: nonzero while the slot is playing */
+    u8 pad08[0x70];
+    s32 typeBit;     /* 0x78: selects which mask bit the slot counts under */
+    u8 pad7C[0xC0];
+} AudioVoiceSlot;

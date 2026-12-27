@@ -21,3 +21,10 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* Heap free-list node, taken from the block pool: a free region and the next node. */
+typedef struct HeapBlock {
+    s32 start;
+    s32 size;
+    struct HeapBlock *next;
+} HeapBlock;

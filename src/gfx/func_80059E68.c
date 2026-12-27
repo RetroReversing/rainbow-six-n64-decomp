@@ -50,13 +50,13 @@ typedef struct {
 } RGB;
 
 void func_80005448(void);
-void func_80005D44(s32, f32, f32, f32, f32, u8 *);
+void drawTexEntryTinted(s32, f32, f32, f32, f32, u8 *);
 void gfxSetScissor(Rect *);
 void applyMaterialState(void *, s32);
 void setFont(s32);
 void setTextStateAndScissor(void);
 void setTextPos(f32, f32);
-void func_8001C74C(s32, s32, s32, s32);
+void setTextRect(s32, s32, s32, s32);
 void setTextAlpha(u8);
 void setTextColor(u8, u8, u8);
 void drawText(char *);
@@ -123,11 +123,11 @@ void drawHudBarSlot(s32 barIndex, f32 alpha) {
         textX += 0x14;
         func_80005448();
         applyMaterialState(D_80084FB0, 1);
-        func_80005D44(sprite, textX, __repair_phase_storage.value, 1.0f, 1.0f, gHudTint);
+        drawTexEntryTinted(sprite, textX, __repair_phase_storage.value, 1.0f, 1.0f, gHudTint);
         drawRectOutline(textX, __repair_phase_storage.value, iconW - 3, iconH, 1, gTeamColors[barColor].r >> 1, gTeamColors[barColor].g >> 1, gTeamColors[barColor].b >> 1, alpha * 255.0f);
         textX += 0x3E;
         setFont(D_80084C24);
-        func_8001C74C((s32)barRect->ulx, (s32)barRect->uly, (s32)barRect->lrx, (s32)barRect->lry);
+        setTextRect((s32)barRect->ulx, (s32)barRect->uly, (s32)barRect->lrx, (s32)barRect->lry);
         __repair_phase_storage.value += 0xC;
         setTextColor(0, 0, 0);
         setTextAlpha(0xFF);

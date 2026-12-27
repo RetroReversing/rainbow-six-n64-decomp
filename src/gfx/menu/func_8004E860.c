@@ -1,10 +1,10 @@
 #include "common_local_source_940597839140.h"
 
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern int D_800B4A20;
+extern int gSaveMenuObj;
 s32 getCurrentSceneObj();
 s32 nodeListAppend();
-s32 setRenderFlag();
+s32 setButtonSuppressed();
 s32 findNamedObj();
 extern char D_8008DC90[];
 extern char D_8008DCA4[];
@@ -17,11 +17,11 @@ extern char gRenderState[];
     if (success & 0xFF) {
         labelName = D_8008DC90;
     }
-    D_800B4A20 = findNamedObj(labelName, 0xF);
-    nodeListAppend(getCurrentSceneObj(), D_800B4A20);
-    setRenderFlag(6, 1);
-    setRenderFlag(7, 1);
-    setRenderFlag(0xA, 1);
-    setRenderFlag(0xB, 1);
-    setRenderFlag(2, 1);
+    gSaveMenuObj = findNamedObj(labelName, 0xF);
+    nodeListAppend(getCurrentSceneObj(), gSaveMenuObj);
+    setButtonSuppressed(6, 1);
+    setButtonSuppressed(7, 1);
+    setButtonSuppressed(0xA, 1);
+    setButtonSuppressed(0xB, 1);
+    setButtonSuppressed(2, 1);
 }

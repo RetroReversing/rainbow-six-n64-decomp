@@ -5,7 +5,7 @@ s32 randomUpTo(s32);
 void *func_80065DC0(void *);
 void func_80065FE4(s32);
 s32 playBankVoice(s32, s32, s32, s32, s32);
-s32 func_80065C00(s32, f32);
+s32 setOwnerVoiceValue(s32, f32);
 
 /* Starts sound soundId at the given volume and pan (both clamped to 0..255). A negative soundId picks one
  * of its random variants from a table. The high nibble selects a sound bank, the low 12 bits the sound
@@ -47,7 +47,7 @@ s32 startSound(s32 soundId, s32 volume, s32 pan) {
         voice = playBankVoice(index, vol, panPos, 0, -1);
         rate = *(f32 *)(gRenderState + 0x2F988 + bankOffset);
         if ((f64)rate != 0.0) {
-            func_80065C00(voice, rate);
+            setOwnerVoiceValue(voice, rate);
         }
     }
     return voice;

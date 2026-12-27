@@ -11,17 +11,17 @@ typedef struct {
 } Obj;
 
 extern Rec gWeaponRecords[];
-void func_80039EF8(Rec *);
+void fillWeaponSlots(Rec *);
 
 /* Copies the weapon records for the two weapon indexes from gWeaponRecords into the object's slot0 and slot1. Index 0xE means no weapon, so that slot is left alone. */ void loadWeaponRecords(Obj *obj, s32 weaponA, s32 weaponB) {
     s32 indexB = weaponB;
     Obj *target = obj;
     if (weaponA != 0xE) {
         target->slot0 = gWeaponRecords[weaponA];
-        func_80039EF8(&target->slot0);
+        fillWeaponSlots(&target->slot0);
     }
     if (indexB != 0xE) {
         target->slot1 = gWeaponRecords[indexB];
-        func_80039EF8(&target->slot1);
+        fillWeaponSlots(&target->slot1);
     }
 }

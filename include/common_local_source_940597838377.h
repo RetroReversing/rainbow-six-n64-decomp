@@ -30,7 +30,7 @@ typedef struct TexCacheEntry {
     u8 padC[4];
     s16 decodeMode; /* 0x10: 0 = raw copy, else decodeTexData mode */
     u8 pad12[2];
-    s32 stamp;      /* 0x14: gSweepSeed at last use */
+    s32 stamp;      /* 0x14: gSwaySeed at last use */
 } TexCacheEntry;
 
 typedef struct TexCache {

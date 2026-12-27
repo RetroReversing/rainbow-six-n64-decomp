@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to setGfxPumpParam in NHL_BREAKAWAY_98 (matched), with its names changed by decompdecomp */
 /* identical to func_80050084 in NHL Breakaway '99 (matched), with its names changed by decompdecomp */
 /* identical to func_80050084 in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */

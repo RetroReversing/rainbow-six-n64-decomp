@@ -28,8 +28,8 @@ typedef struct {
 
 void setActorAnim(Actor *, s32);
 void playSoundClip(s32, s32);
-void func_8000DE50(Actor *);
-void func_8000DEB0(Actor *);
+void queueActorImpactEffect(Actor *);
+void queueBounceSound(Actor *);
 f32 sinDeg(f32);
 f32 cosDeg(f32);
 f32 atan2Deg(f32, f32);
@@ -130,7 +130,7 @@ void steerActorAroundObstacles(Actor *actor, Vec3f *goal, s32 mode) {
 
     actor->steerAng = bestAng - sectorAng;
     if (mode == 3 || mode == 4) {
-        func_8000DE50(actor);
+        queueActorImpactEffect(actor);
         switch (sector) {
             case 0:
                 anim = 0x10F008;
@@ -146,8 +146,8 @@ void steerActorAroundObstacles(Actor *actor, Vec3f *goal, s32 mode) {
                 break;
         }
     } else {
-        func_8000DE50(actor);
-        func_8000DEB0(actor);
+        queueActorImpactEffect(actor);
+        queueBounceSound(actor);
         switch (sector) {
             case 0:
                 anim = 0x10F004;

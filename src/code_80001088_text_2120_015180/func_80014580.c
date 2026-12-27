@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007E308;
+extern s32 gMatrixPoolIndex;
 extern M2C_UNK gRenderState;
 
 void *func_80014580(s32 arg0) {
@@ -28,14 +28,13 @@ void *func_80014580(s32 arg0) {
     void *var_v1;
 
     temp_a1 = (char *)&gRenderState + 0x3D8E0;
-    temp_v1 = D_8007E308 << 6;
-    temp_v0 = D_8007E308 + arg0;
-    D_8007E308 = temp_v0;
+    temp_v1 = gMatrixPoolIndex << 6;
+    temp_v0 = gMatrixPoolIndex + arg0;
+    gMatrixPoolIndex = temp_v0;
     var_v1 = temp_v1 + temp_a1;
     if (temp_v0 >= 0x500) {
         var_v1 = temp_a1;
-        D_8007E308 = arg0;
+        gMatrixPoolIndex = arg0;
     }
     return var_v1;
 }
-

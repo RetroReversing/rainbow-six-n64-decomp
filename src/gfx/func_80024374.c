@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_800255D8(void); /* matched callee */
-M2C_UNK func_800053DC(M2C_UNK);                     /* extern */
+M2C_UNK drawRenderSlot(M2C_UNK);                     /* extern */
 M2C_UNK func_80005448();                            /* extern */
 M2C_UNK drawItemSprites();                            /* extern */
 M2C_UNK setDebugCounter(M2C_UNK, M2C_UNK *, s16);     /* extern */
@@ -49,17 +49,17 @@ extern M2C_UNK D_8008A2E8;
         gfxSetScissor(gCurViewport);
         drawActorList();
         func_80005448();
-        func_800053DC(0);
-        func_800053DC(1);
-        func_800053DC(2);
+        drawRenderSlot(0);
+        drawRenderSlot(1);
+        drawRenderSlot(2);
         drawObjGroup(1);
         func_80005448();
         gfxSetScissor(gCurViewport);
         drawItemSprites();
-        func_800053DC(3);
-        func_800053DC(4);
-        func_800053DC(5);
-        func_800053DC(6);
+        drawRenderSlot(3);
+        drawRenderSlot(4);
+        drawRenderSlot(5);
+        drawRenderSlot(6);
         drawLensFlare();
     }
 }

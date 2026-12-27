@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839800.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #endif
 
 s32 playSound(s32); /* matched callee */
-void func_8004AEF0(void *); /* matched callee */
+void refreshObjMapMarker(void *); /* matched callee */
 void func_8004AE88(void *arg0) {
     void *temp_v0;
 
     temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x24), M2C_UNK **, 4);
     M2C_FIELD(temp_v0, s32 *, 0x4C) = (s32) M2C_FIELD(temp_v0, s32 *, 0x48);
-    func_8004AEF0(arg0);
+    refreshObjMapMarker(arg0);
     playSound(0x80);
 }

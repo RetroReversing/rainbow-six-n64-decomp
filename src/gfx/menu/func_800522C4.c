@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern f64 kScrollOffsetLimit;
 extern f64 kScrollOffsetStep;
 extern char gRenderState[];
 
-/* Advances the two scroll offsets by one step per tick until the first reaches the limit, and nudges the HUD panel's third value by the same step. */ void func_800522C4(void) {
+/* Advances the two scroll offsets by one step per tick until the first reaches the limit, and nudges the HUD panel's third value by the same step. */ void tickScrollOffsets(void) {
     char *scroller;
     f32 *uvOffsets;
     f32 *uvOffsetsAgain;
@@ -23,4 +23,3 @@ extern char gRenderState[];
         *(f32 *)(hudPanel + 0x1C) = (f32) ((f64) *(f32 *)(hudPanel + 0x1C) + step);
     }
 }
-

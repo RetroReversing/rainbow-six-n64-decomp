@@ -18,7 +18,7 @@ extern s32 D_80083F24;
 extern s32 gEffectsEnabled;
 extern s32 D_80083F30;
 extern s32 D_80083F34;
-extern s32 D_80083F3C;
+extern s32 sequenceStep;
 
 /* Clears the round flags and counters before a team spawn; called by initTeamSpawn. */ void resetTeamSpawnState(void) {
     D_80083EF0 = 0;
@@ -38,5 +38,5 @@ extern s32 D_80083F3C;
     gEffectsEnabled = 0;
     D_80083F30 = 0;
     D_80083F34 = 0;
-    D_80083F3C = 0;
+    sequenceStep = 0;
 }

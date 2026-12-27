@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
-/* adapted from similar verified C in func_80039BA0 in RAINBOW SIX (matched), with its names changed by decompdecomp */
-s32 func_80039B38(void *arg0) {
+#include "common.h"
+
+/* adapted from similar verified C in memberHasState5Slot in RAINBOW SIX (matched), with its names changed by decompdecomp */
+s32 memberHasState3Slot(void *arg0) {
     s32 i;
     u8 *p;
 
@@ -17,4 +17,3 @@ s32 func_80039B38(void *arg0) {
     } while (i < 4);
     return 0;
 }
-

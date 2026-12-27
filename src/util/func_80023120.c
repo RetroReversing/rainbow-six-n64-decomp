@@ -15,8 +15,8 @@ extern s32 updateDoorsAndZones;
 
 void updateTimers(void);
 void func_8000CAD8(s32);
-void func_8000D970(void);
-void func_8000D348(void);
+void resetWorldSlots(void);
+void resetSfxEmitters(void);
 void func_80013E74(s8, s8, s8, s8);
 s32 advanceRandom(void);
 void initLevelData(s32);
@@ -35,8 +35,8 @@ void startMission(s32 missionIdx) {
 
     idx = missionIdx;
     func_8000CAD8(0);
-    func_8000D970();
-    func_8000D348();
+    resetWorldSlots();
+    resetSfxEmitters();
     func_80013E74(0, 0, 0, 1);
     while (missionTable[idx].m0 == 0) {
         idx++;

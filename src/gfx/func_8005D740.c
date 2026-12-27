@@ -14,7 +14,7 @@ typedef struct {
 } HudPanel;
 
 f32 getAnimClock(void);
-void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void drawRectHorizontalGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void drawButtonRow(s32, s32, s32, s32, f32);
 s32 drawMenuItems(HudPanel *, f32);
 s32 drawSlidingPanel(HudPanel *, f32);
@@ -53,10 +53,10 @@ void updateHudPanel(void *arg0, f32 arg1) {
         left = gPanelLeftX.l;
         top = gPanelLeftX.t;
         width = gPanelLeftX.r - left;
-        drawRectGradient(left, top, width, panel->bottomY - top, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
+        drawRectHorizontalGradient(left, top, width, panel->bottomY - top, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
         bottom = gPanelLeftX.b;
-        drawRectGradient(left, menuBottom, width, bottom - menuBottom, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
-        drawRectGradient(gPanelLeftX.r, top, 0x3C, bottom - top, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
+        drawRectHorizontalGradient(left, menuBottom, width, bottom - menuBottom, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
+        drawRectHorizontalGradient(gPanelLeftX.r, top, 0x3C, bottom - top, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
         drawButtonRow(0xC3, 0, gPanelMidLabel, D_8008A270, arg1);
         applyDisplayConfig(1);
     }

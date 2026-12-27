@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80098998 in Tigger's Honey Hunt (matched), with its names changed by decompdecomp */
 /* identical to func_800A970C in Lode Runner 3D (matched), with its names changed by decompdecomp */
 /* identical to func_8003EAC4_program_80000400 in MADDEN NFL 99 (matched), with its names changed by decompdecomp */
@@ -43,9 +43,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80051AD8();                            /* extern */
+M2C_UNK selectPrevHudPanel();                            /* extern */
 
 void func_800528C0(void) {
-    func_80051AD8();
+    selectPrevHudPanel();
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8001EE3C(u8 *arg0, u8 *arg1) {
     u8 *var_a0;
     u8 *var_a1;
@@ -17,4 +17,3 @@ s32 func_8001EE3C(u8 *arg0, u8 *arg1) {
     } while ((s32) var_a1 < temp_a2);
     return 1;
 }
-

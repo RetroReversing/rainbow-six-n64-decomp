@@ -24,8 +24,8 @@ extern M2C_UNK sFntNormal1;
 extern M2C_UNK sFntFocused1;
 extern M2C_UNK sFntNormal2;
 extern M2C_UNK sFntFocused2;
-extern M2C_UNK sFntNormal3;
-extern M2C_UNK sFntFocused3;
+extern M2C_UNK kNormalFontName;
+extern M2C_UNK kFocusedFontName;
 
 /* If the text node's font is one of the focused variants, switches it to the matching normal font. */
 void revertFocusedTextFont(void *menuItem) {
@@ -41,8 +41,8 @@ void revertFocusedTextFont(void *menuItem) {
         normalFont = &sFntNormal2;
         goto block_6;
     }
-    if (M2C_FIELD(textNode, s32 *, 0x28) == findNamedObj(&sFntFocused3, 7)) {
-        normalFont = &sFntNormal3;
+    if (M2C_FIELD(textNode, s32 *, 0x28) == findNamedObj(&kFocusedFontName, 7)) {
+        normalFont = &kNormalFontName;
 block_6:
         setTextFontEntry(textNode, findNamedObj(normalFont, 7));
     }

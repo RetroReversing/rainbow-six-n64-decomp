@@ -10,8 +10,8 @@ typedef struct {
     s16 mC;
 } OpEntry;
 
-void func_80044054(void *);
-void func_800440C8(void *);
+void refreshObjChild(void *);
+void refreshObjChildAlt(void *);
 void updateKitLoadout(void);
 
 extern s32 menuItemIndex;
@@ -24,9 +24,9 @@ extern OpEntry menuItemSettings[];
     switch (menuFieldIndex) {
         case 0:
             if (direction < 0) {
-                func_80044054(itemPtr);
+                refreshObjChild(itemPtr);
             } else {
-                func_800440C8(itemPtr);
+                refreshObjChildAlt(itemPtr);
             }
             break;
         case 1:

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80021410 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007B6F0 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osAiSetFrequency in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
@@ -5379,4 +5379,3 @@ extern s32 gTvClockRate;
 
     return gTvClockRate / (s32)dacRate;
 }
-

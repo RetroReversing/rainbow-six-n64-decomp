@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838051.h"
+
 typedef struct {
     f32 x;
     f32 y;
@@ -59,4 +59,3 @@ void func_80011150(Mtx *arg0, Vec3f *arg1) {
     arg0->m[3][2] = 0.0f;
     arg0->m[3][3] = 1.0f;
 }
-

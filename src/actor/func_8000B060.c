@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 void *findTriBelow(s32, M2C_UNK *);                /* extern */
 M2C_UNK fadeSurfaceMeshes(s32, void *, M2C_UNK *, f32); /* extern */
-M2C_UNK func_8002850C(s32);                         /* extern */
+M2C_UNK commitSurfaceObjs(s32);                         /* extern */
 extern M2C_UNK D_8007C620;
 extern void *gCurLevel;
 extern f64 D_80087460;
@@ -58,7 +58,7 @@ extern f64 D_80087460;
         }
         else if (frame == 0x18)
         {
-            func_8002850C(surfaceRec);
+            commitSurfaceObjs(surfaceRec);
         }
     }
     M2C_FIELD(effect, f32 *, 0x18) = (f32) ((f64) M2C_FIELD(effect, f32 *, 0x18) + D_80087460);

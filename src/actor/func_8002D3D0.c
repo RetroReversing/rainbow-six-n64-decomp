@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK updateTeamActors();                            /* extern */
-M2C_UNK func_800392E8();                            /* extern */
+M2C_UNK checkButtonSequence();                            /* extern */
 M2C_UNK tickSlotTimers();                            /* extern */
 M2C_UNK func_8003D5A4();                            /* extern */
 extern s32 gActorAiEnabled;
@@ -40,7 +40,7 @@ extern M2C_UNK gWorld;
             gActorAiEnabled = 1;
         }
     }
-    func_800392E8();
+    checkButtonSequence();
     if (gTargetSightTimer > 0.0f) {
         temp_fv0_2 = gTargetSightTimer - M2C_FIELD(&gWorld, f32 *, 0x3248);
         gTargetSightTimer = temp_fv0_2;

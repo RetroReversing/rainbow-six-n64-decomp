@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839096.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,7 +24,7 @@ void *findNamedObj(M2C_UNK *, M2C_UNK);            /* extern */
 extern M2C_UNK kFocusedFontName;
 extern M2C_UNK kCommonColorName;
 
-/* Gives a widget's text link the focused look: its colour block takes the kCommonColorName colour and its text object takes the sFntFocused3 font entry. */ void func_8004BA30(void *widget) {
+/* Gives a widget's text link the focused look: its colour block takes the kCommonColorName colour and its text object takes the sFntFocused3 font entry. */ void setFocusedTextStyle(void *widget) {
     s32 textObj;
     void *colorOwner;
     void *link;
@@ -37,4 +37,3 @@ extern M2C_UNK kCommonColorName;
     setRgbaColor(M2C_FIELD(colorOwner, s32 *, 0xC), M2C_FIELD(colorRec, u8 *, 0), M2C_FIELD(colorRec, u8 *, 1), M2C_FIELD(colorRec, u8 *, 2), (s32) M2C_FIELD(colorRec, u8 *, 3));
     setTextFontEntry(textObj, findNamedObj(&kFocusedFontName, 7));
 }
-

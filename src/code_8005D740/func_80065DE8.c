@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8006DA18 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008DF18_code_8006BD80 in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002BDE8 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -29,4 +29,3 @@ void func_80065DE8(void *arg0) {
         gSeqFallbackBank = arg0;
     }
 }
-

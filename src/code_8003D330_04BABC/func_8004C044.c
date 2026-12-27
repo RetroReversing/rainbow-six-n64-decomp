@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839119.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -499,20 +499,20 @@ extern M2C_UNK gWorld;
 extern M2C_UNK func_80040840;
 extern M2C_UNK setSceneLoadState;
 extern M2C_UNK pushSceneLoadNode;
-extern M2C_UNK func_80040BC8;
-extern M2C_UNK func_80040C0C;
+extern M2C_UNK popSceneLoadEntry;
+extern M2C_UNK clearSceneLoadList;
 extern M2C_UNK func_800425F8;
-extern M2C_UNK func_8004261C;
+extern M2C_UNK moveNodeToListHead;
 extern M2C_UNK drawTargetBrackets;
 extern M2C_UNK drawTransitionBars;
 extern M2C_UNK highlightMenuItemFont;
 extern M2C_UNK revertFocusedTextFont;
-extern M2C_UNK func_8004B770;
-extern M2C_UNK func_8004B7B8;
-extern M2C_UNK func_8004B800;
-extern M2C_UNK func_8004B84C;
-extern M2C_UNK func_8004B898;
-extern M2C_UNK func_8004B8E0;
+extern M2C_UNK applyFocusedFontToEntry;
+extern M2C_UNK applyNormalFontToEntry;
+extern M2C_UNK applyFocusedTextFont;
+extern M2C_UNK applyNormalTextFont;
+extern M2C_UNK setWidgetFocusedFont;
+extern M2C_UNK setWidgetNormalFont;
 extern M2C_UNK applyFocusTextStyle;
 extern M2C_UNK applyNormalTextStyle;
 extern M2C_UNK setFocusedTextStyle;
@@ -528,9 +528,9 @@ extern M2C_UNK func_8004BDB8;
 extern M2C_UNK func_8004BDD4;
 extern M2C_UNK func_8004BDF0;
 extern M2C_UNK func_8004BE28;
-extern M2C_UNK func_8004BE4C;
+extern M2C_UNK setActiveMenuSound;
 extern M2C_UNK func_8004BE98;
-extern M2C_UNK func_8004BEC0;
+extern M2C_UNK updateSceneLoadState;
 extern M2C_UNK func_8004BF1C;
 extern M2C_UNK func_8004BF40;
 extern M2C_UNK func_8004BF64;
@@ -763,20 +763,20 @@ void func_8004C044(void) {
     addMenuButton(&D_8008D740, 0, &func_80040840);
     addMenuButton(&D_8008D74C, 0, &setSceneLoadState);
     addMenuButton(&D_8008D760, 0, &pushSceneLoadNode);
-    addMenuButton(&D_8008D778, 0, &func_80040BC8);
-    addMenuButton(&D_8008D78C, 0, &func_80040C0C);
+    addMenuButton(&D_8008D778, 0, &popSceneLoadEntry);
+    addMenuButton(&D_8008D78C, 0, &clearSceneLoadList);
     addMenuButton(&D_8008D7A4, 0, &func_800425F8);
-    addMenuButton(&D_8008D7B8, 0, &func_8004261C);
+    addMenuButton(&D_8008D7B8, 0, &moveNodeToListHead);
     addMenuButton(&D_8008D7CC, 0, &func_8004BDF0);
     addMenuButton(&D_8008D7DC, 0, &func_8004BE28);
-    addMenuButton(&D_8008D7E8, 0, &func_8004BE4C);
+    addMenuButton(&D_8008D7E8, 0, &setActiveMenuSound);
     addMenuButton(&D_8008D7F4, 0, &func_8004BD58);
     addMenuButton(&D_8008D804, 0, &func_8004BD88);
     addMenuButton(&D_8008D810, 0, &func_8004BD98);
     addMenuButton(&D_8008D81C, 0, &func_8004BDD4);
     addMenuButton(&D_8008D830, 0, &func_8004BDB8);
     addMenuButton(&D_8008D840, 0, &func_8004BE98);
-    addMenuButton(&D_8008D84C, 0, &func_8004BEC0);
+    addMenuButton(&D_8008D84C, 0, &updateSceneLoadState);
     addMenuButton(&D_8008D85C, 0, &func_8004BF1C);
     addMenuButton(&D_8008D870, 0, &func_8004BF40);
     addMenuButton(&D_8008D884, 0, &func_8004BF64);
@@ -786,12 +786,12 @@ void func_8004C044(void) {
     addMenuButton(&D_8008D8D8, 0, &func_8004C014);
     addMenuButton(&D_8008D8F0, 0, &highlightMenuItemFont);
     addMenuButton(&D_8008D900, 0, &revertFocusedTextFont);
-    addMenuButton(&D_8008D914, 0, &func_8004B770);
-    addMenuButton(&D_8008D928, 0, &func_8004B7B8);
-    addMenuButton(&D_8008D940, 0, &func_8004B800);
-    addMenuButton(&D_8008D954, 0, &func_8004B84C);
-    addMenuButton(&D_8008D96C, 0, &func_8004B898);
-    addMenuButton(&D_8008D984, 0, &func_8004B8E0);
+    addMenuButton(&D_8008D914, 0, &applyFocusedFontToEntry);
+    addMenuButton(&D_8008D928, 0, &applyNormalFontToEntry);
+    addMenuButton(&D_8008D940, 0, &applyFocusedTextFont);
+    addMenuButton(&D_8008D954, 0, &applyNormalTextFont);
+    addMenuButton(&D_8008D96C, 0, &setWidgetFocusedFont);
+    addMenuButton(&D_8008D984, 0, &setWidgetNormalFont);
     addMenuButton(&D_8008D9A0, 0, &applyFocusTextStyle);
     addMenuButton(&D_8008D9B4, 0, &applyNormalTextStyle);
     addMenuButton(&D_8008D9C8, 0, &setFocusedTextStyle);
@@ -801,4 +801,3 @@ void func_8004C044(void) {
     addMenuButton(&D_8008DA28, 0, &func_8004BCD8);
     addMenuButton(&D_8008DA38, 0, &func_8004BD18);
 }
-

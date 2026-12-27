@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern char gRenderState[];
 
 s32 func_80019368(s32 arg0) {
@@ -20,4 +20,3 @@ s32 func_80019368(s32 arg0) {
     *(s32 *)nw = mark;
     return old & -(nw < limit);
 }
-

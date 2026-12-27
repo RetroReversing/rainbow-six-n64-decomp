@@ -16,8 +16,8 @@ typedef struct {
 
 s32 func_80021EB0(s32);
 void releaseTexture(s32);
-void func_80025160(Entry *);
-extern s32 gSweepSeed;
+void freeObjTextures(Entry *);
+extern s32 gSwaySeed;
 extern Table *gCurLevel;
 extern Entry gActorEntries[];
 extern s32 D_80089398;
@@ -46,7 +46,7 @@ void sweepStaleAssets(s32 maxAge) {
             blockEnd = D_80089488;
             do {
                 lastUse = func_80021EB0(i);
-                if (lastUse != 0 && (gSweepSeed - lastUse) > maxAge) {
+                if (lastUse != 0 && (gSwaySeed - lastUse) > maxAge) {
                     releaseTexture(i);
                 }
                 i += 0x100;
@@ -56,8 +56,8 @@ void sweepStaleAssets(s32 maxAge) {
             entry = &gCurLevel->entries[i];
             if (entry->flags & 1) {
                 lastUse = func_80021EB0(entry->id);
-                if (lastUse != 0 && (gSweepSeed - lastUse) > maxAge) {
-                    func_80025160(entry);
+                if (lastUse != 0 && (gSwaySeed - lastUse) > maxAge) {
+                    freeObjTextures(entry);
                 }
             }
         }
@@ -65,8 +65,8 @@ void sweepStaleAssets(s32 maxAge) {
             entry = &gActorEntries[i];
             if (entry->flags & 1) {
                 lastUse = func_80021EB0(entry->id);
-                if (lastUse != 0 && (gSweepSeed - lastUse) > maxAge) {
-                    func_80025160(entry);
+                if (lastUse != 0 && (gSwaySeed - lastUse) > maxAge) {
+                    freeObjTextures(entry);
                 }
             }
         }

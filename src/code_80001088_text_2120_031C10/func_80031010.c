@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838602.h"
+
 typedef struct {
     f32 x;
     f32 y;
@@ -89,32 +89,32 @@ void queueTeamStatusEvent(Actor *, s32);
 void setActorAction(Actor *, s32, s32);
 void popActorActionEntry(Actor *);
 void replaceActorAction(Actor *, s32, s32);
-void func_8002DEEC(Actor *, s32);
+void setActorGroupValue(Actor *, s32);
 void setActorMoveSpeed(Actor *, s32);
 void func_8002E014(Actor *, Vec3f);
 void updateActorSurface(Actor *, s32);
 s32 stepActorMove(Actor *);
 s32 updateNodeApproach(Actor *);
 void turnActorToYaw(Actor *, s32, f32);
-void func_80030884(Actor *, f32);
+void setActorYaw(Actor *, f32);
 void steerActorToWaypoint(Actor *);
 s32 isNearPoint2D(Actor *, Actor *, f32);
 void pushWaypoint(Actor *, Actor *);
-void func_80030F90(Actor *);
+void clearWaypoints(Actor *);
 s32 peekWaypoint(Actor *);
-u32 func_80031CE8(Actor *);
+u32 getActorAction(Actor *);
 u32 func_80031D20(Actor *);
 s32 isActorAction(Actor *, s32);
-void func_80031D9C(Actor *, s32);
+void setActorSlot(Actor *, s32);
 void nullActorHook(Actor *);
 s32 commandTeamToSub(Actor *, s32);
 void placeTeamMember(Actor *, s32, u32);
 Actor *getActorGroupHead(Actor *);
-Actor *getNextGroupActor(Actor *);
+Actor *getNextGroupMember(Actor *);
 void updatePartAnimByPhase(Actor *);
-void func_80033290(Actor *);
+void startActorPartAnims(Actor *);
 void resetActorAnimParts(Actor *);
-void func_800336D4(Actor *);
+void replaceActorActionIfFlagged(Actor *);
 s32 updateChaseRoute(Actor *);
 void updateActorLevelAction(Actor *);
 void initSegmentRow(Actor *);
@@ -130,8 +130,8 @@ s32 updateActorAttackState(Actor *);
 void setActorChaseTarget(Actor *, Actor *);
 void acquireVisibleTarget(Actor *);
 void updateTargetSweep(Actor *);
-void func_80037BF0(Actor *);
-void func_80037C5C(Actor *);
+void updateActorSlotAction(Actor *);
+void updateLinkedActorAction(Actor *);
 void func_80037CC8(Actor *);
 s32 updateLookAroundTurn(Actor *);
 void updateActorIdleLook(Actor *);
@@ -142,10 +142,10 @@ void updateSentryTurn(Actor *);
 void updateLookSweep(Actor *);
 void updateGuardSweep(Actor *);
 s32 updateIdleWander(Actor *);
-void func_8003A084(u8 *, u8 *);
+void decayPairTimers(u8 *, u8 *);
 s32 stepObjectiveProgress(Actor *, s32);
-s32 func_8003B4D8(Actor *);
-void func_8003B544(Actor *);
+s32 waitForObjectiveTarget(Actor *);
+void updateNearObjDoneFlag(Actor *);
 s32 updateChargeMove(Actor *);
 s32 func_8003C4C8(Actor *);
 void updateActorTurnToTarget(Actor *);
@@ -167,7 +167,7 @@ void func_80031010(Actor *arg0) {
     f32 v;
 
     nullActorHook(arg0);
-    func_8003A084(&arg0->unk7C4, &arg0->unk858);
+    decayPairTimers(&arg0->unk7C4, &arg0->unk858);
     arg0->unk758 &= ~0x1000;
     if (arg0->unk764 != 0 && arg0->unk744 != 0) {
         func_80034A50(arg0);
@@ -181,10 +181,10 @@ void func_80031010(Actor *arg0) {
         acquireVisibleTarget(arg0);
     }
 
-    switch (func_80031CE8(arg0)) {
+    switch (getActorAction(arg0)) {
     case -2:
         if (arg0->unk744 == 0) {
-            func_8002DEEC(arg0, arg0->unk738->unk4C->unkC);
+            setActorGroupValue(arg0, arg0->unk738->unk4C->unkC);
             setActorMoveSpeed(arg0, arg0->unk738->unk4C->unk10);
             queueTeamStatusEvent(arg0, arg0->unk738->unk4C->unk18);
             sp20 = arg0->unk738->unk4C->pos;
@@ -203,14 +203,14 @@ void func_80031010(Actor *arg0) {
                 tmp = arg0->unk12C[arg0->unk2C8].unk0;
             }
             func_8002E014(arg0, sp20);
-            func_80030884(arg0, (f32)tmp);
+            setActorYaw(arg0, (f32)tmp);
             setActorAction(arg0, -1, 0);
             initSegmentRow(arg0);
             updateSlotPositions(arg0);
             applyActorVelocity(arg0);
             updateActorSurface(arg0, 1);
             if (arg0->unk764 != 0) {
-                func_80031D9C(arg0, arg0->unk764);
+                setActorSlot(arg0, arg0->unk764);
                 arg0->unk738->unk4C = arg0->unk738->unk48;
             }
             arg0->unk744 = 1;
@@ -255,7 +255,7 @@ void func_80031010(Actor *arg0) {
         break;
     case 0x31:
         if (peekWaypoint(arg0) == 0) {
-            func_80033290(arg0);
+            startActorPartAnims(arg0);
             replaceActorAction(arg0, 0x36, 0);
         } else {
             updatePartAnimByPhase(arg0);
@@ -263,7 +263,7 @@ void func_80031010(Actor *arg0) {
         }
         break;
     case 0x18:
-        if (func_8003B4D8(arg0) != 0) {
+        if (waitForObjectiveTarget(arg0) != 0) {
             if (isNonPlayerActorIdle(arg0) != 0) {
                 replaceActorAction(arg0, 1, 0);
             } else {
@@ -277,7 +277,7 @@ void func_80031010(Actor *arg0) {
         }
         break;
     case 0x21:
-        func_8003B544(arg0);
+        updateNearObjDoneFlag(arg0);
         advancePathNode(arg0);
         break;
     case 1:
@@ -294,7 +294,7 @@ void func_80031010(Actor *arg0) {
         }
         break;
     case 5:
-        func_80033290(arg0);
+        startActorPartAnims(arg0);
         if (arg0->unk2D0 == 0) {
             popActorActionEntry(arg0);
         }
@@ -368,11 +368,11 @@ void func_80031010(Actor *arg0) {
         nullActorHook(s0);
         if (isNearPoint2D(arg0, s0, 30.48f) != 0) {
             if (!(s2->unk758 & 0x1000)) {
-                func_80033290(arg0);
+                startActorPartAnims(arg0);
                 updateActorLevelAction(arg0);
             }
         } else {
-            func_80030F90(arg0);
+            clearWaypoints(arg0);
             pushWaypoint(arg0, s0);
             updatePartAnimByPhase(arg0);
             arg0->unk6F8 = s2->unk6F8;
@@ -384,19 +384,19 @@ void func_80031010(Actor *arg0) {
         break;
     }
     case 0xA:
-        func_800336D4(arg0);
+        replaceActorActionIfFlagged(arg0);
         func_8003843C(arg0);
         break;
     case 0xB:
-        func_800336D4(arg0);
+        replaceActorActionIfFlagged(arg0);
         updateLookSweep(arg0);
         break;
     case 0xC:
-        func_800336D4(arg0);
+        replaceActorActionIfFlagged(arg0);
         updateSentryTurn(arg0);
         break;
     case 0xD:
-        func_800336D4(arg0);
+        replaceActorActionIfFlagged(arg0);
         updateGuardSweep(arg0);
         break;
     case 0x24:
@@ -419,7 +419,7 @@ void func_80031010(Actor *arg0) {
                 (((Actor *)tmp)->unk758 & 1) && vec3fDistance(arg0, (Actor *)tmp) < 1219.2) {
                 break;
             }
-            tmp = (s32)getNextGroupActor((Actor *)tmp);
+            tmp = (s32)getNextGroupMember((Actor *)tmp);
         }
         if (tmp != 0) {
             setActorChaseTarget(arg0, (Actor *)tmp);
@@ -429,10 +429,10 @@ void func_80031010(Actor *arg0) {
         break;
     }
     case 0x15:
-        func_80037BF0(arg0);
+        updateActorSlotAction(arg0);
         break;
     case 0x33:
-        func_80037C5C(arg0);
+        updateLinkedActorAction(arg0);
         break;
     case 0x34:
         func_80037CC8(arg0);
@@ -441,7 +441,7 @@ void func_80031010(Actor *arg0) {
         pursueTeamTarget(arg0);
         break;
     case 0x1A:
-        func_80033290(arg0);
+        startActorPartAnims(arg0);
         break;
     case 0x38:
         updateWaypointFollower(arg0);
@@ -501,8 +501,7 @@ void func_80031010(Actor *arg0) {
         updateActorFollowLeader(arg0);
         break;
     default:
-        func_80031CE8(arg0);
+        getActorAction(arg0);
         break;
     }
 }
-

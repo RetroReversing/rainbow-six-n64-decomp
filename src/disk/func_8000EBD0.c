@@ -13,7 +13,7 @@ extern void osWritebackDCacheAll(void);
 extern s32 func_8000CAD8(s32);
 extern void func_800140E4(s32, s32, s32, s32);
 extern void reallocRenderBuffers(s32);
-extern void func_800144E0(void);
+extern void clearFrameBuffer(void);
 extern void resetRumbleThread(void);
 
 extern s32 osTvType;
@@ -21,19 +21,19 @@ extern OSViMode gViModeNtscTemplate;
 extern OSViMode gViModeMpalTemplate;
 extern OSViMode gViModeActive;
 extern s32 gDisp;
-extern s32 D_800CCE54[];
-extern s32 D_800CCE74;
+extern s32 gFrameBufferBase[];
+extern s32 gFrameBufferStride;
 extern u8 gInitThread[];
 
 /* Stops the main thread, makes sure render buffers exist, points the display at the current frame buffer with the NTSC or PAL mode for this TV, blacks the screen, and then halts forever. */
 void haltGameDisplay(void) {
     osStopThread(gInitThread);
-    if (D_800CCE54[0] == 0) {
+    if (gFrameBufferBase[0] == 0) {
         func_800140E4(2, 0x280, 0x1E0, 0);
         reallocRenderBuffers(0);
     }
-    func_800144E0();
-    osViSwapBuffer(D_800CCE54[0] + gDisp * D_800CCE74);
+    clearFrameBuffer();
+    osViSwapBuffer(gFrameBufferBase[0] + gDisp * gFrameBufferStride);
     if (osTvType == 1) {
         gViModeActive = gViModeNtscTemplate;
     } else {
@@ -44,7 +44,7 @@ void haltGameDisplay(void) {
     func_8000CAD8(0);
     osViBlack(1);
     resetRumbleThread();
-    func_800144E0();
+    clearFrameBuffer();
     osWritebackDCacheAll();
     while (1) {
     }

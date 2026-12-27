@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 acquireTexture(s32);                             /* extern */
-M2C_UNK func_80025160();                            /* extern */
+M2C_UNK freeObjTextures();                            /* extern */
 extern s32 gCurOwnerId;
 extern s32 gLoadedTextureObjCount;
 
@@ -37,7 +37,7 @@ typedef struct {
 
     flags = (((Rec_func_800251D4_arg0 *) obj)->m4);
     if (flags & 2) {
-        func_80025160();
+        freeObjTextures();
     } else if (!(flags & 1)) {
         firstAcquired = acquireTexture((((Rec_func_800251D4_arg0 *) obj)->mC));
         acquireTexture((((Rec_func_800251D4_arg0 *) obj)->m10));

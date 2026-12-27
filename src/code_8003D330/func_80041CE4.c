@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80019854 in RAMPAGE2 (matched), with its names changed by decompdecomp */
 /* identical to func_80005180 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80056A30 in All Star Baseball 99 (matched), with its names changed by decompdecomp */
@@ -18,9 +18,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK nodeListRemove(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_800848E0;
+extern M2C_UNK gEffectList;
 
-void func_80041CE4(s32 arg0) {
-    nodeListRemove(&D_800848E0, arg0);
+void removeEffectEntry(s32 arg0) {
+    nodeListRemove(&gEffectList, arg0);
 }
-

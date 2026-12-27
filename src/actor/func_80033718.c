@@ -30,7 +30,7 @@ typedef struct {
     Vec4 nodes[0x14];
 } Player;
 
-void func_80030F90(Obj *);
+void clearWaypoints(Obj *);
 f32 vec3DistanceBetween(Vec3 *, Vec3 *);
 void steerActorToWaypoint(Obj *);
 void pushWaypoint(Obj *, Vec4 *);
@@ -55,7 +55,7 @@ s32 isSightLineClear(Vec3 *, Vec3 *);
         }
         switch (actor->state) {
         case 0:
-            func_80030F90(actor);
+            clearWaypoints(actor);
             bestDist = 304769.53f;
             for (i = 0x13; i >= 0; i--) {
                 dist = vec3DistanceBetween((Vec3 *)&target->nodes[i], &actor->pos6E4);

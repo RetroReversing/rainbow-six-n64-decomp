@@ -21,25 +21,25 @@ extern f32 m2c_fbits;
 void func_80045060(void); /* matched callee */
 M2C_UNK playSound(M2C_UNK);                     /* extern */
 M2C_UNK setRgbaColor(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_80043ACC(s32, s32);                    /* extern */
-M2C_UNK setRenderFlag(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK unlinkSceneNode(s32, s32);                    /* extern */
+M2C_UNK setButtonSuppressed(M2C_UNK, M2C_UNK);            /* extern */
 extern M2C_UNK gRenderState;
 
 /* Clears the pending HUD highlight: removes the panel and overview outline items from the highlight list, resets the cursor color to white, and plays the deselect sound. */ void clearHudHighlight(void) {
     if (M2C_FIELD(&gRenderState, u8 *, 0x25494) != 0) {
         if (M2C_FIELD(&gRenderState, u8 *, 0x25495) != 0) {
-            func_80043ACC(M2C_FIELD(&gRenderState, s32 *, 0x25688), M2C_FIELD(&gRenderState, s32 *, 0x25680));
+            unlinkSceneNode(M2C_FIELD(&gRenderState, s32 *, 0x25688), M2C_FIELD(&gRenderState, s32 *, 0x25680));
             M2C_FIELD(&gRenderState, u8 *, 0x25495) = 0U;
         } else if (M2C_FIELD(&gRenderState, u8 *, 0x25496) != 0) {
-            func_80043ACC(M2C_FIELD(&gRenderState, s32 *, 0x25688), M2C_FIELD(&gRenderState, s32 *, 0x25684));
+            unlinkSceneNode(M2C_FIELD(&gRenderState, s32 *, 0x25688), M2C_FIELD(&gRenderState, s32 *, 0x25684));
             M2C_FIELD(&gRenderState, u8 *, 0x25496) = 0U;
         }
         setRgbaColor(M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25694), s32 *, 0xC), 0xFF, 0xFF, 0xFF, 0xFF);
         func_80045060();
-        setRenderFlag(0xE, 1);
-        setRenderFlag(0xF, 1);
-        setRenderFlag(0x10, 1);
-        setRenderFlag(0x11, 1);
+        setButtonSuppressed(0xE, 1);
+        setButtonSuppressed(0xF, 1);
+        setButtonSuppressed(0x10, 1);
+        setButtonSuppressed(0x11, 1);
         playSound(0x83);
         M2C_FIELD(&gRenderState, u8 *, 0x25494) = 0U;
     }

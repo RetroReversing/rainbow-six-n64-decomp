@@ -4,25 +4,25 @@
 /* identical to func_8019C3EC in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to updateAudioVoices in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 s32 alSynStopVoice(s32 *, s32);
-s32 func_80066164(s32);
+s32 runAudioCommand(s32);
 s32 seqChannelPlayNote(s32 *, s32);
 s32 restartSynVoice(s32 *, s32);
 s32 updateVoiceVolumePan(s32 *, s32);
 s32 updateVoicePitch(s32 *, s32, f32);
 s32 updateVoiceEnvelope(s32 *);
 s32 stepVoiceVolumeEnvelope(s32 *);
-f32 func_80067118(s32 *);
-f32 func_80067170(s32 *);
+f32 stepVoicePulse(s32 *);
+f32 getVoiceSineLfoGain(s32 *);
 s32 stepVoiceVolumeSeq(s32 *);
 s32 advanceVoiceSequence(s32 *);
 extern s32 gAudioVoiceCount;
 extern s32 synVoiceBuf;
 extern s32 *gAudioVoices;
 extern s32 audioFrameUsec;
-extern s32 D_800BB2A4;
-extern s32 D_800BB2A8;
-extern s32 D_800BB2AC;
-extern s32 D_800BB2B0;
+extern s32 gAudioQueueHead;
+extern s32 gAudioQueueCount;
+extern s32 gAudioQueueCap;
+extern s32 gAudioQueueBuf;
 extern s32 gAudioSynth;
 inline static int inline_fn(int arg0)
 {
@@ -39,19 +39,19 @@ inline static int inline_fn(int arg0)
   s32 voiceNum;
   s32 synOffset;
   void *fields;
-  if (D_800BB2A4 != D_800BB2A8)
+  if (gAudioQueueHead != gAudioQueueCount)
   {
     do
     {
-      func_80066164(D_800BB2B0 + (D_800BB2A4 * 8));
-      nextHead = D_800BB2A4 + 1;
-      D_800BB2A4 = nextHead;
-      if (nextHead == D_800BB2AC)
+      runAudioCommand(gAudioQueueBuf + (gAudioQueueHead * 8));
+      nextHead = gAudioQueueHead + 1;
+      gAudioQueueHead = nextHead;
+      if (nextHead == gAudioQueueCap)
       {
-        D_800BB2A4 = 0;
+        gAudioQueueHead = 0;
       }
     }
-    while (D_800BB2A4 != D_800BB2A8);
+    while (gAudioQueueHead != gAudioQueueCount);
   }
   voiceNum = inline_fn(4);
   voiceBase = gAudioVoices;
@@ -141,11 +141,11 @@ inline static int inline_fn(int arg0)
               voiceGain = *((f32 *) (((s8 *) fields) + inline_fn(0x7A)));
               if ((*((u8 *) (((s8 *) fields) + 0x2B))) != 0)
               {
-                voiceGain += func_80067170(voiceBase);
+                voiceGain += getVoiceSineLfoGain(voiceBase);
               }
               if ((*((u8 *) (((s8 *) fields) + 0x24))) != 0)
               {
-                voiceGain += func_80067118(voiceBase);
+                voiceGain += stepVoicePulse(voiceBase);
               }
               if ((*((s32 *) (((s8 *) fields) + inline_fn(0xA2)))) == 0)
               {

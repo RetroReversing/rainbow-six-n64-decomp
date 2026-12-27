@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
-s32 func_80058074();
+#include "common_local_source_940597839286.h"
+
+s32 rewindPathSegment();
 
 #define LD(p, o) (*(u8 **)((u8 *)(p) + (o)))
 
@@ -14,7 +14,7 @@ s32 func_80058074();
     nodeData = LD(LD(LD(agent, 4), 0x54), 0x28);
     *(s32 *)nodeData = pathKind;
     *(s32 *)(nodeData + 4) = pathIndex;
-    func_80058074(agent, pathIndex);
+    rewindPathSegment(agent, pathIndex);
     if (LD(agent, 0x28) == LD(LD(agent, 4), 0x54)) {
         *(f32 *)((u8 *)agent + 0x2C) = pos[0];
         posY = pos[1];
@@ -22,4 +22,3 @@ s32 func_80058074();
         *(f32 *)((u8 *)agent + 0x30) = posY;
     }
 }
-

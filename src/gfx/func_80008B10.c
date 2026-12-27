@@ -28,11 +28,11 @@ typedef struct {
 
 void vec3fCopy(void *, void *);
 f32 randomFloat(void);
-f32 func_800197F4(void);
+f32 randomCenteredFloat(void);
 void *allocEffect(s32);
 void vec3fNormalize(Vec3f *);
 void updateSparkParticle(void);
-void func_80008DC4(void);
+void drawSparkParticle(void);
 extern s32 gEffectsEnabled;
 extern s32 D_800894BC;
 
@@ -48,7 +48,7 @@ extern s32 D_800894BC;
             vec3fCopy(&spark->unk20, pos);
             spark->unk14 = D_800894BC;
             spark->unk4 = updateSparkParticle;
-            spark->unk8 = func_80008DC4;
+            spark->unk8 = drawSparkParticle;
             spark->unk0 = 0x78;
             spark->unk1C = 0xFF;
             spark->unk1D = 0xFF;
@@ -56,9 +56,9 @@ extern s32 D_800894BC;
             spark->unk1F = 0xFF;
             spark->unk18 = randomFloat() * 0.4 + 0.1;
             spark->unk34 = randomFloat() * 360.0;
-            spark->unk38.x = dirN.x * 10.0 + func_800197F4() * 4.0;
-            spark->unk38.y = dirN.y * 10.0 + func_800197F4() * 4.0;
-            spark->unk38.z = dirN.z * 10.0 + func_800197F4() * 4.0;
+            spark->unk38.x = dirN.x * 10.0 + randomCenteredFloat() * 4.0;
+            spark->unk38.y = dirN.y * 10.0 + randomCenteredFloat() * 4.0;
+            spark->unk38.z = dirN.z * 10.0 + randomCenteredFloat() * 4.0;
         }
     }
 }

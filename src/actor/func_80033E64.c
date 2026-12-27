@@ -7,7 +7,7 @@ s32 getSlotQueueCount(s32);
 u8 *getActorGroupHead(void *);
 void replaceActorAction(void *, s32, s32);
 void func_8002E014(void *, s32, s32, s32);
-void *getNextGroupActor(void *);
+void *getNextGroupMember(void *);
 extern f64 D_8008AC80;
 
 struct __rows_temp_10 { struct { f32 m0; char p4[0xc]; } e[1]; };
@@ -30,7 +30,7 @@ void updateSlotPositions(u8 *owner) {
 
     if (*(u32 *)(owner + 0x748) >= 2U) {
         ownerKind = getSlotQueueCount(*(s32 *)(owner + 0x748));
-        slot = getNextGroupActor(owner);
+        slot = getNextGroupMember(owner);
         if (slot != NULL) {
             fullTurn = 360.0f;
             spacing = 30.48;
@@ -77,7 +77,7 @@ void updateSlotPositions(u8 *owner) {
                 func_8002E014(slot, *(s32 *)&pos[0], *(s32 *)&pos[1], *(s32 *)&pos[2]);
                 replaceActorAction(slot, 4, 0);
                 updateActorSurface(slot, 1);
-                slot = getNextGroupActor(slot);
+                slot = getNextGroupMember(slot);
             } while (slot != NULL);
         }
     }

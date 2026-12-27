@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8006BF50 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80021710 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001B1B0 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
@@ -46,4 +46,3 @@ void guMtxF2L(void *, void *);
     }
     guMtxF2L(ortho, mtx);
 }
-

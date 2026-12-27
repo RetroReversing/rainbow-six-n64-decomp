@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80084C10 in Starshot (matched), with its names changed by decompdecomp */
 /* identical to func_80069130 in SPACE INVADERS (matched), with its names changed by decompdecomp */
 /* identical to func_8006CEF0 in MAGICAL TETRIS (matched), with its names changed by decompdecomp */
@@ -7,7 +7,7 @@
 /* identical to func_800A0A30 in READY 2 RUMBLE (matched), with its names changed by decompdecomp */
 /* identical to func_800A85D0 in RAZOR FREESTYLE (matched), with its names changed by decompdecomp */
 /* identical to func_80086960 in PPG CHEMICAL X (matched), with its names changed by decompdecomp */
-/* identical to func_8003ECF0 in NASCAR 99 (matched), with its names changed by decompdecomp */
+/* identical to clearNodeList in NASCAR 99 (matched), with its names changed by decompdecomp */
 /* identical to func_800D89F0 in NBA SHOWTIME (matched), with its names changed by decompdecomp */
 /* identical to func_80020D00 in NFL BLITZ (matched), with its names changed by decompdecomp */
 /* identical to func_80026CF0 in blitz2k (matched), with its names changed by decompdecomp */
@@ -69,4 +69,3 @@ s32 strCompare(const u8 *lhs, const u8 *rhs)
       return diff;
   }
 }
-

@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80070100();                                /* extern */
-s32 func_80070140();                                /* extern */
+s32 readViCounter();                                /* extern */
+s32 readViCounterAlt();                                /* extern */
 
 /* Scheduler step (libultra __scSchedule): takes the next audio or graphics task off the
    scheduler's pending lists when the RSP/RDP is free, and returns the work bits still pending.
@@ -54,8 +54,8 @@ s32 __scSchedule(void *sched, s32 **spOut, s32 **dpOut, s32 pending) {
         }
     } else {
         if (curTask != NULL) {
-            temp_s0 = func_80070100();
-            var_v0 = (s32) curTask & -(temp_s0 == func_80070140());
+            temp_s0 = readViCounter();
+            var_v0 = (s32) curTask & -(temp_s0 == readViCounterAlt());
         } else {
             var_v0 = 0;
         }

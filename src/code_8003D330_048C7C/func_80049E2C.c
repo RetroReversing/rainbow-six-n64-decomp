@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839061.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80049EF0();
+s32 updateCurrentMarker();
 
 void func_80049E2C(void *arg0, s8 arg1) {
     s32 temp_a1;
@@ -26,7 +26,6 @@ void func_80049E2C(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x34) = arg1;
     temp_a1 = arg1 & 0xFF;
     if (temp_a1 != 0) {
-        func_80049EF0(arg0, temp_a1);
+        updateCurrentMarker(arg0, temp_a1);
     }
 }
-

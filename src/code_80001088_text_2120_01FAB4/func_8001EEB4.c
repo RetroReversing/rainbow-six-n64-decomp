@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8001A5D0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006C750 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80093990 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -18,4 +18,3 @@ void func_8001EEB4(u8 *arg0, u8 *arg1) {
         var_a1 += 1;
     } while ((s32) var_a0 < temp_v1);
 }
-

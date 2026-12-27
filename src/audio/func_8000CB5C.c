@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000CB10(s32); /* matched callee */
+void stopSoundClip(s32); /* matched callee */
 void setSoundVolume(s32, s32); /* matched callee */
 s32 func_800654C0(s32); /* matched callee */
 void * func_80065DC0(void *); /* matched callee */
@@ -35,13 +35,13 @@ void playSoundClip(s32 clipId, s32 volume) {
 
     vol = volume;
     if (clipId == 0) {
-        func_8000CB10(0);
+        stopSoundClip(0);
         return;
     }
     if (clipId != gCurrentSoundClip) {
         handle = acquireTexture(clipId);
         if (gCurrentSoundClip != 0) {
-            func_8000CB10(0);
+            stopSoundClip(0);
         }
         func_80065DC0(M2C_FIELD(&gRenderState, M2C_UNK **, 0x2F9B8));
         voice = func_800654C0(handle);

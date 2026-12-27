@@ -4,7 +4,7 @@ extern void *findNamedObj(void *name, s32 len);
 extern void *createMenuScroll(void *arg0, void *arg1, f32 arg2, s32 arg3);
 extern void setMenuScrollParams(void *arg0, void *arg1, f32 arg2, s32 arg3);
 extern void func_80043A30(void *arg0, void *arg1);
-extern void func_80051B58(void);
+extern void selectNextHudPanel(void);
 extern void func_8004AEBC(void *arg0);
 
 extern char D_80084BF0[];
@@ -74,6 +74,6 @@ extern Grp gTeamGroups[4];
     func_80043A30(D_800B4CC8, D_800B4CC0);
 
     hudSelectedPanel = -1;
-    func_80051B58();
+    selectNextHudPanel();
     func_8004AEBC(hudPanelList[hudSelectedPanel]);
 }

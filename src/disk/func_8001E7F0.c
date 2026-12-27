@@ -8,7 +8,7 @@ typedef struct {
     u8 pad;
 } OSContPad;
 
-void func_8001E498(void);
+void resetPlayerPadState(void);
 void waitForPakReady(void);
 void osContGetReadData(OSContPad *);
 s32 osContStartReadData(void *);
@@ -30,7 +30,7 @@ extern OSContPad gMergedPads[4];
 
     osSendMesg(gPadMesgQueue, 0, 1);
     if (D_8007E504 != 0) {
-        func_8001E498();
+        resetPlayerPadState();
         D_8007E504 = 0;
     }
     waitForPakReady();

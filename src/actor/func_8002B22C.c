@@ -63,7 +63,7 @@ f32 randomFloat(void);
 void func_8002375C(s32);
 Particle *allocEffect(s32);
 void updateDebrisParticle(void);
-void func_80009074(void);
+void drawTexEntryObj(void);
 void func_800090C0(void);
 
 extern u32 gObjAnimTick;
@@ -114,7 +114,7 @@ extern Heli *gHeli;
         if (p != NULL) {
             vec3fCopy(&p->pos, &obj->pos);
             p->fn1 = updateDebrisParticle;
-            p->fn2 = func_80009074;
+            p->fn2 = drawTexEntryObj;
             p->fn3 = func_800090C0;
             p->type = 0x12;
             p->unk14 = D_800894C8;

@@ -14,7 +14,7 @@ typedef struct {
 } GlassShard;
 
 extern void *allocEffect(s32);
-extern f32 func_800197F4(void);
+extern f32 randomCenteredFloat(void);
 extern f64 gCentroidDivisor;
 extern f64 gShardSpinScale;
 extern void updateGlassShard(void);
@@ -50,6 +50,6 @@ void spawnGlassShard(f32 *a, f32 *b, f32 *c) {
         shard->velY = 0;
         shard->angle = 0;
         shard->vtxOff[8] = (s16)(s32)zOff;
-        shard->spin = (f32)((f64)func_800197F4() * gShardSpinScale);
+        shard->spin = (f32)((f64)randomCenteredFloat() * gShardSpinScale);
     }
 }

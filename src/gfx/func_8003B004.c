@@ -59,10 +59,10 @@ extern s32 isNearPoint2D(Obj *, void *, f32);
 extern void pushWaypoint(Obj *, Vec4 *);
 extern void *peekWaypoint(Obj *);
 extern void updatePartAnimByPhase(Obj *);
-extern void func_80033290(Obj *);
+extern void startActorPartAnims(Obj *);
 extern void setDoneActionFlags(s32);
-extern s32 func_80039B6C(Obj *);
-extern s32 func_80039BA0(Obj *);
+extern s32 memberHasState4Slot(Obj *);
+extern s32 memberHasState5Slot(Obj *);
 extern s32 areTeamSlotsDone(void);
 extern s32 findNearbyEntity(Obj *);
 extern void func_8003BA00(void);
@@ -142,7 +142,7 @@ extern f32 gFrameTime;
             if (gProxSlots[taskIdx]->type == 1 && !areTeamSlotsDone()) {
                 setDoneActionFlags(0x400000);
             }
-            func_80033290(agent);
+            startActorPartAnims(agent);
             setObjPartAnim(agent, 2, 0x40015);
             agent->state = 4;
         case 4:
@@ -153,10 +153,10 @@ extern f32 gFrameTime;
             }
             if (gProxSlots[taskIdx]->type == 1) {
                 progressRate = (f32)agent->f79C / D_8008B3F8;
-                hasBonus = func_80039BA0(agent);
+                hasBonus = memberHasState5Slot(agent);
             } else {
                 progressRate = (f32)agent->f7A0 / D_8008B400;
-                hasBonus = func_80039B6C(agent);
+                hasBonus = memberHasState4Slot(agent);
             }
             if (hasBonus) {
                 progressRate *= D_8008B408;
@@ -183,7 +183,7 @@ extern f32 gFrameTime;
             }
             gProxSlots[taskIdx]->active = 0;
             gProxSlots[taskIdx]->f1A = 0;
-            func_80033290(agent);
+            startActorPartAnims(agent);
             if (agent->f764 != 0) {
                 setHudBarValue(teamIdx, 1.0f);
                 agent->f778 = 0;

@@ -32,14 +32,14 @@ typedef struct {
     f32 z1;
 } Box;
 
-void func_8002CDBC(s32, s32);
+void loadLevelDefFile(s32, s32);
 void spawnTeamActors(s32, Vec3 *);
 void updateTeamZones(void);
 void func_80032FFC(void);
 void resetSceneStats(void);
 void resetTeamSpawnState(void);
-void func_8003BC30(void);
-void func_8003D5DC(void);
+void freeProxSlots(void);
+void allocLevelEntryTable(void);
 
 extern Table *gCurLevel;
 extern s32 gActorAiEnabled;
@@ -93,10 +93,10 @@ extern Box gSpawnBoxMinX;
 
     resetTeamSpawnState();
     resetSceneStats();
-    func_8003BC30();
-    func_8003D5DC();
+    freeProxSlots();
+    allocLevelEntryTable();
     func_80032FFC();
-    func_8002CDBC(actorClass, gStatDifficulty);
+    loadLevelDefFile(actorClass, gStatDifficulty);
     spawnTeamActors(actorClass, origin);
     updateTeamZones();
 }

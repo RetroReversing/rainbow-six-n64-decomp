@@ -26,12 +26,12 @@ extern s32 gMenuScrollTask;
 extern M2C_UNK D_8008C598;
 extern M2C_UNK D_8008C59C;
 extern M2C_UNK func_800443E0;
-extern M2C_UNK func_80044E44;
+extern M2C_UNK destroyMenuScroll;
 
 /* Allocates a menu scroll state for owner (asserts it has a valid list and a nonzero step), stores it in gMenuScroll and starts its update task. */ void *createMenuScroll(void *owner, s32 itemCount, f32 step, s32 flags) {
     void *scroll;
 
-    scroll = slabAlloc(0x28, &func_80044E44);
+    scroll = slabAlloc(0x28, &destroyMenuScroll);
     if (gMenuScroll != NULL) {
         osAssertFail(&D_8008C598, &D_8008C59C, 0xA6);
     }

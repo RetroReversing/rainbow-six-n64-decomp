@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839232.h"
+
 typedef struct {
     u8 pad0[0x38];
     s32 unk38;
@@ -48,7 +48,7 @@ void func_80056CD8(Entry94 *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_80056D10(Entry94 *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_80056D48(Entry94 *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_80056D80(Entry94 *, s32, s32);
-void func_8005829C(Entry44 *, Entry94 *, s32, s32);
+void initSlotBuffer(Entry44 *, Entry94 *, s32, s32);
 
 extern Level *gCurLevel;
 extern s32 gHudFont;
@@ -115,10 +115,9 @@ void hudInit(void) {
             func_80056D80(bar, 1, hudGetIndicatorValue() & 0xFF);
             hudBuildFloorGeometry(bar, barSource->unk4);
             if ((gHudMode == 2 || gHudMode == 3)) {
-                func_8005829C(&hudPanels[i], bar, 0, 0);
+                initSlotBuffer(&hudPanels[i], bar, 0, 0);
             }
         }
         hudUpdateBars();
     }
 }
-

@@ -14,7 +14,7 @@ typedef struct {
 } Obj;
 
 f32 getAnimClock(void);
-void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void drawRectHorizontalGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void drawButtonRow(s32, s32, s32, s32, f32);
 s32 drawMenuItems(Obj *, f32);
 s32 drawSlidingPanel(Obj *, f32);
@@ -52,10 +52,10 @@ extern const Rect gPanelLeftX;
         rectLeft = gPanelLeftX.l;
         rectTop = gPanelLeftX.t;
         rectWidth = gPanelLeftX.r - rectLeft;
-        drawRectGradient(rectLeft, rectTop, rectWidth, panel->f2 - rectTop, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
+        drawRectHorizontalGradient(rectLeft, rectTop, rectWidth, panel->f2 - rectTop, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
         rectBottom = gPanelLeftX.b;
-        drawRectGradient(rectLeft, innerBottom, rectWidth, rectBottom - innerBottom, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
-        drawRectGradient(gPanelLeftX.r, rectTop, 0x3C, rectBottom - rectTop, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
+        drawRectHorizontalGradient(rectLeft, innerBottom, rectWidth, rectBottom - innerBottom, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
+        drawRectHorizontalGradient(gPanelLeftX.r, rectTop, 0x3C, rectBottom - rectTop, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
         drawButtonRow(0xAF, 0, gPanelMidLabel, D_8008A270, alpha);
         applyDisplayConfig(1);
     }

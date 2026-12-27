@@ -53,7 +53,7 @@ void setActorAction(void *, s32, s32);
 Actor *spawnRouteActor(s32, s32, s32);
 Actor *spawnWideActor(s32);
 Actor *spawnSmallActor(s32);
-void func_8003E948(void *, f32, f32, f32);
+void spawnListNodeAt(void *, f32, f32, f32);
 void assertFail(void *, void *, void *, s32);
 
 extern ActorInfo gActorInfo[];
@@ -78,7 +78,7 @@ Actor *spawnAiActor(s32 entryIdx, s32 kind, s32 param, SpawnData *spawnData) {
             }
         }
         memSet(spawnData, 0, 0x58);
-        func_8003E948(spawnData, 50.0f, 50.0f, 0.0f);
+        spawnListNodeAt(spawnData, 50.0f, 50.0f, 0.0f);
     }
     if (kind == 0) {
         actor = spawnRouteActor(entryIdx, 0, D_80089398);

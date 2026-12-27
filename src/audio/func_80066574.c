@@ -116,7 +116,7 @@ s32 alSynSetFXMix();
 s32 alSynSetVol();
 s32 alSynStopVoice();
 void restartSynVoice();
-void func_80066DE0();
+void updateSeqChannelTarget();
 void func_80067044();
 inline static void setEnvelope(Channel *cp, Envelope *envelope)
 {
@@ -245,7 +245,7 @@ inline static void setEnvelope(Channel *cp, Envelope *envelope)
     }
     if (!channel->envFlag)
     {
-      func_80066DE0(channel);
+      updateSeqChannelTarget(channel);
     }
     if (channel->sweepFlag)
     {

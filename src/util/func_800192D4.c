@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80019204(void *);                      /* extern */
+M2C_UNK cancelTask(void *);                      /* extern */
 extern M2C_UNK gRenderState;
 
 /* Walks the task list and cancels every task whose flag word, masked by flagMask, equals flagValue. */ void cancelMatchingTasks(s32 flagValue, s32 flagMask) {
@@ -31,7 +31,7 @@ extern M2C_UNK gRenderState;
     if (M2C_FIELD(&gRenderState, s32 *, 0x518E0) > 0) {
         do {
             if ((M2C_FIELD(task, s32 *, 0x90) & flagMask) == flagValue) {
-                func_80019204(task);
+                cancelTask(task);
             }
             task = M2C_FIELD(task, M2C_UNK **, 0x98);
             taskIdx += 1;

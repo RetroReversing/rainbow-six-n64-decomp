@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838736.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80039E24(s32);                             /* extern */
+s32 getSlotActorIndex(s32);                             /* extern */
 
 s32 func_80039AB4(void *arg0) {
     s32 temp_a0;
@@ -27,8 +27,7 @@ s32 func_80039AB4(void *arg0) {
     temp_a0 = M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x91C) * 0xC) + arg0), s32 *, 0x8F4);
     var_v0 = 0;
     if (temp_a0 != 0) {
-        var_v0 = func_80039E24(temp_a0);
+        var_v0 = getSlotActorIndex(temp_a0);
     }
     return var_v0;
 }
-

@@ -68,7 +68,7 @@ extern void func_800571C0(OSThread *, OSId, void (*)(void *), void *, void *, OS
 extern void func_8005DF20(OSThread *);
 extern void func_8005E970(void);
 extern void func_80057950(OSThread *);
-extern void func_800691F0(OSThread *);
+extern void getMaxSynFxBufferSize(OSThread *);
 extern OSId osGetThreadId(OSThread *);
 extern void func_80057880(OSThread *, OSPri);
 extern OSPri func_8005DFF0(OSThread *);
@@ -651,7 +651,7 @@ extern u8 __osPfsInodeCacheBank;
 void func_80062CB4(void);
 void func_80062D20(void);
 int func_80062BA0(void);
-void func_80076760(void);
+void initContMesgQueue(void);
 
 OSPifRam gContPif;
 u8 gPfsReqState;
@@ -684,7 +684,7 @@ s32 D_80086E10 = 0;
     osRecvMesg(mq, &dummy, 1);
     contParseStatus(connectedMask, status);
     gPfsReqState = 0;
-    func_80076760();
+    initContMesgQueue();
     osCreateMesgQueue(&gContMesgQueue, &D_800E0F14, 1);
     return result;
 }

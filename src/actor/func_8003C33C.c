@@ -12,39 +12,39 @@ typedef struct {
 s32 isNonPlayerActorIdle(void);
 void setActorAction(Obj *, s32, s32);
 s32 isActorAction(Obj *, s32);
-Obj *getNextGroupActor(Obj *);
+Obj *getNextGroupMember(Obj *);
 
 /* Sends the other live members of the leader's group that are not already climbing or in action 0x1B/0x32 to action 0x1B, sharing the leader's ladder. side 0 takes members at or below the leader, side 1 those at or above. */ void assignGroupToLadder(Obj *leader, s32 side) {
     Obj *member;
     if (isNonPlayerActorIdle() == 0) return;
-    member = getNextGroupActor(leader);
+    member = getNextGroupMember(leader);
     while (member != NULL) {
         if (member == leader) {
-            member = getNextGroupActor(member);
+            member = getNextGroupMember(member);
             continue;
         }
         if (!(member->flags & 1)) {
-            member = getNextGroupActor(member);
+            member = getNextGroupMember(member);
             continue;
         }
         if (isActorAction(member, 0x1B)) {
-            member = getNextGroupActor(member);
+            member = getNextGroupMember(member);
             continue;
         }
         if (isActorAction(member, 0x32)) {
-            member = getNextGroupActor(member);
+            member = getNextGroupMember(member);
             continue;
         }
         if (side == 0 && member->z > leader->z) {
-            member = getNextGroupActor(member);
+            member = getNextGroupMember(member);
             continue;
         }
         if (side == 1 && member->z < leader->z) {
-            member = getNextGroupActor(member);
+            member = getNextGroupMember(member);
             continue;
         }
         setActorAction(member, 0x1B, 0);
         member->f724 = leader->f724;
-        member = getNextGroupActor(member);
+        member = getNextGroupMember(member);
     }
 }

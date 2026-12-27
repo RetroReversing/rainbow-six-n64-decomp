@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838681.h"
+
 typedef struct {
     f32 x;
     f32 y;
@@ -78,12 +78,12 @@ f32 atan2Deg(f32, f32);
 void applyActorVelocity(Obj *);
 s32 setObjPartAnim(Obj *, s16, s32);
 s32 pushOutOfWalls(s32, Vec3f *, Obj *);
-s16 func_8002939C(s32);
-s16 func_80029444(s32);
-s16 func_800294B8(s32);
-s16 func_8002950C(s32);
-s16 func_80029560(s32);
-s16 func_800295B4(s32);
+s16 getMaskedSlotFlagsC(s32);
+s16 isPortActionHeld(s32);
+s16 getMaskedSlotFlags(s32);
+s16 isCamActionHeld(s32);
+s16 getMaskedSlotFlagsB(s32);
+s16 isCamAltActionHeld(s32);
 s16 func_8002965C(s32);
 s16 func_80029684(s32);
 s16 func_800296AC(s32);
@@ -101,9 +101,9 @@ void updatePositionHistory(Obj *);
 s32 stepActorAction(Obj *, s16, s16);
 s32 chooseActorState(Obj *);
 s32 func_800395A4(Obj *);
-void func_80039730(Obj *);
+void cycleWeaponSlot(Obj *);
 void updateWeaponSlot(Obj *, s16);
-s32 func_80039AF4(Obj *);
+s32 isCurrentSlotIdle(Obj *);
 s32 func_80039B14(Obj *);
 s32 func_80039BD4(Obj *);
 
@@ -137,7 +137,7 @@ void func_80034A50(Obj *arg0) {
             gRenderState.players[idx]->f94 = 1;
         }
     }
-    if (arg0->state != 0 && stepActorAction(arg0, func_800296FC(idx), func_8002939C(idx)) != 0) {
+    if (arg0->state != 0 && stepActorAction(arg0, func_800296FC(idx), getMaskedSlotFlagsC(idx)) != 0) {
         return;
     }
     if (!(arg0->flags & 1)) {
@@ -200,16 +200,16 @@ void func_80034A50(Obj *arg0) {
             }
         }
     }
-    if (func_80029560(idx)) {
+    if (getMaskedSlotFlagsB(idx)) {
         arg0->moveSpeed = 8.0f;
         dirVec.y = 1.0f;
         dir = 1;
-    } else if (func_800295B4(idx)) {
+    } else if (isCamAltActionHeld(idx)) {
         arg0->moveSpeed = 8.0f;
         dirVec.y = -1.0f;
         dir = 2;
     }
-    if (func_800294B8(idx)) {
+    if (getMaskedSlotFlags(idx)) {
         arg0->moveSpeed = 8.0f;
         dirVec.x = 1.0f;
         if (dir == 1) {
@@ -219,7 +219,7 @@ void func_80034A50(Obj *arg0) {
         } else {
             dir = 3;
         }
-    } else if (func_8002950C(idx)) {
+    } else if (isCamActionHeld(idx)) {
         arg0->moveSpeed = 8.0f;
         dirVec.x = -1.0f;
         if (dir == 1) {
@@ -230,7 +230,7 @@ void func_80034A50(Obj *arg0) {
             dir = 4;
         }
     }
-    if (func_80029444(idx) && arg0->moveSpeed == 8.0f) {
+    if (isPortActionHeld(idx) && arg0->moveSpeed == 8.0f) {
         arg0->moveSpeed = 16.0f;
     }
     if (func_8002965C(idx) && arg0->state != 7) {
@@ -240,22 +240,22 @@ void func_80034A50(Obj *arg0) {
         }
     }
     if (arg0->state == 0) {
-        if ((func_80039AF4(arg0) || func_80039B14(arg0)) && func_8002939C(idx)) {
+        if ((isCurrentSlotIdle(arg0) || func_80039B14(arg0)) && getMaskedSlotFlagsC(idx)) {
             if (func_80039BD4(arg0) != 0) {
                 func_8002E2B8(arg0);
                 arg0->state = 0xA;
                 return;
             }
         } else {
-            updateWeaponSlot(arg0, func_8002939C(idx));
+            updateWeaponSlot(arg0, getMaskedSlotFlagsC(idx));
         }
     }
     if ((arg0->state == 0 || arg0->state == 0xE) && func_80029684(idx)) {
         arg0->state = 0xE;
-        func_80039730(arg0);
+        cycleWeaponSlot(arg0);
     }
     if (dirVec.x == 0.0f && dirVec.y == 0.0f) {
-        if (!func_8002939C(idx)) {
+        if (!getMaskedSlotFlagsC(idx)) {
             setObjPartAnim(arg0, 2, 0x10001);
         }
         setObjPartAnim(arg0, 3, 0x10001);
@@ -312,4 +312,3 @@ void func_80034A50(Obj *arg0) {
         }
     }
 }
-

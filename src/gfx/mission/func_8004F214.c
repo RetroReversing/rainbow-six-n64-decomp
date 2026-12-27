@@ -22,7 +22,7 @@ M2C_UNK sendObjEvent(void *, M2C_UNK);             /* extern */
 M2C_UNK objSetActiveChild(void *, void *);              /* extern */
 M2C_UNK objRemoveChild(void *, s32);                 /* extern */
 void *findNamedObj(M2C_UNK *, M2C_UNK);            /* extern */
-M2C_UNK func_80060980();                            /* extern */
+M2C_UNK resetMenuItemSettings();                            /* extern */
 extern M2C_UNK kMissionListName;
 extern M2C_UNK kSlideListName;
 extern M2C_UNK kObjectivesListName;
@@ -71,5 +71,5 @@ extern M2C_UNK gWorld;
             } while (i < 0xC);
         }
     }
-    func_80060980();
+    resetMenuItemSettings();
 }

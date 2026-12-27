@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838580.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK nodeListRemove(void ***, void *);            /* extern */
 M2C_UNK pushWaypoint(s32, f32 *);                  /* extern */
 
-/* Empties a list of path nodes one at a time, pushing each node's x and y into the path as a waypoint. */ void func_8002F908(s32 pathId, void ***listHead) {
+/* Empties a list of path nodes one at a time, pushing each node's x and y into the path as a waypoint. */ void flushWaypointList(s32 pathId, void ***listHead) {
     f32 point[4];
     void *node;
 
@@ -40,4 +40,3 @@ M2C_UNK pushWaypoint(s32, f32 *);                  /* extern */
         } while (*listHead != NULL);
     }
 }
-

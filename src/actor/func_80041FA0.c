@@ -23,7 +23,7 @@ typedef struct {
     Scale *scale;
 } Tbl;
 
-extern void func_80041240(Tbl *);
+extern void resetBlendTableDefaults(Tbl *);
 extern void tblCopy(Tbl *, Tbl *);
 
 /* Blends the position, color and scale of dest from the state in from toward to by factor t (0 to 1); fields that are NULL in to are left alone. */ void blendTables(Tbl *dest, Tbl *from, Tbl *to, f32 t) {
@@ -33,7 +33,7 @@ extern void tblCopy(Tbl *, Tbl *);
     Tbl fromCopy;
 
     fromCopy = (Tbl){ &posBuf, &colBuf, &scaleBuf };
-    func_80041240(&fromCopy);
+    resetBlendTableDefaults(&fromCopy);
     tblCopy(&fromCopy, from);
     from = &fromCopy;
     if (to->pos != NULL) {

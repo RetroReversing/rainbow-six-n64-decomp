@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getCurrentSceneObj();                                /* extern */
-M2C_UNK func_80043ACC(s32, s32);                    /* extern */
-M2C_UNK setRenderFlag(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK unlinkSceneNode(s32, s32);                    /* extern */
+M2C_UNK setButtonSuppressed(M2C_UNK, M2C_UNK);            /* extern */
 s32 findNamedObj(M2C_UNK *, M2C_UNK);              /* extern */
 extern M2C_UNK kDeleteConfirmLabel;
 extern M2C_UNK gRenderState;
@@ -32,10 +32,10 @@ void hideDeleteDialog(void) {
 
     *(s8 *)((s8 *)&gRenderState + 0x253CC) = 0;
     sceneObj = getCurrentSceneObj();
-    func_80043ACC(sceneObj, findNamedObj(&kDeleteConfirmLabel, 0xF));
-    setRenderFlag(6, 0);
-    setRenderFlag(7, 0);
-    setRenderFlag(0xA, 0);
-    setRenderFlag(0xB, 0);
-    setRenderFlag(0, 0);
+    unlinkSceneNode(sceneObj, findNamedObj(&kDeleteConfirmLabel, 0xF));
+    setButtonSuppressed(6, 0);
+    setButtonSuppressed(7, 0);
+    setButtonSuppressed(0xA, 0);
+    setButtonSuppressed(0xB, 0);
+    setButtonSuppressed(0, 0);
 }

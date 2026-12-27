@@ -7,7 +7,7 @@ extern const s32 D_80089488;
 extern s32 D_8008948C;
 extern s32 D_800894A8;
 extern s32 D_800894AC;
-extern s32 D_800894B0;
+extern s32 gSwayTexBase;
 extern s32 D_800894B4;
 extern s32 D_800894B8;
 extern s32 D_800894BC;
@@ -66,19 +66,19 @@ extern s32 drawHudFrame;
 
 void initNodePool(s32);
 void resetItemTable(s32);
-void func_8000D970(void);
+void resetWorldSlots(void);
 void func_80012F60(void);
 void func_800146C0(s32);
-void func_80014758(s32, void *, s32);
-void func_8001BEA8(void);
+void removeCallbackNode(s32, void *, s32);
+void buildNodeFreeList(void);
 void nodeListRemove(void *, s32);
-void func_8001C0D4(void *, s32);
+void releaseCallbackSlot(void *, s32);
 void heapFree(s32);
 void heapScan(s32);
 void func_80021EDC(void);
 void releaseTexture(s32);
 void activateLevel(void);
-void func_80025160(void *);
+void freeObjTextures(void *);
 void resetHudViews(void);
 
 /* Resets the game's subsystems: waits for the pending flag to clear, stops the registered callbacks and objects, clears their table entries, and resets the active-state variables. */ void resetGameSubsystems(void) {
@@ -93,12 +93,12 @@ void resetHudViews(void);
     activateLevel();
     initNodePool(0);
     resetItemTable(0);
-    func_8000D970();
-    func_8001C0D4(&updateAiTimersAndTick, 0);
-    func_8001C0D4(&updateTeamSkeletons, 0);
+    resetWorldSlots();
+    releaseCallbackSlot(&updateAiTimersAndTick, 0);
+    releaseCallbackSlot(&updateTeamSkeletons, 0);
     for (i = 0; i < 4; i++) {
         if (gDebugObj[i] != 0) {
-            func_8001C0D4(&updateChaseCamera, gDebugObj[i]);
+            releaseCallbackSlot(&updateChaseCamera, gDebugObj[i]);
             nodeListRemove(&D_800BF748[i], gDebugObj[i]);
             heapFree(gDebugObj[i]);
             gDebugObj[i] = 0;
@@ -107,18 +107,18 @@ void resetHudViews(void);
     nodeListRemove(&D_800C1C50, D_800E85D4);
     heapFree(D_800E85D4);
     D_800E85D4 = 0;
-    func_80014758(D_800C1BEC, &drawLevelFrame, 0);
-    func_80014758(D_800C1BEC, &updateDebugMenu, 0);
-    func_80014758(D_800C1BEC, &updateTargetReticle, 0);
+    removeCallbackNode(D_800C1BEC, &drawLevelFrame, 0);
+    removeCallbackNode(D_800C1BEC, &updateDebugMenu, 0);
+    removeCallbackNode(D_800C1BEC, &updateTargetReticle, 0);
     func_800146C0(D_800C1BEC);
-    func_80014758(D_800EACB0, &drawHudFrame, 0);
+    removeCallbackNode(D_800EACB0, &drawHudFrame, 0);
     func_800146C0(D_800EACB0);
     resetHudViews();
-    func_8001BEA8();
+    buildNodeFreeList();
     releaseTexture(D_8008948C);
     releaseTexture(D_800894A8);
     releaseTexture(D_800894AC);
-    releaseTexture(D_800894B0);
+    releaseTexture(gSwayTexBase);
     releaseTexture(D_800894B4);
     releaseTexture(D_800894B8);
     releaseTexture(D_800894BC);
@@ -155,7 +155,7 @@ void resetHudViews(void);
     releaseTexture(D_8008A03C);
     tableEntry = gActorEntries;
     for (i = 0; i < 0x47; i++) {
-        func_80025160(tableEntry);
+        freeObjTextures(tableEntry);
         tableEntry += 0xA8;
     }
     for (i = D_80089398; i < D_80089488; i += 0x100) {

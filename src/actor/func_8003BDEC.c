@@ -29,7 +29,7 @@ void setObjPartAnim(Actor *, s32, s32);
 void func_8002E014(Actor *, Vec3f);
 void updateActorSurface(Actor *, s32);
 s32 turnActorToYaw(Actor *, f32, f32);
-void func_80033290(Actor *);
+void startActorPartAnims(Actor *);
 void initHudBar(s32, s32);
 void setHudBarValue(s32, f32);
 extern s32 D_8008A154;
@@ -94,7 +94,7 @@ s32 updateChargeMove(Actor *arg0) {
         }
         arg0->moving = 0;
         arg0->target = NULL;
-        func_80033290(arg0);
+        startActorPartAnims(arg0);
         return 1;
     }
     return 0;

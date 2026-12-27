@@ -9,7 +9,7 @@ typedef struct DmaBuf {
 } DmaBuf;
 s32 osCartRomInit(void);
 s32 audioHeapAlloc(s32);
-void func_80069BF0(DmaBuf *, s32, s32);
+void memsetBytes(DmaBuf *, s32, s32);
 void osCreateMesgQueue(void *, s32, s32);
 s32 func_800694D4(void);
 extern s32 gDmaCacheHead;
@@ -30,7 +30,7 @@ void *initDmaPool(s32 blockCount, s32 bufSize) {
     gDmaIoMesgs = audioHeapAlloc(blockCount * 48);
     gDmaMsgBuf = audioHeapAlloc(blockCount * 8);
     gDmaBlocks = (DmaBuf *)audioHeapAlloc(blockCount * sizeof(DmaBuf));
-    func_80069BF0(gDmaBlocks, 0, blockCount * sizeof(DmaBuf));
+    memsetBytes(gDmaBlocks, 0, blockCount * sizeof(DmaBuf));
     for (blockIdx = 0; blockIdx < blockCount - 1; blockIdx++) {
         gDmaBlocks[blockIdx].f4 = &gDmaBlocks[blockIdx] + 1;
         gDmaBlocks[blockIdx + 1].f0 = &gDmaBlocks[blockIdx];

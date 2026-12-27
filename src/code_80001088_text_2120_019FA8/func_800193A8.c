@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80018AD4 in NHL_BREAKAWAY_98 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -25,4 +25,3 @@ void func_800193A8(void) {
     M2C_FIELD(gTaskList, M2C_UNK **, 0x7C) = (void *) (gTaskList + 0x9C);
     M2C_FIELD(gTaskList, s32 *, 0x9C) = 0x93458276;
 }
-

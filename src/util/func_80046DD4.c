@@ -6,7 +6,7 @@ extern s32 kTokenCloseBrace;
 
 s32 createEventObj(s32);
 void func_80043A30(s32, s32);
-void func_80043AEC(s32);
+void mergeEventMaxBounds(s32);
 void readToken(void *, void *);
 s32 findGlobalName(void *, s32 *);
 s32 readConfigValue(s32);
@@ -32,6 +32,6 @@ s32 strCompare(void *, s32);
         }
         func_80043A30(event, findGlobalName(token, &nameIndex));
     }
-    func_80043AEC(event);
+    mergeEventMaxBounds(event);
     return event;
 }

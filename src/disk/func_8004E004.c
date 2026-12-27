@@ -7,12 +7,12 @@ typedef struct {
 
 s32 playSound(s32);
 s32 preparePakSlots(u16, s32, s32, s32 *);
-s32 func_8001FAAC(s32);
+s32 getPakSlotRepairId(s32);
 s32 findFreePakSlot(s32 *, s32);
 s32 setSceneLoadState(void *, s32);
 Sub *getSelectionLink(void);
 s32 showRepairDialog(s32);
-void func_8004DF9C(void);
+void closeRepairDialog(void);
 s32 checkSaveFileSpace(s32);
 
 extern s32 D_8007E5C0;
@@ -28,7 +28,7 @@ extern s32 gRepairDialogNode;
     s32 spaceResult;
 
     if (gRepairDialogNode != 0) {
-        func_8004DF9C();
+        closeRepairDialog();
         setSceneLoadState(&D_8008962C, 0);
         return;
     }
@@ -43,7 +43,7 @@ extern s32 gRepairDialogNode;
         preparePakSlots(saveCompanyCode, saveGameCode, D_8007E5C0, &slotCount);
         spaceResult = findFreePakSlot(&freeSlot, 1);
         if (spaceResult == 0 && freeSlot != -1) {
-            func_8001FAAC(freeSlot);
+            getPakSlotRepairId(freeSlot);
         }
         spaceResult = checkSaveFileSpace(0);
         showRepairDialog((spaceResult != 5) & (spaceResult != 2));

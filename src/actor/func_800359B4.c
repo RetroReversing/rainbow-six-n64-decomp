@@ -7,7 +7,7 @@ s32 setActorAction(void *, s32, void *);
 s32 isActorAction(void *, s32);
 s32 nullActorHook(void);
 void *getActorGroupHead(void *);
-void *getNextGroupActor(void *);
+void *getNextGroupMember(void *);
 s32 actorHasSightLine(void *, void *, s32);
 s32 setActorChaseTarget(void *, void *);
 s32 isActorIdle(void *);
@@ -64,7 +64,7 @@ extern f64 D_8008AD78;
                     }
                 }
             }
-            ally = getNextGroupActor(ally);
+            ally = getNextGroupMember(ally);
         } while (ally != NULL);
     }
 }

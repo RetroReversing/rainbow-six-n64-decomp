@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839101.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,14 +19,13 @@ extern f32 m2c_fbits;
 #endif
 
 void *getSelectionLink();                              /* extern */
-M2C_UNK func_800440C8(s32);                         /* extern */
+M2C_UNK refreshObjChildAlt(s32);                         /* extern */
 
 void func_8004BD18(void) {
     void *temp_v0;
 
     temp_v0 = getSelectionLink();
     if (M2C_FIELD(temp_v0, s32 *, 0x28) != 0) {
-        func_800440C8(*M2C_FIELD(temp_v0, s32 **, 0x24));
+        refreshObjChildAlt(*M2C_FIELD(temp_v0, s32 **, 0x24));
     }
 }
-

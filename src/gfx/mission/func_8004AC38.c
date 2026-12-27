@@ -36,7 +36,7 @@ void updateObjBounds(void *, s32);
 s32 mapPointInRegion(void *, s32, s32);
 void updateMapMarker(void *, void *, s32);
 s32 func_8004A124(void *, s32);
-void func_80058A4C(void *);
+void dropPathHead(void *);
 
 /* Moves the map route to its next marked step, updating the bounds and marker for it; at the end of the route it plays the end sound 0x85 instead, otherwise plays step sound 0x80. */ void advanceMapRoute(Arg0 *ctx) {
     Inner *route = ctx->m24->m4;
@@ -48,10 +48,10 @@ void func_80058A4C(void *);
         playSound(0x85);
         return;
     }
-    func_80058A4C(ctx->m24);
+    dropPathHead(ctx->m24);
     node = route->cur->m28;
     while (node->m8 != 2) {
-        func_80058A4C(ctx->m24);
+        dropPathHead(ctx->m24);
         node = route->cur->m28;
     }
     bit = func_8004A124(ctx->m28, node->m4);

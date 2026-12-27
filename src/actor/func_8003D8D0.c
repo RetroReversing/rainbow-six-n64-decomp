@@ -19,7 +19,7 @@ typedef struct {
 
 void replaceActorAction(void *, s32, s32);
 void pushWaypoint(void *, Waypoint *);
-void func_80030F90(void *);
+void clearWaypoints(void *);
 
 extern s32 gSquadRouteIndex;
 extern GameData gWorld;
@@ -32,7 +32,7 @@ extern GameData gWorld;
     for (unitIdx = 0; unitIdx < gWorld.squads[squadIdx].count; unitIdx++) {
         soldier = gWorld.squads[squadIdx].units[unitIdx];
         replaceActorAction(soldier, 0x2E, 0);
-        func_80030F90(soldier);
+        clearWaypoints(soldier);
         switch (gSquadRouteIndex) {
             case 0:
                 waypoint.x = -640.08f;

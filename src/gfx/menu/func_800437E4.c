@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK updateObjTree(void *);                      /* extern */
 M2C_UNK nodeListAppend(void *, void *);              /* extern */
-M2C_UNK func_80043ACC(void *, void *);              /* extern */
+M2C_UNK unlinkSceneNode(void *, void *);              /* extern */
 void *getSelectionLink(s32);                           /* extern */
 
 /* Points the widget at the target found through its 0x24 field. If the target changed, it leaves the old target's child list and joins the new one, linking its sibling pointer when flag 0x30 is set; otherwise it updates the current target tree. */ void retargetAttachedWidget(void *widget) {
@@ -32,7 +32,7 @@ void *getSelectionLink(s32);                           /* extern */
     oldTarget = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x2C);
     if (newTarget != oldTarget) {
         if (oldTarget != NULL) {
-            func_80043ACC(oldTarget, widget);
+            unlinkSceneNode(oldTarget, widget);
         }
         M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x2C) = newTarget;
         if (newTarget != NULL) {

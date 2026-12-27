@@ -17,7 +17,7 @@ typedef struct {
     s16 out[3];
 } Manager;
 
-extern Manager *gTexScrollState;
+extern Manager *gTexScrollObjs;
 s32 getTexTable(s32);
 s32 scrollTexCoords(s32, s16 *, s32);
 
@@ -25,10 +25,10 @@ s32 scrollTexCoords(s32, s16 *, s32);
     s32 idx;
 
     for (idx = 0; idx < 3; idx++) {
-        if (gTexScrollState->slots[idx + 1].inner->flags & 1) {
-            scrollTexCoords(getTexTable(gTexScrollState->slots[idx + 1].inner->resId + 0x200000), &gTexScrollState->out[idx], 0x10);
+        if (gTexScrollObjs->slots[idx + 1].inner->flags & 1) {
+            scrollTexCoords(getTexTable(gTexScrollObjs->slots[idx + 1].inner->resId + 0x200000), &gTexScrollObjs->out[idx], 0x10);
         } else {
-            gTexScrollState->out[idx] = 0;
+            gTexScrollObjs->out[idx] = 0;
         }
     }
 }

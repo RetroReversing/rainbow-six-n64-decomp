@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_8002B1FC in TOP GEAR RALLY 2 (matched), with its names changed by decompdecomp */
 /* identical to func_8019B36C in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to initAudioDriver in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -21,7 +21,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80065494(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80065D84(s32, s32);                    /* extern */
 M2C_UNK relocateVoiceBank(s32);                         /* extern */
-M2C_UNK func_80066100(s32);                         /* extern */
+M2C_UNK initAudioEventQueue(s32);                         /* extern */
 M2C_UNK resetSeqChannel(s32);                         /* extern */
 M2C_UNK func_800696E0(s32);                         /* extern */
 M2C_UNK initAudioSynth(void *, s32, M2C_UNK);        /* extern */
@@ -84,7 +84,7 @@ extern M2C_UNK updateAudioVoices;
     voiceBlock = audioHeapAlloc(gAudioVoiceCount * 0x13C);
     gAudioVoices = voiceBlock;
     gDynVoices = voiceBlock + 0x4F0;
-    func_80066100(M2C_FIELD(config, const s32 *, 0x24));
+    initAudioEventQueue(M2C_FIELD(config, const s32 *, 0x24));
     fxTableA = M2C_FIELD(config, const s32 *, 0x18);
     gSeqDefaultBank = 0;
     gSeqFallbackBank = 0;

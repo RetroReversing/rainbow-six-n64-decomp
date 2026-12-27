@@ -25,9 +25,9 @@ typedef struct Particle {
 
 Particle *allocEffect(s32);
 void particleStep(Particle *);
-void func_80007C70(Particle *);
+void drawParticleQuad(Particle *);
 f32 randomFloat(void);
-f32 func_800197F4(void);
+f32 randomCenteredFloat(void);
 
 extern const f64 D_80087270;
 extern f64 D_80087278;
@@ -49,12 +49,12 @@ void particleSpawnChildren(Particle *parent) {
     for (i = 0; i < count; i++) {
         child = allocEffect(3);
         if (child != NULL) {
-            child->x = parent->x + (2.0 * (func_800197F4() * D_80087270));
-            child->y = parent->y + (2.0 * (func_800197F4() * D_80087270));
+            child->x = parent->x + (2.0 * (randomCenteredFloat() * D_80087270));
+            child->y = parent->y + (2.0 * (randomCenteredFloat() * D_80087270));
             child->z = parent->z;
             child->vz = 0.635f;
             child->update = particleStep;
-            child->draw = func_80007C70;
+            child->draw = drawParticleQuad;
             child->m0 = type;
             child->r = parent->r;
             child->g = parent->g;

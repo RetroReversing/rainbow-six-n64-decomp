@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838874.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,12 +19,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK nodeListRemove(M2C_UNK *, void *);           /* extern */
-extern M2C_UNK D_800848D0;
+extern M2C_UNK timedEffectList;
 
-void func_80041854(void *arg0) {
+void removeTimedEffect(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x2C) == 0) {
         M2C_FIELD(arg0, u8 *, 0x2C) = 1U;
-        nodeListRemove(&D_800848D0, arg0);
+        nodeListRemove(&timedEffectList, arg0);
     }
 }
-

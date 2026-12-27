@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839227.h"
+
 typedef struct {
     u8 raw[0x44];
 } Slot44;
@@ -13,7 +13,7 @@ typedef struct {
 } Team;
 
 void initLevelData(s32);
-void setRenderFlag(s32, s32);
+void setButtonSuppressed(s32, s32);
 void menuAddEntry(void *, s32, void *);
 void addMenuButton(void *, s32, void *);
 void loadDataFile(s32, void *);
@@ -76,7 +76,7 @@ extern u8 D_8008EA84[];
 
 extern s8 D_800B4AC4;
 extern s8 D_800B4AC5;
-extern s8 D_800B4AC6;
+extern s8 hudNavLocked;
 extern Slot44 D_800B4AC8[4];
 extern u8 D_800B4BD8[];
 extern s32 D_800B4C70;
@@ -103,7 +103,7 @@ extern u8 func_80052900[];
 extern u8 func_80052920[];
 extern u8 func_80052940[];
 extern u8 func_80052960[];
-extern u8 func_80052980[];
+extern u8 runHudChildRefresh[];
 extern u8 func_800529A0[];
 extern u8 func_800529C0[];
 extern u8 func_800529E0[];
@@ -115,7 +115,7 @@ extern u8 func_800529E0[];
     updateHudMaps();
     D_800B4AC4 = 0;
     D_800B4AC5 = 0;
-    D_800B4AC6 = 0;
+    hudNavLocked = 0;
     setRenderMode(4);
     D_800B4C70 = createHudBar(D_800B4BD8, D_80084C08, D_80084C0A, D_80084C0C[0], D_80084C0E);
     gLandmarkSelect = createMarkerWidget(D_80084C0C, D_800B4C70);
@@ -126,10 +126,10 @@ extern u8 func_800529E0[];
             func_8004A718(hudPanelList[teamIdx], &hudPanelColors[teamIdx]);
         }
     }
-    setRenderFlag(14, 1);
-    setRenderFlag(15, 1);
-    setRenderFlag(16, 1);
-    setRenderFlag(17, 1);
+    setButtonSuppressed(14, 1);
+    setButtonSuppressed(15, 1);
+    setButtonSuppressed(16, 1);
+    setButtonSuppressed(17, 1);
     switch (gTeamGroups.mapId) {
         case 0:
             loadDataFile(D_80089668, D_8008E8F8);
@@ -184,7 +184,7 @@ extern u8 func_800529E0[];
     addMenuButton(D_8008EA2C, 0, func_80052920);
     addMenuButton(D_8008EA34, 0, func_80052940);
     addMenuButton(D_8008EA3C, 0, func_80052960);
-    addMenuButton(D_8008EA44, 0, func_80052980);
+    addMenuButton(D_8008EA44, 0, runHudChildRefresh);
     addMenuButton(D_8008EA4C, 0, func_800529A0);
     addMenuButton(D_8008EA54, 0, func_800529C0);
     addMenuButton(D_8008EA5C, 0, func_800529E0);
@@ -194,4 +194,3 @@ extern u8 func_800529E0[];
     addMenuButton(D_8008EA7C, 0, func_800528E0);
     addMenuButton(D_8008EA84, 0, initEditorObjects);
 }
-

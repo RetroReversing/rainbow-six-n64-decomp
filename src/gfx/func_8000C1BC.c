@@ -56,7 +56,7 @@ extern void updateCameraProjection(Cam *);
 extern Hit *findFloorTri(s32, Obj *, f32 *);
 extern s32 isLineClear(Obj *, Vec3f *, s32);
 
-extern s32 gSweepSeed;
+extern s32 gSwaySeed;
 extern ResMgr *gCurLevel;
 extern Off3 kChaseSideAngles;
 extern Cam *gCamViews[];
@@ -92,9 +92,9 @@ void repositionChaseCamera(Obj *chaser, Obj *target) {
             updateCameraProjection(camView);
         }
         setIdentityMtx(chaser->mtx);
-        yawDeg = (gSweepSeed & 7) * 45.0;
+        yawDeg = (gSwaySeed & 7) * 45.0;
         yawStep = -10.0f;
-        if (gSweepSeed & 1) {
+        if (gSwaySeed & 1) {
             yawStep = 10.0f;
         }
         for (attempt = 0; attempt < 36; attempt++, yawDeg += yawStep) {

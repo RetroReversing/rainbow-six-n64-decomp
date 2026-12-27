@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* Copies a NUL-terminated string. Unaligned sources are copied byte by byte; once the destination
  * is aligned, it copies four bytes at a time and finishes with a shorter store at the terminator. */
 char *strcpy(char *dst, const char *src) {
@@ -50,4 +50,3 @@ char *strcpy(char *dst, const char *src) {
         }
     }
 }
-

@@ -6,7 +6,7 @@ extern void replaceActorAction(void *, s32, s32);
 extern s32 turnActorToYaw(void *, f32, f32);
 extern void steerActorToWaypoint(void *);
 extern void updatePartAnimByPhase(void *);
-extern void func_80033290(void *);
+extern void startActorPartAnims(void *);
 extern void resolveBlockedSightLine(void *);
 extern f32 gFrameTime;
 
@@ -43,7 +43,7 @@ typedef struct {
                 updatePartAnimByPhase(actor);
                 steerActorToWaypoint(actor);
             } else {
-                func_80033290(actor);
+                startActorPartAnims(actor);
                 if (actor->flag110 != 0) {
                     actor->state = 3;
                 } else {
@@ -57,7 +57,7 @@ typedef struct {
             }
             actor->state = 3;
         case 3:
-            func_80033290(actor);
+            startActorPartAnims(actor);
             actor->timer += gFrameTime;
             if (actor->timer < 300.0f) {
                 break;

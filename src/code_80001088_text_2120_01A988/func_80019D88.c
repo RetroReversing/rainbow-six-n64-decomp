@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838216.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 void *getObjPart();
 
-s32 func_80019D88(s32 arg0, s16 arg1) {
+s32 getObjPartAnimKey(s32 arg0, s16 arg1) {
     void *temp_v0;
 
     temp_v0 = getObjPart(arg0, arg1);
@@ -29,4 +29,3 @@ s32 func_80019D88(s32 arg0, s16 arg1) {
     }
     return 0;
 }
-

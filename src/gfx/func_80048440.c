@@ -44,8 +44,8 @@ typedef struct {
 } Obj;
 
 extern void *createEffectTimer(void);
-extern void func_80041364(void *, s32, s32);
-extern void func_80041454(void *, f32, f32);
+extern void setMapPointPos(void *, s32, s32);
+extern void setObjVec2(void *, f32, f32);
 extern void func_8004232C(void);
 extern void func_800425E8(Obj *, s16);
 extern void *slabAlloc(s32, void *);
@@ -107,7 +107,7 @@ extern State *gCurLevel;
         }
     }
     updateObjBounds(bar, found->id);
-    func_80041364(bar->mC, bar->m34, bar->m38);
-    func_80041454(bar->mC, 0.15f, 0.15f);
+    setMapPointPos(bar->mC, bar->m34, bar->m38);
+    setObjVec2(bar->mC, 0.15f, 0.15f);
     return bar;
 }

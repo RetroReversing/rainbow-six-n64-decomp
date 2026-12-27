@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838403.h"
+
 typedef struct {
     f32 x;
     f32 y;
@@ -76,14 +76,14 @@ typedef struct {
     s32 fA0;
 } View;
 
-void func_8000F288(Vec3f *, Vec3f *, Vec3f *, f32);
+void vec3Lerp(Vec3f *, Vec3f *, Vec3f *, f32);
 void vec3SineLerp(Vec3f *, Vec3f *, Vec3f *, f32);
 void buildEulerMatrix(void *, f32, f32, f32);
 void setMatrixTranslation(void *, f32, f32, f32);
 void rectCopy(Box *, Box *);
 void boundsAddPoint(Box *, f32, f32, s32);
-s32 func_80016F08(Box *, Box *);
-s32 func_800170A8(void *, Box *, s32);
+s32 aabbOverlapXY(Box *, Box *);
+s32 projectBoxToScreen(void *, Box *, s32);
 f32 func_80017FDC(void *, s32);
 void updateLevelSlotMatrix();
 
@@ -91,7 +91,7 @@ extern s32 gCurOwnerId;
 extern s32 gFrameCount;
 extern s32 gCurObj;
 extern View *gCurViewport;
-extern s32 gSweepSeed;
+extern s32 gSwaySeed;
 extern Level *gCurLevel;
 extern u16 D_8007E6A4;
 extern s16 pathRoomIds[];
@@ -129,7 +129,7 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
         while (*objPtr != -1) {
             val = *objPtr;
             if (val & 0x4000) {
-                objId = objPtr[(gSweepSeed >> (((u16)val & 0xF00) >> 8)) & 7];
+                objId = objPtr[(gSwaySeed >> (((u16)val & 0xF00) >> 8)) & 7];
                 objPtr += 7;
                 updateLevelSlotMatrix(objId, &arg0->box);
             } else if (val & 0x8000) {
@@ -157,7 +157,7 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
                 door = &gCurLevel->doors[d];
                 obj = &gCurLevel->objs[door->objId];
                 if (obj->frame != gCurOwnerId) {
-                    func_8000F288(&tmp, &door->min1, &door->min0, portal->openAmt);
+                    vec3Lerp(&tmp, &door->min1, &door->min0, portal->openAmt);
                     buildEulerMatrix(obj->bbox, tmp.x, tmp.y, tmp.z);
                     vec3SineLerp(&tmp, &door->max1, &door->max0, portal->openAmt);
                     setMatrixTranslation(obj->bbox, tmp.x + obj->pos.x, tmp.y + obj->pos.y, tmp.z + obj->pos.z);
@@ -213,8 +213,8 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
             if (func_80017FDC(plane, gCurObj) > 0.0) {
                 continue;
             }
-            res = func_800170A8(portal->poly, &clipped, gCurViewport->fA0);
-            if (!func_80016F08(&clipped, arg2)) {
+            res = projectBoxToScreen(portal->poly, &clipped, gCurViewport->fA0);
+            if (!aabbOverlapXY(&clipped, arg2)) {
                 continue;
             }
             if (clipped.minX < arg2->minX) {
@@ -244,5 +244,3 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
 
     D_8007E6A4--;
 }
-
-

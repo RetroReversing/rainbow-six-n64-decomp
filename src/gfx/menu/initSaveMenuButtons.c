@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839139.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,8 +26,8 @@ extern M2C_UNK sEventDown;
 extern M2C_UNK sEventLeft;
 extern M2C_UNK sEventRight;
 extern M2C_UNK gRenderState;
-extern M2C_UNK func_8004E370;
-extern M2C_UNK func_8004E3BC;
+extern M2C_UNK stepChooseList;
+extern M2C_UNK updateSaveMenuChoice;
 extern M2C_UNK func_8004E408;
 extern M2C_UNK func_8004E434;
 extern M2C_UNK handleSaveMenuInput;
@@ -39,8 +39,8 @@ void initSaveMenuButtons(void) {
     M2C_FIELD(&gRenderState, s32 *, 0x253E4) = 0;
     addMenuButton(&sEventInitOld, 0, &handlePakSaveResult);
     addMenuButton(&sEventA, 0, &handleSaveMenuInput);
-    addMenuButton(&sEventUp, 0, &func_8004E370);
-    addMenuButton(&sEventDown, 0, &func_8004E3BC);
+    addMenuButton(&sEventUp, 0, &stepChooseList);
+    addMenuButton(&sEventDown, 0, &updateSaveMenuChoice);
     addMenuButton(&sEventLeft, 0, &func_8004E408);
     addMenuButton(&sEventRight, 0, &func_8004E434);
 }

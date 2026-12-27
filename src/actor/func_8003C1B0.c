@@ -1,12 +1,12 @@
 #include "common.h"
 
 s32 isActorAction(void *, s32);
-void *getNextGroupActor();
+void *getNextGroupMember();
 
 /* Walks the leader's ladder group and sets each member in action 0x1B to the state matching the leader's climb direction (0x938) and state (0x2C0). */ void syncLadderGroupState(void *leader) {
     void *member;
 
-    member = getNextGroupActor();
+    member = getNextGroupMember();
     if (member != NULL) {
         do {
             if ((member != leader) && (isActorAction(member, 0x1B) != 0)) {
@@ -44,7 +44,7 @@ void *getNextGroupActor();
                     break;
                 }
             }
-            member = getNextGroupActor(member);
+            member = getNextGroupMember(member);
         } while (member != NULL);
     }
 }

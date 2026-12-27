@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839360.h"
+
 typedef struct {
     f32 x;
     f32 y;
@@ -58,7 +58,7 @@ typedef struct {
 
 extern void fillTeamSlots(void);
 extern void initLevelData(s32);
-extern void func_800236C4(void);
+extern void releaseCurLevel(void);
 extern s16 *findRoomAtPoint(Vec3f *, Room *);
 extern void initListNode(Group *, void *, f32, f32, f32);
 
@@ -110,7 +110,7 @@ void updateHudMaps(void) {
         }
     }
     if (loaded) {
-        func_800236C4();
+        releaseCurLevel();
     }
     for (i = 0; i < 4; i++) {
         Group *g = &hudMaps[i];

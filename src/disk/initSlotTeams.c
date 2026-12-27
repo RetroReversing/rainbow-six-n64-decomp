@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839343.h"
+
 extern void memSet(void *dst, s32 val, s32 n);
 
 typedef struct {
@@ -66,4 +66,3 @@ extern State gSlotTeams;
     gSlotTeams.items[18].f2 = 0;
     gSlotTeams.items[19].f2 = 0;
 }
-

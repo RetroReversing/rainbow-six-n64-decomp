@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_800626A8 in XENAWARRIORPRINCESS (matched), with its names changed by decompdecomp */
 /* identical to func_8008D268 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -24,4 +24,3 @@ f32 func_8001A958(void *arg0, f32 arg1, s32 arg2) {
     temp_fv1 = M2C_FIELD(temp_a2, f32 *, 0);
     return (arg1 - temp_fv1) / (M2C_FIELD(temp_a2, f32 *, 4) - temp_fv1);
 }
-

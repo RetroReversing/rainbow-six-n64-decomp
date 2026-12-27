@@ -25,7 +25,7 @@ typedef struct {
 void hudPanelSetColor(void *, Color *);
 void setRgbaColor(void *, s32, s32, s32, s32);
 void nodeListAppend(void *, void *);
-void func_80043ACC(void *, void *);
+void unlinkSceneNode(void *, void *);
 void func_80049E2C(void *, s32);
 void func_8004AD34(void *, s32);
 void updateSelectionLabel(void);
@@ -62,9 +62,9 @@ extern Item *D_800B4CCC;
         hudPanelSetColor(hudPanelList[newIndex]->unk24, &hudPanelColors[newIndex]);
         setRgbaColor(gRectOverviewOutline->unkC, hudPanelColors[newIndex].r, hudPanelColors[newIndex].g, hudPanelColors[newIndex].b, hudPanelColors[newIndex].a);
         setRgbaColor(D_800B4CCC->unkC, hudPanelColors[newIndex].r >> 1, hudPanelColors[newIndex].g >> 1, hudPanelColors[newIndex].b >> 1, hudPanelColors[newIndex].a);
-        func_80043ACC(D_800B4CC8, hudPanelList[newIndex]);
+        unlinkSceneNode(D_800B4CC8, hudPanelList[newIndex]);
         nodeListAppend(D_800B4CC8, hudPanelList[newIndex]);
-        func_80043ACC(D_800B4CC8, gRectOverviewOutline);
+        unlinkSceneNode(D_800B4CC8, gRectOverviewOutline);
         nodeListAppend(D_800B4CC8, gRectOverviewOutline);
         activateSelectedHudChildren();
     } else {

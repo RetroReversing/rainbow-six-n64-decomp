@@ -27,7 +27,7 @@ typedef struct {
     s32 alertLevel;   /* 0x788 */
 } Actor;
 
-Bone *func_80005038(Actor *, s32);
+Bone *getObjPartEntry(Actor *, s32);
 f32 vec3DistanceBetween(Actor *, Actor *);
 f32 atan2Deg(f32, f32);
 s32 isPlayerTeamActor(Actor *);
@@ -91,7 +91,7 @@ s32 canActorSeeTarget(Actor *viewer, Actor *target) {
     if (viewer->flags & 2) {
         facing = viewer->yaw;
     } else {
-        bone = func_80005038(viewer, 4);
+        bone = getObjPartEntry(viewer, 4);
         facing = atan2Deg(bone->m10, bone->m20) - 90.0;
     }
     targetAngle = angleDiffDeg(facing, targetAngle);

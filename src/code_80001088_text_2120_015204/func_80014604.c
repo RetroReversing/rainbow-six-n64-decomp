@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007E30C;
+extern s32 gRenderPoolNext;
 extern M2C_UNK gRenderState;
 
 void *allocVertices(s32 arg0) {
@@ -28,13 +28,13 @@ void *allocVertices(s32 arg0) {
     void *var_v1;
 
     temp_a1 = (char *)&gRenderState + 0x35320;
-    temp_v1 = D_8007E30C * 0x10;
-    temp_v0 = D_8007E30C + arg0;
-    D_8007E30C = temp_v0;
+    temp_v1 = gRenderPoolNext * 0x10;
+    temp_v0 = gRenderPoolNext + arg0;
+    gRenderPoolNext = temp_v0;
     var_v1 = temp_v1 + temp_a1;
     if (temp_v0 >= 0x800) {
         var_v1 = temp_a1;
-        D_8007E30C = arg0;
+        gRenderPoolNext = arg0;
     }
     return var_v1;
 }

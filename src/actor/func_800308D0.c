@@ -47,7 +47,7 @@ f32 angleDiffDeg(f32, f32);
 s32 isPointInActorReach(Obj *, Node *);
 Node *popWaypoint(Obj *);
 Node *peekWaypoint(Obj *);
-void func_80033290(Obj *);
+void startActorPartAnims(Obj *);
 void updatePositionHistory(Obj *);
 void advancePathNode(Obj *);
 
@@ -72,7 +72,7 @@ extern f32 gFrameTime;
     waypoint = peekWaypoint(actor);
     actorPos = actor;
     if (waypoint == NULL) {
-        func_80033290(actor);
+        startActorPartAnims(actor);
         replaceActorAction(actor, 0, 0);
         return;
     }

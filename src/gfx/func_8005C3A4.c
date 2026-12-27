@@ -12,7 +12,7 @@ extern void func_80005448(void);
 extern void drawTexEntry(s32, f32, f32, f32, f32);
 extern void applyMaterialState(void *, s32);
 extern f32 getAnimRampFraction(f32 *, f32, f32);
-extern void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void drawRectHorizontalGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 extern u8 gHudMaterial[];
 extern u8 gHudAlpha;
@@ -51,8 +51,8 @@ extern f64 D_8008EC08;
     if (midX > 0 && progress < D_8008EC08) {
         topY = gPanelTopY;
         panelH = gPanelBottomY - topY;
-        drawRectGradient(leftX, topY, midX - leftX, panelH, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
-        drawRectGradient(midX, topY, 0x3C, panelH, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
+        drawRectHorizontalGradient(leftX, topY, midX - leftX, panelH, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
+        drawRectHorizontalGradient(midX, topY, 0x3C, panelH, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
     }
     func_80005448();
     gHudAlpha = (u8)(alpha * 255.0f);

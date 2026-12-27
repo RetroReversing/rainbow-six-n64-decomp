@@ -74,7 +74,7 @@ typedef struct {
 extern void *allocEffect(s32);
 extern void shatterGlassPane(Obj *, void *);
 extern void updateDebrisParticle(void);
-extern void func_80009074(void);
+extern void drawTexEntryObj(void);
 extern void applyActorMotionToLevelEntry(void);
 extern void drawEntryWithMatrix(void);
 extern f32 vec3fDistSq(Vec3f *, Vec3f *);
@@ -83,7 +83,7 @@ extern void Vec3f_Sub(Vec3f *, Vec3f *, Vec3f *);
 extern void vec3fCopy(Vec3f *, Vec3f *);
 extern void func_8000F1E8(Vec3f *, Vec3f *);
 extern f32 randomFloat(void);
-extern f32 func_800197F4(void);
+extern f32 randomCenteredFloat(void);
 extern s32 raycastLevelTri(Vec3f *, Vec3f *, Vec3f *);
 extern void tintObjectVertices(Obj *, s32, s32, s32);
 extern void damageActor(Actor *, s32, Vec3f *, s32, f64);
@@ -167,7 +167,7 @@ extern Actor *gActorList[];
                             if (p != NULL) {
                                 vec3fCopy(&p->pos, &pos);
                                 p->update = updateDebrisParticle;
-                                p->draw = func_80009074;
+                                p->draw = drawTexEntryObj;
                                 p->type = 0x12;
                                 p->f14 = D_800894C8;
                                 p->f18 = 3.0f;
@@ -192,8 +192,8 @@ extern Actor *gActorList[];
                                         if (vec3Dot(&dir, &diff) < 0.0f) {
                                             func_8000F1E8(&dir, &dir);
                                         }
-                                        p->vel.x = dir.x * 30.48 + func_800197F4() * 2.54 * 3.0;
-                                        p->vel.y = dir.y * 30.48 + func_800197F4() * 2.54 * 3.0;
+                                        p->vel.x = dir.x * 30.48 + randomCenteredFloat() * 2.54 * 3.0;
+                                        p->vel.y = dir.y * 30.48 + randomCenteredFloat() * 2.54 * 3.0;
                                         p->vel.z = randomFloat() * 2.54 * 3.0 + 7.62;
                                     }
                                     gl->refs[k] = 0xFF;

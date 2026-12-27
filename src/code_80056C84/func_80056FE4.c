@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839266.h"
+
 typedef struct {
     u32 w0;
     u32 w1;
@@ -211,4 +211,3 @@ void func_80056FE4(Arg0 *arg0, f32 arg1) {
     }
     gfxSetScissor(gCurViewport);
 }
-

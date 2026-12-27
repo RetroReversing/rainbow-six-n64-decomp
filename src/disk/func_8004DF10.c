@@ -4,7 +4,7 @@
 extern int gRepairDialogNode;
 s32 getCurrentSceneObj();
 s32 nodeListAppend();
-s32 setRenderFlag();
+s32 setButtonSuppressed();
 s32 findNamedObj();
 extern char kRepairSuccessLabel[];
 extern char kRepairFailureLabel[];
@@ -21,8 +21,8 @@ void showRepairDialog(s32 success) {
     }
     gRepairDialogNode = findNamedObj(label, 0xF);
     nodeListAppend(getCurrentSceneObj(), gRepairDialogNode);
-    setRenderFlag(6, 1);
-    setRenderFlag(7, 1);
-    setRenderFlag(0xA, 1);
-    setRenderFlag(0xB, 1);
+    setButtonSuppressed(6, 1);
+    setButtonSuppressed(7, 1);
+    setButtonSuppressed(0xA, 1);
+    setButtonSuppressed(0xB, 1);
 }

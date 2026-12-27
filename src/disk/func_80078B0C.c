@@ -1,14 +1,14 @@
 #include "common.h"
 
 /* identical to __osLeoAbnormalResume in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-extern s32 D_80085DC0;
+extern s32 __osGlobalIntMask;
 extern u8 D_800BCEB8[];
 extern void __osLeoResume(void);
 
 /* Abnormal resume of the 64DD LEO ASIC. Waits for the PI DMA to go idle (PI_STATUS at
  * 0xA4600010), writes the saved command word with bit 28 set to the LEO command register
  * (0xA5000510), waits again, writes the saved word back, resumes LEO, resets PI and
- * sets the event bits in D_80085DC0. */
+ * sets the event bits in __osGlobalIntMask. */
 /* Abnormal resume of the 64DD LEO ASIC: waits for PI DMA to go idle, replays the saved command word with bit 28 set, restores it, resumes LEO and resets PI. */ void __osLeoAbnormalResume(void)
 {
   void *leoCmdReg;
@@ -35,5 +35,5 @@ extern void __osLeoResume(void);
   *(volatile u32 *)0xA5000510 = piStatus;
   __osLeoResume();
   *(volatile u32 *)0xA4600010 = 2;
-  D_80085DC0 |= 0x100401;
+  __osGlobalIntMask |= 0x100401;
 }

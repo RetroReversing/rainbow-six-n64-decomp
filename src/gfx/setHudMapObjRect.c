@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839252.h"
+
 extern unsigned char gRenderState[];
 extern unsigned char gWorld[];
 
@@ -27,4 +27,3 @@ void setHudMapObjRect(void *obj, s32 x, s32 y, s32 w, s32 h) {
     *(f32 *)((u8 *)obj + 8) = (f32) -(480.0f - centerY);
     *(f32 *)((u8 *)obj + 0x10) = (f32) (640.0f - centerX);
 }
-

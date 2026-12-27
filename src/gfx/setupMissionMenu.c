@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839175.h"
+
 void menuAddEntry(void *, s32, void *);
 void addMenuButton(void *, s32, void *);
 void loadDataFile(s32, void *);
@@ -123,4 +123,3 @@ void setupMissionMenu(void) {
     addMenuButton(D_8008E634, 0, adjustMenuField);
     addMenuButton(D_8008E644, 0, fillMenuSlots);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839289.h"
+
 extern s32 gHudFont;
 extern u8 D_80084C28;
 extern u8 D_80084C29;
@@ -53,4 +53,3 @@ extern u8 gCamViews[];
         *(s32 *)(gHudBars + 0x2C + barOffset) = barValue;
     }
 }
-

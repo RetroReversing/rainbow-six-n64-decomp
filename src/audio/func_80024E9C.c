@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838415.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,7 +26,7 @@ extern s32 gSoundVoice;
 extern s32 gAmbientSoundTimer;
 extern M2C_UNK gRenderState;
 
-/* Counts down the ambient sound timer; when it is idle and the sound voice is free, plays a random ambient clip and re-arms the timer for 300-900 ticks. */ void func_80024E9C(void) {
+/* Counts down the ambient sound timer; when it is idle and the sound voice is free, plays a random ambient clip and re-arms the timer for 300-900 ticks. */ void tickAmbientSoundTimer(void) {
     s32 nextTimer;
 
     if (gAmbientSoundTimer < 0) {
@@ -41,4 +41,3 @@ block_4:
         gAmbientSoundTimer = nextTimer;
     }
 }
-

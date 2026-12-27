@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597837921.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,4 +23,3 @@ M2C_UNK queueEffect(s32, M2C_UNK, M2C_UNK, s32);  /* extern */
 void func_8000B5FC(void *arg0) {
     queueEffect(arg0 + 0x20, 0x80, 0, M2C_FIELD(arg0, s32 *, 0x48));
 }
-

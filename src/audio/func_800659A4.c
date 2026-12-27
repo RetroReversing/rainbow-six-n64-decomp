@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern s32 gAudioVoiceCount;
 extern AudioVoiceSlot *gAudioVoices;
 
 /* Counts the active voice slots whose typeBit matches the mask: bit 1 for slots with typeBit set, bit 2 for the rest. */
-s32 func_800659A4(s32 mask) {
+s32 countActiveVoicesMasked(s32 mask) {
     AudioVoiceSlot *slot;
     s32 index;
     s32 count;
@@ -36,4 +36,3 @@ s32 func_800659A4(s32 mask) {
     }
     return count;
 }
-

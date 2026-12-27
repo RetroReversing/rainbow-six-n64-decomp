@@ -44,7 +44,7 @@ typedef struct {
 
 extern void sweepStaleAssets(s32);
 extern void updateAmbientSounds(void);
-extern void func_80024E9C(void);
+extern void tickAmbientSoundTimer(void);
 extern s32 queueEffect(Vec3f *, s32, f32, s32);
 extern s32 pointInBox(f32 *, f32, f32, f32);
 
@@ -79,7 +79,7 @@ void updateDoorsAndZones(void) {
             gLevelActive = 0;
         }
     }
-    func_80024E9C();
+    tickAmbientSoundTimer();
     for (j = 0; j < gCurLevel->nDoor; j++) {
         door = &gCurLevel->doors[j];
         if (door->flags & 4) {

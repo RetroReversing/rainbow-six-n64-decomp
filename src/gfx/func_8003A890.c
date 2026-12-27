@@ -12,8 +12,8 @@ typedef struct {
     f32 timer;
 } Obj;
 
-s32 func_80039AF4(Obj *);
-void func_8002F3D0(Obj *, s32);
+s32 isCurrentSlotIdle(Obj *);
+void setObjPartPairAnim(Obj *, s32);
 void updateWeaponSlot(Obj *, s32);
 void initHudBar(s32, s32);
 void setHudBarValue(s32, f32);
@@ -65,12 +65,12 @@ s32 updateHudBarSequence(Obj *obj, s32 arg1) {
         }
         obj->flag778 = 0;
         if (obj->anim != 0) {
-            if (func_80039AF4(obj) != 0) {
+            if (isCurrentSlotIdle(obj) != 0) {
                 initHudBar(idx, D_8008A168);
-                func_8002F3D0(obj, 0x42012);
+                setObjPartPairAnim(obj, 0x42012);
             } else {
                 initHudBar(idx, D_8008A164);
-                func_8002F3D0(obj, 0x42013);
+                setObjPartPairAnim(obj, 0x42013);
             }
             obj->flag778 = 1;
         }

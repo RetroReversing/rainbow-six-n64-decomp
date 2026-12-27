@@ -57,7 +57,7 @@ typedef struct {
 
 s32 isActorAction(Actor *, s32);
 void nullActorHook();
-void func_8003BD70(Actor *, Actor *);
+void copyActorStateMapped(Actor *, Actor *);
 
 extern Vec3i D_8008AD80;
 
@@ -78,7 +78,7 @@ extern Vec3i D_8008AD80;
         to->b454 = from->b454;
         to->b594 = from->b594;
         to->f6D4 = from->f6D4;
-        func_8003BD70(from, to);
+        copyActorStateMapped(from, to);
     } else {
         to->b128 = from->b128;
         to->f2B8 = from->f2B8;

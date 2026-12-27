@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838810.h"
+
 typedef struct {
     f32 x;
     f32 y;
@@ -22,7 +22,7 @@ f32 atan2Deg(f32 y, f32 x);
 s32 turnActorToYaw(Actor *arg0, f32 angle, f32 speed);
 void steerActorToWaypoint(Actor *arg0);
 void updatePartAnimByPhase(Actor *arg0);
-void func_80033290(Actor *arg0);
+void startActorPartAnims(Actor *arg0);
 
 /* Runs one step of the follow state machine: the actor turns to face the leader (the first actor), then steers toward its waypoint, and the leader is advanced to state 3 once the turn is done. */ void updateActorFollowLeader(Actor *arg0) {
     Vec3f diff;
@@ -50,10 +50,9 @@ void func_80033290(Actor *arg0);
             if (t->state < 3) {
                 t->state = 3;
             }
-            func_80033290(arg0);
+            startActorPartAnims(arg0);
             arg0->state = 3;
         }
         break;
     }
 }
-

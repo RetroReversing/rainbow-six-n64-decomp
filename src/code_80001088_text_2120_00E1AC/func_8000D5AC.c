@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597837964.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,4 +23,3 @@ extern M2C_UNK gWorld;
 s32 func_8000D5AC(s32 arg0) {
     return *((M2C_UNK *)((s8 *)&gWorld + 0x6984 + (arg0 << 5)));
 }
-

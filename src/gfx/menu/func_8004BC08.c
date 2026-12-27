@@ -21,9 +21,9 @@ extern f32 m2c_fbits;
 M2C_UNK setRgbaColor(s32, u8, u8, u8, s32);        /* extern */
 M2C_UNK setTextFontEntry(s32, void *);                 /* extern */
 void *findNamedObj();    /* extern */
-extern M2C_UNK sFntNormal3;
-extern M2C_UNK D_8008CB78;
-extern M2C_UNK D_8008CB84;
+extern M2C_UNK kNormalFontName;
+extern M2C_UNK kCommonColorName;
+extern M2C_UNK kCommonColor2Name;
 
 /* Sets the normal and focus colours of a widget's style records from named colour tables, then attaches the widget's layout object. */ void applyWidgetStyles(void *widget) {
     s32 layoutObj;
@@ -39,9 +39,9 @@ extern M2C_UNK D_8008CB84;
     normalStyle = M2C_FIELD(widgetDef, M2C_UNK **, 0);
     layoutObj = M2C_FIELD(subDef, s32 *, 0);
     focusStyle = *M2C_FIELD(subDef, void ***, 4);
-    normalColor = findNamedObj(&D_8008CB84, 5, subDef);
-    focusColor = findNamedObj(&D_8008CB78, 5);
+    normalColor = findNamedObj(&kCommonColor2Name, 5, subDef);
+    focusColor = findNamedObj(&kCommonColorName, 5);
     setRgbaColor(M2C_FIELD(normalStyle, s32 *, 0xC), M2C_FIELD(normalColor, u8 *, 0), M2C_FIELD(normalColor, u8 *, 1), M2C_FIELD(normalColor, u8 *, 2), (s32) M2C_FIELD(normalColor, u8 *, 3));
     setRgbaColor(M2C_FIELD(focusStyle, s32 *, 0xC), M2C_FIELD(focusColor, u8 *, 0), M2C_FIELD(focusColor, u8 *, 1), M2C_FIELD(focusColor, u8 *, 2), (s32) M2C_FIELD(focusColor, u8 *, 3));
-    setTextFontEntry(layoutObj, findNamedObj(&sFntNormal3, 7));
+    setTextFontEntry(layoutObj, findNamedObj(&kNormalFontName, 7));
 }

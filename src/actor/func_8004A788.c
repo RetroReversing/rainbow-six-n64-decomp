@@ -74,7 +74,7 @@ void getObjSidePoints(void *, Room *, Vec3f *, Vec3f *, f32);
 void applyAgentPathLink(Agent *, PathQueue *, LevelObj *, Room *);
 void appendPathStep(PathQueue *, Vec3f *, s16, s16, s32, s32);
 void appendPendingPathSteps(PathQueue *, void **, s16, s16, s32, s32);
-void func_80058A4C(PathQueue *);
+void dropPathHead(PathQueue *);
 void setAgentWaypoint(PathQueue *, Vec3f *, s16, s16);
 u8 isSegmentClear(Vec3f *, Vec3f *, Room *, LevelObj *);
 s32 findPathBetweenPoints(void **, Vec3f *, Vec3f *, Room *, LevelObj *, s32);
@@ -163,7 +163,7 @@ extern Level *gCurLevel;
                         nodeListRemove(&pathList, *(void **)pathList);
                     }
                     while (lastNode != queue->tail) {
-                        func_80058A4C(agent->queue);
+                        dropPathHead(agent->queue);
                     }
                     playSound(0x81);
                     return;
@@ -185,7 +185,7 @@ extern Level *gCurLevel;
             nodeListRemove(&pathList, *(void **)pathList);
         }
         while (lastNode != queue->tail) {
-            func_80058A4C(agent->queue);
+            dropPathHead(agent->queue);
         }
         playSound(0x81);
     } else {

@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_8004AEF0(void *);
+void refreshObjMapMarker(void *);
 s32 playSound(s32);
 
 /* Steps a track's cursor on to its next entry of type 2 and plays a cue: 0x80 after a step,
@@ -29,7 +29,7 @@ void advanceTrackCursor(void *obj)
                 *(void **)((u8 *)track + 0x4C) = skip;
             } while (*(s32 *)((u8 *)*(void **)((u8 *)skip + 0x28) + 8) != 2);
         }
-        func_8004AEF0(obj);
+        refreshObjMapMarker(obj);
         soundId = 0x80;
     }
     playSound(soundId);

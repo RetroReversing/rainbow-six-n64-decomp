@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8024D7F4 in SCARS (matched), with its names changed by decompdecomp */
 /* identical to func_8005E6E0 in RAMPAGE2 (matched), with its names changed by decompdecomp */
 /* identical to func_8003C984 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
@@ -27,11 +27,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_8003D658();                            /* extern */
 M2C_UNK clearTeamLists();                            /* extern */
-M2C_UNK func_8003BC30();                            /* extern */
+M2C_UNK freeProxSlots();                            /* extern */
 
 void func_8002D398(void) {
     clearTeamLists();
     func_8003D658();
-    func_8003BC30();
+    freeProxSlots();
 }
-

@@ -20,20 +20,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80069C1C(s32, s32, M2C_UNK);           /* extern */
-extern s32 D_800BB2A4;
-extern s32 D_800BB2A8;
-extern s32 D_800BB2AC;
-extern s32 D_800BB2B0;
+M2C_UNK memmoveBytes(s32, s32, M2C_UNK);           /* extern */
+extern s32 gAudioQueueHead;
+extern s32 gAudioQueueCount;
+extern s32 gAudioQueueCap;
+extern s32 gAudioQueueBuf;
 
 /* Pushes one 8-byte record into the ring buffer at the write index; returns 0 without writing when the buffer is full. */ s32 ringBufferPush(s32 record) {
     s32 nextWrite;
 
-    nextWrite = (s32) (D_800BB2A8 + 1) % (s32) D_800BB2AC;
-    if (nextWrite == D_800BB2A4) {
+    nextWrite = (s32) (gAudioQueueCount + 1) % (s32) gAudioQueueCap;
+    if (nextWrite == gAudioQueueHead) {
         return 0;
     }
-    func_80069C1C(D_800BB2B0 + (D_800BB2A8 * 8), record, 8);
-    D_800BB2A8 = nextWrite;
+    memmoveBytes(gAudioQueueBuf + (gAudioQueueCount * 8), record, 8);
+    gAudioQueueCount = nextWrite;
     return 1;
 }

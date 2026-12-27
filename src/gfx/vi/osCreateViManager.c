@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osCreateViManager in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800466B0 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001CF20 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -83,4 +83,3 @@ static void viMgrMain(void *arg);
         osSetThreadPri(0, oldPri);
     }
 }
-

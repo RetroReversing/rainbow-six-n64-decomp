@@ -30,7 +30,7 @@ typedef struct {
     DiskBlock block[2];
 } DiskXfer;
 extern void osEPiRawStartDma(void*,s32,u32,s32,s32);
-extern s32 D_80085DC0;
+extern s32 __osGlobalIntMask;
 extern u8 *D_800C4160;
 extern void __osLeoResume(void),__osLeoAbnormalResume(void);
 
@@ -58,7 +58,7 @@ extern void __osLeoResume(void),__osLeoAbnormalResume(void);
     pi_status = PI_STATUS;
     if (pi_status & 1) {
         blk->errStatus = 0x1D;
-        D_80085DC0 &= ~0x800;
+        __osGlobalIntMask &= ~0x800;
         __osLeoResume();
         return 1;
     }
@@ -77,7 +77,7 @@ extern void __osLeoResume(void),__osLeoAbnormalResume(void);
         blk->errStatus = 0x16;
         __osLeoResume();
         PI_STATUS = 2;
-        D_80085DC0 |= 0x100401;
+        __osGlobalIntMask |= 0x100401;
         return 1;
     }
     if (xfer->cmdType == 1) {
@@ -88,7 +88,7 @@ extern void __osLeoResume(void),__osLeoAbnormalResume(void);
                 return 1;
             }
             PI_STATUS = 2;
-            D_80085DC0 |= 0x100401;
+            __osGlobalIntMask |= 0x100401;
             blk->errStatus = 0;
             __osLeoResume();
             return 1;
@@ -138,7 +138,7 @@ extern void __osLeoResume(void),__osLeoAbnormalResume(void);
                 blk->errStatus = 0x16;
             } else {
                 PI_STATUS = 2;
-                D_80085DC0 |= 0x100401;
+                __osGlobalIntMask |= 0x100401;
                 xfer->cmdType = 2;
                 blk->errStatus = 0;
             }

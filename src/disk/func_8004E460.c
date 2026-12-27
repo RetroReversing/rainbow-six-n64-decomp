@@ -5,17 +5,17 @@ typedef struct {
     s32 m28;
 } Sub;
 
-s32 func_8001FAAC(s32);
+s32 getPakSlotRepairId(s32);
 void setSceneLoadState(void *, s32);
 Sub *getSelectionLink(void *);
 void showRepairResult(s32);
-void func_8004E2D8(void);
+void closeRepairResult(void);
 void func_8004E34C(void);
 s32 playSound(s32);
 s32 preparePakSlots(u16, s32, s32, s32 *);
 s32 findFreePakSlot(s32 *, s32);
-s32 func_800483DC(s32);
-s32 func_80060C5C(s32);
+s32 buildNameBuffer(s32);
+s32 applyPassword(s32);
 s32 checkSaveFileSpace(s32);
 extern s32 D_8007E5C0;
 extern u16 saveCompanyCode;
@@ -29,7 +29,7 @@ extern s32 gRepairResultObj;
     s32 temp_v0;
 
     if (D_800B4A10 != 0) {
-        if (func_80060C5C(func_800483DC(D_800B4A10)) & 0xFF) {
+        if (applyPassword(buildNameBuffer(D_800B4A10)) & 0xFF) {
             func_8004E34C();
             return;
         }
@@ -37,7 +37,7 @@ extern s32 gRepairResultObj;
         return;
     }
     if (gRepairResultObj != 0) {
-        func_8004E2D8();
+        closeRepairResult();
         setSceneLoadState(&D_80089630, 0);
         return;
     }
@@ -49,7 +49,7 @@ extern s32 gRepairResultObj;
         preparePakSlots(saveCompanyCode, saveGameCode, D_8007E5C0, &slotInfo);
         temp_v0 = findFreePakSlot(&freeSlot, 1);
         if ((temp_v0 == 0) && (freeSlot != -1)) {
-            func_8001FAAC(freeSlot);
+            getPakSlotRepairId(freeSlot);
         }
         temp_v0 = checkSaveFileSpace(-1);
         showRepairResult((temp_v0 != 5) & (temp_v0 != 2));

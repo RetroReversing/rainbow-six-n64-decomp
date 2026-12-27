@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839339.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -13,7 +13,7 @@ typedef struct Node {
 
 s32 nodeListRemove(Node **, void *);
 s32 nodeListPush(Node **, void *);
-Vec3 *func_8005F420(void);
+Vec3 *allocPathNode(void);
 void func_8005F46C(Node **, Node *);
 void collectRegionCrossings(Node **, void *, void *, s32, s32);
 void extendSegmentEnds(Vec3 *, Vec3 *, void *);
@@ -57,7 +57,7 @@ extern u8 gRenderState[];
     nextB = NULL;
     listB = NULL;
 
-    v = func_8005F420();
+    v = allocPathNode();
     *v = *fromPos;
     tmp = NULL;
     nodeListPush(&tmp, v);
@@ -65,7 +65,7 @@ extern u8 gRenderState[];
     startVec = v;
     countA = 0;
 
-    v = func_8005F420();
+    v = allocPathNode();
     *v = *toPos;
     tmp = NULL;
     nodeListPush(&tmp, v);
@@ -113,14 +113,14 @@ extern u8 gRenderState[];
                         for (k = 0; k < 2; k++) {
                             if (countA < 8 && isSegmentClear(&pts[k], pathA->val, arg3, arg4)) {
                                 countA++;
-                                v = func_8005F420();
+                                v = allocPathNode();
                                 *v = pts[k];
                                 tmp = pathA;
                                 nodeListPush(&tmp, v);
                                 nodeListPush(&nextA, tmp);
                             }
                             if (countB < 8 && isSegmentClear(&pts[k], pathB->val, arg3, arg4)) {
-                                v = func_8005F420();
+                                v = allocPathNode();
                                 *v = pts[k];
                                 tmp = pathB;
                                 nodeListPush(&tmp, v);
@@ -146,4 +146,3 @@ done:
     }
     return ret;
 }
-

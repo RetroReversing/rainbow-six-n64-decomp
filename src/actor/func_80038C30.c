@@ -1,15 +1,15 @@
 #include "common_local_source_940597838713.h"
 
 s32 func_8002DB1C(void);
-s32 actorListReady(s32);
+s32 allTeamInSpawnBox(s32);
 s32 func_80032AE8(s32);
 s32 getSlotQueueCount(s32);
 s32 isTeamIdle(s32);
 void processLevelTriggers(void);
 void setDoneActionFlags(s32);
 s32 getDoneActionHiFlags(void);
-s32 renderSlotsSettled1(void);
-s32 renderSlotsSettled4(void);
+s32 areType1SlotsSettled(void);
+s32 areType4SlotsSettled(void);
 
 extern s32 gPendingActionFlags;
 extern s32 doneActionFlags;
@@ -61,7 +61,7 @@ extern f32 gFrameTime;
     }
     while (pending != 0) {
         if (pending & 4) {
-            if (actorListReady(1)) {
+            if (allTeamInSpawnBox(1)) {
                 doneActionFlags |= 4;
                 return 1;
             }
@@ -71,7 +71,7 @@ extern f32 gFrameTime;
             }
         }
         if (pending & 0x10) {
-            if (renderSlotsSettled1()) {
+            if (areType1SlotsSettled()) {
                 doneActionFlags |= 0x10;
                 return 1;
             }
@@ -85,13 +85,13 @@ extern f32 gFrameTime;
             pending &= ~0x40;
             doneActionFlags |= 0x40;
         } else if (pending & 8) {
-            if (!actorListReady(2)) return 0;
-            if (!actorListReady(3)) return 0;
-            if (!actorListReady(4)) return 0;
-            if (!actorListReady(5)) return 0;
+            if (!allTeamInSpawnBox(2)) return 0;
+            if (!allTeamInSpawnBox(3)) return 0;
+            if (!allTeamInSpawnBox(4)) return 0;
+            if (!allTeamInSpawnBox(5)) return 0;
             pending &= ~8;
         } else if (pending & 0x20) {
-            if (!renderSlotsSettled4()) return 0;
+            if (!areType4SlotsSettled()) return 0;
             pending &= ~0x20;
             doneActionFlags |= 0x20;
         } else if ((pending & 2) && !func_8002DB1C()) {
