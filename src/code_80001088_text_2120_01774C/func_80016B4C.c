@@ -1,5 +1,5 @@
-#include "common_local_source_940597838126.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 extern s32 D_800CCE40;
 extern s32 gDisp;
 extern s32 D_800CCE54;
@@ -17,3 +17,4 @@ void func_80016B4C(void) {
     wipeScreenStreaks(a0, D_800CCE54 + prev * D_800CCE74, D_800CCE54);
     D_800CCE40 = 0;
 }
+

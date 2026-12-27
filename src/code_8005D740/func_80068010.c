@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8006FD6C in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C8D0_code_8006BD80 in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002E074 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ void *func_80068010(void *arg0, u8 *arg1) {
     }
     return arg1;
 }
+

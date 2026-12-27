@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8002F294 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019F384 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005F0D4 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -35,3 +35,4 @@ s32 func_80069234(s32 arg0) {
     return 0;
     return 1;
 }
+

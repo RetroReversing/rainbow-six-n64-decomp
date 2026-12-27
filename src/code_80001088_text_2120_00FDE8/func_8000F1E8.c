@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8029E2D8 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80065910 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -25,3 +25,4 @@ void func_8000F1E8(void *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 4) = (f32) -M2C_FIELD(arg1, f32 *, 4);
     M2C_FIELD(arg0, f32 *, 8) = (f32) -M2C_FIELD(arg1, f32 *, 8);
 }
+

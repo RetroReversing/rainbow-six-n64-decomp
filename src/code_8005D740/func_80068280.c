@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8006FFFC in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019E3DC in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800D0B6C in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -25,3 +25,4 @@ typedef struct {
     effect->fDC = 6.2831852 / (f32)effect->fD5;
     return cursor + 1;
 }
+

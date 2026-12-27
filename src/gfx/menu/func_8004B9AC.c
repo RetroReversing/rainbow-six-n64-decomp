@@ -1,5 +1,5 @@
-#include "common_local_source_940597839097.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,19 +21,20 @@ extern f32 m2c_fbits;
 M2C_UNK setRgbaColor(s32, u8, u8, u8, s32);        /* extern */
 M2C_UNK setTextFontEntry(s32, void *);                 /* extern */
 void *findNamedObj(M2C_UNK *, M2C_UNK);            /* extern */
-extern M2C_UNK sFntNormal3;
-extern M2C_UNK D_8008CB84;
+extern M2C_UNK kNormalFontName;
+extern M2C_UNK kCommonColor2Name;
 
-void func_8004BAB4(void *arg0) {
-    s32 temp_s1;
-    void *temp_s0;
-    void *temp_v0;
-    void *temp_v0_2;
+/* Applies the normal (unfocused) text style to a widget: the color from the common color object and the font entry from the widget's data. */ void func_8004B9AC(void *widget) {
+    s32 fontId;
+    void *colorObj;
+    void *data;
+    void *colorSrc;
 
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x24);
-    temp_s0 = M2C_FIELD(temp_v0, M2C_UNK **, 0);
-    temp_s1 = *M2C_FIELD(temp_v0, s32 **, 4);
-    temp_v0_2 = findNamedObj(&D_8008CB84, 5);
-    setRgbaColor(M2C_FIELD(temp_s0, s32 *, 0xC), M2C_FIELD(temp_v0_2, u8 *, 0), M2C_FIELD(temp_v0_2, u8 *, 1), M2C_FIELD(temp_v0_2, u8 *, 2), (s32) M2C_FIELD(temp_v0_2, u8 *, 3));
-    setTextFontEntry(temp_s1, findNamedObj(&sFntNormal3, 7));
+    data = M2C_FIELD(widget, M2C_UNK **, 0x24);
+    colorObj = M2C_FIELD(data, M2C_UNK **, 0);
+    fontId = *M2C_FIELD(data, s32 **, 4);
+    colorSrc = findNamedObj(&kCommonColor2Name, 5);
+    setRgbaColor(M2C_FIELD(colorObj, s32 *, 0xC), M2C_FIELD(colorSrc, u8 *, 0), M2C_FIELD(colorSrc, u8 *, 1), M2C_FIELD(colorSrc, u8 *, 2), (s32) M2C_FIELD(colorSrc, u8 *, 3));
+    setTextFontEntry(fontId, findNamedObj(&kNormalFontName, 7));
 }
+

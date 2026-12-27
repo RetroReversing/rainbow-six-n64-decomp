@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8024D7F4 in SCARS (matched), with its names changed by decompdecomp */
 /* identical to func_8005E6E0 in RAMPAGE2 (matched), with its names changed by decompdecomp */
 /* identical to func_8003C984 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ void func_8002D398(void) {
     func_8003D658();
     func_8003BC30();
 }
+

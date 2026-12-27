@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_800876B8 in Big Mountain 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_80144EA4 in NBA JAM 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_80246370 in Fighter's Destiny (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ void func_800140E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     gVideoHeight = arg2;
     D_800CCE70 = arg3;
 }
+

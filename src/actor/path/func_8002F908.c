@@ -1,5 +1,5 @@
-#include "common_local_source_940597838580.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,22 +21,23 @@ extern f32 m2c_fbits;
 M2C_UNK nodeListRemove(void ***, void *);            /* extern */
 M2C_UNK pushWaypoint(s32, f32 *);                  /* extern */
 
-void func_8002F908(s32 arg0, void ***arg1) {
-    f32 sp10[4];
-    void *temp_s0;
+/* Empties a list of path nodes one at a time, pushing each node's x and y into the path as a waypoint. */ void func_8002F908(s32 pathId, void ***listHead) {
+    f32 point[4];
+    void *node;
 
-    sp10[3] = 0;
-    if (*arg1 != NULL) {
+    point[3] = 0;
+    if (*listHead != NULL) {
         do {
-            temp_s0 = **arg1;
-            nodeListRemove(arg1, temp_s0);
-            sp10[0] = M2C_FIELD(temp_s0, f32 *, 0);
+            node = **listHead;
+            nodeListRemove(listHead, node);
+            point[0] = M2C_FIELD(node, f32 *, 0);
             {
-              __typeof__((M2C_FIELD(temp_s0, f32 *, 4)) + 0) callArg = M2C_FIELD(temp_s0, f32 *, 4);
-              sp10[2] = 0;
-              sp10[1] = callArg;
+              __typeof__((M2C_FIELD(node, f32 *, 4)) + 0) callArg = M2C_FIELD(node, f32 *, 4);
+              point[2] = 0;
+              point[1] = callArg;
             }
-            pushWaypoint(arg0, sp10);
-        } while (*arg1 != NULL);
+            pushWaypoint(pathId, point);
+        } while (*listHead != NULL);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_940597839287.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 s32 func_800580E4();
 
 void hudPanelResetPath(u8 *arg0, f32 *arg1, s32 arg2) {
@@ -20,3 +20,4 @@ void hudPanelResetPath(u8 *arg0, f32 *arg1, s32 arg2) {
     *(s32 *)(arg0 + 0x3C) = arg2;
     func_800580E4(arg0, arg1, arg2, a3);
 }
+

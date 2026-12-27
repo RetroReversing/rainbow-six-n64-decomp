@@ -1,5 +1,5 @@
-#include "common_local_source_940597839382.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     u32 count;
     u32 sum;
@@ -14,3 +14,4 @@ void func_8006375C(Acc *arg0, u8 *arg1, s32 arg2) {
         arg0->count++;
     }
 }
+

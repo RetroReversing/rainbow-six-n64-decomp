@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_801C0628 in NBA SHOWTIME (matched), with its names changed by decompdecomp */
 /* identical to func_8002110C in NHL_BREAKAWAY_98 (matched), with its names changed by decompdecomp */
 /* identical to func_80070048 in Wipeout 64 (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ void func_800146C0(s32 arg0) {
         heapFree();
     }
 }
+

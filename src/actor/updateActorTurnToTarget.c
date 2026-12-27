@@ -1,5 +1,5 @@
-#include "common_local_source_940597838807.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     f32 x;
     f32 y;
@@ -26,7 +26,7 @@ typedef struct {
 
 f32 atan2Deg(f32, f32);
 void setActorAction(Obj *, s32, s32);
-void func_8002DDBC(Obj *);
+void popActorActionEntry(Obj *);
 s32 turnActorToYaw(Obj *, f32, f32);
 
 extern GfxCtx gWorld;
@@ -60,7 +60,7 @@ s32 updateActorTurnToTarget(Obj *actor) {
         }
         actor->state = 3;
     case 3:
-        func_8002DDBC(actor);
+        popActorActionEntry(actor);
         setActorAction(actor, 0xE, 0);
         actor->state = 0;
         return 1;

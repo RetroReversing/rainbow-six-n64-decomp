@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 void func_80014758(s32 *arg0, s32 arg1, s32 arg2) {
     s32 *prev;
     s32 *p;
@@ -23,3 +23,4 @@ void func_80014758(s32 *arg0, s32 arg1, s32 arg2) {
         p = (s32 *) p[3];
     }
 }
+

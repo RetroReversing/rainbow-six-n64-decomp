@@ -1,5 +1,5 @@
-#include "common_local_source_940597838808.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x2C0];
     s32 state;
@@ -41,3 +41,4 @@ extern Globals gWorld;
     }
     return 0;
 }
+

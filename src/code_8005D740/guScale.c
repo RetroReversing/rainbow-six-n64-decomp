@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_80021C90 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80067FD0 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guScale in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ void guScale(void *arg0, f32 arg1, f32 arg2, f32 arg3)
     m[15] = 1.0f;
     guMtxF2L(m, arg0);
 }
+

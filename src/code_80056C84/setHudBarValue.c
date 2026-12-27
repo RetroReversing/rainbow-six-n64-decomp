@@ -1,5 +1,5 @@
-#include "common_local_source_940597839290.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 s32 func_80058EFC(void);
 extern f64 D_8008EB80;
 extern char gRenderState[];
@@ -18,3 +18,4 @@ void setHudBarValue(s32 arg0, f32 arg1) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 void *allocEffect(s32);
 extern s32 D_800894CC;
 extern s32 func_8000914C;
@@ -38,3 +38,4 @@ void *func_800090D0(void) {
     }
     return temp_v0;
 }
+

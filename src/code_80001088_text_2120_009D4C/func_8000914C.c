@@ -1,5 +1,5 @@
-#include "common_local_source_940597837883.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     s16 m0;
     char pad2[0x2];
@@ -20,3 +20,4 @@ void func_8000914C(Obj *arg0) {
         arg0->m1F = arg0->m0 << 4;
     }
 }
+

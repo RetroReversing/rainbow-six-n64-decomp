@@ -1,4 +1,5 @@
-#include "common_local_source_940597839178.h"
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 
 typedef struct {
     u8 pad0[0x28];
@@ -22,3 +23,4 @@ void func_80051390(void *arg0) {
         moveWidgetDown(*p, findChildById(*p, a1));
     }
 }
+

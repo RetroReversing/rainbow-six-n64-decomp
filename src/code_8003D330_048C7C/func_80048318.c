@@ -1,5 +1,5 @@
-#include "common_local_source_940597839040.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 s32 playSound();
 s32 *getSelectionLink();
 extern s32 D_80084AB0[];
@@ -20,3 +20,4 @@ void func_80048318(s32 *arg0) {
     temp_v0[10] = idx;
     playSound(0x81, idx, temp_v0, temp_a3);
 }
+

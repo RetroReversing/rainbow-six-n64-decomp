@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 typedef struct {
     s16 id;
     u8 pad2[0xC];
@@ -28,3 +28,4 @@ extern State gSlotTeams;
     gSlotTeams.items[itemIdx].id = groupIdx;
     return 1;
 }
+

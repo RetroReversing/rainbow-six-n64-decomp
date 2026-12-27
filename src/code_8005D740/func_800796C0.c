@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8000FFF0 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AA7D0 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80080320 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ s32 func_800796C0(void) {
     temp = *(volatile s32 *)0xA410000C & 0x100;
     return temp != 0;
 }
+

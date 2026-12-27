@@ -1,5 +1,5 @@
-#include "common_local_source_940597839233.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct { u8 data[0x94]; } S94;
 typedef struct { u8 data[0x44]; } S44;
 void func_8001C628(s32 *);
@@ -26,3 +26,4 @@ extern s32 gHudMode;
         }
     }
 }
+

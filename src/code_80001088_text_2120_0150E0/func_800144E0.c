@@ -1,5 +1,5 @@
-#include "common_local_source_940597838104.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -42,3 +42,4 @@ if (var_a0 < (s32) temp_v1) goto __repair_rows;
         }
     }
 }
+

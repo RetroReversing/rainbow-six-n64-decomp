@@ -1,5 +1,5 @@
-#include "common_local_source_940597838932.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct Node {
     u8 pad0[0x2C];
     u8 active;
@@ -29,3 +29,4 @@ s32 func_80043C80(Obj *arg0) {
     }
     return arg0->cur != orig;
 }
+

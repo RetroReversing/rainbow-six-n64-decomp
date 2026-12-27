@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 s32 strCompare(void *, void *);
 extern char D_8008C808[];
 extern char D_8008C810[];
@@ -19,3 +19,4 @@ void func_800471F0(char *arg0) {
         *(s32 *)(var_s1 + 0x30) = 0;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_940597838425.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 extern s32 gWorld;
 typedef struct { s32 a, b, c; } Entry;
 void func_80025770(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -16,3 +16,4 @@ void func_80025770(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     e->c = arg3;
     *cnt += 1;
 }
+

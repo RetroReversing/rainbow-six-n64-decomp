@@ -1,5 +1,5 @@
-#include "common_local_source_940597838967.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     s16 f0;
     u8 pad2[2];
@@ -28,3 +28,4 @@ void func_80045960(void) {
     }
     initSceneDefaults();
 }
+

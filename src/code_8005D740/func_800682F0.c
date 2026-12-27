@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8007006C in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002E354 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019E44C in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ u8 *func_800682F0(Obj8C630 *effect, u8 *cursor) {
     effect->f20 = (f32)rate;
     return cursor + 1;
 }
+

@@ -1,4 +1,5 @@
-#include "common.h"
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 
 typedef struct {
     s32 items[6];
@@ -24,3 +25,4 @@ s32 func_8003D540(s32 arg0, s32 arg1, s32 arg2) {
     e->count++;
     return 1;
 }
+

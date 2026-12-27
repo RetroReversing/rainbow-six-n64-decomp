@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_800226D0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007C5E0 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005B970 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
@@ -15,3 +15,4 @@ s32 toUpperChar(s32 c) {
     }
     return ch;
 }
+

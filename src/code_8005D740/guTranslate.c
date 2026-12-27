@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to guTranslate in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800D36E4_code_800CAE6C in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80069754 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ void guTranslate(void *arg0, f32 arg1, f32 arg2, f32 arg3)
     m[14] = arg3;
     guMtxF2L(m, arg0);
 }
+

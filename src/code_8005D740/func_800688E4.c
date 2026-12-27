@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8002E948 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019EA40 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800D11D0 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -9,14 +9,16 @@
 /* identical to func_80098D14 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in seqCmdDelayFxPreset in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 extern s32 D_800BB290;
-void func_80069234();
+void startSynFx();
 
 /* Sequence command: reads a preset index byte from the stream and applies that delay FX preset when D_800BB290 is 1. Returns the advanced cursor. */ u8 *func_800688E4(s32 ignored, u8 *cursor) {
     u8 presetIndex;
 
     presetIndex = *cursor++;
     if (D_800BB290 == 1) {
-        func_80069234(presetIndex);
+        startSynFx(presetIndex);
     }
     return cursor;
 }
+
+

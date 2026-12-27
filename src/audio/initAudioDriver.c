@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8002B1FC in TOP GEAR RALLY 2 (matched), with its names changed by decompdecomp */
 /* identical to func_8019B36C in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to initAudioDriver in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */

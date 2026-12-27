@@ -1,5 +1,5 @@
-#include "common_local_source_940597837845.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -15,3 +15,4 @@ void func_800061F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, u
     g->w1 = (arg7[0] << 24) | (arg7[1] << 16) | (arg7[2] << 8) | arg7[3];
     drawTexEntryRange(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
 }
+

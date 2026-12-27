@@ -1,5 +1,5 @@
-#include "common_local_source_940597838355.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     u32 f0 : 4;
     u32 f1 : 4;
@@ -24,3 +24,4 @@ void func_8001FE1C(u8 arg0) {
         osSendMesg(gRenderState + 0x51938, &msg, 1);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_80098998 in Tigger's Honey Hunt (matched), with its names changed by decompdecomp */
 /* identical to func_800A970C in Lode Runner 3D (matched), with its names changed by decompdecomp */
 /* identical to func_8003EAC4_program_80000400 in MADDEN NFL 99 (matched), with its names changed by decompdecomp */
@@ -48,3 +48,4 @@ M2C_UNK func_80052760();                            /* extern */
 void func_800527C0(void) {
     func_80052760();
 }
+

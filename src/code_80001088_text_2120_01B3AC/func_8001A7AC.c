@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8001A760 (matched), with its names changed by decompdecomp */
 void animPostEvent(void *, s32);
 
@@ -14,3 +14,4 @@ void func_8001A7AC(void *arg0, s16 arg1) {
         } while (s0 != NULL);
     }
 }
+

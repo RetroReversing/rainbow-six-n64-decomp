@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to piRawStartDma in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006DFD0 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80049420 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
@@ -27,7 +27,7 @@
 /* identical to sprintf in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80041F70 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
+/* identical to freeSpriteSlot in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
@@ -64,3 +64,4 @@ s32 sprintf(s32 arg0, s32 arg1, ...) {
     }
     return temp_v0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_940597838584.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 s32 snapToFloor(s32, void *, void *);
 
 f32 func_8002FD54(void *arg0) {
@@ -12,3 +12,4 @@ f32 func_8002FD54(void *arg0) {
     *(f32 *)((s8 *)arg0 + 0x8) = temp_fv1;
     return temp_fv0;
 }
+

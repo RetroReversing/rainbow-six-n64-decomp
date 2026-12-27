@@ -1,5 +1,5 @@
-#include "common_local_source_940597837917.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ M2C_UNK func_8000F464(void *, void *, s32);         /* extern */
 void func_8000B3E0(void *arg0) {
     func_8000F464(arg0 + 0x20, arg0 + 0x2C, M2C_FIELD(arg0, s32 *, 0x48));
 }
+

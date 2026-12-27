@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8002D114 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019D274 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800CFA04 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -42,3 +42,4 @@ f32 func_80067118(void *arg0) {
     }
     return (f32) M2C_FIELD(arg0, s8 *, 0xD1);
 }
+

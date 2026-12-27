@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8002C100 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019C270 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800CEA50 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -25,3 +25,4 @@ void func_80066100(s32 arg0) {
     D_800BB2A8 = 0;
     D_800BB2A4 = 0;
 }
+

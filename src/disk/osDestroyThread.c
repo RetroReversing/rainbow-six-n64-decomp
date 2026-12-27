@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to osDestroyThread in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800716C0 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004A180 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
@@ -88,3 +88,4 @@ done:
   }
   __osRestoreInt(savedIntLevel);
 }
+

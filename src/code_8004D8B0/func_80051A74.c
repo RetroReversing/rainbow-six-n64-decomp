@@ -1,5 +1,5 @@
-#include "common_local_source_940597839185.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 extern char gRenderState[];
 void *getSelectionLink(s32);
 
@@ -18,3 +18,4 @@ s32 func_80051A74(void) {
     }
     return var_s0;
 }
+

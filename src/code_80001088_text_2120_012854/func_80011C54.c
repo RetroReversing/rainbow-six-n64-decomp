@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 extern s32 D_800BDDA0[];
 extern u8 D_800CC968[];
 extern u64 gProfileStartTicks[];
@@ -16,3 +16,4 @@ void func_80011C54(void) {
         gProfileMaxUs[i] = 0;
     }
 }
+

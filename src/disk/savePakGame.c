@@ -1,5 +1,5 @@
-#include "common_local_source_940597839349.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     u8 b[0x20];
 } Blk32;
@@ -68,3 +68,4 @@ s32 savePakGame(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_940597838630.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     s32 items[50];
     s32 count;
@@ -22,3 +22,4 @@ s32 func_80032CC4(u8 *arg0) {
     }
     return gWorld.entries[idx].items[count - 1];
 }
+

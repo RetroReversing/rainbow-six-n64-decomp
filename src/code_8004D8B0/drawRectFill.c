@@ -1,5 +1,5 @@
-#include "common_local_source_940597839243.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 void drawRectRgba(s32, s32, s32, s32, s32, s32, s32, s32);
 
 void drawRectFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
@@ -22,3 +22,4 @@ void drawRectFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     }
     drawRectRgba(var_a0, var_a1, var_a2, var_a3, arg4, arg5, arg6, arg7);
 }
+

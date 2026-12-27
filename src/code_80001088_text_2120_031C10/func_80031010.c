@@ -1,5 +1,5 @@
-#include "common_local_source_940597838602.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     f32 x;
     f32 y;
@@ -87,7 +87,7 @@ void getSurfaceNormal(s32, Vec3f *);
 s32 isNonPlayerActorIdle(Actor *);
 void queueTeamStatusEvent(Actor *, s32);
 void setActorAction(Actor *, s32, s32);
-void func_8002DDBC(Actor *);
+void popActorActionEntry(Actor *);
 void replaceActorAction(Actor *, s32, s32);
 void func_8002DEEC(Actor *, s32);
 void setActorMoveSpeed(Actor *, s32);
@@ -218,7 +218,7 @@ void func_80031010(Actor *arg0) {
         break;
     case -1:
         if (gActorAiEnabled != 0) {
-            func_8002DDBC(arg0);
+            popActorActionEntry(arg0);
         }
         break;
     case 0:
@@ -273,7 +273,7 @@ void func_80031010(Actor *arg0) {
         break;
     case 0x2A:
         if (stepObjectiveProgress(arg0, 1) != 0) {
-            func_8002DDBC(arg0);
+            popActorActionEntry(arg0);
         }
         break;
     case 0x21:
@@ -290,13 +290,13 @@ void func_80031010(Actor *arg0) {
         break;
     case 0x11:
         if (updateNodeApproach(arg0) != 0) {
-            func_8002DDBC(arg0);
+            popActorActionEntry(arg0);
         }
         break;
     case 5:
         func_80033290(arg0);
         if (arg0->unk2D0 == 0) {
-            func_8002DDBC(arg0);
+            popActorActionEntry(arg0);
         }
         break;
     case 2:
@@ -329,12 +329,12 @@ void func_80031010(Actor *arg0) {
         break;
     case 8:
         if (updateIdleWander(arg0) != 0) {
-            func_8002DDBC(arg0);
+            popActorActionEntry(arg0);
         }
         break;
     case 0x27:
         if (updateLookAroundTurn(arg0) != 0) {
-            func_8002DDBC(arg0);
+            popActorActionEntry(arg0);
         }
         break;
     case 0x35:
@@ -356,7 +356,7 @@ void func_80031010(Actor *arg0) {
         break;
     case 0x2D:
         if (updateChaseRoute(arg0) != 0) {
-            func_8002DDBC(arg0);
+            popActorActionEntry(arg0);
         }
         break;
     case 4: {
@@ -404,12 +404,12 @@ void func_80031010(Actor *arg0) {
         if (arg0->unk924 < (2 - gStatDifficulty) * 10.0) {
             break;
         }
-        func_8002DDBC(arg0);
+        popActorActionEntry(arg0);
         setActorAction(arg0, 0xE, 0);
         break;
     case 0xE:
         if (updateActorAttackState(arg0) != 0) {
-            func_8002DDBC(arg0);
+            popActorActionEntry(arg0);
         }
         break;
     case 0x25: {
@@ -423,7 +423,7 @@ void func_80031010(Actor *arg0) {
         }
         if (tmp != 0) {
             setActorChaseTarget(arg0, (Actor *)tmp);
-            func_8002DDBC(arg0);
+            popActorActionEntry(arg0);
             setActorAction(arg0, 0x24, 0);
         }
         break;
@@ -454,18 +454,18 @@ void func_80031010(Actor *arg0) {
             if (arg0->unk75C == 0) {
                 advancePathNode(arg0);
             } else {
-                func_8002DDBC(arg0);
+                popActorActionEntry(arg0);
             }
         }
         break;
     case 0x29:
         if (updateChargeMove(arg0) != 0) {
-            func_8002DDBC(arg0);
+            popActorActionEntry(arg0);
         }
         break;
     case 0x2B:
         if (stepActorMove(arg0) != 0) {
-            func_8002DDBC(arg0);
+            popActorActionEntry(arg0);
         }
         break;
     case 0x32:
@@ -480,7 +480,7 @@ void func_80031010(Actor *arg0) {
         break;
     case 0x23:
         if (updateActorHoldTimer(arg0) != 0) {
-            func_8002DDBC(arg0);
+            popActorActionEntry(arg0);
         }
         break;
     case 0xF:
@@ -505,3 +505,4 @@ void func_80031010(Actor *arg0) {
         break;
     }
 }
+

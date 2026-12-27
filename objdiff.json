@@ -959,9 +959,9 @@
       "target_path": "build/asm/nonmatchings/code_80001088_text_2120_00C3E8/func_8000B7E8.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80001088_text_2120_00C3E8/func_8000B7E8.c"
+        "source_path": "src/util/func_8000B7E8.c"
       },
-      "base_path": "build/src/code_80001088_text_2120_00C3E8/func_8000B7E8.o"
+      "base_path": "build/src/util/func_8000B7E8.o"
     },
     {
       "name": "code_80001088_text_2120_00C46C/func_8000B86C",
@@ -3023,9 +3023,9 @@
       "target_path": "build/asm/nonmatchings/code_80001088_text_2120_0194E0/func_800188E0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80001088_text_2120_0194E0/func_800188E0.c"
+        "source_path": "src/util/func_800188E0.c"
       },
-      "base_path": "build/src/code_80001088_text_2120_0194E0/func_800188E0.o"
+      "base_path": "build/src/util/func_800188E0.o"
     },
     {
       "name": "code_80001088_text_2120_019564/func_80018964",
@@ -4618,9 +4618,10 @@
       "name": "code_80001088_text_2120_01F664/func_8001EA64",
       "target_path": "build/asm/nonmatchings/code_80001088_text_2120_01F664/func_8001EA64.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/util/func_8001EA64.c"
+      },
+      "base_path": "build/src/util/func_8001EA64.o"
     },
     {
       "name": "code_80001088_text_2120_01F7C8/func_8001EBC8",
@@ -5423,9 +5424,9 @@
       "target_path": "build/asm/nonmatchings/code_80001088_text_2120_025A9C/func_80024E9C.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80001088_text_2120_025A9C/func_80024E9C.c"
+        "source_path": "src/audio/func_80024E9C.c"
       },
-      "base_path": "build/src/code_80001088_text_2120_025A9C/func_80024E9C.o"
+      "base_path": "build/src/audio/func_80024E9C.o"
     },
     {
       "name": "code_80001088_text_2120_025B20/func_80024F20",
@@ -5755,9 +5756,9 @@
       "target_path": "build/asm/nonmatchings/code_80001088_text_2120_0293A8/func_800287A8.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80001088_text_2120_0293A8/func_800287A8.c"
+        "source_path": "src/gfx/func_800287A8.c"
       },
-      "base_path": "build/src/code_80001088_text_2120_0293A8/func_800287A8.o"
+      "base_path": "build/src/gfx/func_800287A8.o"
     },
     {
       "name": "code_80001088_text_2120_029430/func_80028830",
@@ -6940,9 +6941,9 @@
       "target_path": "build/asm/nonmatchings/code_80001088_text_2120_030508/func_8002F908.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80001088_text_2120_030508/func_8002F908.c"
+        "source_path": "src/actor/path/func_8002F908.c"
       },
-      "base_path": "build/src/code_80001088_text_2120_030508/func_8002F908.o"
+      "base_path": "build/src/actor/path/func_8002F908.o"
     },
     {
       "name": "code_80001088_text_2120_03058C/func_8002F98C",
@@ -9320,9 +9321,10 @@
       "name": "code_8003D330/func_80040158",
       "target_path": "build/asm/nonmatchings/code_8003D330/func_80040158.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/util/func_80040158.c"
+      },
+      "base_path": "build/src/util/func_80040158.o"
     },
     {
       "name": "code_8003D330/func_80040340",
@@ -9770,9 +9772,9 @@
       "target_path": "build/asm/nonmatchings/code_8003D330/func_80041EF0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8003D330/func_80041EF0.c"
+        "source_path": "src/gfx/func_80041EF0.c"
       },
-      "base_path": "build/src/code_8003D330/func_80041EF0.o"
+      "base_path": "build/src/gfx/func_80041EF0.o"
     },
     {
       "name": "code_8003D330/func_80041F70",
@@ -10264,9 +10266,9 @@
       "target_path": "build/asm/nonmatchings/code_8003D330/func_80044320.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8003D330/func_80044320.c"
+        "source_path": "src/gfx/menu/func_80044320.c"
       },
-      "base_path": "build/src/code_8003D330/func_80044320.o"
+      "base_path": "build/src/gfx/menu/func_80044320.o"
     },
     {
       "name": "code_8003D330/func_800443A4",
@@ -10281,9 +10283,10 @@
       "name": "code_8003D330/func_800443E0",
       "target_path": "build/asm/nonmatchings/code_8003D330/func_800443E0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8003D330/func_800443E0.c"
+      },
+      "base_path": "build/src/code_8003D330/func_800443E0.o"
     },
     {
       "name": "code_8003D330/func_80044CF4",
@@ -10397,9 +10400,10 @@
       "name": "code_8003D330/func_800453A8",
       "target_path": "build/asm/nonmatchings/code_8003D330/func_800453A8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/gfx/func_800453A8.c"
+      },
+      "base_path": "build/src/gfx/func_800453A8.o"
     },
     {
       "name": "code_8003D330/func_800457F4",
@@ -10730,18 +10734,18 @@
       "target_path": "build/asm/nonmatchings/code_8003D330/func_8004671C.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8003D330/func_8004671C.c"
+        "source_path": "src/util/func_8004671C.c"
       },
-      "base_path": "build/src/code_8003D330/func_8004671C.o"
+      "base_path": "build/src/util/func_8004671C.o"
     },
     {
       "name": "code_8003D330/func_800467A0",
       "target_path": "build/asm/nonmatchings/code_8003D330/func_800467A0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8003D330/func_800467A0.c"
+        "source_path": "src/util/func_800467A0.c"
       },
-      "base_path": "build/src/code_8003D330/func_800467A0.o"
+      "base_path": "build/src/util/func_800467A0.o"
     },
     {
       "name": "code_8003D330/func_80046824",
@@ -11603,36 +11607,36 @@
       "target_path": "build/asm/nonmatchings/code_8003D330_04BABC/func_8004B928.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8003D330_04BABC/func_8004B928.c"
+        "source_path": "src/gfx/menu/func_8004B928.c"
       },
-      "base_path": "build/src/code_8003D330_04BABC/func_8004B928.o"
+      "base_path": "build/src/gfx/menu/func_8004B928.o"
     },
     {
       "name": "code_8003D330_04BABC/func_8004B9AC",
       "target_path": "build/asm/nonmatchings/code_8003D330_04BABC/func_8004B9AC.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8003D330_04BABC/func_8004B9AC.c"
+        "source_path": "src/gfx/menu/func_8004B9AC.c"
       },
-      "base_path": "build/src/code_8003D330_04BABC/func_8004B9AC.o"
+      "base_path": "build/src/gfx/menu/func_8004B9AC.o"
     },
     {
       "name": "code_8003D330_04BABC/func_8004BA30",
       "target_path": "build/asm/nonmatchings/code_8003D330_04BABC/func_8004BA30.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8003D330_04BABC/func_8004BA30.c"
+        "source_path": "src/gfx/menu/func_8004BA30.c"
       },
-      "base_path": "build/src/code_8003D330_04BABC/func_8004BA30.o"
+      "base_path": "build/src/gfx/menu/func_8004BA30.o"
     },
     {
       "name": "code_8003D330_04BABC/func_8004BAB4",
       "target_path": "build/asm/nonmatchings/code_8003D330_04BABC/func_8004BAB4.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8003D330_04BABC/func_8004BAB4.c"
+        "source_path": "src/gfx/menu/func_8004BAB4.c"
       },
-      "base_path": "build/src/code_8003D330_04BABC/func_8004BAB4.o"
+      "base_path": "build/src/gfx/menu/func_8004BAB4.o"
     },
     {
       "name": "code_8003D330_04BABC/func_8004BB38",
@@ -12575,18 +12579,18 @@
       "target_path": "build/asm/nonmatchings/code_8004D8B0/func_800522C4.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8004D8B0/func_800522C4.c"
+        "source_path": "src/gfx/menu/func_800522C4.c"
       },
-      "base_path": "build/src/code_8004D8B0/func_800522C4.o"
+      "base_path": "build/src/gfx/menu/func_800522C4.o"
     },
     {
       "name": "code_8004D8B0/func_80052348",
       "target_path": "build/asm/nonmatchings/code_8004D8B0/func_80052348.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8004D8B0/func_80052348.c"
+        "source_path": "src/gfx/menu/func_80052348.c"
       },
-      "base_path": "build/src/code_8004D8B0/func_80052348.o"
+      "base_path": "build/src/gfx/menu/func_80052348.o"
     },
     {
       "name": "code_8004D8B0/func_800523CC",
@@ -12862,9 +12866,10 @@
       "name": "code_8004D8B0/drawHudFrame",
       "target_path": "build/asm/nonmatchings/code_8004D8B0/drawHudFrame.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/gfx/drawHudFrame.c"
+      },
+      "base_path": "build/src/gfx/drawHudFrame.o"
     },
     {
       "name": "code_8004D8B0/func_80053C84",
@@ -14292,9 +14297,9 @@
       "target_path": "build/asm/nonmatchings/code_8005D740/func_800659A4.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8005D740/func_800659A4.c"
+        "source_path": "src/audio/func_800659A4.c"
       },
-      "base_path": "build/src/code_8005D740/func_800659A4.o"
+      "base_path": "build/src/audio/func_800659A4.o"
     },
     {
       "name": "code_8005D740/releaseVoicesForOwner",
@@ -14553,9 +14558,9 @@
       "target_path": "build/asm/nonmatchings/code_8005D740/func_80066164.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8005D740/func_80066164.c"
+        "source_path": "src/audio/func_80066164.c"
       },
-      "base_path": "build/src/code_8005D740/func_80066164.o"
+      "base_path": "build/src/audio/func_80066164.o"
     },
     {
       "name": "code_8005D740/func_800661E4",
@@ -16519,9 +16524,9 @@
       "target_path": "build/asm/nonmatchings/code_8005D740/osContStartQuery.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8005D740/osContStartQuery.c"
+        "source_path": "src/disk/osContStartQuery.c"
       },
-      "base_path": "build/src/code_8005D740/osContStartQuery.o"
+      "base_path": "build/src/disk/osContStartQuery.o"
     },
     {
       "name": "code_8005D740/osContGetQuery",
@@ -17729,9 +17734,9 @@
       "target_path": "build/asm/nonmatchings/code_8005D740/strcasecmp.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8005D740/strcasecmp.c"
+        "source_path": "src/util/strcasecmp.c"
       },
-      "base_path": "build/src/code_8005D740/strcasecmp.o"
+      "base_path": "build/src/util/strcasecmp.o"
     },
     {
       "name": "code_8005D740/strncmp",

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8004C7F8 in RAMPAGE2 (matched), with its names changed by decompdecomp */
 /* identical to func_80064A7C in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_800B9ABC in NBA SHOWTIME (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ M2C_UNK readConfigValue(M2C_UNK);                     /* extern */
 void func_800466FC(void) {
     readConfigValue(1);
 }
+

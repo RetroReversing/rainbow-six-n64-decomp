@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 extern u8 gRenderState[];
 
 void *func_80018E38(s32 arg0) {
@@ -20,3 +20,4 @@ void *func_80018E38(s32 arg0) {
     }
     return NULL;
 }
+

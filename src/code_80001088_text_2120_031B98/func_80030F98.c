@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     u8 pad[0xC];
@@ -17,3 +17,4 @@ void func_80030F98(Obj *arg0) {
         arg0->count--;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_940597839283.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 s32 appendLinkedNode();
 s32 func_80058018();
 /* Appends a 12-byte step record (three words from the last arguments) to the path state and links it to the current node, then advances the step count. */ /* Appends a 12-byte step record (x, y, flags) to the path state and links it to the current node, then advances the step count. */ void appendPathStep(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
@@ -41,3 +41,4 @@ s32 func_80058018();
     *((s32 *) (((char *) arg0) + 0x18)) += 1;
   }
 }
+

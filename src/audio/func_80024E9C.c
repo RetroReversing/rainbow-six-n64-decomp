@@ -1,5 +1,5 @@
-#include "common_local_source_940597838415.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,21 +23,22 @@ M2C_UNK playSoundClip(s32, s32);                    /* extern */
 s32 randomUpTo(M2C_UNK);                         /* extern */
 s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
 extern s32 gSoundVoice;
-extern s32 D_8007E6A8;
+extern s32 gAmbientSoundTimer;
 extern M2C_UNK gRenderState;
 
-void func_80024E9C(void) {
-    s32 var_v0;
+/* Counts down the ambient sound timer; when it is idle and the sound voice is free, plays a random ambient clip and re-arms the timer for 300-900 ticks. */ void func_80024E9C(void) {
+    s32 nextTimer;
 
-    if (D_8007E6A8 < 0) {
+    if (gAmbientSoundTimer < 0) {
         if (isSoundActive(gSoundVoice) == 0) {
             playSoundClip(((randomUpTo(9) & 0x1FFF) << 8) + 0x25A400, M2C_FIELD(&gRenderState, s32 *, 0x32A50));
-            var_v0 = randomRange(0x12C, 0x384);
+            nextTimer = randomRange(0x12C, 0x384);
             goto block_4;
         }
     } else {
-        var_v0 = D_8007E6A8 - 1;
+        nextTimer = gAmbientSoundTimer - 1;
 block_4:
-        D_8007E6A8 = var_v0;
+        gAmbientSoundTimer = nextTimer;
     }
 }
+

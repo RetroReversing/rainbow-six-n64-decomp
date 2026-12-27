@@ -1,5 +1,5 @@
-#include "common_local_source_940597838447.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad[0xA8];
 } Rec;
@@ -23,3 +23,4 @@ void func_8002850C(Obj *arg0) {
         func_80028414(&gCurLevel->arr[(*p) & 0xFF]);
     }
 }
+

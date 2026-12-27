@@ -1,5 +1,5 @@
-#include "common_local_source_940597839186.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     s16 m0;
     u8 pad[0x66];
@@ -27,3 +27,4 @@ void func_80051AD8(void) {
         setHudPanelSelection(idx);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 s32 advanceRandom(void);
 s32 queueEffect(void *arg0, s32 arg1, f32 arg2, s32 arg3);
 extern s32 gBounceEffectType;
@@ -17,3 +17,4 @@ void func_8000E00C(void) {
     }
     queueEffect(temp_s0, gBounceEffectType, 0, var_a3);
 }
+

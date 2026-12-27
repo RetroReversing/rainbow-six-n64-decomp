@@ -1,5 +1,5 @@
-#include "common_local_source_940597837920.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -32,3 +32,4 @@ void func_8000B594(void *arg0) {
         drawTexEntryQuad(D_800894AC, arg0 + 0x20, sp18, arg0 + 0x1C, M2C_FIELD(arg0, f32 *, 0x34));
     }
 }
+

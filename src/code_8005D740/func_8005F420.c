@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 typedef struct {
     u8 b[0xC];
 } Item;
@@ -13,3 +13,4 @@ Item *func_8005F420(void) {
     }
     return &D_800B4F30[D_800BAF30++];
 }
+

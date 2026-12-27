@@ -1,5 +1,5 @@
-#include "common_local_source_940597838578.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 extern s32 pathDepth;
 extern f32 bestPathDist;
 extern s32 bestPathLen;
@@ -18,3 +18,4 @@ void *func_8002F5D0(s32 arg0, s32 arg1, s32 arg2) {
     }
     return NULL;
 }
+

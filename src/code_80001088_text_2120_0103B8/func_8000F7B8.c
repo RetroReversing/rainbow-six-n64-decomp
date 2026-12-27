@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 void func_8000F7B8(f32 *arg0, f32 *arg1) {
     f32 a;
     f32 b;
@@ -20,3 +20,4 @@ void func_8000F7B8(f32 *arg0, f32 *arg1) {
     arg0[6] = a;
     arg0[9] = b;
 }
+

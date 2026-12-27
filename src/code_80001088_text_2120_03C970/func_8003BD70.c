@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 void func_8003BD70(void *arg0, void *arg1) {
     u32 temp_v1;
     u32 var_v0;

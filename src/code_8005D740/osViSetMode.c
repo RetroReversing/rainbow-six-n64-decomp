@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8007A3F0 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetMode in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006D620 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ void osViSetMode(void *mode)
   *((s32 *) (ctx + 0xC)) = (s32) (*((s32 *) (((char *) (*modeSlot)) + 4)));
   __osRestoreInt(savedInt, modePtr);
 }
+

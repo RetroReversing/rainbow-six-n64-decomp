@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8006BD80_code_8006BD80 in Toy Story 2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8002E7C4 in CruisnExotica (matched), with its names changed by decompdecomp */
 /* draft from the matched look-alike func_8002D294 (100% similar), tried by autopilot */
@@ -18,3 +18,4 @@ void func_800255D8(void) {
         var_v0 -= 4;
     } while (var_v1 >= 0);
 }
+

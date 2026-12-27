@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 extern u8 *gCurLevel;
 
 void func_8003D5A4(void) {
@@ -19,3 +19,4 @@ void func_8003D5A4(void) {
         } while (c != 0);
     }
 }
+

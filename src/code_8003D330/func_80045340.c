@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 typedef struct {
     u8 flag;
     u8 pad1[0xB];
@@ -24,3 +24,4 @@ void func_80045340(void) {
         gCheats[i].val = 0;
     }
 }
+

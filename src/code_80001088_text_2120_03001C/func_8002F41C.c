@@ -1,5 +1,5 @@
-#include "common_local_source_940597838574.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -29,3 +29,4 @@ void func_8002F41C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         queueRumbleMsg((1 << (temp_a0 - 1)) & 0xFF, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF);
     }
 }
+

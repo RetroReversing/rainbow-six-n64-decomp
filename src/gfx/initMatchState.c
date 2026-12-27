@@ -1,5 +1,5 @@
-#include "common_local_source_940597839227.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     u8 raw[0x44];
 } Slot44;
@@ -194,3 +194,4 @@ extern u8 func_800529E0[];
     addMenuButton(D_8008EA7C, 0, func_800528E0);
     addMenuButton(D_8008EA84, 0, initEditorObjects);
 }
+

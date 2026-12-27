@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_80036A78 in Tigger's Honey Hunt (matched), with its names changed by decompdecomp */
 /* identical to func_80044514 in RAMPAGE2 (matched), with its names changed by decompdecomp */
 /* identical to func_80071F84 in RALLY CHALLENGE (matched), with its names changed by decompdecomp */

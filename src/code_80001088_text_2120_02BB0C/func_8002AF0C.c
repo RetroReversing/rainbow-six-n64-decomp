@@ -1,5 +1,5 @@
-#include "common_local_source_940597838511.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x4];
     s32 flags;
@@ -25,3 +25,4 @@ void func_8002AF0C(void) {
         gSwayEffects->m108 = 0;
     }
 }
+

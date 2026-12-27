@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_800857C4 in Tigger's Honey Hunt (matched), with its names changed by decompdecomp */
 /* identical to func_8012DD24_code_8011945C in Lode Runner 3D (matched), with its names changed by decompdecomp */
 /* identical to func_8007DD54 in Supercross (matched), with its names changed by decompdecomp */
@@ -81,3 +81,4 @@ extern M2C_UNK D_800EBCE0;
     }
     osRecvMesg(&D_800EBCE0, &dummy, 1);
 }
+

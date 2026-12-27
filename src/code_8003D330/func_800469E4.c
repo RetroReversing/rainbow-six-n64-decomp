@@ -1,5 +1,5 @@
-#include "common_local_source_940597839005.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 extern s32 *createEffectTimer(void);
 extern s32 readConfigValue(s32);
 
@@ -17,3 +17,4 @@ void func_800469E4(void) {
     p[1] = b;
     p[2] = c;
 }
+

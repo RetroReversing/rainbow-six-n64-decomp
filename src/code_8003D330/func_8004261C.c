@@ -1,5 +1,5 @@
-#include "common_local_source_940597838900.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,3 +30,4 @@ void func_8004261C(s32 arg0, M2C_UNK arg1) {
     nodeListRemove(temp_s0, arg1);
     nodeListPush(temp_s0, arg1);
 }
+

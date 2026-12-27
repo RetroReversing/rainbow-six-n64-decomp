@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 extern u32 __osGetSR(void);
 extern void __osSetSR(s32);
 extern u32 __osSetFpcCsr(u32);
@@ -56,3 +56,4 @@ void osInitialize(void) {
         gTvClockRate = 0x2E6D354;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_940597838577.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 extern void *getObjPart(void *, s16);
 extern void func_8001A70C(void *, f32);
 extern s32 gStatDifficulty;
@@ -17,3 +17,4 @@ void func_8002F54C(void) {
         func_8001A70C(*(void **)((char *)temp_v0 + 0x44), f);
     }
 }
+

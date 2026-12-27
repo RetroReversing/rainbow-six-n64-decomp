@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8002F75C in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019F90C in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800D1F4C in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ void func_800696EC(void) {
     osCreateMesgQueue(D_800BB304 + 0x30, D_800BB304 + 0x48, 4);
     osScAddClient(D_800BB300, D_800BB304, D_800BB304 + 8);
 }
+

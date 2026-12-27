@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 typedef struct Node {
     s32 id;
     s32 fn;
@@ -28,3 +28,4 @@ void func_8001C0D4(s32 fn, s32 id) {
         p = p->next;
     }
 }
+

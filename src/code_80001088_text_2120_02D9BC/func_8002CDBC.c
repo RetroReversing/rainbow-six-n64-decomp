@@ -1,5 +1,5 @@
-#include "common_local_source_940597838529.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 s32 acquireTexture(s32);
 s32 releaseTexture(s32);
 s32 findFileTableOffset(void *);
@@ -25,3 +25,4 @@ void func_8002CDBC(s32 arg0, s32 arg1) {
         releaseTexture(temp_v0);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 extern int gTexCache;
 extern char gRenderState[];
 extern char D_90238[];
@@ -28,3 +28,5 @@ void *func_8002217C(int arg0)
   }
   return var_a0;
 }
+
+

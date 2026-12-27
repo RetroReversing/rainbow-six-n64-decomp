@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8002B4C0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000F1B0 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801613B4 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ s32 func_800654C0(void) {
     func_80065E98(temp_v0);
     return temp_v0;
 }
+

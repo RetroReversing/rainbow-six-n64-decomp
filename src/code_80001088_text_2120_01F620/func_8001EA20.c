@@ -1,5 +1,5 @@
-#include "common_local_source_940597838327.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 u64 osGetTime(void);
 extern u64 gLastFrameOsTime;
 extern u8 gWorld[];

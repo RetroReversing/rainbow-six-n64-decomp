@@ -1,5 +1,5 @@
-#include "common_local_source_940597839187.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 s32 setHudPanelSelection(s32);
 extern u8 gRenderState[];
 
@@ -24,3 +24,4 @@ done:
         setHudPanelSelection(idx);
     }
 }
+

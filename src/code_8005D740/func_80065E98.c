@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8002BE98 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000FB30 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8016AF74 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
@@ -45,3 +45,4 @@ void func_80065E98(s32 arg0) {
     __repair_frame.f14 = arg0;
     ringBufferPush(&__repair_frame);
 }
+

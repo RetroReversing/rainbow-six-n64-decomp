@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 extern void *gCurLevel;
 extern f64 D_8008A338;
 
@@ -29,3 +29,4 @@ void func_80024B08(s32 arg0, void *arg1) {
     (((Rec_func_80024B08_arg1 *) arg1)->m4) = (f32) (((f64) ((((Rec_func_80024B08_temp_v1 *) temp_v1)->m2C) - (((Rec_func_80024B08_temp_v1 *) temp_v1)->m20)) / D_8008A338) + (f64) (((Rec_func_80024B08_temp_v1 *) temp_v1)->m20));
     (((Rec_func_80024B08_arg1 *) arg1)->m8) = (f32) (((Rec_func_80024B08_temp_v1 *) temp_v1)->m24);
 }
+

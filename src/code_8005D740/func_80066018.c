@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8002C018 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019C188 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800CE968 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ extern Ent *gAudioVoices;
     }
     return 0;
 }
+

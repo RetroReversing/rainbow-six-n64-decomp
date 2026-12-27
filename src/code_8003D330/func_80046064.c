@@ -1,5 +1,5 @@
-#include "common_local_source_940597838984.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     char delim[0x40];
     char quote0;
@@ -27,3 +27,4 @@ void func_80046064(Parser *arg0, s32 arg1) {
     arg0->quote1 = '\'';
     arg0->f44 = 0x100;
 }
+

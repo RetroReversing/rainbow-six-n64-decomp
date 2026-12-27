@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 void func_80030F90(void *);
 s32 pushWaypoint(void *, s32);
 void *getNextGroupActor(void *);
@@ -20,3 +20,4 @@ void func_8003423C(void *arg0) {
         }
     }
 }
+

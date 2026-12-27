@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 extern void *D_8007E450;
 extern char gRenderState[];
 extern char gWorld[];
@@ -27,3 +27,4 @@ void func_8001BEA8(void) {
     *(s32 *)((char *)D_8007E450 + *(s32 *)(gWorld + 0x6920) * 8 - 4) = 0;
     *(void **)(gRenderState + 0x352C4) = D_8007E450;
 }
+

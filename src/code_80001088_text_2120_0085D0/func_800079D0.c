@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 void *allocEffect(s32);
 extern s32 D_800894C4;
 extern s32 particleStep;
@@ -41,3 +41,4 @@ void *func_800079D0(void) {
     }
     return temp_v0;
 }
+

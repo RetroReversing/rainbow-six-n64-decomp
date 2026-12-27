@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80084F30 in XENAWARRIORPRINCESS (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800A4A50 in CyberTiger (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800115A0 in All Star Baseball 99 (matched), with its names changed by decompdecomp */
@@ -11,8 +11,8 @@ extern u8 gPfsReqState;
 extern u8 D_800C2088[];
 void osRecvMesg(s32, s32, s32);
 u8 __osContDataCrc(void *);
-void func_800767B4(void);
-void func_80076820(void);
+void __osSiGetAccess(void);
+void __osSiRelAccess(void);
 void __osSiRawStartDma(s32, void *);
 void *memcpy(void *, const void *, u32);
 
@@ -25,7 +25,7 @@ void *memcpy(void *, const void *, u32);
 
   if (D_80086E20[req[2]] == 0)
     return 5;
-  func_800767B4();
+  __osSiGetAccess();
   gPfsReqState = 3;
   __osSiRawStartDma(1, D_800C1F80 + (req[2] << 6));
   osRecvMesg(req[1], 0, 1);
@@ -40,6 +40,7 @@ void *memcpy(void *, const void *, u32);
   result = (entry[2] & 0xC0) >> 4;
   if (result == 0 && __osContDataCrc(D_800C2088) != entry[0x26])
     result = 4;
-  func_80076820();
+  __osSiRelAccess();
   return result;
 }
+

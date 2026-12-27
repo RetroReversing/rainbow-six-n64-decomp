@@ -1,5 +1,5 @@
-#include "common_local_source_940597838462.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 extern char D_80081758[];
 extern char gRenderState[];
 extern char gWorld[];
@@ -17,3 +17,4 @@ s16 func_80029444(s32 arg0) {
     p = *(u16 **)(gWorld + 0x3100 + arg0 * 4);
     return (s16)(*p & mask);
 }
+

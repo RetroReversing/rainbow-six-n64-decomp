@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8002C164 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019C2D4 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800CEAB4 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -27,22 +27,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80067F6C(s32, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_80069234(s32);                         /* extern */
+M2C_UNK setVoiceChannelFlags(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK startSynFx(s32);                         /* extern */
 
-void func_80066164(void *arg0) {
-    u8 temp_v1;
+/* Runs one queued audio command: types 0 and 1 set or clear bit 0 of a voice channel's flags, type 2 starts a synth effect. */ void func_80066164(void *cmd) {
+    u8 cmdType;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0);
-    switch (temp_v1) {                              /* irregular */
+    cmdType = M2C_FIELD(cmd, u8 *, 0);
+    switch (cmdType) {                              /* irregular */
     case 0:
-        func_80067F6C(M2C_FIELD(arg0, s32 *, 4), -2, 1);
+        setVoiceChannelFlags(M2C_FIELD(cmd, s32 *, 4), -2, 1);
         return;
     case 1:
-        func_80067F6C(M2C_FIELD(arg0, s32 *, 4), -2, 0);
+        setVoiceChannelFlags(M2C_FIELD(cmd, s32 *, 4), -2, 0);
         return;
     case 2:
-        func_80069234(M2C_FIELD(arg0, s32 *, 4));
+        startSynFx(M2C_FIELD(cmd, s32 *, 4));
         return;
     }
 }
+

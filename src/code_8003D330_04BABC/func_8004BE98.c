@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8008F898 in Tigger's Honey Hunt (matched), with its names changed by decompdecomp */
 /* identical to func_80053E18 in SHADOWGATE64 (matched), with its names changed by decompdecomp */
 /* identical to func_80249728 in SCARS (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ void func_8004BE98(void) {
     func_80060980();
     clearRenderSlotTable();
 }
+

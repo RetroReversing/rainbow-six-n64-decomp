@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8002E7CC in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000ECB8 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8016A12C in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ unsigned char *func_80068768(char *arg0, unsigned char *arg1) {
     arg0[189] = v;
     return arg1 + 1;
 }
+

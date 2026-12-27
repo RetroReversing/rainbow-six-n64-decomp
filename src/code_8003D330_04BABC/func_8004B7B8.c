@@ -1,5 +1,5 @@
-#include "common_local_source_940597839089.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,11 +20,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK setTextFontEntry(s32, s32);                    /* extern */
 s32 findNamedObj(M2C_UNK *, M2C_UNK);              /* extern */
-extern M2C_UNK sFntNormal3;
+extern M2C_UNK kNormalFontName;
 
 void func_8004B7B8(void *arg0) {
     s32 temp_s0;
 
     temp_s0 = *M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x24), s32 **, 4);
-    setTextFontEntry(temp_s0, findNamedObj(&sFntNormal3, 7));
+    setTextFontEntry(temp_s0, findNamedObj(&kNormalFontName, 7));
 }
+

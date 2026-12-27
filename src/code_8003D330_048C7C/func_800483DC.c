@@ -1,5 +1,5 @@
-#include "common_local_source_940597839042.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 extern s32 D_80084B34;
 
 void *func_800483DC(void *arg0) {
@@ -18,3 +18,4 @@ void *func_800483DC(void *arg0) {
     }
     return (s8 *)arg0 + 0x34;
 }
+

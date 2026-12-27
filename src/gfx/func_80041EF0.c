@@ -1,5 +1,5 @@
-#include "common_local_source_940597838892.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,18 +20,19 @@ extern f32 m2c_fbits;
 
 void *spriteCreate(s32);                           /* extern */
 void **slabAlloc(M2C_UNK, M2C_UNK *);           /* extern */
-extern M2C_UNK func_80041F70;
+extern M2C_UNK freeSpriteSlot;
 
-void **func_80041EF0(s32 arg0, void *arg1) {
-    void **temp_s0;
-    void *temp_v0;
+/* Creates a sprite and stores its RGBA tint, copied from rgba, in the sprite's color bytes. Returns the slab slot that owns the sprite. */ void **func_80041EF0(s32 spriteId, void *rgba) {
+    void **slot;
+    void *sprite;
 
-    temp_s0 = slabAlloc(4, &func_80041F70);
-    temp_v0 = spriteCreate(arg0);
-    *temp_s0 = temp_v0;
-    M2C_FIELD(temp_v0, u8 *, 0x34) = (u8) M2C_FIELD(arg1, u8 *, 0);
-    M2C_FIELD(*temp_s0, u8 *, 0x35) = (u8) M2C_FIELD(arg1, u8 *, 1);
-    M2C_FIELD(*temp_s0, u8 *, 0x36) = (u8) M2C_FIELD(arg1, u8 *, 2);
-    M2C_FIELD(*temp_s0, u8 *, 0x37) = (u8) M2C_FIELD(arg1, u8 *, 3);
-    return temp_s0;
+    slot = slabAlloc(4, &freeSpriteSlot);
+    sprite = spriteCreate(spriteId);
+    *slot = sprite;
+    M2C_FIELD(sprite, u8 *, 0x34) = (u8) M2C_FIELD(rgba, u8 *, 0);
+    M2C_FIELD(*slot, u8 *, 0x35) = (u8) M2C_FIELD(rgba, u8 *, 1);
+    M2C_FIELD(*slot, u8 *, 0x36) = (u8) M2C_FIELD(rgba, u8 *, 2);
+    M2C_FIELD(*slot, u8 *, 0x37) = (u8) M2C_FIELD(rgba, u8 *, 3);
+    return slot;
 }
+

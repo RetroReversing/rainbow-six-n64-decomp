@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 extern int gScreenWidth;
 extern int gScreenHeight;
 extern short D_800E856C;
@@ -101,3 +101,4 @@ extern s32 func_80040340;
     heapScan(9);
     func_800190F8();
 }
+

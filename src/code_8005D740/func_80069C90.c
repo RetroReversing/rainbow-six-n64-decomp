@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8002FD00 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019F840 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009B960 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */

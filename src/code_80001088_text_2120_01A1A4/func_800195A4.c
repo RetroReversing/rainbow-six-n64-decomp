@@ -1,6 +1,6 @@
-#include "common_local_source_940597838191.h"
-
-void func_800194E0(void *, s32);
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
+void clearObject(void *, s32);
 
 void func_800195A4(void *arg0_in) {
     void *arg0;
@@ -12,6 +12,7 @@ void func_800195A4(void *arg0_in) {
         if (temp_v0 != NULL) {
             temp_v0(arg0, 1);
         }
-        func_800194E0(arg0, 1);
+        clearObject(arg0, 1);
     }
 }
+

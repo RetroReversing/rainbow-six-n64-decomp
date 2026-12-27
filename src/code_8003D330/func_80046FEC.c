@@ -1,5 +1,5 @@
-#include "common_local_source_940597839014.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 f64 parseTokenFloat(void *);
 void *createTimedEffect(f32, s32, s32, s32);
 s32 readToken(void *, void *);
@@ -20,3 +20,4 @@ void func_80046FEC(void) {
     readToken(s0, s1);
     createTimedEffect(f, parseDecimal(s1), 0, 0);
 }
+

@@ -1,4 +1,5 @@
-#include "common_local_source_940597839275.h"
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 
 typedef struct {
     u8 pad0[0x54];
@@ -25,3 +26,4 @@ void func_800580E4(Obj *arg0) {
         buildLineQuad(arg0, arg0->m24, a2, arg0->m2C, arg0->m3C);
     }
 }
+

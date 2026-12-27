@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_800796A0 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80099DE0_code_8006BD80 in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80071CC0 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
@@ -47,3 +47,4 @@ extern M2C_UNK D_800CC950;
 void func_80074150(void) {
     osSendMesg(&D_800CC950, 0, 0);
 }
+

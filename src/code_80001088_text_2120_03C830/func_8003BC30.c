@@ -1,5 +1,5 @@
-#include "common_local_source_940597838789.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 heapFree();
 s32 memSet();
@@ -22,3 +22,4 @@ void func_8003BC30(void) {
     } while (var_s1 < 0xA);
     memSet((char *)gRenderState + 0x2E748, 0, 0x28);
 }
+

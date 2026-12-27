@@ -1,5 +1,5 @@
-#include "common_local_source_940597838479.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 void recordReplayFrame(void);
 void playReplayFrame(void);
 extern s32 gRenderState;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_80070150 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002E438 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019E530 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
@@ -38,3 +38,4 @@ extern f64 D_8008EF78;
     state->f90 = delta;
     return src;
 }
+

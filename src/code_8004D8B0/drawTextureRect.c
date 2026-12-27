@@ -1,5 +1,5 @@
-#include "common_local_source_940597839247.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -204,3 +204,4 @@ void drawTextureRect(Tex *tex, s32 x, s32 y, s32 w, s32 h, s32 r, s32 g, s32 b, 
             data += rows * rowBytes;
     }
 }
+

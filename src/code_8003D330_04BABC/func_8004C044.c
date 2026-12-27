@@ -1,5 +1,5 @@
-#include "common_local_source_940597839119.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -513,10 +513,10 @@ extern M2C_UNK func_8004B800;
 extern M2C_UNK func_8004B84C;
 extern M2C_UNK func_8004B898;
 extern M2C_UNK func_8004B8E0;
-extern M2C_UNK func_8004B928;
-extern M2C_UNK func_8004B9AC;
-extern M2C_UNK func_8004BA30;
-extern M2C_UNK func_8004BAB4;
+extern M2C_UNK applyFocusTextStyle;
+extern M2C_UNK applyNormalTextStyle;
+extern M2C_UNK setFocusedTextStyle;
+extern M2C_UNK setNormalTextStyle;
 extern M2C_UNK menuRefreshEntry;
 extern M2C_UNK applyWidgetStyles;
 extern M2C_UNK func_8004BCD8;
@@ -792,12 +792,13 @@ void func_8004C044(void) {
     addMenuButton(&D_8008D954, 0, &func_8004B84C);
     addMenuButton(&D_8008D96C, 0, &func_8004B898);
     addMenuButton(&D_8008D984, 0, &func_8004B8E0);
-    addMenuButton(&D_8008D9A0, 0, &func_8004B928);
-    addMenuButton(&D_8008D9B4, 0, &func_8004B9AC);
-    addMenuButton(&D_8008D9C8, 0, &func_8004BA30);
-    addMenuButton(&D_8008D9DC, 0, &func_8004BAB4);
+    addMenuButton(&D_8008D9A0, 0, &applyFocusTextStyle);
+    addMenuButton(&D_8008D9B4, 0, &applyNormalTextStyle);
+    addMenuButton(&D_8008D9C8, 0, &setFocusedTextStyle);
+    addMenuButton(&D_8008D9DC, 0, &setNormalTextStyle);
     addMenuButton(&D_8008D9F4, 0, &menuRefreshEntry);
     addMenuButton(&D_8008DA0C, 0, &applyWidgetStyles);
     addMenuButton(&D_8008DA28, 0, &func_8004BCD8);
     addMenuButton(&D_8008DA38, 0, &func_8004BD18);
 }
+

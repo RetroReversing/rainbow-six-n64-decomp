@@ -1,5 +1,5 @@
-#include "common_local_source_940597838821.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,3 +24,4 @@ void *heapAlloc(M2C_UNK);                       /* extern */
 void func_8003E948(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
     initListNode(arg0, heapAlloc(0x34), arg1, arg2, arg3);
 }
+

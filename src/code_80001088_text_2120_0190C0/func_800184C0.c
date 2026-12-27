@@ -1,5 +1,5 @@
-#include "common_local_source_940597838145.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80064EA8 in XENAWARRIORPRINCESS (matched), with its names changed by decompdecomp */
 /* identical to func_8008EE08 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -30,3 +30,4 @@ void func_800184C0(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0xC) = (f32) (M2C_FIELD(arg0, f32 *, 0xC) / temp_fv0);
     }
 }
+

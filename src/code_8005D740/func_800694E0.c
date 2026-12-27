@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_462aa1eeb90b883b8fa2.h"
+#line 1 "func.c"
 /* identical to func_8002F540 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001238C in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019F630 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
@@ -44,3 +44,4 @@ M2C_UNK osVirtualToPhysical(s32, void *);           /* extern */
     }
     osVirtualToPhysical(ramAddr, block);
 }
+
