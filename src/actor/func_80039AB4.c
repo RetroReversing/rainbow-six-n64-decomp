@@ -1,6 +1,5 @@
-#include "common_local_source_940597838736.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,14 +19,16 @@ extern f32 m2c_fbits;
 
 s32 getSlotActorIndex(s32);                             /* extern */
 
-s32 func_80039AB4(void *arg0) {
-    s32 temp_a0;
-    s32 var_v0;
+/* Returns the actor index of the slot held by the actor's current entry, or 0 when that entry is empty. */
+s32 func_80039AB4(void *actor) {
+    s32 slot;
+    s32 result;
 
-    temp_a0 = M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x91C) * 0xC) + arg0), s32 *, 0x8F4);
-    var_v0 = 0;
-    if (temp_a0 != 0) {
-        var_v0 = getSlotActorIndex(temp_a0);
+    slot = M2C_FIELD(((M2C_FIELD(actor, s32 *, 0x91C) * 0xC) + actor), s32 *, 0x8F4);
+    result = 0;
+    if (slot != 0) {
+        result = getSlotActorIndex(slot);
     }
-    return var_v0;
+    return result;
 }
+

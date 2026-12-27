@@ -1,5 +1,5 @@
-#include "common_local_source_940597839004.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,12 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK createColoredSprite(s32, s32 *);                  /* extern */
-s32 *readConfigValue(M2C_UNK);                        /* extern */
+s32 acquireTexture();                                /* extern */
+M2C_UNK releaseTexture(s32);                         /* extern */
+M2C_UNK copySaveIfValid(s32, void *);                 /* extern */
+extern M2C_UNK gRenderState;
 
-void func_800469A4(void) {
-    s32 *temp_s0;
-
-    temp_s0 = readConfigValue(1);
-    createColoredSprite(*temp_s0, readConfigValue(5));
+/* Acquires a source buffer, copies it into the save state at +0x32628 if its checksum is valid, then releases handle. */ void func_800612D0(s32 handle) {
+    copySaveIfValid(acquireTexture(), (char *)&gRenderState + 0x32628);
+    releaseTexture(handle);
 }
+

@@ -1,6 +1,5 @@
-#include "common_local_source_940597839101.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,14 +17,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *getSelectionLink();                              /* extern */
-M2C_UNK refreshObjChildAlt(s32);                         /* extern */
+s32 getTexTable(s32);                             /* extern */
+M2C_UNK freeRenderBuffers();                            /* extern */
+extern M2C_UNK gRenderState;
 
-void func_8004BD18(void) {
-    void *temp_v0;
-
-    temp_v0 = getSelectionLink();
-    if (M2C_FIELD(temp_v0, s32 *, 0x28) != 0) {
-        refreshObjChildAlt(*M2C_FIELD(temp_v0, s32 **, 0x24));
-    }
+/* Frees the render buffers, then selects texture set texSet and looks up its table. */
+void func_80029DD8(s32 texSet) {
+    freeRenderBuffers();
+    M2C_FIELD(&gRenderState, s32 *, 0x3D89C) = texSet;
+    M2C_FIELD(&gRenderState, s32 *, 0x3D8A0) = getTexTable(texSet);
 }
+

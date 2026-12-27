@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 s32 __osDispatchThread();
 s32 __osEnqueueThread();
 s32 __osDisableInt();
@@ -47,3 +47,4 @@ void osSetThreadPri(void *thread, s32 priority)
     }
     __osRestoreInt(savedMask);
 }
+

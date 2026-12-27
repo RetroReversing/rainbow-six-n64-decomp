@@ -1,5 +1,5 @@
-#include "common_local_source_940597839046.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 s32 setHudMapObjRect(s32, s32, s32, s32, s32);
 
 void func_80048804(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {

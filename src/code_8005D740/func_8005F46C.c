@@ -1,5 +1,5 @@
-#include "common_local_source_940597839329.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct Node {
     s32 pad;
     struct Node *next;

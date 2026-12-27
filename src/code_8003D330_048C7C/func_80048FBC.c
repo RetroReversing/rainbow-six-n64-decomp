@@ -1,5 +1,5 @@
-#include "common_local_source_940597839054.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,3 +26,4 @@ void func_80048FBC(void *arg0) {
     temp_a1 = M2C_FIELD(arg0, u32 *, 0x28);
     updateObjBounds(arg0, (s32) (temp_a1 + (temp_a1 >> 0x1F)) >> 1);
 }
+

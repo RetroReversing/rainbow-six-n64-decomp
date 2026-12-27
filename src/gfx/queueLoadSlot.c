@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;

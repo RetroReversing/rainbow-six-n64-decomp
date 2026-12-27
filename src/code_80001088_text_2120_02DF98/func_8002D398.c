@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 /* identical to func_8024D7F4 in SCARS (matched), with its names changed by decompdecomp */
 /* identical to func_8005E6E0 in RAMPAGE2 (matched), with its names changed by decompdecomp */
 /* identical to func_8003C984 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ void func_8002D398(void) {
     func_8003D658();
     freeProxSlots();
 }
+

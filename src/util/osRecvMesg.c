@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 /* identical to func_80078780 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osRecvMesg in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006C920 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */

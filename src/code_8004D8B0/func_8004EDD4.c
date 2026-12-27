@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 /* identical to func_80102004 in World Cup 98 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -24,3 +24,4 @@ M2C_UNK popSceneLoadEntry(M2C_UNK, M2C_UNK);            /* extern */
 void func_8004EDD4(void) {
     popSceneLoadEntry(0, 0);
 }
+

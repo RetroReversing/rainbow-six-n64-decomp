@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -28,3 +28,4 @@ void func_80056D10(void *arg0, s8 arg1, s8 arg2, s8 arg3, s32 arg4, s32 arg5, s3
     M2C_FIELD(arg0, s8 *, 0x66) = (s8) arg7;
     M2C_FIELD(arg0, s8 *, 0x67) = (s8) arg8;
 }
+

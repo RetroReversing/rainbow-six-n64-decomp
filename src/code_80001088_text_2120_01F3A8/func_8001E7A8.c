@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 extern char gRenderState[];
 
 void func_8001E7A8(void) {
@@ -14,3 +14,4 @@ void func_8001E7A8(void) {
         var_v1 += 0xE;
     } while (var_a0 < 4);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 /* Compares at most maxLen bytes of s1 and s2 and returns the difference of the first bytes that differ, or 0. Byte-wise until both pointers share alignment, then compares whole words and falls back to bytes for the tail. */
 s32 strncmp(u8 *s1, u8 *s2, u32 maxLen) {
     s32 delta;

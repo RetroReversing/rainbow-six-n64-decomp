@@ -1,5 +1,5 @@
-#include "common_local_source_940597838814.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     f32 x;
     f32 y;
@@ -168,3 +168,4 @@ void alertNearbyActors(Obj *noiseSrc, Obj *origin, f32 loudness0, s32 mode) {
         }
     }
 }
+

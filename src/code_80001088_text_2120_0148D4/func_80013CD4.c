@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800091C0 in WCW MAYHEM (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -29,3 +29,4 @@ void func_80013CD4(void) {
     M2C_FIELD(temp_v0, s32 *, 0) = 0xE7000000;
     M2C_FIELD(temp_v0, s32 *, 0x4) = 0;
 }
+

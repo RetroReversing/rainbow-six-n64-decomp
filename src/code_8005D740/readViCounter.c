@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 /* identical to func_8007A010 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009BC00_code_8006BD80 in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80024950 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ extern s32 *viContextBufferPtr;
     __osRestoreInt(savedInterrupts);
     return counter;
 }
+

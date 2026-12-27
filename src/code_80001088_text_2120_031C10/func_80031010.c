@@ -1,5 +1,5 @@
-#include "common_local_source_940597838602.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     f32 x;
     f32 y;
@@ -132,7 +132,7 @@ void acquireVisibleTarget(Actor *);
 void updateTargetSweep(Actor *);
 void updateActorSlotAction(Actor *);
 void updateLinkedActorAction(Actor *);
-void func_80037CC8(Actor *);
+void startActorPartAnimsOnce(Actor *);
 s32 updateLookAroundTurn(Actor *);
 void updateActorIdleLook(Actor *);
 void updateActorPatrol(Actor *);
@@ -435,7 +435,7 @@ void func_80031010(Actor *arg0) {
         updateLinkedActorAction(arg0);
         break;
     case 0x34:
-        func_80037CC8(arg0);
+        startActorPartAnimsOnce(arg0);
         break;
     case 0x19:
         pursueTeamTarget(arg0);
@@ -505,3 +505,4 @@ void func_80031010(Actor *arg0) {
         break;
     }
 }
+

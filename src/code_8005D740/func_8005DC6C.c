@@ -1,5 +1,5 @@
-#include "common_local_source_940597839321.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     u8 raw[4];
 } Raw4;
@@ -179,3 +179,4 @@ void func_8005DC6C(Panel *arg0, f32 arg1) {
         drawButtonRow(0xCC, 0, gPanelMidLabel, D_8008A270, arg1);
     }
 }
+

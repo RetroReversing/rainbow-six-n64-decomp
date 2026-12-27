@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80084F30 in XENAWARRIORPRINCESS (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800A4A50 in CyberTiger (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800115A0 in All Star Baseball 99 (matched), with its names changed by decompdecomp */
@@ -43,3 +43,4 @@ void *memcpy(void *, const void *, u32);
   __osSiRelAccess();
   return result;
 }
+

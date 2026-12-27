@@ -1,5 +1,5 @@
-#include "common_local_source_940597839317.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -121,7 +121,7 @@ extern void drawRectHorizontalGradient(s32, s32, s32, s32, s32, s32, s32, s32, s
 extern void drawTableTexture(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void drawButtonRow(s32, s32, s32, s32, f32);
 extern u8 drawSlidingPanel(Obj *, f32);
-extern void func_80060C1C(char *);
+extern void buildPasswordFromSave(char *);
 extern const char *getTextById(s32);
 extern s32 sprintf(char *, const char *, ...);
 
@@ -267,7 +267,7 @@ void func_8005C814(Obj *arg0, f32 arg1) {
             }
             if ((u32)(gWorld.state - 2) < 2U) {
                 gRenderState.missionIdx++;
-                func_80060C1C(sp30);
+                buildPasswordFromSave(sp30);
                 flag157 = 1;
                 gRenderState.missionIdx--;
             }
@@ -338,3 +338,4 @@ void func_8005C814(Obj *arg0, f32 arg1) {
         }
     }
 }
+

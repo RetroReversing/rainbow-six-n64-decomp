@@ -1,5 +1,5 @@
-#include "common_local_source_940597838681.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     f32 x;
     f32 y;
@@ -90,7 +90,7 @@ s16 func_800296AC(s32);
 s16 func_800296D4(s32);
 s16 func_800296FC(s32);
 s16 getPadStickX(s32);
-void func_8002E2B8(Obj *);
+void resetActorAlertState(Obj *);
 void updateActorSurface(Obj *, s32);
 s32 slideActorInBox(Obj *);
 void updatePartAnimByPhase(Obj *);
@@ -235,14 +235,14 @@ void func_80034A50(Obj *arg0) {
     }
     if (func_8002965C(idx) && arg0->state != 7) {
         if (func_800395A4(arg0) != 0) {
-            func_8002E2B8(arg0);
+            resetActorAlertState(arg0);
             arg0->state = 7;
         }
     }
     if (arg0->state == 0) {
         if ((isCurrentSlotIdle(arg0) || func_80039B14(arg0)) && getMaskedSlotFlagsC(idx)) {
             if (func_80039BD4(arg0) != 0) {
-                func_8002E2B8(arg0);
+                resetActorAlertState(arg0);
                 arg0->state = 0xA;
                 return;
             }
@@ -312,3 +312,4 @@ void func_80034A50(Obj *arg0) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 /* identical to func_8001F6D0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001AF30 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800690F0 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
@@ -3514,3 +3514,4 @@ static const fu	zero = {0x00000000};
 
     return zero.f;
 }
+

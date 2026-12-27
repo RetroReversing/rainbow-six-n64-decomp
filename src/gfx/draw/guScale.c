@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 void guMtxIdentF(f32 *);
 void guMtxF2L(f32 *, void *);
 

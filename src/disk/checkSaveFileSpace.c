@@ -1,5 +1,5 @@
-#include "common_local_source_940597839348.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     u8 b[0x20];
 } Blk32;
@@ -72,3 +72,4 @@ extern u8 D_800BDB18[];
     signalRumbleThread();
     return 0;
 }
+

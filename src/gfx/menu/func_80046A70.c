@@ -1,5 +1,5 @@
-#include "common_local_source_940597839346.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK unpackPackedFlags(M2C_UNK *, void *);           /* extern */
-M2C_UNK encodePasswordChars(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK gRenderState;
+M2C_UNK createKitSlot(s32 *, s32);                  /* extern */
+s32 *readConfigValue(M2C_UNK);                        /* extern */
 
-void func_80060C1C(s32 arg0) {
-    M2C_UNK sp10;
+/* Reads the coords block and texture id from the config stream, then creates a kit slot from them. */ void func_80046A70(void) {
+    s32 *coords;
 
-    unpackPackedFlags(&sp10, (char *)&gRenderState + 0x32628);
-    encodePasswordChars(&sp10, arg0);
+    coords = readConfigValue(3);
+    createKitSlot(coords, *readConfigValue(1));
 }
+

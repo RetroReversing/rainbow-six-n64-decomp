@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 /* identical to func_8007E0DC in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006D58C in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ void osSpTaskStartGo(void) {
     } while (osSpDeviceBusy() != 0);
     func_80076420(0x125);
 }
+

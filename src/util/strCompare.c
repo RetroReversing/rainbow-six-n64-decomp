@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 /* identical to func_80084C10 in Starshot (matched), with its names changed by decompdecomp */
 /* identical to func_80069130 in SPACE INVADERS (matched), with its names changed by decompdecomp */
 /* identical to func_8006CEF0 in MAGICAL TETRIS (matched), with its names changed by decompdecomp */
@@ -69,3 +69,4 @@ s32 strCompare(const u8 *lhs, const u8 *rhs)
       return diff;
   }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_940597838819.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002E2B8();
+void resetActorAlertState();
 void clearWaypoints();
 s32 queueTeamStatusEvent();
 s32 setActorAction();
@@ -48,7 +48,7 @@ s32 pushWaypoint();
             setActorAction(actor, 5, 0);
         }
         clearWaypoints(actor);
-        func_8002E2B8(actor);
+        resetActorAlertState(actor);
         __repair_frame.f10 = M2C_FIELD(waypoint, f32 *, 0);
         __repair_frame.f14 = M2C_FIELD(waypoint, f32 *, 4);
         __repair_frame.f18 = M2C_FIELD(waypoint, f32 *, 8);
@@ -56,3 +56,4 @@ s32 pushWaypoint();
         pushWaypoint(actor, &__repair_frame);
     }
 }
+

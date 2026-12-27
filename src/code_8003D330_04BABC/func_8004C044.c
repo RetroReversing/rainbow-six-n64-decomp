@@ -1,5 +1,5 @@
-#include "common_local_source_940597839119.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -519,8 +519,8 @@ extern M2C_UNK setFocusedTextStyle;
 extern M2C_UNK setNormalTextStyle;
 extern M2C_UNK menuRefreshEntry;
 extern M2C_UNK applyWidgetStyles;
-extern M2C_UNK func_8004BCD8;
-extern M2C_UNK func_8004BD18;
+extern M2C_UNK refreshSelectedObjChild;
+extern M2C_UNK refreshSelectionChild;
 extern M2C_UNK func_8004BD58;
 extern M2C_UNK func_8004BD88;
 extern M2C_UNK func_8004BD98;
@@ -798,6 +798,7 @@ void func_8004C044(void) {
     addMenuButton(&D_8008D9DC, 0, &setNormalTextStyle);
     addMenuButton(&D_8008D9F4, 0, &menuRefreshEntry);
     addMenuButton(&D_8008DA0C, 0, &applyWidgetStyles);
-    addMenuButton(&D_8008DA28, 0, &func_8004BCD8);
-    addMenuButton(&D_8008DA38, 0, &func_8004BD18);
+    addMenuButton(&D_8008DA28, 0, &refreshSelectedObjChild);
+    addMenuButton(&D_8008DA38, 0, &refreshSelectionChild);
 }
+

@@ -1,6 +1,5 @@
-#include "common_local_source_940597839008.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,12 +17,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK createRotatingPreview(s32 *, s32);                  /* extern */
-s32 *readConfigValue(M2C_UNK);                        /* extern */
+void *getSelectionLink();                              /* extern */
+M2C_UNK refreshObjChildAlt(s32);                         /* extern */
 
-void func_80046AB0(void) {
-    s32 *temp_s0;
+/* Refreshes the child of the current selection's link, if the link has one. */
+void func_8004BD18(void) {
+    void *link;
 
-    temp_s0 = readConfigValue(3);
-    createRotatingPreview(temp_s0, *readConfigValue(1));
+    link = getSelectionLink();
+    if (M2C_FIELD(link, s32 *, 0x28) != 0) {
+        refreshObjChildAlt(*M2C_FIELD(link, s32 **, 0x24));
+    }
 }
+

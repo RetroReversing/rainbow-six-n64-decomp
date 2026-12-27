@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 extern u8 gWorld[];
 
 s32 func_800330FC(void) {
@@ -19,3 +19,4 @@ s32 func_800330FC(void) {
     } while (i < 6);
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_940597838818.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct Node {
     f32 x;
     f32 y;
@@ -37,7 +37,7 @@ typedef struct {
     s32 w;
 } Vec;
 
-void func_8002E2B8(Obj *);
+void resetActorAlertState(Obj *);
 void clearWaypoints(Obj *);
 void func_8003E668(Obj *);
 void func_8003E694(Path *);
@@ -89,7 +89,7 @@ void startActorPartAnims(Obj *);
         setActorAction(obj, 5, 0);
     }
     clearWaypoints(obj);
-    func_8002E2B8(obj);
+    resetActorAlertState(obj);
     if (path->target == NULL) {
         path->target = path->cur;
         if (path->target == NULL) {
@@ -102,3 +102,4 @@ void startActorPartAnims(Obj *);
     waypoint.w = 1;
     pushWaypoint(obj, &waypoint);
 }
+

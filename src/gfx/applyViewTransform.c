@@ -1,5 +1,5 @@
-#include "common_local_source_940597839265.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -72,3 +72,4 @@ void applyViewTransform(View *view) {
         g->w1 = (u32)identMtx - 0x80000000u;
     }
 }
+

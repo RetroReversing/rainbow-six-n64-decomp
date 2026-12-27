@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 extern char gWorld[];
 
 void func_8000D324(void) {
@@ -11,3 +11,4 @@ void func_8000D324(void) {
         var_v0 -= 0x20;
     } while (var_v0 >= 0);
 }
+

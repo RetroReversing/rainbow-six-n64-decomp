@@ -1,5 +1,5 @@
-#include "common_local_source_940597838371.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     f32 x;
     f32 y;
@@ -54,7 +54,7 @@ s32 allocNodePool(s32);
 void insertFrameTask(s32, s32, void (*)(void), s32);
 void setVec3IfValid(CamObj *, f32, f32, f32);
 void nodeListPush(void **, CamObj *);
-void func_8001C094(void (*)(void), CamObj *);
+void registerCallback(void (*)(void), CamObj *);
 void runCallbackList(void);
 void yieldCurrentTask(s32);
 void heapScan(s32);
@@ -67,7 +67,7 @@ void drawLevelFrame(void);
 s32 findZoneContainingPoint(CamObj *);
 void getLevelEntryCenter(s32, Vec3f *);
 void updateTargetReticle(void);
-void func_80029DD8(s32);
+void setRenderTexSet(s32);
 void initTeamSpawn(s16, Vec3f *);
 void func_8002D378(s32);
 void updateAiTimersAndTick(void);
@@ -244,7 +244,7 @@ void func_800211F0(void) {
         } else {
             gDebugObj[i]->f18C = 0;
         }
-        func_8001C094(updateChaseCamera, gDebugObj[i]);
+        registerCallback(updateChaseCamera, gDebugObj[i]);
         func_8000B7C0(gDebugObj[i], D_800C1BEC);
     }
 
@@ -260,8 +260,8 @@ void func_800211F0(void) {
 
     func_800135E4(D_800CC9F0, D_800C1C50);
     hudInit();
-    func_8001C094(updateAiTimersAndTick, NULL);
-    func_8001C094(updateTeamSkeletons, NULL);
+    registerCallback(updateAiTimersAndTick, NULL);
+    registerCallback(updateTeamSkeletons, NULL);
     initTeamSpawn(missionIndex.f0, &spawn);
     func_8002D378(D_800C1BEC);
     insertFrameTask(D_800C1BEC, 0x5A, drawLevelFrame, 0);
@@ -273,10 +273,11 @@ void func_800211F0(void) {
     initControllerPaks();
 
     if (gHudMode == 4) {
-        func_80029DD8(D_80089FE0 + ((missionIndex.f0 & 0x1FFF) << 8));
+        setRenderTexSet(D_80089FE0 + ((missionIndex.f0 & 0x1FFF) << 8));
         replayActive = 2;
         D_80083F00 = 1;
         D_80083F24 = 1;
         updatesPaused = 1;
     }
 }
+

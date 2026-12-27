@@ -1,5 +1,5 @@
-#include "common_local_source_940597839250.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 extern s32 D_800B4EA0;
 s32 heapAlloc(s32);
 s32 memSet(s32, s32, s32);
@@ -31,3 +31,4 @@ typedef struct {
     bar[0x74 / 4] = buf;
     memSet(buf, 0, D_800B4EA0 * 0x6000);
 }
+

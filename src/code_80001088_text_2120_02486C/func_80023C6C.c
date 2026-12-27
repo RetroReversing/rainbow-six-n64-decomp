@@ -1,5 +1,5 @@
-#include "common_local_source_940597838403.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     f32 x;
     f32 y;
@@ -244,3 +244,5 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
 
     D_8007E6A4--;
 }
+
+

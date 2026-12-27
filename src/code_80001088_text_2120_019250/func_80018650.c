@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 /* identical to func_80070C74 in Knockout Kings 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800651AC in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EF78 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -23,3 +23,4 @@ void func_80018650(void *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
     M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_FIELD(arg1, f32 *, 0xC);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 /* identical to setupLocationMenuAlt (matched), with its names changed by decompdecomp */
 extern void menuAddEntry(void *, int, void *);
 extern void addMenuButton(void *, int, void *);
@@ -86,3 +86,4 @@ extern void setupIntelSources(void);
     loadDataFile(D_80089670, dataName);
     addMenuButton(D_8008E1C8, 0, setupIntelSources);
 }
+

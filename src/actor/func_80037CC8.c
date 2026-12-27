@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,23 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 gMatrixPoolIndex;
-extern M2C_UNK gRenderState;
+M2C_UNK startActorPartAnims();                            /* extern */
 
-void *func_80014580(s32 arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-    void *temp_a1;
-    void *var_v1;
-
-    temp_a1 = (char *)&gRenderState + 0x3D8E0;
-    temp_v1 = gMatrixPoolIndex << 6;
-    temp_v0 = gMatrixPoolIndex + arg0;
-    gMatrixPoolIndex = temp_v0;
-    var_v1 = temp_v1 + temp_a1;
-    if (temp_v0 >= 0x500) {
-        var_v1 = temp_a1;
-        gMatrixPoolIndex = arg0;
+/* Starts the actor's part anims the first time it is called; the flag at +0x2C0 stops it running again. */ void func_80037CC8(void *actor) {
+    if (M2C_FIELD(actor, s32 *, 0x2C0) == 0) {
+        startActorPartAnims();
+        M2C_FIELD(actor, s32 *, 0x2C0) = 1;
     }
-    return var_v1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 /* identical to func_8007A5B0 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -28,3 +28,4 @@ void osViSwapBuffer(s32 framebuffer) {
     M2C_FIELD(gViContext, u16 *, 0) = (u16) (M2C_FIELD(gViContext, u16 *, 0) | 0x10);
     __osRestoreInt(intState);
 }
+

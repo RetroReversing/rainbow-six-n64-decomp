@@ -1,6 +1,5 @@
-#include "common_local_source_940597838482.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,12 +17,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getTexTable(s32);                             /* extern */
-M2C_UNK freeRenderBuffers();                            /* extern */
-extern M2C_UNK gRenderState;
+M2C_UNK createRotatingPreview(s32 *, s32);                  /* extern */
+s32 *readConfigValue(M2C_UNK);                        /* extern */
 
-void func_80029DD8(s32 arg0) {
-    freeRenderBuffers();
-    M2C_FIELD(&gRenderState, s32 *, 0x3D89C) = arg0;
-    M2C_FIELD(&gRenderState, s32 *, 0x3D8A0) = getTexTable(arg0);
+/* Reads a preview name and object index from the config, then creates the rotating preview. */
+void func_80046AB0(void) {
+    s32 *name;
+
+    name = readConfigValue(3);
+    createRotatingPreview(name, *readConfigValue(1));
 }
+

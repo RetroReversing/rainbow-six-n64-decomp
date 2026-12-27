@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_131790e2abecbd72ddde.h"
+#line 1 "func.c"
 typedef struct Node {
     u8 pad[0x40];
     struct Node *next;
@@ -16,3 +16,4 @@ Node *func_8001A598(void) {
     }
     return node;
 }
+

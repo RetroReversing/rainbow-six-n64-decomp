@@ -1,5 +1,5 @@
-#include "common_local_source_940597839232.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x38];
     s32 unk38;
@@ -121,3 +121,4 @@ void hudInit(void) {
         hudUpdateBars();
     }
 }
+
