@@ -20,15 +20,15 @@ typedef struct {
 
 s32 playSound(s32);
 void func_8000E33C(void);
-s32 func_8001990C(s32, s32);
-s32 func_80019B90(Obj *, s16, s32);
+s32 randomRollAtMost(s32, s32);
+s32 setObjPartAnim(Obj *, s16, s32);
 s32 *findObjectiveTarget(Obj *);
 s32 toggleSlotFlag(Obj *);
 void func_80033180(Obj *, s32);
-void func_80033290(Obj *);
+void startActorPartAnims(Obj *);
 void func_80033460(Obj *);
 s32 func_80039B38(Obj *);
-void func_8003B58C(Obj *);
+void blinkObjectiveTarget(Obj *);
 void initHudBar(s32, s32);
 void setHudBarValue(s32, f32);
 void func_80058EFC(s32);
@@ -37,7 +37,7 @@ extern s32 D_80083F24;
 extern s32 D_8008A170;
 extern s32 D_8008A174;
 extern s32 D_8008A178;
-extern GameData D_800E2FB0;
+extern GameData gWorld;
 
 /* Advances one objective's progress bar through its states; returns 1 once it has finished and 0 while it is still running. */ s32 stepObjectiveProgress(Obj *obj, s32 buttonHeld) {
     s32 *flags;
@@ -52,10 +52,10 @@ extern GameData D_800E2FB0;
                 return 1;
             }
             obj->f938 = toggleSlotFlag(obj);
-            func_80033290(obj);
+            startActorPartAnims(obj);
             func_80033460(obj);
             if ((*flags & 0x200) && D_80083F24 == 0) {
-                func_80019B90(obj, 2, 0x40015);
+                setObjPartAnim(obj, 2, 0x40015);
                 obj->state = 1;
                 if (obj->slot != 0) {
                     initHudBar(slotIndex, D_8008A178);
@@ -64,7 +64,7 @@ extern GameData D_800E2FB0;
                 playSound(0x4A);
                 return 0;
             }
-            func_80019B90(obj, 2, 0x42014);
+            setObjPartAnim(obj, 2, 0x42014);
             obj->state = 2;
             if (obj->slot != 0) {
                 initHudBar(slotIndex, (*flags & 4) ? D_8008A174 : D_8008A170);
@@ -72,7 +72,7 @@ extern GameData D_800E2FB0;
             }
             break;
         case 2:
-            obj->progress += D_800E2FB0.dt;
+            obj->progress += gWorld.dt;
             if (obj->slot != 0) {
                 setHudBarValue(slotIndex, obj->progress / 7.5f);
             }
@@ -87,14 +87,14 @@ extern GameData D_800E2FB0;
                 }
                 return 1;
             }
-            if (func_8001990C(5, 0x64) != 0) {
+            if (randomRollAtMost(5, 0x64) != 0) {
                 playSound(0x4A);
             }
             stepRate = 0.8f;
             if (func_80039B38(obj) != 0) {
                 stepRate = 1.28f;
             }
-            stepRate *= D_800E2FB0.dt;
+            stepRate *= gWorld.dt;
             obj->progress += stepRate;
             if (obj->slot != 0) {
                 setHudBarValue(slotIndex, obj->progress / 180.0f);
@@ -107,7 +107,7 @@ extern GameData D_800E2FB0;
             func_8000E33C();
             func_80033180(obj, obj->f938);
             obj->f110 = 0;
-            func_8003B58C(obj);
+            blinkObjectiveTarget(obj);
             if (obj->slot != 0) {
                 setHudBarValue(slotIndex, 1.0f);
             }

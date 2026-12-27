@@ -3273,7 +3273,7 @@ void    alSynSetFXMix(ALSynth *s, ALVoice *voice, u8 fxmix);
 void    alSynSetPriority(ALSynth *s, ALVoice *voice, s16 priority);
 s16     alSynGetPriority(ALSynth *s, ALVoice *voice);
 
-ALFxRef *func_8006FBC0(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
+ALFxRef *synAllocFx(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
 ALFxRef alSynGetFXRef(ALSynth *s, s16 bus, s16 index);
 void    alSynFreeFX(ALSynth *s, ALFxRef *fx);
 void    alSynSetFXParam(ALSynth *s, ALFxRef fx, s16 paramID, void *param);
@@ -4095,7 +4095,7 @@ typedef struct ALMainBus_s {
 
 void    alMainBusNew(ALMainBus *m, void *ptr, s32 len);
 Acmd    *alMainBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     func_8006DDF0(void *filter, s32 paramID, void *param);
+s32     synCommandAppend(void *filter, s32 paramID, void *param);
 
 
 
@@ -4192,7 +4192,7 @@ void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -4216,7 +4216,7 @@ extern void __assert(const char *, const char *, int);
 
 
 
-static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
+static s32 findNextVoice(ALSynth *drvr, ALPlayer **client);
 static s32 _timeToSamplesNoRound(ALSynth *ALSynth, s32 micros);
 
  
@@ -4243,13 +4243,13 @@ void _freePVoice(ALSynth *drvr, PVoice *pvoice);
 
 
 s32 _timeToSamplesNoRound(ALSynth *synth, s32 micros);
-s32 _timeToSamples(ALSynth *synth, s32 micros);
+s32 timeToSamples(ALSynth *synth, s32 micros);
 
 
 
 
 
-/* Same as alSynNew, but allocates FX through func_8006FBC0. Sets the output and DMA fields, creates the save, aux and main buses, the physical voice pool (each with its decoder, resampler and envelope mixer), and the free list of parameter nodes. */ void alSynNewAlt(ALSynth *synth, ALSynConfig *config)
+/* Same as alSynNew, but allocates FX through synAllocFx. Sets the output and DMA fields, creates the save, aux and main buses, the physical voice pool (each with its decoder, resampler and envelope mixer), and the free list of parameter nodes. */ void alSynNewAlt(ALSynth *synth, ALSynConfig *config)
 {
     s32         i;
     PVoice      *pVoice;
@@ -4282,9 +4282,9 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
     alMainBusNew(synth->mainBus, sourceList, config->maxPVoices);
 
     if (config->fxType != 0 ){
-        func_8006FBC0(synth, 0, config, heap);
+        synAllocFx(synth, 0, config, heap);
     } else
-        func_8006DDF0(synth->mainBus, AL_FILTER_ADD_SOURCE, &synth->auxBus[0]);
+        synCommandAppend(synth->mainBus, AL_FILTER_ADD_SOURCE, &synth->auxBus[0]);
 
     synth->pFreeList.next = 0;
     synth->pFreeList.prev = 0;

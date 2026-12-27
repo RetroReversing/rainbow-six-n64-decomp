@@ -73,8 +73,8 @@ extern void *allocEffect(s32);
 extern void shatterGlassPane(Obj *, void *);
 extern void updateDebrisParticle(void);
 extern void func_80009074(void);
-extern void func_8000ACA0(void);
-extern void func_8000AD88(void);
+extern void applyActorMotionToLevelEntry(void);
+extern void drawEntryWithMatrix(void);
 extern f32 vec3fDistSq(Vec3f *, Vec3f *);
 extern f32 vec3Dot(Vec3f *, Vec3f *);
 extern void Vec3f_Sub(Vec3f *, Vec3f *, Vec3f *);
@@ -83,7 +83,7 @@ extern void func_8000F1E8(Vec3f *, Vec3f *);
 extern f32 randomFloat(void);
 extern f32 func_800197F4(void);
 extern s32 raycastLevelTri(Vec3f *, Vec3f *, Vec3f *);
-extern void func_800286BC(Obj *, s32, s32, s32);
+extern void tintObjectVertices(Obj *, s32, s32, s32);
 extern void damageActor(Actor *, s32, Vec3f *, s32, f64);
 
 extern World *gCurLevel;
@@ -151,7 +151,7 @@ extern Actor *gActorList[];
                     }
                     if (found && gl->broken == 0.0) {
                         obj->hp -= 100;
-                        func_800286BC(obj, -0x10, -0x10, -0x10);
+                        tintObjectVertices(obj, -0x10, -0x10, -0x10);
                         if (obj->hp <= 0) {
                             if (gl->p68 != NULL) {
                                 *gl->p68 &= 0xFFF0;
@@ -179,8 +179,8 @@ extern Actor *gActorList[];
                                 if (gl->refs[k] != 0xFF) {
                                     p = allocEffect(1);
                                     if (p != NULL) {
-                                        p->update = func_8000ACA0;
-                                        p->draw = func_8000AD88;
+                                        p->update = applyActorMotionToLevelEntry;
+                                        p->draw = drawEntryWithMatrix;
                                         p->type = 0x1E;
                                         p->f14 = gCurLevel->refs[gl->refs[k]].objIdx;
                                         dir.x = gl->normal.x;

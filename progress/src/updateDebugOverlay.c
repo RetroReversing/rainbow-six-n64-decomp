@@ -1,5 +1,5 @@
 extern u32 osGetCount(void);
-extern void func_80041AB4(void);
+extern void updateTimedEffects(void);
 extern void func_80041DAC(void);
 extern void setFont(s32, s32);
 extern void setTextPos(f32, f32);
@@ -18,7 +18,7 @@ extern s32 gScreenHeight;
     s32 scroll;
 
     debugTimeSec = (f32)((f64)((u64)osGetCount() * 64 / 3000) / 1000000.0);
-    func_80041AB4();
+    updateTimedEffects();
     func_80041DAC();
     D_80084874(D_80084878);
     if (D_80084890 != 0) {

@@ -16,29 +16,46 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800051F4();                              /* extern */
-extern M2C_UNK gRenderState;
+/* Effect node: next pointer at 0x10, scale at 0x18, parameters at 0x2C. */
+typedef struct {
+    u8 pad0[2];
+    s16 field02;
+    s32 field04;
+    s32 field08;
+    s32 field0C;
+    void *next;
+    u8 pad14[4];
+    f32 scale;
+    u8 pad1C[0x10];
+    s32 params[6];
+} EffectNode;
 
-void *allocEffect(s32 arg0) {
-    s32 temp_v0_2;
-    void *temp_v0;
+void *popFreeNode();                              /* extern */
+extern char gRenderState[];
 
-    temp_v0 = func_800051F4();
-    if (temp_v0 != NULL) {
-        temp_v0_2 = arg0 * 8;
-        M2C_FIELD(temp_v0, s32 *, 0x10) = (s32) *((M2C_UNK *)((s8 *)&gRenderState + 0x3503C + temp_v0_2));
-        *((M2C_UNK *)((s8 *)&gRenderState + 0x3503C + temp_v0_2)) = temp_v0;
-        M2C_FIELD(temp_v0, s16 *, 2) = 0;
-        M2C_FIELD(temp_v0, s32 *, 4) = 0;
-        M2C_FIELD(temp_v0, s32 *, 8) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x2C) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x30) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x34) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x38) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x3C) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x40) = 0;
-        M2C_FIELD(temp_v0, f32 *, 0x18) = 1.0f;
+/* Takes a free effect node and pushes it onto the active list for kind (list heads are
+ * 8 bytes apart at +0x3503C). Zeroes its fields and sets its scale to 1.0. Returns NULL
+ * if no node is free. */
+EffectNode *allocEffect(s32 kind) {
+    EffectNode *node;
+    s32 headOffset;
+
+    node = popFreeNode();
+    if (node != NULL) {
+        headOffset = kind * 8;
+        node->next = *(void **)(gRenderState + 0x3503C + headOffset);
+        *(EffectNode **)(gRenderState + 0x3503C + headOffset) = node;
+        node->field02 = 0;
+        node->field04 = 0;
+        node->field08 = 0;
+        node->field0C = 0;
+        node->params[0] = 0;
+        node->params[1] = 0;
+        node->params[2] = 0;
+        node->params[3] = 0;
+        node->params[4] = 0;
+        node->params[5] = 0;
+        node->scale = 1.0f;
     }
-    return temp_v0;
+    return node;
 }

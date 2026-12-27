@@ -12,17 +12,20 @@ typedef struct {
     u8 wrap;
 } Slider;
 
-void sliderIncrement(Slider *arg0, u8 arg1) {
-    if (*arg0->val != arg0->max || arg0->wrap) {
-        *arg0->val += arg0->step;
-        if (*arg0->val > arg0->max) {
-            if (arg0->wrap) {
-                *arg0->val -= (arg0->max - arg0->min) + 1;
+/* Steps a slider value up by its step. Above max, the value wraps to min
+ * if the slider wraps, otherwise it clamps to max. Plays the slider click
+ * when playClick is set and the slider has a sound. */
+void sliderIncrement(Slider *slider, u8 playClick) {
+    if (*slider->val != slider->max || slider->wrap) {
+        *slider->val += slider->step;
+        if (*slider->val > slider->max) {
+            if (slider->wrap) {
+                *slider->val -= (slider->max - slider->min) + 1;
             } else {
-                *arg0->val = arg0->max;
+                *slider->val = slider->max;
             }
         }
-        if (arg1 && arg0->sound) {
+        if (playClick && slider->sound) {
             playSound(0x81);
         }
     }

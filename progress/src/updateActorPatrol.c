@@ -1,11 +1,11 @@
 extern void *peekWaypoint(void *);
 extern void func_80037378(void *);
-extern void func_8002DE9C(void *, s32, s32);
+extern void replaceActorAction(void *, s32, s32);
 extern s32 turnActorToYaw(void *, f32, f32);
 extern void steerActorToWaypoint(void *);
-extern void func_800331C8(void *);
-extern void func_80033290(void *);
-extern void func_800352A0(void *);
+extern void updatePartAnimByPhase(void *);
+extern void startActorPartAnims(void *);
+extern void resolveBlockedSightLine(void *);
 extern f32 gFrameTime;
 
 typedef struct {
@@ -38,10 +38,10 @@ typedef struct {
         case 1:
             if (peekWaypoint(actor) != NULL && actor->flag110 == 0) {
                 actor->f6F8 = 14.0f;
-                func_800331C8(actor);
+                updatePartAnimByPhase(actor);
                 steerActorToWaypoint(actor);
             } else {
-                func_80033290(actor);
+                startActorPartAnims(actor);
                 if (actor->flag110 != 0) {
                     actor->state = 3;
                 } else {
@@ -55,15 +55,15 @@ typedef struct {
             }
             actor->state = 3;
         case 3:
-            func_80033290(actor);
+            startActorPartAnims(actor);
             actor->timer += gFrameTime;
             if (actor->timer < 300.0f) {
                 break;
             }
             if (actor->flag110 != 0) {
-                func_800352A0(actor);
+                resolveBlockedSightLine(actor);
             } else {
-                func_8002DE9C(actor, 0x12, (s32)actor->f6FC);
+                replaceActorAction(actor, 0x12, (s32)actor->f6FC);
             }
             break;
     }

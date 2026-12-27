@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_800236C4();                            /* extern */
 M2C_UNK setSceneLoadState(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK setRenderFlag(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setButtonSuppressed(M2C_UNK, M2C_UNK);            /* extern */
 extern M2C_UNK D_8008963C;
 
 void func_80052760(void) {
-    setRenderFlag(0xE, 0);
-    setRenderFlag(0xF, 0);
-    setRenderFlag(0x10, 0);
-    setRenderFlag(0x11, 0);
+    setButtonSuppressed(0xE, 0);
+    setButtonSuppressed(0xF, 0);
+    setButtonSuppressed(0x10, 0);
+    setButtonSuppressed(0x11, 0);
     func_800236C4();
     setSceneLoadState(&D_8008963C, 0);
 }

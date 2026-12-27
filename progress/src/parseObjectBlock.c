@@ -11,11 +11,11 @@ typedef struct {
 
 extern void readToken(void *, void *);
 extern s32 strCompare(void *, void *);
-extern void *readParsedValue(s32);
+extern void *readConfigValue(s32);
 extern s32 func_80041364(void *, s16, s16);
 extern s32 setRgbaColor(void *, u8, u8, u8, s32);
-extern s32 func_80041454(void *, s32, s32);
-extern f64 func_80041050(void *);
+extern s32 setObjVec2(void *, s32, s32);
+extern f64 parseTokenFloat(void *);
 extern s16 parseDecimal(void *);
 
 extern void *gObjKeywords[];
@@ -47,19 +47,19 @@ extern char gTokenBuf[];
             return 0;
         }
         if (strCompare(token, tbl[0]) == 0) {
-            Pos *p = readParsedValue(2);
+            Pos *p = readConfigValue(2);
             func_80041364(obj->pC, p->x, p->y);
         } else if (strCompare(token, tbl[3]) == 0) {
-            Color *c = readParsedValue(5);
+            Color *c = readConfigValue(5);
             setRgbaColor(obj->pC, c->r, c->g, c->b, c->a);
         } else if (strCompare(token, tbl[2]) == 0) {
-            Pair *q = readParsedValue(4);
-            func_80041454(obj->pC, q->a, q->b);
+            Pair *q = readConfigValue(4);
+            setObjVec2(obj->pC, q->a, q->b);
         } else if (strCompare(token, tbl[6]) == 0) {
-            obj->pC = readParsedValue(8);
+            obj->pC = readConfigValue(8);
         } else if (strCompare(token, D_8008C8D8) == 0) {
             readToken(scriptPos, token);
-            obj->f14 = (f32)func_80041050(token);
+            obj->f14 = (f32)parseTokenFloat(token);
         } else if (strCompare(token, D_8008C8E0) == 0) {
             readToken(scriptPos, token);
             obj->s18 = parseDecimal(token);

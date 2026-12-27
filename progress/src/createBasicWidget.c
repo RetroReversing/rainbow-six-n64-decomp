@@ -1,0 +1,23 @@
+extern s32 createEffectTimer(void);
+extern void func_800425E8(void *, s16);
+extern void *slabAlloc(s32, void *);
+extern s32 func_8004232C;
+extern s32 func_80043520;
+extern s32 func_80043528;
+
+/* Allocates a 0x2C-byte widget from the slab, sets its vtable and default fields, and stores its id and owner. */ s32 createBasicWidget(s32 kind, s32 id, s32 owner) {
+    void *widget;
+
+    widget = slabAlloc(0x2C, &func_8004232C);
+    *(s32 *)((s8 *)widget + 0) = (s32)&func_80043520;
+    *(s32 *)((s8 *)widget + 4) = (s32)&func_80043528;
+    *(s32 *)((s8 *)widget + 0xC) = createEffectTimer();
+    *(s32 *)((s8 *)widget + 0x10) = 0;
+    *(s32 *)((s8 *)widget + 0x14) = 0;
+    *(s16 *)((s8 *)widget + 0x18) = 0;
+    func_800425E8(widget, 0);
+    *(s32 *)((s8 *)widget + 8) = kind;
+    *(s32 *)((s8 *)widget + 0x24) = id;
+    *(s32 *)((s8 *)widget + 0x28) = owner;
+    return (s32)widget;
+}

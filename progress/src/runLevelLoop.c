@@ -19,24 +19,24 @@ extern void func_80018EA8(s32);
 extern char *spawnTask(s32, s32, void *, s32, s32);
 extern void func_8001D850(s32);
 extern void pollPads(void);
-extern void func_800208D4(void);
+extern void initControllerPaks(void);
 extern void func_800211F0(void);
 extern void resetGameSubsystems(void);
-extern void func_800220E0(s32);
+extern void releaseTexture(s32);
 extern void func_80029AC0(void);
 extern void func_8005A450(s32);
 extern void runMenu(void *, s32);
 extern void runGameScene(s32);
 
 extern volatile s32 gRdpPending;
-extern s32 D_8007E2EC;
+extern s32 gLevelActive;
 extern Res *gCurLevel;
 extern s32 gPaused;
 extern s32 D_80085528;
 extern s32 D_80085660;
 extern s16 gSlotPool;
 extern s32 replayActive;
-extern s32 D_800E9910;
+extern s32 gHudMode;
 extern s32 D_800EBD0C;
 
 /* Main level loop: sets up the level, runs it until it ends or is quit, then resets the game subsystems and repeats. */ void runLevelLoop(void) {
@@ -58,25 +58,25 @@ extern s32 D_800EBD0C;
         func_80018EA8(0x200);
         pollPads();
         if (gCurLevel != NULL) {
-            func_800220E0(gCurLevel->mC);
-            func_800220E0(gCurLevel->m8);
+            releaseTexture(gCurLevel->mC);
+            releaseTexture(gCurLevel->m8);
             gCurLevel = NULL;
         }
         func_800211F0();
         while (1) {
-            if (D_800E9910 == 4 && replayActive == 0) {
+            if (gHudMode == 4 && replayActive == 0) {
                 func_80029AC0();
                 break;
             }
             for (barIndex = 0; barIndex < gSlotPool; barIndex++) {
                 if (func_80029608(barIndex)) {
                     gPaused = 1;
-                    func_800208D4();
-                    D_8007E2EC = 1;
+                    initControllerPaks();
+                    gLevelActive = 1;
                     playSound(0x2040);
                     runMenu(&D_80085660, barIndex);
                     gPaused = 0;
-                    func_800208D4();
+                    initControllerPaks();
                     D_800EBD0C = 0;
                     break;
                 }
@@ -90,7 +90,7 @@ extern s32 D_800EBD0C;
             levelResult = pollLevelState(0);
             if (levelResult != 0) {
                 gPaused = 1;
-                func_800208D4();
+                initControllerPaks();
                 runMenu(&D_80085528, -1);
                 break;
             }

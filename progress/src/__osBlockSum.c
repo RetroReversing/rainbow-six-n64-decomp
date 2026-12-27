@@ -8,25 +8,25 @@ s32 __osContRamRead(s32, s32, u16, s32 *);
 s32 __osSumcalc(s32 *, s32);
 s32 __osPfsSelectBank(void *);
 
-s32 __osBlockSum(void *arg0, u8 arg1, u16 *arg2, s8 arg3) {
-    s32 sp10[8];
+/* Adds up the checksum of one 256-byte block of controller pak data (eight 32-byte pages) into sum. Sets the busy flag around the reads. */ s32 __osBlockSum(void *pfs, u8 block, u16 *sum, s8 busy) {
+    s32 page[8];
     s32 i;
     s32 r;
 
-    *(s8 *)((char *)arg0 + 0x65) = arg3;
-    r = __osPfsSelectBank(arg0);
+    *(s8 *)((char *)pfs + 0x65) = busy;
+    r = __osPfsSelectBank(pfs);
     if (r != 0) {
         return r;
     }
     for (i = 0; i < 8; i++) {
-        r = __osContRamRead(*(s32 *)((char *)arg0 + 4), *(s32 *)((char *)arg0 + 8), ((arg1 & 0xFF) * 8) + i, sp10);
+        r = __osContRamRead(*(s32 *)((char *)pfs + 4), *(s32 *)((char *)pfs + 8), ((block & 0xFF) * 8) + i, page);
         if (r != 0) {
-            *(s8 *)((char *)arg0 + 0x65) = 0;
-            __osPfsSelectBank(arg0);
+            *(s8 *)((char *)pfs + 0x65) = 0;
+            __osPfsSelectBank(pfs);
             return r;
         }
-        *arg2 += __osSumcalc(sp10, 0x20);
+        *sum += __osSumcalc(page, 0x20);
     }
-    *(s8 *)((char *)arg0 + 0x65) = 0;
-    return __osPfsSelectBank(arg0);
+    *(s8 *)((char *)pfs + 0x65) = 0;
+    return __osPfsSelectBank(pfs);
 }

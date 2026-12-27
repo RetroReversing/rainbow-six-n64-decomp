@@ -4213,12 +4213,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocSynParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -7560,7 +7560,7 @@ static  Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount,
                             s32 sampleOffset, Acmd *p) ;
 static  s16 D_8004D16C(f64 vol, f64 tgt, s32 count, u16* ratel);
 
-static  f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
+static  f32 decayVolume(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
  
 
@@ -7592,7 +7592,7 @@ _ldexpf(f64 in, s32 ex);
 static
 s16 D_8004D16C(f64 vol, f64 tgt, s32 count, u16* ratel);
 static
-f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
+f32 decayVolume(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
 
 
@@ -7600,6 +7600,9 @@ f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
 
 
+/**
+ * Standard libm frexpf, named after the library symbol
+ */
 f64
 _frexpf(f64 value, s32 *eptr)
 {

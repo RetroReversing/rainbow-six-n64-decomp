@@ -16,38 +16,39 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void tblCopy(void *arg0, void *arg1) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v0_3;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_3;
+/* Copies the three optional sub-records of a table entry from src to dst: a pair of u16 at +0, four bytes at +4 and a pair of f32 at +8. Each sub-record is skipped when its pointer is NULL on either side. */
+void tblCopy(void *dst, void *src) {
+    void *srcA;
+    void *srcB;
+    void *srcC;
+    void *dstA;
+    void *dstB;
+    void *dstC;
 
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    if (temp_v1 != NULL) {
-        temp_v0 = M2C_FIELD(arg1, M2C_UNK **, 0);
-        if (temp_v0 != NULL) {
-            M2C_FIELD(temp_v1, u16 *, 0) = (u16) M2C_FIELD(temp_v0, u16 *, 0);
-            M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u16 *, 2) = (u16) M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 0), u16 *, 2);
+    dstA = M2C_FIELD(dst, M2C_UNK **, 0);
+    if (dstA != NULL) {
+        srcA = M2C_FIELD(src, M2C_UNK **, 0);
+        if (srcA != NULL) {
+            M2C_FIELD(dstA, u16 *, 0) = (u16) M2C_FIELD(srcA, u16 *, 0);
+            M2C_FIELD(M2C_FIELD(dst, M2C_UNK **, 0), u16 *, 2) = (u16) M2C_FIELD(M2C_FIELD(src, M2C_UNK **, 0), u16 *, 2);
         }
     }
-    temp_v1_2 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    if (temp_v1_2 != NULL) {
-        temp_v0_2 = M2C_FIELD(arg1, M2C_UNK **, 4);
-        if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v1_2, u8 *, 0) = (u8) M2C_FIELD(temp_v0_2, u8 *, 0);
-            M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), u8 *, 1) = (u8) M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 4), u8 *, 1);
-            M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), u8 *, 2) = (u8) M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 4), u8 *, 2);
-            M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), u8 *, 3) = (u8) M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 4), u8 *, 3);
+    dstB = M2C_FIELD(dst, M2C_UNK **, 4);
+    if (dstB != NULL) {
+        srcB = M2C_FIELD(src, M2C_UNK **, 4);
+        if (srcB != NULL) {
+            M2C_FIELD(dstB, u8 *, 0) = (u8) M2C_FIELD(srcB, u8 *, 0);
+            M2C_FIELD(M2C_FIELD(dst, M2C_UNK **, 4), u8 *, 1) = (u8) M2C_FIELD(M2C_FIELD(src, M2C_UNK **, 4), u8 *, 1);
+            M2C_FIELD(M2C_FIELD(dst, M2C_UNK **, 4), u8 *, 2) = (u8) M2C_FIELD(M2C_FIELD(src, M2C_UNK **, 4), u8 *, 2);
+            M2C_FIELD(M2C_FIELD(dst, M2C_UNK **, 4), u8 *, 3) = (u8) M2C_FIELD(M2C_FIELD(src, M2C_UNK **, 4), u8 *, 3);
         }
     }
-    temp_v1_3 = M2C_FIELD(arg0, M2C_UNK **, 8);
-    if (temp_v1_3 != NULL) {
-        temp_v0_3 = M2C_FIELD(arg1, M2C_UNK **, 8);
-        if (temp_v0_3 != NULL) {
-            M2C_FIELD(temp_v1_3, f32 *, 0) = (f32) M2C_FIELD(temp_v0_3, f32 *, 0);
-            M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), f32 *, 4) = (f32) M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 8), f32 *, 4);
+    dstC = M2C_FIELD(dst, M2C_UNK **, 8);
+    if (dstC != NULL) {
+        srcC = M2C_FIELD(src, M2C_UNK **, 8);
+        if (srcC != NULL) {
+            M2C_FIELD(dstC, f32 *, 0) = (f32) M2C_FIELD(srcC, f32 *, 0);
+            M2C_FIELD(M2C_FIELD(dst, M2C_UNK **, 8), f32 *, 4) = (f32) M2C_FIELD(M2C_FIELD(src, M2C_UNK **, 8), f32 *, 4);
         }
     }
 }

@@ -15,7 +15,7 @@ Code that came with the console's SDK or another library, not written for this g
 | libultra C library | libultra 2.0J–2.0L | 10: `alAuxBusPull`, `_ldexpf`, `alMainBusPull`, `alLink`, `alUnlink`, … | 1,020 bytes |
 | libultra handwritten assembly | libultra 2.0I–2.0L | 8: `osGetCount`, `__osGetSR`, `__osRestoreInt`, `__osProbeTLB`, `__osSetCompare`, … | 368 bytes |
 | libultra C library | libultra 2.0J | 5: `guMtxF2L`, `guMtxL2F`, `guMtxIdentF`, `guMtxIdent`, `strlen` | 676 bytes |
-| libc |  | 5: [\_frexpf](../progress/src/_frexpf.c "[[_frexpf]]"), [strchr](../progress/src/strchr.c "[[strchr]]"), [sprintf](../src/code_8005D740/sprintf.c "[[sprintf]]"), [proutSprintf](../progress/src/proutSprintf.c "[[proutSprintf]]"), [strcpy](../src/code_8005D740/strcpy.c "[[strcpy]]") | 620 bytes |
+| libc |  | 5: [\_frexpf](../progress/src/_frexpf.c "[[_frexpf]]"), [strchr](../progress/src/strchr.c "[[strchr]]"), [sprintf](../src/code_8005D740/sprintf.c "[[sprintf]]"), [proutSprintf](../progress/src/proutSprintf.c "[[proutSprintf]]"), [strcpy](../src/util/strcpy.c "[[strcpy]]") | 620 bytes |
 | libultra 2.0D |  | 4: `func_8006AC30`, `__osViSwapContext`, `func_80075B44`, `osDpSetNextBuffer` | 1,324 bytes |
 | libultra C library | libultra 2.0H | 3: `__osContAddressCrc`, `__osContDataCrc`, `__osSumcalc` | 228 bytes |
 | KMC handwritten runtime | KMC libgcc 64-bit divide | 3: `func_8007ADD8`, `func_8007AED4`, `func_8007B110` | 476 bytes |
@@ -66,15 +66,15 @@ None recognised.
 | `0x8006ACD0` | `osWritebackDCache` | `osWritebackDCache` | libultra handwritten assembly | Writes dirty data cache lines covering a memory range back to RDRAM, typically before a DMA reads it. | Exact bytes |
 | `0x8006AD50` | `osWritebackDCacheAll` | `osWritebackDCacheAll` | libultra handwritten assembly | Writes the whole data cache back to RDRAM. | Exact bytes |
 | `0x8006AD80` | [osCreateMesgQueue](../src/code_8005D740/osCreateMesgQueue.c "[[osCreateMesgQueue]]") | `osCreateMesgQueue` | libultra | Initialises a message queue over a caller-supplied array of message slots, empty and with no waiting threads. | Its name |
-| `0x8006ADB0` | [osCreateThread](../src/code_8005D740/osCreateThread.c "[[osCreateThread]]") | `osCreateThread` | libultra | Initialises a thread control block with its entry point, argument, stack and priority, leaving it stopped until osStartThread. | Its name |
-| `0x8006AE80` | [osDestroyThread](../src/code_8005D740/osDestroyThread.c "[[osDestroyThread]]") | `osDestroyThread` | libultra | Removes a thread from all scheduler queues so it never runs again; destroying the current thread switches to another. | Its name |
+| `0x8006ADB0` | [osCreateThread](../src/disk/osCreateThread.c "[[osCreateThread]]") | `osCreateThread` | libultra | Initialises a thread control block with its entry point, argument, stack and priority, leaving it stopped until osStartThread. | Its name |
+| `0x8006AE80` | [osDestroyThread](../src/disk/osDestroyThread.c "[[osDestroyThread]]") | `osDestroyThread` | libultra | Removes a thread from all scheduler queues so it never runs again; destroying the current thread switches to another. | Its name |
 | `0x8006AF50` | `osGetTime` | `osGetTime` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Returns the 64-bit system time in CPU count ticks since the clock was last set. | Exact bytes |
 | `0x8006AFE0` | [osInitialize](../src/util/osInitialize.c "[[osInitialize]]") | `osInitialize` | libultra | Boot-time OS initialisation: sets up exception vectors, the FPU, PI access and boot globals such as osTvType and osMemSize. | Its name |
-| `0x8006B1F0` | [osRecvMesg](../src/code_8005D740/osRecvMesg.c "[[osRecvMesg]]") | `osRecvMesg` | libultra | Takes the oldest message from a queue, optionally blocking until one arrives; returns -1 if empty and not blocking. | Its name |
+| `0x8006B1F0` | [osRecvMesg](../src/util/osRecvMesg.c "[[osRecvMesg]]") | `osRecvMesg` | libultra | Takes the oldest message from a queue, optionally blocking until one arrives; returns -1 if empty and not blocking. | Its name |
 | `0x8006B320` | [osSendMesg](../src/util/osSendMesg.c "[[osSendMesg]]") | `osSendMesg` | libultra | Appends a message to a queue, optionally blocking while it is full, and wakes a waiting receiver; returns -1 if full and not blocking. | Its name |
 | `0x8006B450` | `osSetEventMesg` | `osSetEventMesg` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Associates a system event (SP, DP, VI, PI, SI, timer, pre-NMI...) with a message queue and message to send when it occurs. | Exact bytes |
-| `0x8006B4B0` | [osSetThreadPri](../src/code_8005D740/osSetThreadPri.c "[[osSetThreadPri]]") | `osSetThreadPri` | libultra | Changes a thread's priority, rescheduling if a higher-priority thread becomes runnable. | Its name |
-| `0x8006B580` | [osStartThread](../src/code_8005D740/osStartThread.c "[[osStartThread]]") | `osStartThread` | libultra | Makes a stopped or new thread runnable, switching to it if it has higher priority than the caller. | Its name |
+| `0x8006B4B0` | [osSetThreadPri](../src/actor/osSetThreadPri.c "[[osSetThreadPri]]") | `osSetThreadPri` | libultra | Changes a thread's priority, rescheduling if a higher-priority thread becomes runnable. | Its name |
+| `0x8006B580` | [osStartThread](../src/util/osStartThread.c "[[osStartThread]]") | `osStartThread` | libultra | Makes a stopped or new thread runnable, switching to it if it has higher priority than the caller. | Its name |
 | `0x8006B6A0` | `osStopThread` | `osStopThread` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Stops a thread, removing it from its queue until osStartThread restarts it. | Exact bytes |
 | `0x8006B760` | [\_\_osDequeueThread](../progress/src/__osDequeueThread.c "[[__osDequeueThread]]") | `__osDequeueThread` | libultra | Removes a thread from a thread queue. | Its name |
 | `0x8006B7A0` | `__osTimerServicesInit` | `__osTimerServicesInit` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Initialises the timer list and counters at boot. | Exact bytes |
@@ -98,7 +98,7 @@ None recognised.
 | `0x8006D880` | [\_frexpf](../progress/src/_frexpf.c "[[_frexpf]]") | `_frexpf` | libc | Splits a float into a normalised fraction and a power-of-two exponent (frexp for float). | Its name |
 | `0x8006D960` | `_ldexpf` | `_ldexpf` | libultra C library | Multiplies a float by a power of two (ldexp for float). | Exact bytes |
 | `0x8006D984` | [\_getRate](../progress/src/_getRate.c "[[_getRate]]") | `_getRate` | naudio | Envelope mixer helper: computes the per-sample rate to ramp volume between two levels over a time. | Its name |
-| `0x8006DC04` | [\_getVol](../progress/src/_getVol.c "[[_getVol]]") | `_getVol` | naudio | Envelope mixer helper: computes the volume reached after ramping for a number of samples. | Its name |
+| `0x8006DC04` | `_getVol` | `_getVol` | naudio | Envelope mixer helper: computes the volume reached after ramping for a number of samples. | Its name |
 | `0x8006DCB0` | `alMainBusPull` | `alMainBusPull` | libultra C library | Main bus pull: mixes its sources into the main output buffer. | Exact bytes |
 | `0x8006DE20` | [alResamplePull](../progress/src/alResamplePull.c "[[alResamplePull]]") | `alResamplePull` | naudio | Resampler pull: emits commands to resample a voice to its pitch. | Its name |
 | `0x8006E00C` | [alResampleParam](../progress/src/alResampleParam.c "[[alResampleParam]]") | `alResampleParam` | naudio | Sets a parameter on a resampler, such as its pitch ratio. | Its name |
@@ -146,8 +146,8 @@ None recognised.
 | `0x80070A10` | [osViBlack](../src/code_8005D740/osViBlack.c "[[osViBlack]]") | `osViBlack` | libultra | Blanks the screen (or restores it) from the next retrace. | Its name |
 | `0x80070B70` | [osContStartQuery](../src/code_8005D740/osContStartQuery.c "[[osContStartQuery]]") | `osContStartQuery` | libultra | Starts reading controller status over the serial interface. | Its name |
 | `0x80070BF0` | [osContGetQuery](../src/code_8005D740/osContGetQuery.c "[[osContGetQuery]]") | `osContGetQuery` | libultra | Reads the controller status results after osContStartQuery completes. | Its name |
-| `0x80070C10` | [osContStartReadData](../src/code_8005D740/osContStartReadData.c "[[osContStartReadData]]") | `osContStartReadData` | libultra | Starts reading controller button and stick data over the serial interface. | Its name |
-| `0x80070C98` | [osContGetReadData](../src/code_8005D740/osContGetReadData.c "[[osContGetReadData]]") | `osContGetReadData` | libultra | Reads the controller button and stick data after osContStartReadData completes. | Its name |
+| `0x80070C10` | [osContStartReadData](../src/disk/osContStartReadData.c "[[osContStartReadData]]") | `osContStartReadData` | libultra | Starts reading controller button and stick data over the serial interface. | Its name |
+| `0x80070C98` | [osContGetReadData](../src/disk/osContGetReadData.c "[[osContGetReadData]]") | `osContGetReadData` | libultra | Reads the controller button and stick data after osContStartReadData completes. | Its name |
 | `0x80070D34` | `__osPackReadData` | `__osPackReadData` | libultra | Builds the joybus command block to read controller buttons and sticks. | Its name |
 | `0x80071040` | [\_\_osPackRequestData](../progress/src/__osPackRequestData.c "[[__osPackRequestData]]") | `__osPackRequestData` | libultra | Builds the joybus command block to query controllers' status. | Its name |
 | `0x80071100` | `osPfsAllocateFile` | `osPfsAllocateFile` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Creates a Controller Pak note of the given company code, game code, name and size. | Exact bytes |
@@ -161,7 +161,7 @@ None recognised.
 | `0x80072200` | `osPfsFindFile` | `osPfsFindFile` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Looks up a Controller Pak note by codes and name and returns its file number. | Exact bytes |
 | `0x80072390` | `osPfsIsPlug` | `osPfsIsPlug` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Returns a bit pattern of which controller ports have a pak inserted. | Exact bytes |
 | `0x8007250C` | `__osPfsRequestData` | `__osPfsRequestData` | decompals/ultralib e24c836796df | Builds the joybus query for Controller Pak status. | Exact bytes |
-| `0x80072670` | [osPfsFreeBlocks](../src/code_8005D740/osPfsFreeBlocks.c "[[osPfsFreeBlocks]]") | `osPfsFreeBlocks` | libultra | Returns the number of free bytes on the Controller Pak. | Its name |
+| `0x80072670` | [osPfsFreeBlocks](../src/disk/osPfsFreeBlocks.c "[[osPfsFreeBlocks]]") | `osPfsFreeBlocks` | libultra | Returns the number of free bytes on the Controller Pak. | Its name |
 | `0x80072780` | `osPfsNumFiles` | `osPfsNumFiles` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Reports the maximum and used number of notes on the Controller Pak. | Exact bytes |
 | `0x80072880` | `osPfsInitPak` | `osPfsInitPak` | decompals/ultralib e24c836796df | Initialises the Controller Pak file system handle; an older entry point used by osPfsInit. | Exact bytes |
 | `0x80072A50` | `osPfsRepairId` | `osPfsRepairId` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Repairs a Controller Pak's ID area from its backup copies. | Exact bytes |
@@ -175,7 +175,7 @@ None recognised.
 | `0x80073AF0` | `osCartRomInit` | `osCartRomInit` | decompals/ultralib e24c836796df | Initialises and returns the PI handle for the cartridge ROM. | Exact bytes |
 | `0x80073BD0` | [osLeoDiskInit](../progress/src/osLeoDiskInit.c "[[osLeoDiskInit]]") | `osLeoDiskInit` | libultra | Initialises and returns the PI handle for the 64DD disk drive. | Its name |
 | `0x80073CD0` | [\_\_osDevMgrMain](../progress/src/__osDevMgrMain.c "[[__osDevMgrMain]]") | `__osDevMgrMain` | libultra | The PI/EPI device manager thread: takes I/O requests from its queue and performs the DMA or reads. | Its name |
-| `0x80074180` | [osPiStartDma](../src/code_8005D740/osPiStartDma.c "[[osPiStartDma]]") | `osPiStartDma` | libultra | Queues a cartridge ROM DMA request with the PI manager; completion is reported to the request's message queue. | Its name |
+| `0x80074180` | [osPiStartDma](../src/disk/osPiStartDma.c "[[osPiStartDma]]") | `osPiStartDma` | libultra | Queues a cartridge ROM DMA request with the PI manager; completion is reported to the request's message queue. | Its name |
 | `0x80074230` | `bcopy` | `bcopy` | libultra handwritten assembly | Copies a block of bytes from source to destination, handling overlapping buffers. | Exact bytes |
 | `0x80074550` | `bzero` | `bzero` | libultra handwritten assembly | Sets a block of memory of the given length to zero. | Exact bytes |
 | `0x800745F0` | [strchr](../progress/src/strchr.c "[[strchr]]") | `strchr` | libc | Returns a pointer to the first occurrence of a character in a string, or NULL. | Its name |
@@ -248,7 +248,7 @@ None recognised.
 | `0x80079E08` | `_Genld` | `_Genld` | decompals/ultralib e24c836796df | Formats a long double (double) for printf's %e, %f and %g conversions from its digit string and exponent. | Exact bytes |
 | `0x8007A3B0` | `ldiv` | `ldiv` | libultra C library | Divides two longs, returning the quotient and remainder in an ldiv_t. | Exact bytes |
 | `0x8007A434` | `lldiv` | `lldiv` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Divides two long longs, returning the quotient and remainder in an lldiv_t. | Exact bytes |
-| `0x8007A930` | [strcpy](../src/code_8005D740/strcpy.c "[[strcpy]]") | `strcpy` | libc | Copies a NUL-terminated string to a destination and returns the destination. | Its name |
+| `0x8007A930` | [strcpy](../src/util/strcpy.c "[[strcpy]]") | `strcpy` | libc | Copies a NUL-terminated string to a destination and returns the destination. | Its name |
 | `0x8007ADD8` | `func_8007ADD8` | `__udivdi3_by_64` | KMC handwritten runtime |  | Exact bytes |
 | `0x8007AED4` | `func_8007AED4` | `__udivdi3_by_32` | KMC handwritten runtime |  | Exact bytes |
 | `0x8007B110` | `func_8007B110` | `__udivdi3` | KMC handwritten runtime |  | Exact bytes |

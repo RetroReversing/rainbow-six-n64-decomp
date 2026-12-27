@@ -4,8 +4,8 @@
 /* identical to func_80073320 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000A830 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in __osPfsRequestOneChannel in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-extern s32 D_800E93DC;
-extern s8 D_800CCF08;
+extern s32 gPfsPifFlag;
+extern s8 gPfsReqState;
 
 typedef struct {
     s8 a;
@@ -19,33 +19,33 @@ typedef struct {
 /* Writes one controller-pak request into the PIF RAM buffer: zeroes zero_count
  * bytes, then the 6-byte command header (1, 3, 0, 0xFF, 0xFF, 0xFF), then the
  * 0xFE terminator. The word at PIF offset 0x3C is set to 1 as the request flag. */
-void __osPfsRequestOneChannel(s32 zero_count) {
-    s32 i;
-    Pack6 cmd;
-    Pack6 *pif;
-    s32 *status_word;
-    u8 fill;
+/* Writes one controller-pak request into the PIF RAM buffer: zeroCount zero bytes, the 6-byte command header, then the 0xFE terminator; sets the PIF flag word to 1. */ void __osPfsRequestOneChannel(s32 zeroCount) {
+    s32 n;
+    Pack6 header;
+    Pack6 *pifBuf;
+    s32 *pifFlag;
+    u8 fillByte;
     s8 pad[8];
 
-    status_word = &D_800E93DC;
-    pif = (Pack6 *)((s8 *)status_word - 0x3C);
-    i = 0;
-    *status_word = 1;
-    cmd.a = 1;
-    cmd.b = 3;
-    D_800CCF08 = 0;
-    cmd.c = 0;
-    fill = 0xFF;
-    cmd.d = fill;
-    cmd.e = fill;
-    cmd.f = fill;
-    if (zero_count > 0) {
+    pifFlag = &gPfsPifFlag;
+    pifBuf = (Pack6 *)((s8 *)pifFlag - 0x3C);
+    n = 0;
+    *pifFlag = 1;
+    header.a = 1;
+    header.b = 3;
+    gPfsReqState = 0;
+    header.c = 0;
+    fillByte = 0xFF;
+    header.d = fillByte;
+    header.e = fillByte;
+    header.f = fillByte;
+    if (zeroCount > 0) {
         do {
-            *(s8 *)pif = 0;
-            i++;
-            pif = (Pack6 *)((s8 *)pif + 1);
-        } while (i < zero_count);
+            *(s8 *)pifBuf = 0;
+            n++;
+            pifBuf = (Pack6 *)((s8 *)pifBuf + 1);
+        } while (n < zeroCount);
     }
-    *pif = cmd;
-    ((u8 *)pif)[6] = 0xFE;
+    *pifBuf = header;
+    ((u8 *)pifBuf)[6] = 0xFE;
 }

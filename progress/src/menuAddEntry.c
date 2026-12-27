@@ -1,4 +1,4 @@
-extern void *D_80084910[];
+extern void *gGlobalNameList[];
 extern void func_800463B0(void);
 
 void *slabAlloc(s32, void *);
@@ -6,20 +6,20 @@ s32 nodeListPush(void *, void *);
 s32 strCompare(s32, s32);
 char *strcpy(char *, char *);
 
-void menuAddEntry(char *arg0, s32 arg1, s32 arg2) {
-    char *temp_v0;
-    void **var_s1;
+/* Creates a menu entry node holding a copy of name, its list index and value, and pushes it onto the global name list for that index. */ void menuAddEntry(char *name, s32 listIndex, s32 value) {
+    char *node;
+    void **cur;
 
-    var_s1 = (void **)D_80084910[arg1];
-    temp_v0 = slabAlloc(0x28, func_800463B0);
-    strcpy(temp_v0, arg0);
-    *(s32 *)(temp_v0 + 0x20) = arg1;
-    *(s32 *)(temp_v0 + 0x24) = arg2;
-    if (var_s1 != NULL) {
+    cur = (void **)gGlobalNameList[listIndex];
+    node = slabAlloc(0x28, func_800463B0);
+    strcpy(node, name);
+    *(s32 *)(node + 0x20) = listIndex;
+    *(s32 *)(node + 0x24) = value;
+    if (cur != NULL) {
         do {
-            strCompare((s32)var_s1[0], (s32)arg0);
-            var_s1 = (void **)var_s1[1];
-        } while (var_s1 != NULL);
+            strCompare((s32)cur[0], (s32)name);
+            cur = (void **)cur[1];
+        } while (cur != NULL);
     }
-    nodeListPush(&D_80084910[arg1], temp_v0);
+    nodeListPush(&gGlobalNameList[listIndex], node);
 }

@@ -34,23 +34,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800E93A0;
+extern M2C_UNK gContPifRam;
 
-void __osPfsGetOneChannelData(s32 arg0, void *arg1) {
+/* Walks the PIF RAM to the given channel's 6-byte status block and, if the channel reports no error, copies its ID, status and pak type into info. */ void __osPfsGetOneChannelData(s32 channel, void *info) {
     struct { u8 bytes[6]; } __repair_channel;
-    u8 *var_a2;
-    s32 var_v1;
-    u32 temp_v0;
+    u8 *block;
+    s32 i;
+    u32 channelType;
 
-    var_a2 = (u8 *)&D_800E93A0;
-    for (var_v1 = 0; var_v1 < arg0; var_v1++) {
-        var_a2++;
+    block = (u8 *)&gContPifRam;
+    for (i = 0; i < channel; i++) {
+        block++;
     }
-    __repair_channel = *(typeof(__repair_channel) *)var_a2;
-    temp_v0 = (u32) (__repair_channel.bytes[1] & 0xC0) >> 4;
-    M2C_FIELD(arg1, s8 *, 3) = (s8) temp_v0;
-    if (temp_v0 == 0) {
-        M2C_FIELD(arg1, s16 *, 0) = (s16) (__repair_channel.bytes[3] | ((u8) __repair_channel.bytes[4] << 8));
-        M2C_FIELD(arg1, u8 *, 2) = __repair_channel.bytes[5];
+    __repair_channel = *(typeof(__repair_channel) *)block;
+    channelType = (u32) (__repair_channel.bytes[1] & 0xC0) >> 4;
+    M2C_FIELD(info, s8 *, 3) = (s8) channelType;
+    if (channelType == 0) {
+        M2C_FIELD(info, s16 *, 0) = (s16) (__repair_channel.bytes[3] | ((u8) __repair_channel.bytes[4] << 8));
+        M2C_FIELD(info, u8 *, 2) = __repair_channel.bytes[5];
     }
 }

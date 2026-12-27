@@ -32,8 +32,8 @@ typedef struct {
 } SeqVoice;
 
 void resetSeqChannel(SeqVoice *voice);
-extern s32 audioVoiceCount;
-extern SeqVoice *D_800BB270;
+extern s32 gAudioVoiceCount;
+extern SeqVoice *gDynVoices;
 extern s32 nextBankHandle;
 
 /* Starts a bank slot's script on a free dynamic voice, or steals the lowest-priority voice if it is outranked; returns the new sequence handle, or 0 on failure. */ /* Finds a free dynamic voice (or steals the lowest-priority one if it is outranked), binds it to the bank slot's script, and returns its sequence id, or 0 on failure. */ s32 startSeqOnVoice(SeqBank *bank, s32 index, s16 arg2, s16 arg3, s32 priority) {
@@ -46,7 +46,7 @@ extern s32 nextBankHandle;
         priority = bank->slots[index].priority;
     }
     lowestPriority = priority + 1;
-    for (voiceIdx = 4, voice = D_800BB270; voiceIdx < audioVoiceCount; voiceIdx++, voice++) {
+    for (voiceIdx = 4, voice = gDynVoices; voiceIdx < gAudioVoiceCount; voiceIdx++, voice++) {
         if (voice->f4 == 0) {
             resetSeqChannel(voice);
             voice->fA6 = index;

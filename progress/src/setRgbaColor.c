@@ -1,11 +1,11 @@
 s8 *slabAlloc(s32, s32);
 
-void setRgbaColor(s8 **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    if (arg0[1] == NULL) {
-        arg0[1] = slabAlloc(4, 0);
+/* Stores an RGBA colour in the owner's colour block, allocating the four-byte block from the slab the first time it is needed. */ void setRgbaColor(s8 **owner, s32 r, s32 g, s32 b, s32 a) {
+    if (owner[1] == NULL) {
+        owner[1] = slabAlloc(4, 0);
     }
-    arg0[1][0] = arg1;
-    arg0[1][1] = arg2;
-    arg0[1][2] = arg3;
-    arg0[1][3] = arg4;
+    owner[1][0] = r;
+    owner[1][1] = g;
+    owner[1][2] = b;
+    owner[1][3] = a;
 }

@@ -1,43 +1,24 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void sinCosDeg(f32, f32 *, f32 *); /* matched callee */
-typedef struct {
-    f32 m0;
-    s32 m4;
-    f32 m8;
-    s32 mC;
-    s32 m10;
-    f32 m14;
-    s32 m18;
-    s32 m1C;
-    f32 m20;
-    s32 m24;
-    f32 m28;
-    s32 m2C;
-    s32 m30;
-    s32 m34;
-    s32 m38;
-    f32 m3C;
-} Rec_func_80010768_arg0;
+/* Builds a rotation about the Y axis, in degrees, into a 4x4 matrix. */
+void setRotationY(Mat4 *mtx, f32 angleDeg)
+{
+  f32 sinVal;
+  f32 cosVal;
 
-void setRotationY(void *arg0, f32 arg1) {
-    f32 sp10;
-    f32 sp14;
-
-    sinCosDeg(arg1, &sp10, &sp14);
-    (((Rec_func_80010768_arg0 *) arg0)->m10) = 0;
-    (((Rec_func_80010768_arg0 *) arg0)->m30) = 0;
-    (((Rec_func_80010768_arg0 *) arg0)->m4) = 0;
-    (((Rec_func_80010768_arg0 *) arg0)->m24) = 0;
-    (((Rec_func_80010768_arg0 *) arg0)->m34) = 0;
-    (((Rec_func_80010768_arg0 *) arg0)->m18) = 0;
-    (((Rec_func_80010768_arg0 *) arg0)->m38) = 0;
-    (((Rec_func_80010768_arg0 *) arg0)->mC) = 0;
-    (((Rec_func_80010768_arg0 *) arg0)->m1C) = 0;
-    (((Rec_func_80010768_arg0 *) arg0)->m2C) = 0;
-    (((Rec_func_80010768_arg0 *) arg0)->m0) = sp14;
-    (((Rec_func_80010768_arg0 *) arg0)->m20) = sp10;
-    (((Rec_func_80010768_arg0 *) arg0)->m14) = 1.0f;
-    (((Rec_func_80010768_arg0 *) arg0)->m28) = sp14;
-    (((Rec_func_80010768_arg0 *) arg0)->m3C) = 1.0f;
-    (((Rec_func_80010768_arg0 *) arg0)->m8) = (f32) -sp10;
+  sinCosDeg(angleDeg, &sinVal, &cosVal);
+  mtx->m[1][0] = 0;
+  mtx->m[3][0] = 0;
+  mtx->m[0][1] = 0;
+  mtx->m[2][1] = 0;
+  mtx->m[3][1] = 0;
+  mtx->m[1][2] = 0;
+  mtx->m[3][2] = 0;
+  mtx->m[0][3] = 0;
+  mtx->m[1][3] = 0;
+  mtx->m[2][3] = 0;
+  mtx->m[0][0] = cosVal;
+  mtx->m[2][0] = sinVal;
+  mtx->m[1][1] = 1.0f;
+  mtx->m[2][2] = cosVal;
+  mtx->m[3][3] = 1.0f;
+  mtx->m[0][2] = (f32) -sinVal;
 }

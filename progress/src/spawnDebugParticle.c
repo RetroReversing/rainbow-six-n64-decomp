@@ -24,7 +24,7 @@ f32 cosDeg(f32);
 s32 randomUpTo(s32);
 Obj *allocEffect(s32);
 extern Pos *gDebugObj;
-extern s32 func_80009738;
+extern s32 updateDebugParticle;
 extern s32 drawColoredTriangle;
 
 /* Spawns a debug spark at the debug object's position, scattered to a random bearing 100 units out, that
@@ -35,7 +35,7 @@ void spawnDebugParticle(void) {
     if (obj != NULL) {
         Pos *pos = gDebugObj;
         obj->draw = &drawColoredTriangle;
-        obj->update = &func_80009738;
+        obj->update = &updateDebugParticle;
         obj->s0 = -1;
         obj->x = pos->x + cosDeg(randomUpTo(0x168)) * 30.48 * 100.0;
         obj->y = pos->y + cosDeg(randomUpTo(0x168)) * 30.48 * 100.0;

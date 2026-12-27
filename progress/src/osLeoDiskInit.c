@@ -18,29 +18,29 @@ s32 bzero(void *, s32);
 s32 __osDisableInt(void);
 void __osRestoreInt(s32);
 
-void *osLeoDiskInit(void) {
-    u8 *p = D_800E603C;
-    s32 old;
-    s32 v;
+/* Sets up the Leo disk controller: writes its timing registers, clears the state block, and links it into the global list. */ void *osLeoDiskInit(void) {
+    u8 *leoCtx = D_800E603C;
+    s32 prevHead;
+    s32 savedInt;
 
-    p[0] = 2;
+    leoCtx[0] = 2;
     D_800E6044 = 0xA5000000;
-    p[1] = 3;
-    p[4] = 6;
-    p[2] = 6;
-    p[5] = 1;
-    p[3] = 2;
+    leoCtx[1] = 3;
+    leoCtx[4] = 6;
+    leoCtx[2] = 6;
+    leoCtx[5] = 1;
+    leoCtx[3] = 2;
     *(volatile s32 *)0xA4600024 = 3;
     *(volatile s32 *)0xA4600028 = 6;
     *(volatile s32 *)0xA460002C = 6;
     *(volatile s32 *)0xA4600030 = 2;
     D_800E6048 = 0;
-    bzero(p + 0x10, 0x60);
-    v = __osDisableInt();
-    old = D_80086E4C;
-    D_80086E4C = (s32)(p - 4);
-    D_800C4160 = (s32)(p - 4);
-    *(s32 *)(p - 4) = old;
-    __osRestoreInt(v);
-    return p - 4;
+    bzero(leoCtx + 0x10, 0x60);
+    savedInt = __osDisableInt();
+    prevHead = D_80086E4C;
+    D_80086E4C = (s32)(leoCtx - 4);
+    D_800C4160 = (s32)(leoCtx - 4);
+    *(s32 *)(leoCtx - 4) = prevHead;
+    __osRestoreInt(savedInt);
+    return leoCtx - 4;
 }

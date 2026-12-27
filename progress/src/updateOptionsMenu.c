@@ -25,7 +25,7 @@ typedef struct {
     Pad *pad;
 } GfxCtx;
 
-extern GfxCtx D_800E2FB0;
+extern GfxCtx gWorld;
 extern int menuRepeatFrames;
 
 
@@ -55,20 +55,20 @@ extern int menuRepeatFrames;
         count++;
     }
     count--;
-    if (D_800E2FB0.pad->held & 0x10) {
+    if (gWorld.pad->held & 0x10) {
         stepSize = (items[menuSelection].max - items[menuSelection].min) / 100;
     } else {
         stepSize = 1;
     }
-    if (D_800E2FB0.pad->held & 0x300) {
+    if (gWorld.pad->held & 0x300) {
         menuRepeatFrames++;
     } else {
         menuRepeatFrames = 0;
     }
-    if (D_800E2FB0.pad->pressed & 0x800) {
+    if (gWorld.pad->pressed & 0x800) {
         menuSelection--;
     }
-    if (D_800E2FB0.pad->pressed & 0x400) {
+    if (gWorld.pad->pressed & 0x400) {
         menuSelection++;
     }
     if (menuSelection > count) {
@@ -77,10 +77,10 @@ extern int menuRepeatFrames;
     if (menuSelection < 0) {
         menuSelection = 0;
     }
-    if ((D_800E2FB0.pad->pressed & 0x200) || ((D_800E2FB0.pad->held & 0x200) && (menuRepeatFrames >= 16))) {
+    if ((gWorld.pad->pressed & 0x200) || ((gWorld.pad->held & 0x200) && (menuRepeatFrames >= 16))) {
         *items[menuSelection].val -= stepSize;
     }
-    if ((D_800E2FB0.pad->pressed & 0x100) || ((D_800E2FB0.pad->held & 0x100) && (menuRepeatFrames >= 16))) {
+    if ((gWorld.pad->pressed & 0x100) || ((gWorld.pad->held & 0x100) && (menuRepeatFrames >= 16))) {
         *items[menuSelection].val += stepSize;
     }
     if (*items[menuSelection].val > items[menuSelection].max) {

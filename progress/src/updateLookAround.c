@@ -10,7 +10,7 @@ typedef struct {
 } SweepActor;
 
 extern s32 turnActorToYaw(SweepActor *, f32, f32);
-extern void func_80033290(SweepActor *);
+extern void startActorPartAnims(SweepActor *);
 extern f32 gFrameTime;
 
 /* Look-around: holds at the home heading, then turns 60 degrees left, back, 60 degrees right, and back home, pausing 60 frames at each stop. Returns 1 when the sequence is done. */
@@ -20,7 +20,7 @@ s32 updateLookAround(SweepActor *actor) {
             actor->homeYaw = actor->yaw;
             actor->scanTarget = actor->homeYaw - 60.0f;
             while (actor->scanTarget < 0.0f) { actor->scanTarget += 360.0f; }
-            func_80033290(actor);
+            startActorPartAnims(actor);
             actor->scanState = 2;
             actor->timer = 60.0f;
         case 2:

@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 f32 vec3fDistance(void *, void *);                  /* extern */
 M2C_UNK setActorAction(void *, M2C_UNK, M2C_UNK);    /* extern */
 s32 turnActorToYaw(void *, f32, f32);            /* extern */
-void *getNextGroupActor(void *);                        /* extern */
-M2C_UNK func_80033290(void *);                      /* extern */
+void *getNextGroupMember(void *);                        /* extern */
+M2C_UNK startActorPartAnims(void *);                      /* extern */
 extern f64 D_8008AFB0;
 extern f64 D_8008AFB8;
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 /* Actor AI state machine: finds the nearest group actor in range, turns to face it, then sweeps ±30 degrees around that yaw. */ void updateTargetSweep(void *actor) {
 char *__repair_addr;
@@ -42,7 +42,7 @@ char *__repair_addr;
     bestDist = 3047969.5f;
     switch (temp_v1) {
     case 0:
-        func_80033290(actor);
+        startActorPartAnims(actor);
 __repair_addr = (char *)((actor + (M2C_FIELD(actor, s32 *, 0x2C8) * 8)));
 
         yawDelta = M2C_FIELD(__repair_addr, s32 *, 0x12C);
@@ -51,7 +51,7 @@ __repair_addr = (char *)((actor + (M2C_FIELD(actor, s32 *, 0x2C8) * 8)));
             var_fv1 += D_8008AFB0;
         }
         M2C_FIELD(actor, f32 *, 0x928) = (f32) var_fv1;
-        candidate = M2C_FIELD(&D_800E2FB0, M2C_UNK **, 0x6510);
+        candidate = M2C_FIELD(&gWorld, M2C_UNK **, 0x6510);
         if (candidate != NULL) {
             temp_fs0 = D_8008AFB8;
             do {
@@ -64,7 +64,7 @@ __repair_addr = (char *)((actor + (M2C_FIELD(actor, s32 *, 0x2C8) * 8)));
                         M2C_FIELD(actor, M2C_UNK **, 0x934) = candidate;
                     }
                 }
-                candidate = getNextGroupActor(candidate);
+                candidate = getNextGroupMember(candidate);
             } while (candidate != NULL);
         }
         if (M2C_FIELD(actor, M2C_UNK **, 0x934) == NULL) {

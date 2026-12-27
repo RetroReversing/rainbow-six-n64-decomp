@@ -23,26 +23,26 @@ extern void __osRestoreInt(u32);
  * relative to the entries before it. Returns the relative delay stored in t. Interrupts
  * are masked around the list update. */
 OSTime __osInsertTimer(OSTimer* t) {
-    OSTimer* timep;
-    OSTime tim;
+    OSTimer* entry;
+    OSTime delay;
     u32 savedMask = __osDisableInt();
 
-    timep = gTimerList->next;
-    tim = t->value;
-    for (; timep != gTimerList && tim > timep->value; timep = timep->next) {
-        tim -= timep->value;
+    entry = gTimerList->next;
+    delay = t->value;
+    for (; entry != gTimerList && delay > entry->value; entry = entry->next) {
+        delay -= entry->value;
     }
 
-    t->value = tim;
+    t->value = delay;
 
-    if (timep != gTimerList) {
-        timep->value -= tim;
+    if (entry != gTimerList) {
+        entry->value -= delay;
     }
 
-    t->next = timep;
-    t->prev = timep->prev;
-    timep->prev->next = t;
-    timep->prev = t;
+    t->next = entry;
+    t->prev = entry->prev;
+    entry->prev->next = t;
+    entry->prev = t;
     __osRestoreInt(savedMask);
-    return tim;
+    return delay;
 }

@@ -25,18 +25,18 @@ void setBoxMin(f32 *, f32, f32, f32);
 void setBoxMax(f32 *, f32, f32, f32);
 Obj *allocObject(s32, void *);
 Part *getObjPart(Obj *, s32);
-void func_80019A40(Obj *, s32, void *);
-void func_80019B90(Obj *, s32, s32);
+void setObjPartTexture(Obj *, s32, void *);
+void setObjPartAnim(Obj *, s32, s32);
 void func_80019EA0(Obj *, s32, void *);
-void func_8001B064(Data28 *, s32);
+void initItemMatrices(Data28 *, s32);
 void func_80004E2C(void);
 
 extern char D_80063820[];
-extern EntryA8 gObjEntries[];
+extern EntryA8 gActorEntries[];
 extern char D_8007C470[];
 extern char D_8007C48C[];
 
-/* Spawns a small 0x104-byte marker actor from gObjEntries[entryIdx], with a 30.48-unit bounding
+/* Spawns a small 0x104-byte marker actor from gActorEntries[entryIdx], with a 30.48-unit bounding
  * box and the given setup data, and returns it. */
 Obj *spawnMarkerActor(s32 entryIdx, s32 altEntryIdx, s32 arg2) {
     Data28 data;
@@ -47,17 +47,17 @@ Obj *spawnMarkerActor(s32 entryIdx, s32 altEntryIdx, s32 arg2) {
     vec3fSet(obj->scale, 0.25f, 0.25f, 0.25f);
     setBoxMin(obj->bounds, -15.24f, -15.24f, 0.0f);
     setBoxMax(obj->bounds, 15.24f, 15.24f, 213.36f);
-    obj->entry = &gObjEntries[entryIdx];
-    obj->altEntry = &gObjEntries[altEntryIdx];
-    obj->altEntry = &gObjEntries[52];
-    func_80019A40(obj, 2, D_80063820);
-    func_80019A40(obj, 3, D_80063820);
+    obj->entry = &gActorEntries[entryIdx];
+    obj->altEntry = &gActorEntries[altEntryIdx];
+    obj->altEntry = &gActorEntries[52];
+    setObjPartTexture(obj, 2, D_80063820);
+    setObjPartTexture(obj, 3, D_80063820);
     func_80019EA0(obj, 2, D_8007C470);
     func_80019EA0(obj, 3, D_8007C48C);
-    func_8001B064(&data, arg2);
+    initItemMatrices(&data, arg2);
     getObjPart(obj, 2)->m40 = data;
     getObjPart(obj, 3)->m40 = data;
-    func_80019B90(obj, 2, 0x10001);
-    func_80019B90(obj, 3, 0x10001);
+    setObjPartAnim(obj, 2, 0x10001);
+    setObjPartAnim(obj, 3, 0x10001);
     return obj;
 }

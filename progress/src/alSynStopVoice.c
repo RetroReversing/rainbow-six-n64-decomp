@@ -1,22 +1,3 @@
-/* identical to func_80076B60 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80021080 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006A250 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_802B3620 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_803CF310 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8002F000 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8018E740 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800811D0 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800B8D48 in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80008C50 in CAL SPEED (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in alSynStopVoice in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -30,41 +11,43 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *__allocParam();
+void *allocSynParam();
 
-/* Stops a voice by queuing a stop event: if the voice has a handler, allocates a parameter block, fills it with event type 0xF and the synth time plus the handler's offset, then sends it to the handler's owner as message 3. */
+/* Stops a voice by queuing a stop event: if the voice has a handler, allocates a parameter
+   block, fills it with event type 0xF and the synth time plus the handler's offset, then sends
+   it to the handler's owner as message 3. */
 void alSynStopVoice(void *synth, void *voice) {
-    s32 (*fn)(void *, s32, void *);
-    s32 time;
-    void *evt;
+    s32 (*handler)(void *, s32, void *);
+    s32 evtTime;
+    void *event;
     void *owner;
 #ifdef PORT
-    s32 delta;
+    s32 timeOffset;
 #endif
 
-    fn = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
-    if (fn != NULL) {
-        evt = __allocParam();
-        if (evt != NULL) {
-            fn = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
-            time = *(s32 *)((char *)synth + 0x1C);
-            owner = *(void * *)((char *)fn + 0xD8);
+    handler = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
+    if (handler != NULL) {
+        event = allocSynParam();
+        if (event != NULL) {
+            handler = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
+            evtTime = *(s32 *)((char *)synth + 0x1C);
+            owner = *(void * *)((char *)handler + 0xD8);
 #ifdef PORT
-            delta = *(s32 *)((char *)fn + 0xD8);
+            timeOffset = *(s32 *)((char *)handler + 0xD8);
 #endif
-            fn = (s32 (*)(void *, s32, void *))0xF;
-            *(s16 *)((char *)evt + 8) = 0xF;
-            *(s32 *)((char *)evt + 0) = 0;
+            handler = (s32 (*)(void *, s32, void *))0xF;
+            *(s16 *)((char *)event + 8) = 0xF;
+            *(s32 *)((char *)event + 0) = 0;
 #ifdef PORT
-            time += delta;
+            evtTime += timeOffset;
 #else
-            time += owner;
+            evtTime += owner;
 #endif
-            *(s32 *)((char *)evt + 4) = time;
-            fn = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
-            owner = *(void * *)((char *)fn + 0xC);
-            fn = M2C_FIELD(owner, s32 (**)(void *, s32, void *), 8);
-            fn(owner, 3, evt);
+            *(s32 *)((char *)event + 4) = evtTime;
+            handler = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
+            owner = *(void * *)((char *)handler + 0xC);
+            handler = M2C_FIELD(owner, s32 (**)(void *, s32, void *), 8);
+            handler(owner, 3, event);
         }
     }
 }

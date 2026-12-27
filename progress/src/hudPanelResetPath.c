@@ -1,20 +1,20 @@
-s32 func_800580E4();
+s32 hudPanelEmitSegment();
 
-void hudPanelResetPath(u8 *arg0, f32 *arg1, s32 arg2) {
-    u8 *a3;
-    u8 *temp_v0;
+/* Moves the panel's trail cursor up to the track's current node, then restarts the trail at pos and emits the next segment. */ void hudPanelResetPath(u8 *panel, f32 *pos, s32 floorId) {
+    u8 *track;
+    u8 *node;
 
-    a3 = *(u8 **)(arg0 + 4);
-    while (*(u8 **)(arg0 + 0x28) != *(u8 **)(a3 + 0x4C)) {
-        temp_v0 = *(u8 **)(*(u8 **)(arg0 + 0x28) + 0x20);
-        *(u8 **)(arg0 + 0x28) = temp_v0;
-        if (*(s32 *)(*(u8 **)(temp_v0 + 0x28) + 8) != 0) {
-            *(s32 *)(arg0 + 0x24) += 4;
+    track = *(u8 **)(panel + 4);
+    while (*(u8 **)(panel + 0x28) != *(u8 **)(track + 0x4C)) {
+        node = *(u8 **)(*(u8 **)(panel + 0x28) + 0x20);
+        *(u8 **)(panel + 0x28) = node;
+        if (*(s32 *)(*(u8 **)(node + 0x28) + 8) != 0) {
+            *(s32 *)(panel + 0x24) += 4;
         }
     }
-    *(f32 *)(arg0 + 0x2C) = arg1[0];
-    *(f32 *)(arg0 + 0x30) = arg1[1];
-    *(s32 *)(arg0 + 0x34) = 0;
-    *(s32 *)(arg0 + 0x3C) = arg2;
-    func_800580E4(arg0, arg1, arg2, a3);
+    *(f32 *)(panel + 0x2C) = pos[0];
+    *(f32 *)(panel + 0x30) = pos[1];
+    *(s32 *)(panel + 0x34) = 0;
+    *(s32 *)(panel + 0x3C) = floorId;
+    hudPanelEmitSegment(panel, pos, floorId, track);
 }

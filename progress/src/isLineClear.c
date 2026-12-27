@@ -2,12 +2,12 @@
 f32 vec3fDistSq();
 s32 levelRaycast();
 
-s32 isLineClear(void *arg0, void *arg1, s32 arg2) {
-    char sp10[0x10];
-    f32 temp_fs0;
+/* Returns 1 if the segment from->to is not blocked by a level triangle matching flagMask before reaching to; a hit beyond to counts as clear. */ s32 isLineClear(void *from, void *to, s32 flagMask) {
+    char hitPoint[0x10];
+    f32 lineDistSq;
     s32 var_v0;
 
-    if ((levelRaycast(arg0, arg1, sp10, arg2) == 0) || (temp_fs0 = vec3fDistSq(arg0, arg1), var_v0 = 0, !(vec3fDistSq(arg0, sp10) < temp_fs0))) {
+    if ((levelRaycast(from, to, hitPoint, flagMask) == 0) || (lineDistSq = vec3fDistSq(from, to), var_v0 = 0, !(vec3fDistSq(from, hitPoint) < lineDistSq))) {
         return 1;
     }
     return var_v0;

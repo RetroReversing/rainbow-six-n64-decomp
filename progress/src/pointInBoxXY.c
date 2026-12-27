@@ -16,12 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 pointInBoxXY(void *arg0, f32 arg1, f32 arg2) {
-    s32 var_v0;
+/**
+ * Names the box, point and result in pointInBoxXY and adds a comment.
+ */
+s32 pointInBoxXY(void *box, f32 x, f32 y) {
+    s32 inside;
 
-    var_v0 = 0;
-    if (!(M2C_FIELD(arg0, f32 *, 0xC) < arg1) && !(arg1 < M2C_FIELD(arg0, f32 *, 0)) && !(M2C_FIELD(arg0, f32 *, 0x10) < arg2) && !(arg2 < M2C_FIELD(arg0, f32 *, 4))) {
-        var_v0 = 1;
+    inside = 0;
+    if (!(M2C_FIELD(box, f32 *, 0xC) < x) && !(x < M2C_FIELD(box, f32 *, 0)) && !(M2C_FIELD(box, f32 *, 0x10) < y) && !(y < M2C_FIELD(box, f32 *, 4))) {
+        inside = 1;
     }
-    return var_v0;
+    return inside;
 }

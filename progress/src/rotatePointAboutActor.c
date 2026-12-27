@@ -22,19 +22,19 @@ f32 sinDeg(f32);                             /* extern */
 f32 cosDeg(f32);                             /* extern */
 f32 atan2Deg(f32, f32);                        /* extern */
 
-void rotatePointAboutActor(void *arg0, void *arg1, f32 arg2) {
-    f32 sp10[3];
-    f32 temp_fs1;
-    f32 var_fs0;
+/* Rotates point's x and y around center by angleDeg, keeping the distance from center. Changes only the first two floats of point. */ void rotatePointAboutActor(void *point, void *center, f32 angleDeg) {
+    f32 delta[3];
+    f32 dist;
+    f32 theta;
 
-    Vec3f_Sub(sp10, arg0, arg1);
-    temp_fs1 = vec3fLength(sp10);
-    var_fs0 = atan2Deg(sp10[1], sp10[0]) + arg2;
-    if (var_fs0 > 359.0f) {
+    Vec3f_Sub(delta, point, center);
+    dist = vec3fLength(delta);
+    theta = atan2Deg(delta[1], delta[0]) + angleDeg;
+    if (theta > 359.0f) {
         do {
-            var_fs0 -= 360.0f;
-        } while (var_fs0 > 359.0f);
+            theta -= 360.0f;
+        } while (theta > 359.0f);
     }
-    M2C_FIELD(arg0, f32 *, 0) = (f32) ((temp_fs1 * cosDeg(var_fs0)) + M2C_FIELD(arg1, f32 *, 0));
-    M2C_FIELD(arg0, f32 *, 4) = (f32) ((temp_fs1 * sinDeg(var_fs0)) + M2C_FIELD(arg1, f32 *, 4));
+    M2C_FIELD(point, f32 *, 0) = (f32) ((dist * cosDeg(theta)) + M2C_FIELD(center, f32 *, 0));
+    M2C_FIELD(point, f32 *, 4) = (f32) ((dist * sinDeg(theta)) + M2C_FIELD(center, f32 *, 4));
 }

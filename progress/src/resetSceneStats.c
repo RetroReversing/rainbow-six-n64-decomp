@@ -18,14 +18,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80083ED0;
-extern s32 pendingActionFlags;
+extern s32 gActiveCheats;
+extern s32 gPendingActionFlags;
 extern s32 D_80083ED8;
 extern s32 doneActionFlags;
 
 void resetSceneStats(void) {
-    pendingActionFlags = 0;
-    D_80083ED0 = 0;
+    gPendingActionFlags = 0;
+    gActiveCheats = 0;
     doneActionFlags = 0;
     D_80083ED8 = 0;
 }

@@ -12,9 +12,9 @@ typedef struct {
 
 void func_80005448(void);
 void drawTexEntry(s32, f32, f32, f32, f32);
-void func_80014F64(void *, s32);
+void applyMaterialState(void *, s32);
 void setFont(s32);
-void setTextClipRect(void);
+void setTextStateAndScissor(void);
 void setTextPos(f32, f32);
 void setTextAlpha(u8);
 void setTextColor(u8, u8, u8);
@@ -50,12 +50,12 @@ void drawObjInfoRow(Obj *obj, f32 rowX, f32 rowY, s32 reserved, f32 alpha) {
     iconH = getTexTable(D_8008993C)->h;
     func_80005448();
     gHudAlpha = (u8)(alpha * 255.0f);
-    func_80014F64(gHudMaterial, 1);
+    applyMaterialState(gHudMaterial, 1);
     drawTexEntry(D_8008993C, rowX, rowY, 1.0f, 1.0f);
     setFont(gHudFont);
     setTextColor(0xFF, 0xFF, 0xFF);
     setTextAlpha((u8)(alpha * 255.0f));
-    setTextClipRect();
+    setTextStateAndScissor();
     rowX += 45.0f;
     setTextPos(rowX, rowY);
     func_8001D44C(getTextById(*obj->m4), &textW, &textH);
@@ -68,7 +68,7 @@ void drawObjInfoRow(Obj *obj, f32 rowX, f32 rowY, s32 reserved, f32 alpha) {
         setTextColor(0xFF, 0xFF, 0xFF);
     }
     setTextAlpha((u8)(alpha * 255.0f));
-    setTextClipRect();
+    setTextStateAndScissor();
     if (*obj->m4 == D_8008A124) {
         subLabelId = D_80085068[*obj->m10];
     } else if (*obj->m4 == D_8008A120) {

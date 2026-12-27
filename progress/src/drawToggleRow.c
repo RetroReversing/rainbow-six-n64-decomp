@@ -7,10 +7,10 @@ typedef struct {
 } Obj;
 
 void func_80005448(void);
-void func_80005D44(s32, f32, f32, f32, f32, u8 *);
-void func_80014F64(u8 *, s32);
+void drawTexEntryTinted(s32, f32, f32, f32, f32, u8 *);
+void applyMaterialState(u8 *, s32);
 void setFont(s32);
-void setTextClipRect(void);
+void setTextStateAndScissor(void);
 void setTextPos(f32, f32);
 void setTextAlpha(u8);
 void setTextColor(u8, u8, u8);
@@ -51,15 +51,15 @@ extern s32 D_80089950;
     } else {
         setTextAlpha((u8)(alpha * 128.0f));
     }
-    setTextClipRect();
+    setTextStateAndScissor();
     setTextPos(arg1, (arg2 + rowData->y) - 8.0f);
     drawText(getTextById(*rowData->ptr));
     func_80005448();
-    func_80014F64(gHudMaterial, 1);
+    applyMaterialState(gHudMaterial, 1);
     arg1 += 135.0f;
     arg2 += 4.0f;
     spriteId = D_80089950;
-    func_80005D44(spriteId + 4, arg1, arg2, 1.0f, 1.0f, colorLeft);
+    drawTexEntryTinted(spriteId + 4, arg1, arg2, 1.0f, 1.0f, colorLeft);
     arg1 += 70.0f;
-    func_80005D44(spriteId + 5, arg1, arg2, 1.0f, 1.0f, colorRight);
+    drawTexEntryTinted(spriteId + 5, arg1, arg2, 1.0f, 1.0f, colorRight);
 }

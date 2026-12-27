@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,15 +20,18 @@ M2C_UNK waitForPakReady();                            /* extern */
 extern s32 rumbleThreadPending;
 extern M2C_UNK gRenderState;
 
-void checkRumblePak(s32 arg0) {
-    s32 temp_s0;
+/* Checks the rumble pak in a controller slot: waits for the pak thread once, then clears the
+ * slot's rumble-pending bit (0x20000000) when its pak entry reads back as 0. */
+void checkRumblePak(s32 slot)
+{
+    s32 slotOffset;
 
     if (rumbleThreadPending == 0) {
         waitForPakReady();
         rumbleThreadPending = 1;
     }
-    temp_s0 = arg0 * 8;
-    if (readPakEntry((arg0 * 0x90) + ((char *)&gRenderState + 0x2E4DC)) == 0) {
-        *((M2C_UNK *)((s8 *)&gRenderState + 0x518F0 + temp_s0)) = *((M2C_UNK *)((s8 *)&gRenderState + 0x518F0 + temp_s0)) & 0xDFFFFFFF;
+    slotOffset = slot * 8;
+    if (readPakEntry((slot * 0x90) + ((char *)&gRenderState + 0x2E4DC)) == 0) {
+        *((M2C_UNK *)((s8 *)&gRenderState + 0x518F0 + slotOffset)) = *((M2C_UNK *)((s8 *)&gRenderState + 0x518F0 + slotOffset)) & 0xDFFFFFFF;
     }
 }

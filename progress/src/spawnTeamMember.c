@@ -15,8 +15,8 @@ extern Group gTeamLists[];
 extern char D_80063820[];
 extern char D_80064140[];
 extern char D_800646B0[];
-void func_80019B14(Obj *, s16, char *);
-s32 func_80019B90(Obj *, s16, s32);
+void setObjPartTexId(Obj *, s16, char *);
+s32 setObjPartAnim(Obj *, s16, s32);
 Obj *spawnAiActor(s32, s32, s32, void *);
 
 /* Spawns one actor for a team roster entry, registers it in the team's list and sets up its parts: textures for parts 2 and 3 (chosen by team), then the animation set for both parts. */
@@ -38,20 +38,20 @@ Obj *spawnTeamMember(s32 team, s32 entryIdx, s32 kind, void *spawnData) {
     gTeamLists[team].count2++;
     switch (obj->kind) {
     case 0:
-        func_80019B14(obj, 3, D_800646B0);
-        func_80019B14(obj, 2, D_800646B0);
+        setObjPartTexId(obj, 3, D_800646B0);
+        setObjPartTexId(obj, 2, D_800646B0);
         break;
     case 1:
-        func_80019B14(obj, 3, D_80064140);
-        func_80019B14(obj, 2, D_80064140);
+        setObjPartTexId(obj, 3, D_80064140);
+        setObjPartTexId(obj, 2, D_80064140);
         break;
     default:
-        func_80019B14(obj, 3, D_80063820);
-        func_80019B14(obj, 2, D_80063820);
+        setObjPartTexId(obj, 3, D_80063820);
+        setObjPartTexId(obj, 2, D_80063820);
         break;
     }
-    func_80019B90(obj, 2, 0x10001);
-    func_80019B90(obj, 3, 0x10001);
+    setObjPartAnim(obj, 2, 0x10001);
+    setObjPartAnim(obj, 3, 0x10001);
     obj->kind = team;
     return obj;
 }

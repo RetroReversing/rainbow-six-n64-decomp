@@ -5,7 +5,7 @@
 /* identical to func_800A0A30 in READY 2 RUMBLE (matched), with its names changed by decompdecomp */
 /* identical to func_800A85D0 in RAZOR FREESTYLE (matched), with its names changed by decompdecomp */
 /* identical to func_80086960 in PPG CHEMICAL X (matched), with its names changed by decompdecomp */
-/* identical to func_8003ECF0 in NASCAR 99 (matched), with its names changed by decompdecomp */
+/* identical to clearNodeList in NASCAR 99 (matched), with its names changed by decompdecomp */
 /* identical to func_800D89F0 in NBA SHOWTIME (matched), with its names changed by decompdecomp */
 /* identical to func_80020D00 in NFL BLITZ (matched), with its names changed by decompdecomp */
 /* identical to func_80026CF0 in blitz2k (matched), with its names changed by decompdecomp */
@@ -17,7 +17,10 @@
 /* identical to stringCompare in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004AB70 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to strCompare in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* Compares two NUL-terminated strings like strcmp, scanning a word at a time once aligned. */ s32 strCompare(const u8 *lhs, const u8 *rhs)
+/**
+ * String compare, already readable; marks it polished.
+ */
+s32 strCompare(const u8 *lhs, const u8 *rhs)
 {
   s32 diff;
   u32 ch;

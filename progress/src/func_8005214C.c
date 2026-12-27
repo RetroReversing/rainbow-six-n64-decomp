@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK playSound(M2C_UNK);                     /* extern */
-s32 func_80044054(s32);                             /* extern */
+s32 refreshObjChild(s32);                             /* extern */
 extern M2C_UNK gRenderState;
 
 void func_8005214C(void) {
-    if ((M2C_FIELD(&gRenderState, u8 *, 0x25495) != 0) && (func_80044054(M2C_FIELD(&gRenderState, s32 *, 0x25678)) & 0xFF)) {
+    if ((M2C_FIELD(&gRenderState, u8 *, 0x25495) != 0) && (refreshObjChild(M2C_FIELD(&gRenderState, s32 *, 0x25678)) & 0xFF)) {
         playSound(0x80);
     }
 }

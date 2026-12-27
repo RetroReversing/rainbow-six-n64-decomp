@@ -1,25 +1,25 @@
 void *heapAlloc(s32, s32);
-void func_80022258(void *, void *, s32);
+void dmaRomToRam(void *, void *, s32);
 extern char gRenderState[];
-extern char D_90230[];
+extern char romStartupTable[];
 
-s32 loadTexData(s32 arg0) {
-    char *p;
-    s32 off;
+/* DMAs one texture's data from ROM into a new heap block; returns the block, or 0 if the allocation fails. */ s32 loadTexData(s32 texIndex) {
+    char *entry;
+    s32 entryOff;
     s32 a1;
-    s32 size;
-    char *s1;
-    void *r;
+    s32 dataSize;
+    char *romSrc;
+    void *buf;
 
-    off = arg0 * 0x18 + 0x10;
-    p = *(char **) (gRenderState + 0x3008C) + off;
-    a1 = *(s32 *) (p + 4);
-    size = (*(s32 *) (p + 0xC) + 1) & ~1;
-    s1 = (char *) a1 + (s32) D_90230;
-    r = heapAlloc(size, a1);
-    if (r == NULL) {
+    entryOff = texIndex * 0x18 + 0x10;
+    entry = *(char **) (gRenderState + 0x3008C) + entryOff;
+    a1 = *(s32 *) (entry + 4);
+    dataSize = (*(s32 *) (entry + 0xC) + 1) & ~1;
+    romSrc = (char *) a1 + (s32) romStartupTable;
+    buf = heapAlloc(dataSize, a1);
+    if (buf == NULL) {
         return 0;
     }
-    func_80022258(r, s1, size);
-    return (s32) r;
+    dmaRomToRam(buf, romSrc, dataSize);
+    return (s32) buf;
 }

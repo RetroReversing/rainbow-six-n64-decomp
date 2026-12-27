@@ -3,7 +3,7 @@
 /* identical to func_80048A70 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80073800 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80016260 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006FDB0 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to audioDmaStart in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80064340 in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in __osDevMgrMain in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct OSMesgQueue_s OSMesgQueue;

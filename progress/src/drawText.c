@@ -60,8 +60,8 @@ typedef struct {
 
 
 
-Glyph *func_8001C828(s32);
-f32 func_8001D348(u8 *);
+Glyph *findFontGlyph(s32);
+f32 measureTextWidth(u8 *);
 
 extern Font *gTextFont;
 extern Color D_8007E4B4[];
@@ -106,10 +106,10 @@ void drawText(u8 *arg0) {
                             gTextFont->y += gTextFont->lineH * gTextFont->scaleY;
                             break;
                         case 'x':
-                            gTextFont->x = (gTextFont->x0 + (gTextFont->x1 - gTextFont->x0) / 2.0) - (func_8001D348(&arg0[idx + 1]) / 2.0);
+                            gTextFont->x = (gTextFont->x0 + (gTextFont->x1 - gTextFont->x0) / 2.0) - (measureTextWidth(&arg0[idx + 1]) / 2.0);
                             break;
                         case 'r':
-                            gTextFont->x -= func_8001D348(&arg0[idx + 1]);
+                            gTextFont->x -= measureTextWidth(&arg0[idx + 1]);
                             break;
                         case 'y':
                             gTextFont->y = gTextFont->y0 + (gTextFont->y1 - gTextFont->y0) / 2.0;
@@ -143,7 +143,7 @@ void drawText(u8 *arg0) {
                     if (arg0[idx] == ' ') {
                         gTextFont->x += gTextFont->spaceW * gTextFont->scaleX;
                     } else {
-                        g = func_8001C828(arg0[idx]);
+                        g = findFontGlyph(arg0[idx]);
                         if (g != NULL) {
                             x = (s32)((gTextFont->x - ox) + g->ox * gTextFont->scaleX);
                             y = (s32)((gTextFont->y - oy) + g->oy * gTextFont->scaleY);

@@ -21,15 +21,15 @@ M2C_UNK waitForPakReady();                            /* extern */
 extern s32 rumbleThreadPending;
 extern M2C_UNK gRenderState;
 
-void requestChannelUpdate(s32 arg0) {
-    s32 temp_s0;
+/* Starts rumble on a controller channel: makes sure the rumble thread is woken once, then sets the channel's rumble "on" bit if its pak entry reads back without error. */ void requestChannelUpdate(s32 channel) {
+    s32 rumbleOffset;
 
     if (rumbleThreadPending == 0) {
         waitForPakReady();
         rumbleThreadPending = 1;
     }
-    temp_s0 = arg0 * 8;
-    if (readPakEntryAlt((arg0 * 0x90) + ((char *)&gRenderState + 0x2E4DC)) == 0) {
-        *((M2C_UNK *)((s8 *)&gRenderState + 0x518F0 + temp_s0)) = *((M2C_UNK *)((s8 *)&gRenderState + 0x518F0 + temp_s0)) | 0x20000000;
+    rumbleOffset = channel * 8;
+    if (readPakEntryAlt((channel * 0x90) + ((char *)&gRenderState + 0x2E4DC)) == 0) {
+        *((M2C_UNK *)((s8 *)&gRenderState + 0x518F0 + rumbleOffset)) = *((M2C_UNK *)((s8 *)&gRenderState + 0x518F0 + rumbleOffset)) | 0x20000000;
     }
 }

@@ -20,20 +20,20 @@ typedef struct {
 f32 vec3DistanceBetween(Vec3f *, Vec3f *);
 s32 func_80048D30(void *);
 
-Elem *findElemNearPoint(Obj *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
-    Vec3f v;
+/* Returns the first element of the given type whose mask matches the object's filter and that lies within the radius of the point (pointX, pointY), or NULL. */ /* Returns the first element of the given type whose mask matches the object's filter and that lies within radius of (x, y), or NULL. */ Elem *findElemNearPoint(Obj *obj, f32 pointX, f32 pointY, s32 elemType, f32 radius) {
+    Vec3f point;
     s32 i;
-    Elem *e;
+    Elem *elem;
 
-    v.x = arg1;
-    v.y = arg2;
-    e = arg0->elems;
-    for (i = 0; i < arg0->count; i++, e++) {
-        if (e->type == arg3 &&
-            (e->mask & func_80048D30(arg0->f24))) {
-            v.z = e->pos.z;
-            if (vec3DistanceBetween(&e->pos, &v) < arg4) {
-                return e;
+    point.x = pointX;
+    point.y = pointY;
+    elem = obj->elems;
+    for (i = 0; i < obj->count; i++, elem++) {
+        if (elem->type == elemType &&
+            (elem->mask & func_80048D30(obj->f24))) {
+            point.z = elem->pos.z;
+            if (vec3DistanceBetween(&elem->pos, &point) < radius) {
+                return elem;
             }
         }
     }

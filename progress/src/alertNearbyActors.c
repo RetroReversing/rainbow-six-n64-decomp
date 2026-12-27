@@ -41,12 +41,12 @@ f32 atan2Deg(f32, f32);
 s32 randomUpTo(s32);
 s32 isPlayerTeamActor(Obj *);
 s32 func_8002DAB8(Obj *);
-s32 func_8002DAD0(Obj *);
+s32 isNonPlayerActorIdle(Obj *);
 void setActorAction(Obj *, s32, Vec3 *);
-void func_8002DE9C(Obj *, s32, s32);
+void replaceActorAction(Obj *, s32, s32);
 void func_8002E00C(Obj *, s32);
 void pushWaypoint(Obj *, Vec4 *);
-void func_80030F90(Obj *);
+void clearWaypoints(Obj *);
 s32 isActorAction(Obj *, s32);
 void nullActorHook(Obj *);
 s32 actorHasSightLine(Obj *, Obj *, s32);
@@ -86,7 +86,7 @@ void alertNearbyActors(Obj *noiseSrc, Obj *origin, f32 loudness0, s32 mode) {
         if (!(gActorList[i]->flags & 1)) {
             continue;
         }
-        if (func_8002DAD0(gActorList[i])) {
+        if (isNonPlayerActorIdle(gActorList[i])) {
             continue;
         }
         if (gActorList[i]->f768 != 0 || gActorList[i]->f76C != 0) {
@@ -94,7 +94,7 @@ void alertNearbyActors(Obj *noiseSrc, Obj *origin, f32 loudness0, s32 mode) {
         }
         if (isPlayerTeamActor(gActorList[i])) {
             if (isActorAction(gActorList[i], 0x34)) {
-                func_8002DE9C(gActorList[i], 0x15, 0);
+                replaceActorAction(gActorList[i], 0x15, 0);
             }
             continue;
         }
@@ -135,11 +135,11 @@ void alertNearbyActors(Obj *noiseSrc, Obj *origin, f32 loudness0, s32 mode) {
                             pt.y = gActorList[i]->y + sinDeg(ang) * r;
                             pt.z = gActorList[i]->z;
                             pt.w = 0;
-                            func_8002DE9C(gActorList[i], 0x35, (s32)src->heading);
-                            func_80030F90(gActorList[i]);
+                            replaceActorAction(gActorList[i], 0x35, (s32)src->heading);
+                            clearWaypoints(gActorList[i]);
                             pushWaypoint(gActorList[i], &pt);
                         } else {
-                            func_8002DE9C(gActorList[i], 0x16, (s32)target);
+                            replaceActorAction(gActorList[i], 0x16, (s32)target);
                         }
                     }
                 }

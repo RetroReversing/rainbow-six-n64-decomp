@@ -5,7 +5,7 @@
 /* identical to func_8001726C in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800671FC in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alEnvmixerNew in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-s32 func_8006DC90(void *a0, void *fn2, void *fn3, s32 n4);
+s32 initAudioFilter(void *a0, void *fn2, void *fn3, s32 n4);
 s32 alHeapDBAlloc(s32, s32, s32, s32, s32);
 extern void *alEnvmixerPull;
 extern void *alEnvmixerParam;
@@ -13,8 +13,8 @@ extern void *alEnvmixerParam;
 /* Sets up an envmixer unit: registers the pull and param handlers, allocates
  * nVoices voice records of 0x50 bytes at +0x14, and resets the unit's state
  * fields to their idle values. */
-void alEnvmixerNew(void *envmix, s32 nVoices) {
-    func_8006DC90(envmix, &alEnvmixerPull, &alEnvmixerParam, 4);
+/* Sets up an envmixer unit: registers the pull and param handlers, allocates nVoices voice records of 0x50 bytes at +0x14, and resets the unit's state fields to their idle values. */ void alEnvmixerNew(void *envmix, s32 nVoices) {
+    initAudioFilter(envmix, &alEnvmixerPull, &alEnvmixerParam, 4);
     *(s32 *)((s8 *)envmix + 0x14) = alHeapDBAlloc(0, 0, nVoices, 1, 0x50);
     *(s32 *)((s8 *)envmix + 0x38) = 1;
     *(s32 *)((s8 *)envmix + 0x48) = 0;

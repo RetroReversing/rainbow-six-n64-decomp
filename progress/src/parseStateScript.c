@@ -22,12 +22,12 @@ typedef struct Obj {
 s32 nodeListRemove(Node **, void *);
 s32 nodeListPush(Node **, void *);
 s32 func_80041B70(s32, s32, s32, u8);
-u8 *func_800457F4(s32, s32, u8, u8);
+u8 *addButtonListener(s32, s32, u8, u8);
 s32 readToken(void *, unsigned char *);
 void func_80046410(const char *);
-Obj *func_80046468(unsigned char *, s32 *);
-s32 func_800465F8(unsigned char *, s32);
-s32 readParsedValue(s32);
+Obj *findGlobalName(unsigned char *, s32 *);
+s32 lookupScopedValue(unsigned char *, s32);
+s32 readConfigValue(s32);
 void menuAddEntry(char *, s32, u8 *);
 s32 strCompare(const unsigned char *, const char *);
 char *strcpy(char *, const unsigned char *);
@@ -38,8 +38,8 @@ extern const char *D_800849AC[0x13];
 extern const char *kTokenOpenBrace;
 extern const char *kTokenCloseBrace;
 extern u8 *(*D_80084A58)(void);
-extern const char D_8008C818[];
-extern const char D_8008C824[];
+extern const char sKeySelected[];
+extern const char sKeyFocused[];
 extern const char D_8008C8E8[];
 extern const char D_8008C8F0[];
 extern const char D_8008C8F8[];
@@ -95,7 +95,7 @@ extern unsigned char gTokenBuf[];
                     hasDelay = 0;
                 }
             }
-            p = func_800457F4(i, 0, isPressed, hasDelay);
+            p = addButtonListener(i, 0, isPressed, hasDelay);
             nodeListPush(&list, p + 4);
         } else if (strCompare(TOK, D_800849A8) == 0) {
             char buf[0x20];
@@ -109,7 +109,7 @@ extern unsigned char gTokenBuf[];
             const unsigned char *tok;
             sel = 0;
             foc = 0;
-            obj = func_80046468(TOK, &type);
+            obj = findGlobalName(TOK, &type);
             readToken(SCANNER, TOK);
             tok = TOK;
             flag = 1;
@@ -117,9 +117,9 @@ extern unsigned char gTokenBuf[];
                 flag = 0;
                 tok = TOK + 1;
             }
-            if (strCompare(tok, D_8008C818) == 0) {
+            if (strCompare(tok, sKeySelected) == 0) {
                 sel = 1;
-            } else if (strCompare(tok, D_8008C824) == 0) {
+            } else if (strCompare(tok, sKeyFocused) == 0) {
                 foc = 1;
             }
             switch (type) {
@@ -155,9 +155,9 @@ extern unsigned char gTokenBuf[];
             if (strCompare(TOK, kTokenCloseBrace) == 0) {
                 break;
             }
-            a = func_800465F8(TOK, 0);
-            b = readParsedValue(0);
-            val = func_80041B70(a, b, readParsedValue(0), flag);
+            a = lookupScopedValue(TOK, 0);
+            b = readConfigValue(0);
+            val = func_80041B70(a, b, readConfigValue(0), flag);
             for (cur = list; cur != NULL; cur = cur->next) {
                 nodeListPush(cur->val, (void *)val);
             }

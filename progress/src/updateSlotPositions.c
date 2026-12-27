@@ -1,11 +1,11 @@
 f32 sinDeg(f32);
 f32 cosDeg(f32);
 void updateActorSurface(void *, s32);
-s32 func_80032B10(s32);
+s32 getSlotQueueCount(s32);
 u8 *getActorGroupHead(void *);
-void func_8002DE9C(void *, s32, s32);
+void replaceActorAction(void *, s32, s32);
 void func_8002E014(void *, s32, s32, s32);
-void *getNextGroupActor(void *);
+void *getNextGroupMember(void *);
 extern f64 D_8008AC80;
 
 struct __rows_temp_10 { struct { f32 m0; char p4[0xc]; } e[1]; };
@@ -27,8 +27,8 @@ void updateSlotPositions(u8 *owner) {
     u8 *temp;
 
     if (*(u32 *)(owner + 0x748) >= 2U) {
-        ownerKind = func_80032B10(*(s32 *)(owner + 0x748));
-        slot = getNextGroupActor(owner);
+        ownerKind = getSlotQueueCount(*(s32 *)(owner + 0x748));
+        slot = getNextGroupMember(owner);
         if (slot != NULL) {
             fullTurn = 360.0f;
             spacing = 30.48;
@@ -73,9 +73,9 @@ void updateSlotPositions(u8 *owner) {
                 pos[0] = (f32)((f64)pos[0] + (f64)cosH * spacing);
                 pos[1] = (f32)((f64)pos[1] + (f64)sinH * spacing);
                 func_8002E014(slot, *(s32 *)&pos[0], *(s32 *)&pos[1], *(s32 *)&pos[2]);
-                func_8002DE9C(slot, 4, 0);
+                replaceActorAction(slot, 4, 0);
                 updateActorSurface(slot, 1);
-                slot = getNextGroupActor(slot);
+                slot = getNextGroupMember(slot);
             } while (slot != NULL);
         }
     }

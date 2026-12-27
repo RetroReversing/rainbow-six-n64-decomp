@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003EC48(void *); /* matched callee */
+void popListHead(void *); /* matched callee */
 M2C_UNK heapFree(void *);                      /* extern */
 
 void func_8003EC00(void *arg0) {
@@ -24,7 +24,7 @@ void func_8003EC00(void *arg0) {
     void *temp_s0;
 
     temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x54);
-    func_8003EC48(arg0);
+    popListHead(arg0);
     temp_a0 = M2C_FIELD(temp_s0, M2C_UNK **, 0x28);
     if (temp_a0 != NULL) {
         heapFree(temp_a0);

@@ -1,37 +1,38 @@
 extern s32 gRenderState;
 
-s32 nodeListRemove(void **arg0, s32 arg1) {
-    void **var_a2;
-    void **var_a3;
-    void *temp_v1;
-    void *temp_a0;
+/* Unlinks the first node whose first word equals id from the list at listHead and pushes it onto the free node list (gNodeFreeList); returns 1 if a node was removed, else 0. */
+s32 nodeListRemove(void **listHead, s32 id) {
+    void **node;
+    void **prev;
+    void *next;
+    void *freeHead;
 
-    var_a2 = *arg0;
-    var_a3 = NULL;
-    while (var_a2 != NULL) {
-        if (((s32 *) var_a2)[0] == arg1) {
-            if (var_a3 == NULL) {
-                *arg0 = var_a2[1];
+    node = *listHead;
+    prev = NULL;
+    while (node != NULL) {
+        if (((s32 *) node)[0] == id) {
+            if (prev == NULL) {
+                *listHead = node[1];
                 {
-                    s8 *__run_D_8008F630 = (s8 *) &gRenderState;
-                    void *head_v1 = *(void **) (__run_D_8008F630 + 0x352C4);
-                    *(void **) (__run_D_8008F630 + 0x352C4) = var_a2;
-                    var_a2[1] = head_v1;
+                    s8 *base = (s8 *) &gRenderState;
+                    void *oldFreeHead = *(void **) (base + 0x352C4);
+                    *(void **) (base + 0x352C4) = node;
+                    node[1] = oldFreeHead;
                 }
                 return 1;
             }
-            temp_v1 = var_a2[1];
+            next = node[1];
             {
-                s8 *__run_D_8008F630 = (s8 *) &gRenderState;
-                temp_a0 = *(void **) (__run_D_8008F630 + 0x352C4);
-                *(void **) (__run_D_8008F630 + 0x352C4) = var_a2;
+                s8 *base = (s8 *) &gRenderState;
+                freeHead = *(void **) (base + 0x352C4);
+                *(void **) (base + 0x352C4) = node;
             }
-            var_a3[1] = temp_v1;
-            var_a2[1] = temp_a0;
+            prev[1] = next;
+            node[1] = freeHead;
             return 1;
         }
-        var_a3 = var_a2;
-        var_a2 = var_a2[1];
+        prev = node;
+        node = node[1];
     }
     return 0;
 }

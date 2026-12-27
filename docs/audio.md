@@ -62,7 +62,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8006CF60` | [alEnvmixerPull](../progress/src/alEnvmixerPull.c "[[alEnvmixerPull]]") | naudio | Envelope mixer pull: emits commands to apply a voice's volume ramp and pan and mix it into the output. | Its name |
 | `0x8006D4AC` | [alEnvmixerParam](../progress/src/alEnvmixerParam.c "[[alEnvmixerParam]]") | naudio | Sets a parameter on an envelope mixer, such as volume, pan or its source. | Its name |
 | `0x8006D984` | [\_getRate](../progress/src/_getRate.c "[[_getRate]]") | naudio | Envelope mixer helper: computes the per-sample rate to ramp volume between two levels over a time. | Its name |
-| `0x8006DC04` | [\_getVol](../progress/src/_getVol.c "[[_getVol]]") | naudio | Envelope mixer helper: computes the volume reached after ramping for a number of samples. | Its name |
+| `0x8006DC04` | `_getVol` | naudio | Envelope mixer helper: computes the volume reached after ramping for a number of samples. | Its name |
 | `0x8006DCB0` | `alMainBusPull` | libultra C library | Main bus pull: mixes its sources into the main output buffer. | Exact bytes |
 | `0x8006DE20` | [alResamplePull](../progress/src/alResamplePull.c "[[alResamplePull]]") | naudio | Resampler pull: emits commands to resample a voice to its pitch. | Its name |
 | `0x8006E00C` | [alResampleParam](../progress/src/alResampleParam.c "[[alResampleParam]]") | naudio | Sets a parameter on a resampler, such as its pitch ratio. | Its name |

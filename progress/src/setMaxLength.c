@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80043D4C();                            /* extern */
+M2C_UNK layoutWidgetChain();                            /* extern */
 
 void setMaxLength(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0x3A) = arg1;
-    func_80043D4C();
+    layoutWidgetChain();
 }

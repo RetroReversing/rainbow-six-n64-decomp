@@ -19,40 +19,40 @@ extern f32 m2c_fbits;
 extern f64 D_800875B0;
 extern f64 D_800875B8;
 
-f32 vec3ApproxLen(void *arg0) {
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 var_ft0;
-    f32 var_ft1;
-    f32 var_fv1;
+/* Approximates the length of a vector: sorts the absolute components and weights the largest, middle and smallest. */ f32 vec3ApproxLen(void *vec) {
+    f32 tmp;
+    f32 tmp2;
+    f32 tmp3;
+    f32 middle;
+    f32 largest;
+    f32 smallest;
 
-    var_ft1 = M2C_FIELD(arg0, f32 *, 0);
-    if (var_ft1 < 0.0f) {
-        var_ft1 = -var_ft1;
+    largest = M2C_FIELD(vec, f32 *, 0);
+    if (largest < 0.0f) {
+        largest = -largest;
     }
-    var_ft0 = M2C_FIELD(arg0, f32 *, 4);
-    if (var_ft0 < 0.0f) {
-        var_ft0 = -var_ft0;
+    middle = M2C_FIELD(vec, f32 *, 4);
+    if (middle < 0.0f) {
+        middle = -middle;
     }
-    var_fv1 = M2C_FIELD(arg0, f32 *, 8);
-    if (var_fv1 < 0.0f) {
-        var_fv1 = -var_fv1;
+    smallest = M2C_FIELD(vec, f32 *, 8);
+    if (smallest < 0.0f) {
+        smallest = -smallest;
     }
-    temp_fv0 = var_ft1;
-    if (var_ft1 < var_ft0) {
-        var_ft1 = var_ft0;
-        var_ft0 = temp_fv0;
+    tmp = largest;
+    if (largest < middle) {
+        largest = middle;
+        middle = tmp;
     }
-    temp_fv0_2 = var_ft1;
-    if (var_ft1 < var_fv1) {
-        var_ft1 = var_fv1;
-        var_fv1 = temp_fv0_2;
+    tmp2 = largest;
+    if (largest < smallest) {
+        largest = smallest;
+        smallest = tmp2;
     }
-    if (var_ft0 < var_fv1) {
-        temp_fv0_3 = var_ft0;
-        var_ft0 = var_fv1;
-        var_fv1 = temp_fv0_3;
+    if (middle < smallest) {
+        tmp3 = middle;
+        middle = smallest;
+        smallest = tmp3;
     }
-    return (f32) ((f64) var_ft1 + ((f64) var_ft0 * D_800875B0) + ((f64) var_fv1 * D_800875B8));
+    return (f32) ((f64) largest + ((f64) middle * D_800875B0) + ((f64) smallest * D_800875B8));
 }

@@ -11,13 +11,13 @@ typedef struct {
 } Team;
 
 void initLevelData(s32);
-void setRenderFlag(s32, s32);
+void setButtonSuppressed(s32, s32);
 void menuAddEntry(void *, s32, void *);
 void addMenuButton(void *, s32, void *);
 void loadDataFile(s32, void *);
 s32 createHudBar(void *, s16, s16, s16, s32);
-s32 func_80049A40(void *, s32);
-s32 func_8004A640(void *, void *, s32);
+s32 createMarkerWidget(void *, s32);
+s32 createMatchSlot(void *, void *, s32);
 void func_8004A6F4(s32, void *, s32, s32);
 void func_8004A718(s32, void *);
 void setRenderMode(s32);
@@ -30,8 +30,8 @@ extern s16 D_80084C0C[2];
 extern s16 D_80084C0E;
 extern s16 D_80084C10;
 extern s16 D_80084C14;
-extern s16 D_80084C18;
-extern s16 D_80084C1C;
+extern s16 gSelectIndexText;
+extern s16 gSelectCountText;
 extern s32 hudPanelColors[4];
 extern s32 D_80089668;
 extern u8 D_8008E8F8[];
@@ -78,7 +78,7 @@ extern s8 D_800B4AC6;
 extern Slot44 D_800B4AC8[4];
 extern u8 D_800B4BD8[];
 extern s32 D_800B4C70;
-extern s32 D_800B4C74;
+extern s32 gLandmarkSelect;
 extern s32 hudPanelList[4];
 typedef struct {
     Team teams[4];
@@ -116,18 +116,18 @@ extern u8 func_800529E0[];
     D_800B4AC6 = 0;
     setRenderMode(4);
     D_800B4C70 = createHudBar(D_800B4BD8, D_80084C08, D_80084C0A, D_80084C0C[0], D_80084C0E);
-    D_800B4C74 = func_80049A40(D_80084C0C, D_800B4C70);
+    gLandmarkSelect = createMarkerWidget(D_80084C0C, D_800B4C70);
     for (teamIdx = 0; teamIdx < 4; teamIdx++) {
         if (gTeamGroups.teams[teamIdx].count > 0) {
-            hudPanelList[teamIdx] = func_8004A640(&D_800B4AC8[teamIdx], D_80084C0C, D_800B4C70);
+            hudPanelList[teamIdx] = createMatchSlot(&D_800B4AC8[teamIdx], D_80084C0C, D_800B4C70);
             func_8004A6F4(hudPanelList[teamIdx], gTeamGroups.teams[teamIdx].unk8, gTeamGroups.teams[teamIdx].unk60, gTeamGroups.teams[teamIdx].unk64);
             func_8004A718(hudPanelList[teamIdx], &hudPanelColors[teamIdx]);
         }
     }
-    setRenderFlag(14, 1);
-    setRenderFlag(15, 1);
-    setRenderFlag(16, 1);
-    setRenderFlag(17, 1);
+    setButtonSuppressed(14, 1);
+    setButtonSuppressed(15, 1);
+    setButtonSuppressed(16, 1);
+    setButtonSuppressed(17, 1);
     switch (gTeamGroups.mapId) {
         case 0:
             loadDataFile(D_80089668, D_8008E8F8);
@@ -170,8 +170,8 @@ extern u8 func_800529E0[];
     menuAddEntry(D_8008E9AC, 3, D_80084C0C);
     menuAddEntry(D_8008E9B8, 2, &D_80084C10);
     menuAddEntry(D_8008E9C8, 6, &D_80084C14);
-    menuAddEntry(D_8008E9D4, 6, &D_80084C18);
-    menuAddEntry(D_8008E9E4, 6, &D_80084C1C);
+    menuAddEntry(D_8008E9D4, 6, &gSelectIndexText);
+    menuAddEntry(D_8008E9E4, 6, &gSelectCountText);
     addMenuButton(D_8008E9F4, 0, func_800527E0);
     addMenuButton(D_8008E9FC, 0, func_800527C0);
     addMenuButton(D_8008EA04, 0, func_80052800);

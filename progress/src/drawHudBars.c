@@ -35,9 +35,9 @@ typedef struct {
     s32 textId;
 } Bar;
 
-void func_80013C30(Rect *);
+void gfxSetScissor(Rect *);
 void setFont(s32);
-void setTextClipRect(void);
+void setTextStateAndScissor(void);
 void setTextPos(f32, f32);
 void func_8001C74C(s32, s32, s32, s32);
 void setTextAlpha(u8);
@@ -45,7 +45,7 @@ void setTextColor(u8, u8, u8);
 void drawText(s32);
 void func_8001D44C(s32, f32 *, f32 *);
 void drawRectOutline(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void drawRectHorizontalGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 getTextById(s32);
 
 extern Bar gHudBars[];
@@ -68,8 +68,8 @@ void drawHudBars(f32 fade) {
     if (fade != 0.0f) {
         for (i = 0; i < gSlotPool; i++) {
             if (gHudBars[i].active) {
-                func_80013C30(gCamViews[i]);
-                drawRectGradient(
+                gfxSetScissor(gCamViews[i]);
+                drawRectHorizontalGradient(
                     gHudBars[i].x,
                     gHudBars[i].y,
                     (s32)(gHudBars[i].w * gHudBars[i].ratio),
@@ -105,7 +105,7 @@ void drawHudBars(f32 fade) {
                 );
                 setTextColor(gHudBars[i].tr, gHudBars[i].tg, gHudBars[i].tb);
                 setTextAlpha((u8)(gHudBars[i].ta * fade));
-                setTextClipRect();
+                setTextStateAndScissor();
                 setTextPos(centerX, textY);
                 func_8001D44C(getTextById(gHudBars[i].textId), &textW, &textH);
                 halfOffset = (textW - centerX) / 2.0f;

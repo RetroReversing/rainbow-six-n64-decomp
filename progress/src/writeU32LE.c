@@ -1,22 +1,22 @@
 extern char *bmpBuffer;
 extern s32 bmpBufferPos;
 
-void writeU32LE(u32 arg0) {
-    s32 idx;
+/* Appends a 32-bit value to bmpBuffer as four little-endian bytes, advancing bmpBufferPos. */ void writeU32LE(u32 value) {
+    s32 pos;
 
-    idx = bmpBufferPos;
-    bmpBufferPos = idx + 1;
-    bmpBuffer[idx] = arg0;
+    pos = bmpBufferPos;
+    bmpBufferPos = pos + 1;
+    bmpBuffer[pos] = value;
 
-    idx = bmpBufferPos;
-    bmpBufferPos = idx + 1;
-    bmpBuffer[idx] = arg0 >> 8;
+    pos = bmpBufferPos;
+    bmpBufferPos = pos + 1;
+    bmpBuffer[pos] = value >> 8;
 
-    idx = bmpBufferPos;
-    bmpBufferPos = idx + 1;
-    bmpBuffer[idx] = arg0 >> 16;
+    pos = bmpBufferPos;
+    bmpBufferPos = pos + 1;
+    bmpBuffer[pos] = value >> 16;
 
-    idx = bmpBufferPos;
-    bmpBufferPos = idx + 1;
-    bmpBuffer[idx] = arg0 >> 24;
+    pos = bmpBufferPos;
+    bmpBufferPos = pos + 1;
+    bmpBuffer[pos] = value >> 24;
 }

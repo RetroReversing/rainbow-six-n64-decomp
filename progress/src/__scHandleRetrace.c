@@ -46,42 +46,42 @@ s32 osRecvMesg(void *, s32 *, M2C_UNK);             /* extern */
 M2C_UNK osSendMesg(s32, void *, M2C_UNK);           /* extern */
 
 typedef struct { unsigned char pad[636]; int value; } __repair_field_27C;
-void __scHandleRetrace(void *arg0) {
-    s32 sp10;
-    s32 sp14;
-    s32 sp18;
-    s32 var_s0;
-    void *var_a0;
-    void *var_s0_2;
+/* Retrace handler of the libultra scheduler: counts the frame, drains its message queue, runs or yields the next task, then notifies the waiting clients. */ void __scHandleRetrace(void *sched) {
+    s32 msg;
+    s32 spTask;
+    s32 dpTask;
+    s32 units;
+    void *msgQueue;
+    void *client;
 
-    sp14 = 0;
-    sp18 = 0;
-    ((__repair_field_27C *)arg0)->value = (s32) (((__repair_field_27C *)arg0)->value + 1);
-    while (osRecvMesg((var_a0 = arg0 + 0x78), &sp10, 0) != -1) {
-        __scAppendList(arg0, sp10);
-        var_a0 = arg0 + 0x78;
+    spTask = 0;
+    dpTask = 0;
+    ((__repair_field_27C *)sched)->value = (s32) (((__repair_field_27C *)sched)->value + 1);
+    while (osRecvMesg((msgQueue = sched + 0x78), &msg, 0) != -1) {
+        __scAppendList(sched, msg);
+        msgQueue = sched + 0x78;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x280) != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x274) != 0) {
-            __scYield(arg0);
+    if (M2C_FIELD(sched, s32 *, 0x280) != 0) {
+        if (M2C_FIELD(sched, s32 *, 0x274) != 0) {
+            __scYield(sched);
         } else {
             goto block_7;
         }
     } else {
 block_7:
-        var_s0 = (M2C_FIELD(arg0, s32 *, 0x274) == 0) * 2;
-        if (M2C_FIELD(arg0, s32 *, 0x278) == 0) {
-            var_s0 |= 1;
+        units = (M2C_FIELD(sched, s32 *, 0x274) == 0) * 2;
+        if (M2C_FIELD(sched, s32 *, 0x278) == 0) {
+            units |= 1;
         }
-        if (__scSchedule(arg0, &sp14, &sp18, var_s0) != var_s0) {
-            __scExec(arg0, sp14, sp18);
+        if (__scSchedule(sched, &spTask, &dpTask, units) != units) {
+            __scExec(sched, spTask, dpTask);
         }
     }
-    var_s0_2 = M2C_FIELD(arg0, void **, 0x260);
-    if (var_s0_2 != NULL) {
+    client = M2C_FIELD(sched, void **, 0x260);
+    if (client != NULL) {
         do {
-            osSendMesg(M2C_FIELD(var_s0_2, s32 *, 4), arg0, 0);
-            var_s0_2 = M2C_FIELD(var_s0_2, void **, 0);
-        } while (var_s0_2 != NULL);
+            osSendMesg(M2C_FIELD(client, s32 *, 4), sched, 0);
+            client = M2C_FIELD(client, void **, 0);
+        } while (client != NULL);
     }
 }

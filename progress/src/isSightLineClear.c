@@ -7,15 +7,15 @@ typedef struct {
 s32 raycastLevelTri(Vec3 *, Vec3 *, void *);
 void nullActorHook(Vec3 *);
 
-s32 isSightLineClear(Vec3 *arg0, Vec3 *arg1) {
+/* Returns TRUE when no level triangle blocks the straight line from one point to the other. */ s32 isSightLineClear(Vec3 *from, Vec3 *to) {
     u8 sp10[0x20];
     Vec3 diff;
-    u8 sp40[0x10];
+    u8 hitInfo[0x10];
 
-    nullActorHook(arg0);
-    nullActorHook(arg1);
-    diff.x = arg0->x - arg1->x;
-    diff.y = arg0->y - arg1->y;
-    diff.z = arg0->z - arg1->z;
-    return raycastLevelTri(arg0, arg1, sp40) == 0;
+    nullActorHook(from);
+    nullActorHook(to);
+    diff.x = from->x - to->x;
+    diff.y = from->y - to->y;
+    diff.z = from->z - to->z;
+    return raycastLevelTri(from, to, hitInfo) == 0;
 }

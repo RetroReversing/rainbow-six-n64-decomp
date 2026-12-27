@@ -3,7 +3,7 @@ void Vec3f_Sub(void *, void *, void *);
 s32 levelRaycast(f32 *, f32 *, void *, s32);
 s32 canSeeViaPortals(void *, void *);
 void nullActorHook(void *);
-extern s32 D_80083C28;
+extern s32 gFrameParity;
 extern f64 D_8008AD58;
 
 /* Returns 1 if viewer can see target: it must pass the mode and flag checks, be in front of the viewer when checkFacing is set, share a portal path, and have a clear raycast between their eye points. */ s32 actorHasSightLine(void *viewer, void *target, s32 checkFacing) {
@@ -15,7 +15,7 @@ extern f64 D_8008AD58;
     nullActorHook(viewer);
     nullActorHook(target);
     if (*(s32 *) ((char *) viewer + 0x768) == 0 && *(s32 *) ((char *) viewer + 0x76C) == 0 && checkFacing == 0) {
-        if (D_80083C28 == 0) {
+        if (gFrameParity == 0) {
             if (*(s32 *) ((char *) viewer + 0x75C) & 1) {
                 return 0;
             }

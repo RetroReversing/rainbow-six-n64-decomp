@@ -16,20 +16,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *getNextGroupActor(void *);                        /* extern */
+void *getNextGroupMember(void *);                        /* extern */
 M2C_UNK beginActorMove(void *, M2C_UNK);             /* extern */
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 void func_80032900(void) {
     void *var_s0;
 
-    var_s0 = M2C_FIELD(&D_800E2FB0, M2C_UNK **, 0x6440);
+    var_s0 = M2C_FIELD(&gWorld, M2C_UNK **, 0x6440);
     if (var_s0 != NULL) {
         do {
             if (M2C_FIELD(var_s0, s32 *, 0x758) & 1) {
                 beginActorMove(var_s0, 0);
             }
-            var_s0 = getNextGroupActor(var_s0);
+            var_s0 = getNextGroupMember(var_s0);
         } while (var_s0 != NULL);
     }
 }

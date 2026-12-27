@@ -58,19 +58,19 @@ void func_80005448(void);
 void drawTexEntry(s32, f32, f32, f32, f32);
 void playSound(s32);
 void queueEvent(s32, s32);
-void func_80014F64(u8 *, s32);
+void applyMaterialState(u8 *, s32);
 void func_8002DEEC(MissionObj *, s32);
 void func_80031D9C(MissionObj *, s32);
-void func_80031DF0(MissionObj *);
-void func_80032660(s16);
-MissionObj *getNextGroupActor(MissionObj *);
+void resetActorState(MissionObj *);
+void broadcastTeamEvent(s16);
+MissionObj *getNextGroupMember(MissionObj *);
 f32 getAnimClock(void);
-f32 func_80053C94(f32 *, f32, f32);
-void func_8005557C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+f32 getAnimRampFraction(f32 *, f32, f32);
+void drawTableTexture(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void sliderIncrement(Item *, s32);
 u8 func_8005A668(Item *);
 void drawButtonRow(s32, s32, s32, s32, f32);
-u8 func_8005E644(Item *);
+u8 isSlotAvailable(Item *);
 
 extern s32 gMenuPlayer;
 extern u8 gHudMaterial[];
@@ -84,7 +84,7 @@ extern s32 gPanelMidLabel;
 extern s32 D_8008A278;
 extern MissionObj *D_800B4F20;
 extern s16 D_800C1F16[4];
-extern StateE2 D_800E2FB0;
+extern StateE2 gWorld;
 
 void func_8005E6D4(Screen *s_in, f32 arg1) {
     Screen *arg0;
@@ -113,7 +113,7 @@ void func_8005E6D4(Screen *s_in, f32 arg1) {
     arg0 = s_in;
     if (arg0->init != 0) {
         arg0->init = 0;
-        D_800B4F20 = D_800E2FB0.slots[D_800C1F16[gMenuPlayer] + 2].obj;
+        D_800B4F20 = gWorld.slots[D_800C1F16[gMenuPlayer] + 2].obj;
         *arg0->items[0]->val = D_800B4F20->f770;
         *arg0->items[1]->val = 0;
         *arg0->items[2]->val = D_800C1F16[gMenuPlayer];
@@ -147,7 +147,7 @@ void func_8005E6D4(Screen *s_in, f32 arg1) {
                     item = arg0->items[2];
                     prev = *item->val;
                     sliderIncrement(item, 0);
-                    while (!func_8005E644(item)) {
+                    while (!isSlotAvailable(item)) {
                         sliderIncrement(item, 0);
                     }
                     if (*item->val != prev) {
@@ -165,27 +165,27 @@ void func_8005E6D4(Screen *s_in, f32 arg1) {
     }
 
     if (arg0->fadeTimer != 0.0f) {
-        t = func_80053C94(&arg0->fadeTimer, 0.0f, 0.25f);
+        t = getAnimRampFraction(&arg0->fadeTimer, 0.0f, 0.25f);
         if (t == 1.0) {
             arg0->ready = 1;
         }
         arg1 = 1.0 - t;
     }
 
-    func_8005557C(D_80089958, 0, 0x78, 0x1E, -1, -1, 0xFF, 0xFF, 0xFF, (s32)(arg1 * 48.0f));
+    drawTableTexture(D_80089958, 0, 0x78, 0x1E, -1, -1, 0xFF, 0xFF, 0xFF, (s32)(arg1 * 48.0f));
     func_80005448();
     gHudAlpha = (u8)(arg1 * 255.0f);
-    func_80014F64(gHudMaterial, 1);
+    applyMaterialState(gHudMaterial, 1);
     drawTexEntry(D_8008994C, 251.0f, 83.0f, 1.0f, 1.0f);
 
     if (arg0->sel != -1) {
-        t = func_80053C94(&D_80085524, 0.0f, 0.5f);
+        t = getAnimRampFraction(&D_80085524, 0.0f, 0.5f);
         if (t == 1.0) {
             arg0->sel = -1;
         } else {
             t = (t < 0.5) ? (2.0 * t) : (2.0 * (1.0 - t));
             gHudAlpha = (u8)(t * 255.0f);
-            func_80014F64(gHudMaterial, 1);
+            applyMaterialState(gHudMaterial, 1);
             drawTexEntry(D_8008994C + 3 + arg0->sel, arrowPos[arg0->sel].x, arrowPos[arg0->sel].y, 1.0f, 1.0f);
         }
     }
@@ -202,17 +202,17 @@ void func_8005E6D4(Screen *s_in, f32 arg1) {
     if (arg0->ready != 0 && arg0->back == 0) {
         if (func_8005A668(arg0->items[2])) {
             val1 = *arg0->items[2]->val;
-            obj = D_800E2FB0.slots[val1 + 2].obj;
+            obj = gWorld.slots[val1 + 2].obj;
             while (obj->team != 0) {
-                obj = getNextGroupActor(obj);
+                obj = getNextGroupMember(obj);
             }
             D_800C1F16[gMenuPlayer] = val1;
-            func_80031DF0(D_800B4F20);
+            resetActorState(D_800B4F20);
             func_80031D9C(obj, gMenuPlayer + 1);
             D_800B4F20 = obj;
         }
         if (func_8005A668(arg0->items[1])) {
-            func_80032660(*arg0->items[1]->val);
+            broadcastTeamEvent(*arg0->items[1]->val);
             switch (*arg0->items[1]->val) {
                 case 1:
                     queueEvent(0x2029, 5);
@@ -234,7 +234,7 @@ void func_8005E6D4(Screen *s_in, f32 arg1) {
             v2 = *arg0->items[2]->val;
             while (obj != NULL) {
                 func_8002DEEC(obj, v0);
-                obj = getNextGroupActor(obj);
+                obj = getNextGroupMember(obj);
             }
             switch (v2) {
                 case 0:

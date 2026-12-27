@@ -28,7 +28,7 @@ extern f32 gFlareGhostSizeScale[];
 extern const s32 gFlareTexId;
 
 extern void worldToScreen(f32 x, f32 y, f32 z, f32 *ox, f32 *oy);
-extern void func_80014F64(void *mat, s32 arg1);
+extern void applyMaterialState(void *mat, s32 arg1);
 extern void drawTexEntry(s32 id, f32 x, f32 y, f32 w, f32 h);
 
 /* Draws the lens flare for the current viewport: a main sprite at its screen position, scaled by how long it has been shown, plus five ghost sprites spaced along the line through the viewport centre. */ void drawLensFlare(void) {
@@ -45,7 +45,7 @@ extern void drawTexEntry(s32 id, f32 x, f32 y, f32 w, f32 h);
         if (gLensFlare.timer[idx] != 36.0) {
             size = (1.0 - gLensFlare.timer[idx] / 36.0) * 2.0;
             if (size > 0.0) {
-                func_80014F64(D_800816C0, 0);
+                applyMaterialState(D_800816C0, 0);
                 drawTexEntry(gFlareTexId, gLensFlare.screen[idx].x, gLensFlare.screen[idx].y, size, size);
                 for (i = 0; i < 5; i++) {
                     fx = gCurViewport->cx + (gLensFlare.screen[idx].x - gCurViewport->cx) * gFlareGhostPosScale[i];

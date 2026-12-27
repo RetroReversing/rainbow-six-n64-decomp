@@ -24,14 +24,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006AC30(s32);                             /* extern */
+s32 osSetIntMask(s32);                             /* extern */
 
 void osScAddClient(void *arg0, void *arg1, s32 arg2) {
     s32 temp_v0;
 
-    temp_v0 = func_8006AC30(1);
+    temp_v0 = osSetIntMask(1);
     M2C_FIELD(arg1, s32 *, 4) = arg2;
     M2C_FIELD(arg1, M2C_UNK **, 0) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0x260);
     M2C_FIELD(arg0, M2C_UNK **, 0x260) = arg1;
-    func_8006AC30(temp_v0);
+    osSetIntMask(temp_v0);
 }

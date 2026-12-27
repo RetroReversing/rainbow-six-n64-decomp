@@ -24,18 +24,18 @@ typedef struct {
     s16 f1C;   /* 0x350BC */
 } Cfg;
 
-extern s32 D_8007C640;
+extern s32 gSoundVoice;
 extern s32 gSfxMono;
 extern s32 gCurLevel;
-extern s32 D_80083F2C;
+extern s32 gSparksEnabled;
 
 extern Rect *gCamViews[2];
-extern Snd *D_800BDD4C;
+extern Snd *gFocusSoundInfo;
 extern s16 gSlotPool[];
 extern s32 gBounceEffectType;
 extern s32 D_800C2080;
 extern void *gDebugObj[];
-extern s32 D_800C4660;
+extern s32 gFocusSoundHandle;
 extern Cfg gHudMapLayout;
 extern s32 gViewportWidth;
 extern s32 gViewportHeight;
@@ -45,7 +45,7 @@ extern s32 D_800E6188;
 extern s32 D_800E618C;
 extern s32 D_800E93E4;
 
-extern void func_8000D0C4(s32, s32);
+extern void setSoundVolume(s32, s32);
 extern void updateCameraProjection(Rect *);
 extern void setViewportRect(Rect *, s32, s32, s32, s32);
 extern void updateLightColour(void);
@@ -63,11 +63,11 @@ extern void hudUpdateBars(void);
     D_800C2080 = gHudMapLayout.f10;
     gBounceEffectType = gHudMapLayout.fC;
     if (gCurLevel != 0) {
-        if (D_800BDD4C != NULL) {
-            func_8000D0C4(D_800C4660, (D_800BDD4C->vol * gHudMapLayout.fE) >> 7);
+        if (gFocusSoundInfo != NULL) {
+            setSoundVolume(gFocusSoundHandle, (gFocusSoundInfo->vol * gHudMapLayout.fE) >> 7);
         }
-        if (D_8007C640 != 0) {
-            func_8000D0C4(D_8007C640, D_800C2080);
+        if (gSoundVoice != 0) {
+            setSoundVolume(gSoundVoice, D_800C2080);
         }
     }
     D_800E6180 = gHudMapLayout.f16;
@@ -76,7 +76,7 @@ extern void hudUpdateBars(void);
     D_800E618C = gHudMapLayout.f1C;
     updateLightColour();
     if (!skipLayout) {
-        D_80083F2C = gHudMapLayout.f4;
+        gSparksEnabled = gHudMapLayout.f4;
         for (barIdx = 0; barIdx < gSlotPool[0]; barIdx++) {
             if (gHudMapLayout.f8 != 0) {
                 (*(s32 *)((u8 *)gDebugObj[barIdx] + 0x18C)) |= 1;

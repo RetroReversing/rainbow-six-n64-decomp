@@ -31,9 +31,9 @@ void mtxScale(void *, f32, f32, f32);
 void buildEulerMatrix(void *, s32, s32, f32);
 void setMatrixTranslation(void *, f32, f32, f32);
 Sub *getObjPart(Obj *, s32);
-void func_8001BA90(s32, Elem *);
+void applyBoneOverrides(s32, Elem *);
 void func_8001BB64(s32, Elem *, void *);
-void func_8001BB8C(s32, Elem *);
+void updateBoneTree(s32, Elem *);
 
 /* Rebuilds the actor's transform matrix when its dirty flag is set and updates its two sub-parts, then returns the position slot at index in part 2 (NULL if part 2 is missing). */ s32 *getActorPartPos(Obj *actor, s32 index) {
     Sub *part2;
@@ -52,10 +52,10 @@ void func_8001BB8C(s32, Elem *);
         buildEulerMatrix(matrix, actor->f2C, actor->f30, actor->f34 + 90.0);
         setMatrixTranslation(matrix, actor->f0, actor->f4, actor->f8);
         mtxScale(matrix, actor->fA8, actor->fAC, actor->fB0);
-        func_8001BA90(part2->f44, elemList);
-        func_8001BA90(part3->f44, elemList);
+        applyBoneOverrides(part2->f44, elemList);
+        applyBoneOverrides(part3->f44, elemList);
         func_8001BB64(elemCount, elemList, matrix);
-        func_8001BB8C(elemCount, elemList);
+        updateBoneTree(elemCount, elemList);
     }
     part2 = getObjPart(actor, 2);
     if (part2 != NULL) {

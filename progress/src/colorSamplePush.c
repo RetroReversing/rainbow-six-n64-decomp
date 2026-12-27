@@ -23,23 +23,23 @@ extern M2C_UNK gColorSampleList;
 extern void *gColorSizeTotal;
 extern void *gColorScaleTotal;
 
-void colorSamplePush(void *arg0) {
-    void *temp_v1;
-    void *temp_v1_2;
+/* Adds a colour sample to the list and folds its size and scale values into the running totals */ void colorSamplePush(void *sample) {
+    void *sizeSource;
+    void *scaleSource;
 
-    nodeListPush(&gColorSampleList, arg0);
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    if (temp_v1 != NULL) {
-        M2C_FIELD(gColorSizeTotal, u16 *, 0) = (u16) (M2C_FIELD(gColorSizeTotal, u16 *, 0) + M2C_FIELD(temp_v1, u16 *, 0));
-        M2C_FIELD(gColorSizeTotal, u16 *, 2) = (u16) (M2C_FIELD(gColorSizeTotal, u16 *, 2) + M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u16 *, 2));
+    nodeListPush(&gColorSampleList, sample);
+    sizeSource = M2C_FIELD(sample, M2C_UNK **, 0);
+    if (sizeSource != NULL) {
+        M2C_FIELD(gColorSizeTotal, u16 *, 0) = (u16) (M2C_FIELD(gColorSizeTotal, u16 *, 0) + M2C_FIELD(sizeSource, u16 *, 0));
+        M2C_FIELD(gColorSizeTotal, u16 *, 2) = (u16) (M2C_FIELD(gColorSizeTotal, u16 *, 2) + M2C_FIELD(M2C_FIELD(sample, M2C_UNK **, 0), u16 *, 2));
     }
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
+    if (M2C_FIELD(sample, s32 *, 4) != 0) {
         averageColorSamples();
     }
-    temp_v1_2 = M2C_FIELD(arg0, M2C_UNK **, 8);
-    if (temp_v1_2 != NULL) {
-        M2C_FIELD(gColorScaleTotal, f32 *, 0) = (f32) (M2C_FIELD(gColorScaleTotal, f32 *, 0) * M2C_FIELD(temp_v1_2, f32 *, 0));
-        M2C_FIELD(gColorScaleTotal, f32 *, 4) = (f32) (M2C_FIELD(gColorScaleTotal, f32 *, 4) * M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), f32 *, 4));
+    scaleSource = M2C_FIELD(sample, M2C_UNK **, 8);
+    if (scaleSource != NULL) {
+        M2C_FIELD(gColorScaleTotal, f32 *, 0) = (f32) (M2C_FIELD(gColorScaleTotal, f32 *, 0) * M2C_FIELD(scaleSource, f32 *, 0));
+        M2C_FIELD(gColorScaleTotal, f32 *, 4) = (f32) (M2C_FIELD(gColorScaleTotal, f32 *, 4) * M2C_FIELD(M2C_FIELD(sample, M2C_UNK **, 8), f32 *, 4));
     }
     gColorSampleCount += 1;
 }

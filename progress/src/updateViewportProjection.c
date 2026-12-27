@@ -41,8 +41,8 @@ extern s32 D_8007C71C;
 extern ObjE300 *gCurObj;
 extern ObjE304 *gCurViewport;
 extern State8F gRenderState;
-extern StateE2 D_800E2FB0;
-static inline Gfx *next_gdl(void) { return D_800E2FB0.gdl++; }
+extern StateE2 gWorld;
+static inline Gfx *next_gdl(void) { return gWorld.gdl++; }
 
 /* Applies a requested viewport size (its height may be overridden by D_8007C71C); when it differs from the current viewport, updates the projection and emits a G_MTX to the display list. */
 void updateViewportProjection(ViewSize *size) {

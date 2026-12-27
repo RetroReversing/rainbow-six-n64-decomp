@@ -17,14 +17,14 @@ typedef struct {
     u8 b2D;
 } Menu;
 
-s16 drawMenuItems(Menu *menu, f32 arg1) {
+/* Draws each item of a menu from top to bottom, starting at the menu's position and advancing by each item's height. The item at menu->sel is drawn as selected. Flags the menu's b2D when its f28 value is nonzero, and returns the y position after the last item. */ s16 drawMenuItems(Menu *menu, f32 drawParam) {
     s32 i;
     u16 y = menu->y;
     s16 x = menu->x;
 
     for (i = 0; menu->items[i] != NULL; i++) {
         MenuItem *item = menu->items[i];
-        item->draw(item, (f32)x, (f32)(s16)y, i == menu->sel, arg1);
+        item->draw(item, (f32)x, (f32)(s16)y, i == menu->sel, drawParam);
         y += item->h;
     }
     if (menu->f28 != 0.0f) {

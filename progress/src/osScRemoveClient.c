@@ -21,40 +21,40 @@
 /* identical to osScRemoveClient in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osScRemoveClient in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80059640 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
-s32 func_8006AC30(s32);
-void osScRemoveClient(void *arg0, s32 arg1)
+s32 osSetIntMask(s32);
+/* Unlinks client from the scheduler's client list (head at +0x260) with interrupts masked. */ void osScRemoveClient(void *sched, s32 client)
 {
-  s32 *var_s0;
-  s32 *var_s1;
-  s32 temp_a0;
-  var_s0 = *((s32 **) (((char *) arg0) + 0x260));
-  var_s1 = NULL;
-  temp_a0 = func_8006AC30(1);
-  if (var_s0 != NULL)
+  s32 *node;
+  s32 *prev;
+  s32 savedIntMask;
+  node = *((s32 **) (((char *) sched) + 0x260));
+  prev = NULL;
+  savedIntMask = osSetIntMask(1);
+  if (node != NULL)
   {
     loop_1:
-    if (!(var_s0 != arg1))
+    if (!(node != client))
     {
-      if (NULL != var_s1)
+      if (NULL != prev)
       {
-        *var_s1 = *var_s0;
+        *prev = *node;
       }
       else
       {
-        *((s32 **) (((char *) arg0) + 0x260)) = (s32 *) (*var_s0);
+        *((s32 **) (((char *) sched) + 0x260)) = (s32 *) (*node);
       }
     }
     else
     {
-      var_s1 = var_s0;
-      var_s0 = *var_s0;
-      if (var_s0 != NULL)
+      prev = node;
+      node = *node;
+      if (node != NULL)
       {
         goto loop_1;
       }
     }
 
   }
-  func_8006AC30(temp_a0);
+  osSetIntMask(savedIntMask);
 }
 

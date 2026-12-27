@@ -16,12 +16,12 @@ typedef struct {
 extern Item gSlotTeams[];
 extern List gRosterSlots;
 
-u8 hudGetIndicatorValue(void) {
-    s32 i;
-    for (i = 0; i < gRosterSlots.count; i++) {
-        s32 idx = gRosterSlots.items[i];
-        if (gSlotTeams[idx].f0 != -1 && gSlotTeams[idx].f2 != 2) {
-            if (gSlotTeams[idx].f8 == 2 || gSlotTeams[idx].fA == 2) {
+/* Scans the roster slots for an active team flagged 2 and returns 1. Every path returns 1, so the scan has no effect on the result. */ u8 hudGetIndicatorValue(void) {
+    s32 rosterIndex;
+    for (rosterIndex = 0; rosterIndex < gRosterSlots.count; rosterIndex++) {
+        s32 slotIndex = gRosterSlots.items[rosterIndex];
+        if (gSlotTeams[slotIndex].f0 != -1 && gSlotTeams[slotIndex].f2 != 2) {
+            if (gSlotTeams[slotIndex].f8 == 2 || gSlotTeams[slotIndex].fA == 2) {
                 return 1;
             }
         }

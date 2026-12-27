@@ -23,12 +23,12 @@ void vec3fSet(void *, f32, f32, f32);
 void setBoxMin(void *, f32, f32, f32);
 void setBoxMax(void *, f32, f32, f32);
 Obj *allocObject(s32, void *);
-extern Elem gObjEntries[];
+extern Elem gActorEntries[];
 extern s32 gBoxActorCount;
 extern Global gRenderState;
 extern s32 func_8002E988;
 
-/* Spawns a wide actor for gObjEntries[entryIdx], sets its collision box (wider for entry 0x42), and registers it in gRenderState.objs. */ Obj *spawnWideActor(s32 entryIdx) {
+/* Spawns a wide actor for gActorEntries[entryIdx], sets its collision box (wider for entry 0x42), and registers it in gRenderState.objs. */ Obj *spawnWideActor(s32 entryIdx) {
     Obj *obj;
     void *box;
 
@@ -44,7 +44,7 @@ extern s32 func_8002E988;
     }
     obj->unk758 |= 0x10;
     obj->unk74C = 1;
-    obj->unkA0 = &gObjEntries[entryIdx];
+    obj->unkA0 = &gActorEntries[entryIdx];
     gRenderState.objs[gBoxActorCount] = obj;
     gBoxActorCount++;
     return obj;

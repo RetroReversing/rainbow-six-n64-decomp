@@ -35,7 +35,7 @@ typedef struct {
 void vec3fNormalize(Vec3f *);
 void *allocMatrix(void);
 Vtx_t *allocVertices(s32);
-void func_80014F64(void *, s32);
+void applyMaterialState(void *, s32);
 void guOrtho(void *, f32, f32, f32, f32, f32, f32, f32);
 void guMtxIdent(void *);
 
@@ -58,7 +58,7 @@ extern Gfx *gGfxPtr;
     D_80084C90.g = colG;
     D_80084C90.b = colB;
     D_80084C90.a = colA;
-    func_80014F64(&D_80084C90, 1);
+    applyMaterialState(&D_80084C90, 1);
     projMtx = allocMatrix();
     guOrtho(projMtx, 0.0f, (f32)gScreenWidth, (f32)(-gScreenHeight), 0.0f, -1.0f, 1.0f, 1.0f);
     PKT(gGfxPtr, 0xDA380007, OS_K0_TO_PHYSICAL(projMtx));

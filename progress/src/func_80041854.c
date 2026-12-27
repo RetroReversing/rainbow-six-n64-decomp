@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK nodeListRemove(M2C_UNK *, void *);           /* extern */
-extern M2C_UNK D_800848D0;
+extern M2C_UNK timedEffectList;
 
 void func_80041854(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x2C) == 0) {
         M2C_FIELD(arg0, u8 *, 0x2C) = 1U;
-        nodeListRemove(&D_800848D0, arg0);
+        nodeListRemove(&timedEffectList, arg0);
     }
 }

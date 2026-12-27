@@ -15,7 +15,7 @@ typedef struct {
 
 s32 sendObjEvent(s32, s32);
 s32 objSetActiveChild(s32, s32);
-s32 objAppendChild(s32, s32);
+s32 appendWidgetChild(s32, s32);
 s32 objRemoveChild(s32, s32);
 s32 findChildById(s32, s16);
 s32 findNamedObj(char *, s32);
@@ -48,7 +48,7 @@ void assignRosterSlots(void) {
     for (i = 0; i < gRosterSlots.count; i++) {
         node = findChildById(rosterOut, gRosterSlots.items[i]);
         objRemoveChild(rosterOut, node);
-        objAppendChild(rosterIn, node);
+        appendWidgetChild(rosterIn, node);
         if (firstSlot == 0) {
             firstSlot = node;
         }
@@ -66,7 +66,7 @@ void assignRosterSlots(void) {
         if (team != -1) {
             node = findChildById(gTeamPools.anyTeam, id);
             objRemoveChild(gTeamPools.anyTeam, node);
-            objAppendChild(gTeamPools.teams[team], node);
+            appendWidgetChild(gTeamPools.teams[team], node);
         }
     }
 }

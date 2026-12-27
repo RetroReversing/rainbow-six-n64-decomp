@@ -5,7 +5,7 @@ extern void pushSceneLoadNode(const char *, s32);
 extern void initSlotTeams(void);
 extern void resetSlotTeamsDefault(void);
 extern void clearRenderSlotTable(void);
-extern s32 D_8007E500;
+extern s32 gActiveControllerCount;
 extern const char D_8008960C[];
 extern const char D_80089614[];
 extern const char D_80089618[];
@@ -16,17 +16,17 @@ extern const char D_80089640[];
 extern const char gScreenIdMatch[];
 extern const char D_80089660[];
 extern u8 gRenderState[];
-extern u8 D_800E2FB0[];
+extern u8 gWorld[];
 
 /* Picks the load-screen table for the current scene state and pad input. An advance
  * step (arg > 0) counts up 12 frames, then switches to the final screen. */
 void updateSceneLoadScreen(s32 advance) {
-    switch ((*(s32 *)(D_800E2FB0 + 0x6960))) {
+    switch ((*(s32 *)(gWorld + 0x6960))) {
     case 0:
         pollPads();
-        if (D_8007E500 == 0) {
+        if (gActiveControllerCount == 0) {
             setSceneLoadState(D_8008960C, 0);
-        } else if (*(*(u16 **)(D_800E2FB0 + 0x3100)) & 0x1000) {
+        } else if (*(*(u16 **)(gWorld + 0x3100)) & 0x1000) {
             setSceneLoadState(D_8008962C, 0);
         } else {
             setSceneLoadState(D_80089614, 0);

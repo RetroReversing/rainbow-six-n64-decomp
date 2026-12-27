@@ -1,6 +1,6 @@
 f32 getAnimClock(void);
 void setDoneActionFlags(s32);
-void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void drawRectHorizontalGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void drawButtonRow(s32, s32, s32, s32, f32);
 void drawMenuItems(void *, f32);
 s32 drawSlidingPanel(void *, f32);
@@ -62,8 +62,8 @@ void tickHudPanel(Obj *hud, f32 alpha) {
         topY = gPanelTopY;
         midX = gPanelMidX;
         panelH = gPanelBottomY - topY;
-        drawRectGradient(leftX, topY, midX - leftX, panelH, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
-        drawRectGradient(midX, topY, 0x3C, panelH, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
+        drawRectHorizontalGradient(leftX, topY, midX - leftX, panelH, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
+        drawRectHorizontalGradient(midX, topY, 0x3C, panelH, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
         drawMenuItems(hud, alpha);
         drawButtonRow(0xAF, 0, gPanelMidLabel, gPanelRightLabel, alpha);
     }

@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK playSound(M2C_UNK);                     /* extern */
-M2C_UNK func_800440C8(s32);                         /* extern */
+M2C_UNK refreshObjChildAlt(s32);                         /* extern */
 
 void func_800482E0(void *arg0) {
     playSound(0x80);
-    func_800440C8(M2C_FIELD(arg0, s32 *, 0x28));
+    refreshObjChildAlt(M2C_FIELD(arg0, s32 *, 0x28));
 }

@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 f32 vec3Dot(void *, void *); /* matched callee */
-void reflectVelocity(void *arg0, void *arg1) {
-    f32 temp_fv0;
+/* Reflects a velocity vector off a surface: subtracts twice its dot product with the unit normal from each component. */ void reflectVelocity(void *velocity, void *normal) {
+    f32 twiceDot;
 
-    temp_fv0 = (f32) (2.0 * (f64) vec3Dot(arg0, arg1));
-    M2C_FIELD(arg0, f32 *, 0) = (f32) (M2C_FIELD(arg0, f32 *, 0) - (temp_fv0 * M2C_FIELD(arg1, f32 *, 0)));
-    M2C_FIELD(arg0, f32 *, 4) = (f32) (M2C_FIELD(arg0, f32 *, 4) - (temp_fv0 * M2C_FIELD(arg1, f32 *, 4)));
-    M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 8) - (temp_fv0 * M2C_FIELD(arg1, f32 *, 8)));
+    twiceDot = (f32) (2.0 * (f64) vec3Dot(velocity, normal));
+    M2C_FIELD(velocity, f32 *, 0) = (f32) (M2C_FIELD(velocity, f32 *, 0) - (twiceDot * M2C_FIELD(normal, f32 *, 0)));
+    M2C_FIELD(velocity, f32 *, 4) = (f32) (M2C_FIELD(velocity, f32 *, 4) - (twiceDot * M2C_FIELD(normal, f32 *, 4)));
+    M2C_FIELD(velocity, f32 *, 8) = (f32) (M2C_FIELD(velocity, f32 *, 8) - (twiceDot * M2C_FIELD(normal, f32 *, 8)));
 }

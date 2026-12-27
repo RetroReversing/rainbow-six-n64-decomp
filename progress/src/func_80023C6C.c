@@ -75,15 +75,15 @@ typedef struct {
 } View;
 
 void func_8000F288(Vec3f *, Vec3f *, Vec3f *, f32);
-void func_8000F2E0(Vec3f *, Vec3f *, Vec3f *, f32);
+void vec3SineLerp(Vec3f *, Vec3f *, Vec3f *, f32);
 void buildEulerMatrix(void *, f32, f32, f32);
 void setMatrixTranslation(void *, f32, f32, f32);
 void rectCopy(Box *, Box *);
 void boundsAddPoint(Box *, f32, f32, s32);
-s32 func_80016F08(Box *, Box *);
+s32 aabbOverlapXY(Box *, Box *);
 s32 func_800170A8(void *, Box *, s32);
 f32 func_80017FDC(void *, s32);
-void func_80023B9C();
+void updateLevelSlotMatrix();
 
 extern s32 gCurOwnerId;
 extern s32 gFrameCount;
@@ -129,17 +129,17 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
             if (val & 0x4000) {
                 objId = objPtr[(gSweepSeed >> (((u16)val & 0xF00) >> 8)) & 7];
                 objPtr += 7;
-                func_80023B9C(objId, &arg0->box);
+                updateLevelSlotMatrix(objId, &arg0->box);
             } else if (val & 0x8000) {
                 obj = &gCurLevel->objs[val & 0xFF];
                 if (obj->flags & 0x8000) {
-                    func_80023B9C(val + 1, &arg0->box);
+                    updateLevelSlotMatrix(val + 1, &arg0->box);
                 } else {
-                    func_80023B9C(val, &arg0->box);
+                    updateLevelSlotMatrix(val, &arg0->box);
                 }
                 objPtr++;
             } else {
-                func_80023B9C(val, &arg0->box);
+                updateLevelSlotMatrix(val, &arg0->box);
             }
             objPtr++;
         }
@@ -157,9 +157,9 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
                 if (obj->frame != gCurOwnerId) {
                     func_8000F288(&tmp, &door->min1, &door->min0, portal->openAmt);
                     buildEulerMatrix(obj->bbox, tmp.x, tmp.y, tmp.z);
-                    func_8000F2E0(&tmp, &door->max1, &door->max0, portal->openAmt);
+                    vec3SineLerp(&tmp, &door->max1, &door->max0, portal->openAmt);
                     setMatrixTranslation(obj->bbox, tmp.x + obj->pos.x, tmp.y + obj->pos.y, tmp.z + obj->pos.z);
-                    func_80023B9C(door->objId, &arg0->box);
+                    updateLevelSlotMatrix(door->objId, &arg0->box);
                 }
             }
         }
@@ -212,7 +212,7 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
                 continue;
             }
             res = func_800170A8(portal->poly, &clipped, gCurViewport->fA0);
-            if (!func_80016F08(&clipped, arg2)) {
+            if (!aabbOverlapXY(&clipped, arg2)) {
                 continue;
             }
             if (clipped.minX < arg2->minX) {

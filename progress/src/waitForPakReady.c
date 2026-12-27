@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001EBD0();                            /* extern */
+M2C_UNK initPakMesgQueuesOnce();                            /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern s32 D_8007E520;
 extern M2C_UNK D_800B39F8;
@@ -26,7 +26,7 @@ void waitForPakReady(void) {
     M2C_UNK sp10;
 
     if (D_8007E520 == 0) {
-        func_8001EBD0();
+        initPakMesgQueuesOnce();
     }
     osRecvMesg(&D_800B39F8, &sp10, 1);
 }

@@ -16,22 +16,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800194E0(void *, M2C_UNK);             /* extern */
+M2C_UNK clearObject(void *, M2C_UNK);             /* extern */
 void *heapAlloc();                              /* extern */
 M2C_UNK memSet(void *, M2C_UNK, s32);        /* extern */
 
-void *allocObject(s32 arg0, M2C_UNK (*arg1)(void *, M2C_UNK)) {
-    void *temp_v0;
+/* Heap-allocates a zeroed object of the given size, stores its init callback in it, clears its link and runs the callback once; returns NULL when the heap is full. */
+void *allocObject(s32 size, M2C_UNK (*initFn)(void *, M2C_UNK)) {
+    void *obj;
 
-    temp_v0 = heapAlloc();
-    if (temp_v0 == NULL) {
+    obj = heapAlloc();
+    if (obj == NULL) {
         return NULL;
     }
-    memSet(temp_v0, 0, arg0);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0x7C) = arg1;
-    func_800194E0(temp_v0, 0);
-    if (arg1 != NULL) {
-        arg1(temp_v0, 0);
+    memSet(obj, 0, size);
+    M2C_FIELD(obj, M2C_UNK (**)(void *, M2C_UNK), 0x7C) = initFn;
+    clearObject(obj, 0);
+    if (initFn != NULL) {
+        initFn(obj, 0);
     }
-    return temp_v0;
+    return obj;
 }

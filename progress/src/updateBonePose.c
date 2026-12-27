@@ -1,12 +1,12 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_8001BA10();
-s32 func_8001BA90();
+s32 resetBoneMatrices();
+s32 applyBoneOverrides();
 s32 func_8001BB64();
-s32 func_8001BB8C();
+s32 updateBoneTree();
 
-void updateBonePose(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_8001BA10(arg0, arg2);
-    func_8001BA90(arg1, arg2);
-    func_8001BB64(arg0, arg2, arg3);
-    func_8001BB8C(arg0, arg2);
+/* Rebuilds a skeleton's pose: resets the bone matrices to identity, applies the override list, runs the extra pass, then walks the bone tree from the root. */ void updateBonePose(s32 skel, s32 overrides, s32 pose, s32 arg3) {
+    resetBoneMatrices(skel, pose);
+    applyBoneOverrides(overrides, pose);
+    func_8001BB64(skel, pose, arg3);
+    updateBoneTree(skel, pose);
 }

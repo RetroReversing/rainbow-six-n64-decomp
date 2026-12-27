@@ -19,21 +19,22 @@ extern f32 m2c_fbits;
 extern void *gCurLevel;
 
 typedef struct {
-    f32 m0;
-    f32 m4;
-    f32 m8;
-} Rec_func_80025BB0_arg1;
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3Out;
 typedef struct {
     char pad0[0xC];
-    s16 mC;
-} Rec_func_80025BB0_arg0;
+    s16 normalIndex;
+} SurfaceRef;
 typedef struct {
     char pad0[0x68];
-    s32 m68;
-} Rec_func_80025BB0_D_8007E6A0;
+    s32 normalTable;
+} LevelNormals;
 
-void getSurfaceNormal(void *arg0, void *arg1) {
-    (((Rec_func_80025BB0_arg1 *) arg1)->m0) = *(f32 *)(s32 *)(((((Rec_func_80025BB0_arg0 *) arg0)->mC) * 0xC) + (((Rec_func_80025BB0_D_8007E6A0 *) gCurLevel)->m68));
-    (((Rec_func_80025BB0_arg1 *) arg1)->m4) = (f32) M2C_FIELD((((((Rec_func_80025BB0_arg0 *) arg0)->mC) * 0xC) + (((Rec_func_80025BB0_D_8007E6A0 *) gCurLevel)->m68)), f32 *, 4);
-    (((Rec_func_80025BB0_arg1 *) arg1)->m8) = (f32) M2C_FIELD((((((Rec_func_80025BB0_arg0 *) arg0)->mC) * 0xC) + (((Rec_func_80025BB0_D_8007E6A0 *) gCurLevel)->m68)), f32 *, 8);
+/* Copies the surface's normal (Vec3, 12 bytes per entry, indexed by normalIndex) from the current level into out. */
+void getSurfaceNormal(void *surface, void *outNormal) {
+    (((Vec3Out *) outNormal)->x) = *(f32 *)(s32 *)(((((SurfaceRef *) surface)->normalIndex) * 0xC) + (((LevelNormals *) gCurLevel)->normalTable));
+    (((Vec3Out *) outNormal)->y) = (f32) M2C_FIELD((((((SurfaceRef *) surface)->normalIndex) * 0xC) + (((LevelNormals *) gCurLevel)->normalTable)), f32 *, 4);
+    (((Vec3Out *) outNormal)->z) = (f32) M2C_FIELD((((((SurfaceRef *) surface)->normalIndex) * 0xC) + (((LevelNormals *) gCurLevel)->normalTable)), f32 *, 8);
 }

@@ -3,14 +3,14 @@ s32 nullActorHook();
 void *func_80032CC4();
 void *getPlayer();
 void *getActorGroupHead();
-void func_80032958();
+void swapActorSlots();
 void transferActorState();
-s32 func_80031DF0();
+s32 resetActorState();
 void func_80031D9C();
 s32 isActorAction();
-void func_8002DDBC();
+void popActorActionEntry();
 s32 func_8002CE3C();
-void *func_80032A58();
+void *findActiveTeamHead();
 /* Looks for a free actor in actor's group to take over its slot. Returns 1 when the slot was handed over or nothing needs doing, and 0 when there is no candidate or the wait list is full. */ s32 tryReassignActor(void *actor)
 {
   void *candidate;
@@ -31,20 +31,20 @@ void *func_80032A58();
   }
   if (candidate != NULL)
   {
-    func_80032958(actor, candidate);
+    swapActorSlots(actor, candidate);
     transferActorState(actor, candidate);
     if (*((s32 *) (((u8 *) actor) + 0x764)) != 0)
     {
       groupId = *((s32 *) (((u8 *) actor) + 0x764));
-      func_80031DF0(actor, groupId);
+      resetActorState(actor, groupId);
       func_80031D9C(candidate, groupId);
-      func_8002DDBC(candidate);
+      popActorActionEntry(candidate);
       *((s16 *) (((u8 *) candidate) + 0x744)) = 1;
       return 1;
     }
     if (isActorAction(candidate, 0xF) != 0)
     {
-      func_8002DDBC(candidate);
+      popActorActionEntry(candidate);
     }
     return 1;
   }
@@ -56,7 +56,7 @@ void *func_80032A58();
   {
     return 0;
   }
-  candidate = func_80032A58(actor);
+  candidate = findActiveTeamHead(actor);
   if (candidate == NULL)
   {
     return 0;
@@ -73,7 +73,7 @@ void *func_80032A58();
   }
 
   groupId = *((s32 *) (((u8 *) actor) + 0x764));
-  func_80031DF0(actor);
+  resetActorState(actor);
   func_80031D9C(candidate, groupId);
   return 1;
 }

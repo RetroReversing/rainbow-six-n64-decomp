@@ -12,17 +12,20 @@ typedef struct {
     u8 wrap;
 } Slider;
 
-void sliderDecrement(Slider *arg0, u8 arg1) {
-    if (*arg0->val != arg0->min || arg0->wrap) {
-        *arg0->val -= arg0->step;
-        if (*arg0->val < arg0->min) {
-            if (arg0->wrap) {
-                *arg0->val += (arg0->max - arg0->min) + 1;
+/* Steps a slider value down by its step. Below min, the value wraps to max
+ * if the slider wraps, otherwise it clamps to min. Plays the slider click
+ * when playClick is set and the slider has a sound. */
+void sliderDecrement(Slider *slider, u8 playClick) {
+    if (*slider->val != slider->min || slider->wrap) {
+        *slider->val -= slider->step;
+        if (*slider->val < slider->min) {
+            if (slider->wrap) {
+                *slider->val += (slider->max - slider->min) + 1;
             } else {
-                *arg0->val = arg0->min;
+                *slider->val = slider->min;
             }
         }
-        if (arg1 && arg0->sound) {
+        if (playClick && slider->sound) {
             playSound(0x81);
         }
     }

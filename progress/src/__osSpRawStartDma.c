@@ -15,36 +15,36 @@
 /* identical to func_800778C0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80060970 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A0B90 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800763F0 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osSpDeviceBusy in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003B460 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSpRawStartDma in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8009B4F0 in V-RALLY (matched), with its names changed by decompdecomp */
 /* identical to func_80095990 in V-RALLY (matched), with its names changed by decompdecomp */
 s32 osVirtualToPhysical();
 s32 osAssertFail();
-s32 func_800763F0();
+s32 osSpDeviceBusy();
 extern char D_8008F410[];
 extern char D_8008F414[];
 
-s32 __osSpRawStartDma(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 & 7) {
+/* Starts a raw SP DMA transfer after checking alignment and that the SP unit is idle; returns -1 if busy. */ s32 __osSpRawStartDma(s32 direction, s32 spMemAddr, s32 ramAddr, s32 size) {
+    if (spMemAddr & 7) {
         osAssertFail(D_8008F410, D_8008F414, 0x3A);
     }
-    if (arg2 & 7) {
+    if (ramAddr & 7) {
         osAssertFail(D_8008F410, D_8008F414, 0x3B);
     }
-    if (arg3 & 7) {
+    if (size & 7) {
         osAssertFail(D_8008F410, D_8008F414, 0x3C);
     }
-    if (func_800763F0() != 0) {
+    if (osSpDeviceBusy() != 0) {
         return -1;
     }
-    *(vs32 *)0xA4040000 = arg1;
-    *(vs32 *)0xA4040004 = osVirtualToPhysical(arg2);
-    if (arg0 == 0) {
-        *(vs32 *)0xA404000C = arg3 - 1;
+    *(vs32 *)0xA4040000 = spMemAddr;
+    *(vs32 *)0xA4040004 = osVirtualToPhysical(ramAddr);
+    if (direction == 0) {
+        *(vs32 *)0xA404000C = size - 1;
     } else {
-        *(vs32 *)0xA4040008 = arg3 - 1;
+        *(vs32 *)0xA4040008 = size - 1;
     }
     return 0;
 }

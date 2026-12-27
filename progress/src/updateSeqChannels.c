@@ -35,7 +35,7 @@ s32 queueEffect(Obj *, s16, f32, s32);
 s32 advanceRandom(void);
 s32 randomRange(s32, s32);
 void animSetPlaybackChain(void *, s32, s32, s32);
-void func_8001A70C(void *, s32);
+void setAnimSpeedChain(void *, s32);
 void func_8001A760(void *, s16);
 void func_8001A7AC(void *, s16);
 s32 animGetFlags(void *);
@@ -105,7 +105,7 @@ void updateSeqChannels(Obj *driver) {
                     pc += 0x14;
                     break;
                 case SEQ_OP_SET_VOICE_VALUE_A:
-                    func_8001A70C(chan->voices, *(s32 *)(pc + 4));
+                    setAnimSpeedChain(chan->voices, *(s32 *)(pc + 4));
                     pc += 8;
                     break;
                 case SEQ_OP_SET_VOICE_VALUE_B:

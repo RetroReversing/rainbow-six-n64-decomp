@@ -35,21 +35,21 @@ typedef struct {
 } Panel;
 
 void setFont(s32);
-void setTextClipRect(void);
+void setTextStateAndScissor(void);
 void setTextPos(f32, f32);
 void setTextAlpha(s32);
 void setTextColor(u8, u8, u8);
 void spriteSetScale(f32, f32);
 void drawText(s32);
 f32 getAnimClock(void);
-void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_8005557C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void drawRectHorizontalGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void drawTableTexture(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void drawButtonRow(s32, s32, s32, s32, f32);
 u8 drawSlidingPanel(Panel *, f32);
-void func_8005DBF0(s16 *, s32 *, s32 *);
+void popFlaggedMarkerPos(s16 *, s32 *, s32 *);
 s32 getTextById(s32);
 
-extern MapEntry D_80081740[][13];
+extern MapEntry gPadBindingProfiles[][13];
 extern s32 gHudFont;
 extern s32 gMenuPlayer;
 extern Color3 gLabelColorR;
@@ -70,7 +70,7 @@ extern s32 gPanelTopY;
 extern s32 gPanelBottomY;
 extern Raw4 D_8008EC38;
 extern s16 D_800B4F2C;
-extern u16 D_800C40D0[];
+extern u16 gPadProfileForPort[];
 extern u16 D_800CC9C4[];
 extern s32 gScreenWidth;
 extern s32 gScreenHeight;
@@ -92,7 +92,7 @@ void func_8005DC6C(Panel *arg0, f32 arg1) {
 
     if (p->reset != 0) {
         p->reset = 0;
-        p->sel = D_800C40D0[gMenuPlayer];
+        p->sel = gPadProfileForPort[gMenuPlayer];
         D_800B4F2C = D_800CC9C4[gMenuPlayer];
     }
     if ((p->flag4 != 0) && (p->timer == 0.0f)) {
@@ -101,24 +101,24 @@ void func_8005DC6C(Panel *arg0, f32 arg1) {
     }
     if ((p->flag5 != 0) && (p->timer == 0.0f)) {
         p->timer = getAnimClock();
-        D_800C40D0[gMenuPlayer] = p->sel;
+        gPadProfileForPort[gMenuPlayer] = p->sel;
         D_800CC9C4[gMenuPlayer] = D_800B4F2C;
     }
     if (drawSlidingPanel(arg0, arg1) != 0) {
         y0 = gPanelTopY;
         x0 = gPanelMidX + 0x37;
         h = gPanelBottomY - y0;
-        drawRectGradient(gPanelLeftX, y0, x0 - gPanelLeftX, h, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
-        drawRectGradient(x0, y0, 0x3C, h, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
-        func_8005557C(D_80089960, 0, 0, 0, gScreenWidth, gScreenHeight, 0xFF, 0xFF, 0xFF, (s32)(arg1 * 255.0f));
-        func_8005557C(D_80089964, 0, 0, 0, gScreenWidth, gScreenHeight, 0xFF, 0xFF, 0xFF, (s32)(arg1 * 32.0f));
+        drawRectHorizontalGradient(gPanelLeftX, y0, x0 - gPanelLeftX, h, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
+        drawRectHorizontalGradient(x0, y0, 0x3C, h, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
+        drawTableTexture(D_80089960, 0, 0, 0, gScreenWidth, gScreenHeight, 0xFF, 0xFF, 0xFF, (s32)(arg1 * 255.0f));
+        drawTableTexture(D_80089964, 0, 0, 0, gScreenWidth, gScreenHeight, 0xFF, 0xFF, 0xFF, (s32)(arg1 * 32.0f));
         obj = p->items[p->sel];
         obj->draw(obj, (f32)p->x, (f32)p->y, 1, arg1);
         setFont(gHudFont);
         setTextColor(gLabelColorR.r, gLabelColorR.g, gLabelColorR.b);
         setTextAlpha(0xFF);
         spriteSetScale(1.0f, 0.6f);
-        setTextClipRect();
+        setTextStateAndScissor();
         if (D_800B4F2C > 0) {
             setTextPos((f32)(p->x + 0x82), (f32)(p->y + 0x91));
             drawText(getTextById(D_8008A224));
@@ -136,18 +136,18 @@ void func_8005DC6C(Panel *arg0, f32 arg1) {
         setTextPos((f32)(p->x + 0xD7), (f32)(p->y + 0x98));
         drawText(getTextById(D_8008A218));
         for (i = 0; i < 13; i++) {
-            if (D_80081740[p->sel][i].maskIdx != -1) {
+            if (gPadBindingProfiles[p->sel][i].maskIdx != -1) {
                 if (i != 0) {
                     draw = 0;
-                    if (D_80081740[p->sel][i].mode == 2) {
+                    if (gPadBindingProfiles[p->sel][i].mode == 2) {
                         hasAny = 1;
-                        if (*gPadState[gMenuPlayer] & D_80081740[p->sel][i].bit) {
+                        if (*gPadState[gMenuPlayer] & gPadBindingProfiles[p->sel][i].bit) {
                             draw = 1;
                             setTextColor(0xFF, 0xFF, 0);
                         }
-                    } else if (D_80081740[p->sel][i].mode == 1) {
+                    } else if (gPadBindingProfiles[p->sel][i].mode == 1) {
                         hasAny = 1;
-                        if (!(*gPadState[gMenuPlayer] & D_80081740[p->sel][i].bit)) {
+                        if (!(*gPadState[gMenuPlayer] & gPadBindingProfiles[p->sel][i].bit)) {
                             draw = 1;
                             setTextColor(gLabelColorR.r, gLabelColorR.g, gLabelColorR.b);
                         }
@@ -156,10 +156,10 @@ void func_8005DC6C(Panel *arg0, f32 arg1) {
                         setTextColor(gLabelColorR.r, gLabelColorR.g, gLabelColorR.b);
                     }
                     if (draw != 0) {
-                        setTextClipRect();
-                        sp38 = D_80081740[p->sel][i].maskIdx;
+                        setTextStateAndScissor();
+                        sp38 = gPadBindingProfiles[p->sel][i].maskIdx;
                         while (sp38 != 0) {
-                            func_8005DBF0(&sp38, &sp3C, &sp40);
+                            popFlaggedMarkerPos(&sp38, &sp3C, &sp40);
                             setTextPos((f32)(p->x + sp3C), (f32)(p->y + sp40));
                             drawText(getTextById(*D_80085464[i]));
                         }
@@ -169,7 +169,7 @@ void func_8005DC6C(Panel *arg0, f32 arg1) {
         }
         if (hasAny != 0) {
             setTextColor(0xFF, 0xFF, 0);
-            setTextClipRect();
+            setTextStateAndScissor();
             setTextPos((f32)(p->x + 0xFA), (f32)(p->y + 0x19));
             drawText(getTextById(D_8008A1FC));
         }

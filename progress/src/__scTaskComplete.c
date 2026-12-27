@@ -1,10 +1,3 @@
-/* identical to __scTaskComplete in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800719B0 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __scTaskComplete in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80086FB0 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __scTaskComplete in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __scTaskComplete in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __scTaskComplete in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,20 +20,31 @@ extern char D_8008F378[];
 extern char D_8008F37C[];
 extern s32 D_80086E7C;
 
-s32 __scTaskComplete(s32 arg0, void *arg1) {
+typedef struct {
+    u8 pad0[4];
+    s32 state;
+    s32 flags;
+    s32 framebuffer;
+    s32 type;
+    u8 pad14[0x3C];
+    s32 msgQueue;
+    s32 msg;
+} ScTask;
 
-    if (!(M2C_FIELD(arg1, s32 *, 4) & 3)) {
-        if (M2C_FIELD(arg1, s32 *, 0x50) == 0) {
+/* Finishes a scheduler task once its RSP/RDP work is done: posts its completion message and, for a swapped framebuffer, swaps the video buffer. Returns 1 if completed, 0 if work is still pending. */
+s32 __scTaskComplete(s32 unused, ScTask *task) {
+    if (!(task->state & 3)) {
+        if (task->msgQueue == 0) {
             osAssertFail(D_8008F378, D_8008F37C, 0x178);
         }
-        osSendMesg(M2C_FIELD(arg1, s32 *, 0x50), M2C_FIELD(arg1, s32 *, 0x54), 1);
-        if (M2C_FIELD(arg1, s32 *, 0x10) == 1) {
-            if ((M2C_FIELD(arg1, s32 *, 8) & 0x60) == 0x60) {
+        osSendMesg(task->msgQueue, task->msg, 1);
+        if (task->type == 1) {
+            if ((task->flags & 0x60) == 0x60) {
                 if (D_80086E7C != 0) {
                     osViBlack(0);
                     D_80086E7C = 0;
                 }
-                osViSwapBuffer(M2C_FIELD(arg1, s32 *, 0xC));
+                osViSwapBuffer(task->framebuffer);
             }
         }
         return 1;

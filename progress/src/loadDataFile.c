@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,24 +18,27 @@ extern f32 m2c_fbits;
 void func_8004605C(char *, int); /* matched callee */
 M2C_UNK func_80046008(s8 *, M2C_UNK *);             /* extern */
 M2C_UNK func_80046028(s8 *, M2C_UNK *);             /* extern */
-M2C_UNK func_80046064(s8 *, s32);                   /* extern */
+M2C_UNK initTextParser(s8 *, s32);                   /* extern */
 M2C_UNK func_80046128(s8 *);                        /* extern */
-M2C_UNK func_80047DF0(M2C_UNK);                     /* extern */
-extern s8 D_80084AA8;
-extern M2C_UNK D_8008C91C;
-extern M2C_UNK D_8008C924;
+M2C_UNK parseDataFileBlocks(M2C_UNK);                     /* extern */
+extern s8 dataFileBusy;
+extern M2C_UNK kParserDelims;
+extern M2C_UNK kParserSymbols;
 extern M2C_UNK gRenderState;
 
-void loadDataFile(s32 arg0, M2C_UNK arg1) {
-    s8 *temp_s0;
+/* Loads one data file through the shared parser state in gRenderState: sets up the parser for
+ * fileId with the delimiter and symbol tables, parses the file's top-level blocks, then closes it.
+ * dataFileBusy is set while the load runs. */
+void loadDataFile(s32 fileId, M2C_UNK fileName) {
+    s8 *parser;
 
-    temp_s0 = (char *)&gRenderState + 0x24AD0;
-    D_80084AA8 = 1;
-    func_80046064(temp_s0, arg0);
-    func_80046008(temp_s0, &D_8008C91C);
-    func_80046028(temp_s0, &D_8008C924);
-    func_8004605C(temp_s0, 0x400);
-    func_80047DF0(arg1);
-    func_80046128(temp_s0);
-    D_80084AA8 = 0;
+    parser = (char *)&gRenderState + 0x24AD0;
+    dataFileBusy = 1;
+    initTextParser(parser, fileId);
+    func_80046008(parser, &kParserDelims);
+    func_80046028(parser, &kParserSymbols);
+    func_8004605C(parser, 0x400);
+    parseDataFileBlocks(fileName);
+    func_80046128(parser);
+    dataFileBusy = 0;
 }

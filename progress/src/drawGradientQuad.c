@@ -13,7 +13,7 @@ typedef struct {
 void *allocMatrix(void);
 Vtx *allocVertices(s32);
 void guOrtho(void *, f32, f32, f32, f32, f32, f32, f32);
-void func_80014F64(void *, s32);
+void applyMaterialState(void *, s32);
 void guMtxIdent(void *);
 
 extern u32 D_80084CD0;
@@ -31,7 +31,7 @@ extern Gfx *gGfxPtr;
     Vtx *verts;
     Gfx *dl;
 
-    func_80014F64(&D_80084CD0, 1);
+    applyMaterialState(&D_80084CD0, 1);
     projMtx = allocMatrix();
     guOrtho(projMtx, 0.0f, (f32)gScreenWidth, (f32)(-gScreenHeight), 0.0f, -1.0f, 1.0f, 1.0f);
     dl = gGfxPtr++;

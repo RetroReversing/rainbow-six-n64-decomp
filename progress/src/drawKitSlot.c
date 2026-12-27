@@ -34,7 +34,7 @@ typedef struct {
 } Obj;
 
 extern void func_80042C34(Obj *, s32);
-extern void func_80054A28(u16 *, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void drawTextureRect(u16 *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern Global848C4 *gDrawCtx;
 
 /* Refreshes the kit slot's bar value if it changed, then draws its box using the global draw context. */ void drawKitSlot(Obj *slot) {
@@ -54,5 +54,5 @@ extern Global848C4 *gDrawCtx;
     gr = gDrawCtx->color->g;
     b = gDrawCtx->color->b;
     a = gDrawCtx->color->a;
-    func_80054A28(slot->m2C, px, py, w, h, r, gr, b, a);
+    drawTextureRect(slot->m2C, px, py, w, h, r, gr, b, a);
 }

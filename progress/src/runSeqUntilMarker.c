@@ -28,11 +28,11 @@ typedef struct Chan {
 
 extern u8 *(*gSeqOpcodeHandlers[])(Chan *, u8 *);
 void func_80065E98(s32);
-void func_800671D4(Chan *);
-void func_80067298(Chan *);
+void stepVoiceVolumeSeq(Chan *);
+void advanceVoiceSequence(Chan *);
 s32 startSeqBank(void);
-extern s32 audioVoiceCount;
-extern Chan *audioVoices;
+extern s32 gAudioVoiceCount;
+extern Chan *gAudioVoices;
 
 /* Runs every voice bound to seqId on this bank's handle through its sequence bytecode until the
  * stop-marker opcode (0xAB with argument stopMarker) or the end of data, then releases the handle. */
@@ -50,8 +50,8 @@ s32 runSeqUntilMarker(s32 seqId, s32 stopMarker)
     u8 *afterLen;
 
     handle = startSeqBank();
-    chan = audioVoices;
-    for (i = 0; i < audioVoiceCount; i++, chan++) {
+    chan = gAudioVoices;
+    for (i = 0; i < gAudioVoiceCount; i++, chan++) {
         if (chan->handle != handle || chan->seqId != seqId || chan->seqPtr == NULL) {
             continue;
         }
@@ -115,10 +115,10 @@ s32 runSeqUntilMarker(s32 seqId, s32 stopMarker)
         }
         chan->x40 = chan->time;
         if (chan->x38 != 0) {
-            func_800671D4(chan);
+            stepVoiceVolumeSeq(chan);
         }
         if (chan->x34 != 0) {
-            func_80067298(chan);
+            advanceVoiceSequence(chan);
         }
     }
     func_80065E98(handle);

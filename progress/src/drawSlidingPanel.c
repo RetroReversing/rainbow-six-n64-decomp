@@ -8,9 +8,9 @@ typedef struct {
 
 extern void func_80005448(void);
 extern void drawTexEntry(s32, f32, f32, f32, f32);
-extern void func_80014F64(void *, s32);
-extern f32 func_80053C94(f32 *, f32, f32);
-extern void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void applyMaterialState(void *, s32);
+extern f32 getAnimRampFraction(f32 *, f32, f32);
+extern void drawRectHorizontalGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 extern u8 gHudMaterial[];
 extern u8 gHudAlpha;
@@ -33,28 +33,28 @@ extern f64 D_8008EC08;
     s32 tickY;
 
     if (panel->f28 != 0.0f) {
-        progress = func_80053C94(&panel->f28, 0.0f, 0.35f);
-        leftX = gPanelLeftX * (1.0 - func_80053C94(&panel->f28, 0.0f, 0.15f));
-        midX = gPanelMidX * (1.0 - func_80053C94(&panel->f28, 0.15f, 0.25f));
+        progress = getAnimRampFraction(&panel->f28, 0.0f, 0.35f);
+        leftX = gPanelLeftX * (1.0 - getAnimRampFraction(&panel->f28, 0.0f, 0.15f));
+        midX = gPanelMidX * (1.0 - getAnimRampFraction(&panel->f28, 0.15f, 0.25f));
         if (progress == 1.0) {
             panel->f2D = 1;
         }
         opened = 0;
     } else {
-        progress = func_80053C94(&panel->f24, 0.0f, 0.7f);
-        leftX = gPanelLeftX * func_80053C94(&panel->f24, 0.0f, 0.3f);
-        midX = gPanelMidX * func_80053C94(&panel->f24, 0.3f, 0.5f);
+        progress = getAnimRampFraction(&panel->f24, 0.0f, 0.7f);
+        leftX = gPanelLeftX * getAnimRampFraction(&panel->f24, 0.0f, 0.3f);
+        midX = gPanelMidX * getAnimRampFraction(&panel->f24, 0.3f, 0.5f);
         opened = (progress == 1.0) ? 1 : 0;
     }
     if (midX > 0 && progress < D_8008EC08) {
         topY = gPanelTopY;
         panelH = gPanelBottomY - topY;
-        drawRectGradient(leftX, topY, midX - leftX, panelH, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
-        drawRectGradient(midX, topY, 0x3C, panelH, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
+        drawRectHorizontalGradient(leftX, topY, midX - leftX, panelH, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
+        drawRectHorizontalGradient(midX, topY, 0x3C, panelH, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
     }
     func_80005448();
     gHudAlpha = (u8)(alpha * 255.0f);
-    func_80014F64(gHudMaterial, 1);
+    applyMaterialState(gHudMaterial, 1);
     drawTexEntry(D_80089950 + 2, leftX, gPanelTopY, 1.0f, 1.0f);
     for (tickY = gPanelTopY; tickY < gPanelBottomY; tickY += 0xC) {
         drawTexEntry(D_80089950 + 1, leftX, tickY, 1.0f, 1.0f);

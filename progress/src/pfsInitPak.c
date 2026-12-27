@@ -409,7 +409,7 @@ extern OSTime osThreadProfileReadTime(OSId);
 extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
-extern void *D_80000308;
+extern void *osRomBase;
 extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;

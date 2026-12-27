@@ -28,29 +28,29 @@ extern M2C_UNK D_8008F378;
 extern M2C_UNK D_8008F37C;
 
 typedef struct { unsigned char pad[632]; void * value; } __repair_field_278;
-void __scHandleRDP(void *arg0) {
-    s32 sp10;
-    s32 sp14;
-    s32 var_s0;
-    void *temp_a1;
+/* Called when the RDP finishes a task: clears the running task, marks it complete and reschedules the next one */ void __scHandleRDP(void *sched) {
+    s32 nextTask;
+    s32 nextFlags;
+    s32 schedFlags;
+    void *task;
 
-    sp10 = 0;
-    sp14 = 0;
-    if (((__repair_field_278 *)arg0)->value == NULL) {
+    nextTask = 0;
+    nextFlags = 0;
+    if (((__repair_field_278 *)sched)->value == NULL) {
         osAssertFail(&D_8008F378, &D_8008F37C, 0x13D);
     }
-    if (M2C_FIELD(((__repair_field_278 *)arg0)->value, s32 *, 0x10) != 1) {
+    if (M2C_FIELD(((__repair_field_278 *)sched)->value, s32 *, 0x10) != 1) {
         osAssertFail(&D_8008F378, &D_8008F37C, 0x13E);
     }
-    temp_a1 = ((__repair_field_278 *)arg0)->value;
-    ((__repair_field_278 *)arg0)->value = NULL;
-    M2C_FIELD(temp_a1, s32 *, 4) = (s32) (M2C_FIELD(temp_a1, s32 *, 4) & ~1);
-    __scTaskComplete(arg0, temp_a1);
-    var_s0 = (M2C_FIELD(arg0, s32 *, 0x274) == 0) * 2;
-    if (((__repair_field_278 *)arg0)->value == NULL) {
-        var_s0 |= 1;
+    task = ((__repair_field_278 *)sched)->value;
+    ((__repair_field_278 *)sched)->value = NULL;
+    M2C_FIELD(task, s32 *, 4) = (s32) (M2C_FIELD(task, s32 *, 4) & ~1);
+    __scTaskComplete(sched, task);
+    schedFlags = (M2C_FIELD(sched, s32 *, 0x274) == 0) * 2;
+    if (((__repair_field_278 *)sched)->value == NULL) {
+        schedFlags |= 1;
     }
-    if (__scSchedule(arg0, &sp10, &sp14, var_s0) != var_s0) {
-        __scExec(arg0, sp10, sp14);
+    if (__scSchedule(sched, &nextTask, &nextFlags, schedFlags) != schedFlags) {
+        __scExec(sched, nextTask, nextFlags);
     }
 }

@@ -1,23 +1,20 @@
 extern f64 D_8008A380;
-s32 rayPlaneIntersect(void *arg0, void *arg1, void *arg2, void *arg3)
-{
-  f32 unset_f3;
-  f32 temp_f6_2;
-  s32 var_v0;
-  f32 temp;
-  var_v0 = 0;
-  temp = (((*((f32 *) (((u8 *) arg1) + 0))) * (*((f32 *) (((u8 *) arg2) + 0)))) + ((*((f32 *) (((u8 *) arg1) + 4))) * (*((f32 *) (((u8 *) arg2) + 4))))) + ((*((f32 *) (((u8 *) arg1) + 8))) * (*((f32 *) (((u8 *) arg2) + 8))));
-  if (temp != 0.0f)
-  {
-    temp_f6_2 = -(((*((f32 *) (((u8 *) arg2) + 0xC))) + ((((*((f32 *) (((u8 *) arg0) + 0))) * (*((f32 *) (((u8 *) arg2) + 0)))) + ((*((f32 *) (((u8 *) arg0) + 4))) * (*((f32 *) (((u8 *) arg2) + 4))))) + ((*((f32 *) (((u8 *) arg0) + 8))) * (*((f32 *) (((u8 *) arg2) + 8)))))) / ((((*((f32 *) (((u8 *) arg1) + 0))) * (*((f32 *) (((u8 *) arg2) + 0)))) + ((*((f32 *) (((u8 *) arg1) + 4))) * (*((f32 *) (((u8 *) arg2) + 4))))) + ((*((f32 *) (((u8 *) arg1) + 8))) * (*((f32 *) (((u8 *) arg2) + 8))))));
-    if ((!(((f64) temp_f6_2) < 0.0)) && (!(D_8008A380 < ((f64) temp_f6_2))))
-    {
-      *((f32 *) (((u8 *) arg3) + 0)) = (f32) ((*((f32 *) (((u8 *) arg0) + 0))) + (temp_f6_2 * (*((f32 *) (((u8 *) arg1) + 0)))));
-      *((f32 *) (((u8 *) arg3) + 4)) = (f32) ((*((f32 *) (((u8 *) arg0) + 4))) + (temp_f6_2 * (*((f32 *) (((u8 *) arg1) + 4)))));
-      var_v0 = 1;
-      *((f32 *) (((u8 *) arg3) + 8)) = (f32) ((*((f32 *) (((u8 *) arg0) + 8))) + (temp_f6_2 * (*((f32 *) (((u8 *) arg1) + 8)))));
-    }
-  }
-  return var_v0;
-}
 
+/* Intersects the segment origin + t * dir (0 <= t <= 1) with a plane. On a hit, writes the point to hit and returns 1. */
+s32 rayPlaneIntersect(Vec3 *origin, Vec3 *dir, Plane *plane, Vec3 *hit) {
+    s32 hitFound = 0;
+    f32 denom;
+    f32 t;
+
+    denom = dir->x * plane->normal.x + dir->y * plane->normal.y + dir->z * plane->normal.z;
+    if (denom != 0.0f) {
+        t = -((plane->d + (origin->x * plane->normal.x + origin->y * plane->normal.y + origin->z * plane->normal.z)) / (dir->x * plane->normal.x + dir->y * plane->normal.y + dir->z * plane->normal.z));
+        if (!((f64)t < 0.0) && !(D_8008A380 < (f64)t)) {
+            hit->x = (f32)(origin->x + t * dir->x);
+            hit->y = (f32)(origin->y + t * dir->y);
+            hitFound = 1;
+            hit->z = (f32)(origin->z + t * dir->z);
+        }
+    }
+    return hitFound;
+}

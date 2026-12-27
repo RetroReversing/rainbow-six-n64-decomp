@@ -1,10 +1,3 @@
-/* identical to func_8007542C in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007255C in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_802B5660 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800191AC in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80296690_code_802892D8 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004771C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in alResampleParam in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef void (*CbFn)(void *, s32, s32);
 
 typedef struct AlFilter {
@@ -41,7 +34,7 @@ typedef s32 ParamWord;
 
 s32 alResampleParam(AlResample *resample, s32 param, ParamWord value) {
     AlResample *self = resample;
-    AlFilter *node;
+    AlFilter *child;
 
     switch (param) {
     case 1:
@@ -52,16 +45,16 @@ s32 alResampleParam(AlResample *resample, s32 param, ParamWord value) {
         self->active = 1;
         self->stopping = 0;
         self->flush = 0;
-        node = resample->child;
-        if (node != NULL) {
-            node->cb(node, 4, 0);
+        child = resample->child;
+        if (child != NULL) {
+            child->cb(child, 4, 0);
         }
         return 0;
     case 9:
         self->stopping = 1;
-        node = resample->child;
-        if (node != NULL) {
-            node->cb(node, 9, 0);
+        child = resample->child;
+        if (child != NULL) {
+            child->cb(child, 9, 0);
         }
         return 0;
     case 7:
@@ -73,9 +66,9 @@ s32 alResampleParam(AlResample *resample, s32 param, ParamWord value) {
     default:
         break;
     }
-    node = resample->child;
-    if (node != NULL) {
-        node->cb(node, param, value);
+    child = resample->child;
+    if (child != NULL) {
+        child->cb(child, param, value);
     }
     return 0;
 }

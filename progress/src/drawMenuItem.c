@@ -7,14 +7,14 @@ typedef struct {
 } MenuItem;
 
 void func_80005448(void);
-void func_80014F64(char *, s32);
+void applyMaterialState(char *, s32);
 void setFont(s32);
-void setTextClipRect(void);
+void setTextStateAndScissor(void);
 void setTextPos(f32, f32);
 void setTextAlpha(u8);
 void setTextColor(s32, s32, s32);
 void drawText(s32);
-void func_8005557C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void drawTableTexture(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 getTextById(s32);
 
 extern s32 gHudFont;
@@ -39,16 +39,16 @@ void drawMenuItem(MenuItem *arg0, f32 arg1, f32 arg2, u8 arg3, f32 arg4) {
     } else {
         setTextAlpha((u8)(arg4 * 128.0f));
     }
-    setTextClipRect();
+    setTextStateAndScissor();
     setTextPos(arg1, (arg2 + (f32)obj->yOff) - 4.0f);
     drawText(getTextById(*obj->label));
     setTextPos(arg1 + 160.0f, (arg2 + (f32)obj->yOff) - 4.0f);
     drawText(getTextById((*obj->count > 0) ? D_8008A1E8 : D_8008A280));
     func_80005448();
     gHudAlpha = (u8)(arg4 * 255.0f);
-    func_80014F64(gHudMaterial, 1);
-    func_8005557C(D_80089970, 0, (s32)(arg1 + 125.0f), (s32)(arg2 - 4.0f), 0xF, 6, 0xFF, 0xFF, 0xFF, (s32)(arg4 * 255.0f));
-    func_8005557C(D_80089974, 0, (s32)(arg1 + 125.0f), (s32)(arg2 + 3.0f), 0xF, 6, 0xFF, 0xFF, 0xFF, (s32)(arg4 * 255.0f));
-    func_8005557C(D_80089968, 0, (s32)(arg1 + 300.0f), (s32)(arg2 - 3.0f), 0xA, 0xA, 0xFF, 0xFF, 0xFF, (s32)(arg4 * 255.0f));
-    func_8005557C(D_8008996C, 0, (s32)(arg1 + 316.0f), (s32)(arg2 - 3.0f), 0xA, 0xA, 0xFF, 0xFF, 0xFF, (s32)(arg4 * 255.0f));
+    applyMaterialState(gHudMaterial, 1);
+    drawTableTexture(D_80089970, 0, (s32)(arg1 + 125.0f), (s32)(arg2 - 4.0f), 0xF, 6, 0xFF, 0xFF, 0xFF, (s32)(arg4 * 255.0f));
+    drawTableTexture(D_80089974, 0, (s32)(arg1 + 125.0f), (s32)(arg2 + 3.0f), 0xF, 6, 0xFF, 0xFF, 0xFF, (s32)(arg4 * 255.0f));
+    drawTableTexture(D_80089968, 0, (s32)(arg1 + 300.0f), (s32)(arg2 - 3.0f), 0xA, 0xA, 0xFF, 0xFF, 0xFF, (s32)(arg4 * 255.0f));
+    drawTableTexture(D_8008996C, 0, (s32)(arg1 + 316.0f), (s32)(arg2 - 3.0f), 0xA, 0xA, 0xFF, 0xFF, 0xFF, (s32)(arg4 * 255.0f));
 }

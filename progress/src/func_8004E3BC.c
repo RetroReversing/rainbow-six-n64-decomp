@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800440C8(s32);                         /* extern */
+M2C_UNK refreshObjChildAlt(s32);                         /* extern */
 s32 findNamedObj(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK func_80048378(s32);                         /* extern */
 extern M2C_UNK D_8008DB80;
@@ -27,5 +27,5 @@ void func_8004E3BC(void) {
         func_80048378(M2C_FIELD(&gRenderState, s32 *, 0x253E0));
         return;
     }
-    func_800440C8(findNamedObj(&D_8008DB80, 0x10));
+    refreshObjChildAlt(findNamedObj(&D_8008DB80, 0x10));
 }

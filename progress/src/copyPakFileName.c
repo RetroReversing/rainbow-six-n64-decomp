@@ -1,5 +1,5 @@
-extern u8 D_8007E530[];
-extern u8 D_8007E531[];
+extern u8 gFontGlyphMap[];
+extern u8 gFontSourceMap[];
 s32 strlen(u8 *);
 
 /* Copies a file name into a 16-byte pak buffer, uppercasing letters and mapping them through a character table, then zero-pads the rest. */ void copyPakFileName(u8 *src, u8 *dst) {
@@ -15,8 +15,8 @@ s32 strlen(u8 *);
             ch -= 0x20;
         }
         for (tableIdx = 0; tableIdx < 0x66; tableIdx += 2) {
-            if (ch == D_8007E530[tableIdx]) {
-                ch = D_8007E531[tableIdx];
+            if (ch == gFontGlyphMap[tableIdx]) {
+                ch = gFontSourceMap[tableIdx];
                 break;
             }
         }

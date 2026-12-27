@@ -6,14 +6,14 @@ struct Node {
 
 void animSetPlayback(void *, f32, f32, f32);
 
-void animSetPlaybackChain(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    Node *var_s0;
+/* Applies animSetPlayback to anim and every animation linked after it through the next pointer at 0x40. */ void animSetPlaybackChain(void *anim, f32 speed, f32 blendWeight, f32 frame) {
+    Node *node;
 
-    var_s0 = arg0;
-    if (var_s0 != NULL) {
+    node = anim;
+    if (node != NULL) {
         do {
-            animSetPlayback(var_s0, arg1, arg2, arg3);
-            var_s0 = var_s0->next;
-        } while (var_s0 != NULL);
+            animSetPlayback(node, speed, blendWeight, frame);
+            node = node->next;
+        } while (node != NULL);
     }
 }

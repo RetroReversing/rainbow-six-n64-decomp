@@ -6,7 +6,7 @@ void loadDataFile(s32, s32);
 void func_8004C044(void);
 void setupPakScreen(void);
 void func_8004E1E8(void);
-void func_8004E7A8(void);
+void initSaveMenuButtons(void);
 void func_8004EC8C(void);
 void func_8004F154(void);
 void func_8004F390(void);
@@ -48,7 +48,7 @@ void loadScreen(s32 screenId) {
     } else if (screenId == D_8008962C) {
         func_8004E1E8();
     } else if (screenId == D_80089630) {
-        func_8004E7A8();
+        initSaveMenuButtons();
     } else if (screenId == D_80089634) {
         func_8004EC8C();
     } else if (screenId == D_80089638) {

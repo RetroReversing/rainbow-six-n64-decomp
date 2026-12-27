@@ -35,13 +35,13 @@ extern void initAudioDriver(Cfg *);
 extern void func_80065D84(void *, void *);
 extern void func_80065DE8(void *);
 extern void func_80065EF0(s32);
-extern void func_80065F4C(void *);
+extern void relocateVoiceBank(void *);
 extern s32 func_80065FD0(void *);
 extern void func_80065FD8(void *);
 extern void func_8006600C(void *);
 
-extern s32 D_8007C640;
-extern s32 D_8007C644;
+extern s32 gSoundVoice;
+extern s32 gCurrentSoundClip;
 extern s32 gSfxMono;
 extern u8 D_8007C64C[];
 extern s32 D_80089574;
@@ -108,12 +108,12 @@ extern u8 D_800EBD10[];
     D_800C2080 = 0x80;
     gBounceEffectType = 0x80;
     D_800E93E4 = 0x80;
-    D_8007C640 = 0;
-    D_8007C644 = 0;
+    gSoundVoice = 0;
+    gCurrentSoundClip = 0;
     gSfxMono = 0;
     for (i = 0; i < 4; i++) {
         func_80065D84(D_800BEFA8[i].f4, D_800BEFA8[i].f0);
-        func_80065F4C(D_800BEFA8[i].f8);
+        relocateVoiceBank(D_800BEFA8[i].f8);
     }
     for (i = 0; i < 4; i++) {
         D_800BEFA8[i].fC = func_80065FD0(D_800BEFA8[i].f8);

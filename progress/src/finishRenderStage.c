@@ -18,39 +18,39 @@ extern f32 m2c_fbits;
 
 void func_800417EC(void *); /* matched callee */
 void func_80045048(void); /* matched callee */
-void setRenderFlag(s32, s8); /* matched callee */
+void setButtonSuppressed(s32, s8); /* matched callee */
 void func_80049EF0(void *); /* matched callee */
-void func_8004AEF0(void *); /* matched callee */
-void func_800516E8(void); /* matched callee */
+void refreshObjMapMarker(void *); /* matched callee */
+void activateSelectedHudChildren(void); /* matched callee */
 M2C_UNK playSound(M2C_UNK);                     /* extern */
 M2C_UNK setRgbaColor(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_8004261C(s32, void *);                 /* extern */
-M2C_UNK func_80043A50(s32, s32);                    /* extern */
-M2C_UNK func_80051638();                            /* extern */
+M2C_UNK nodeListAppend(s32, s32);                    /* extern */
+M2C_UNK updateLandmarkSelection();                            /* extern */
 extern M2C_UNK gRenderState;
 
 /* Runs once per render stage: picks the pending or cached path, sets the stage colour, clears four render flags, plays the stage sound and marks the stage done. */ void finishRenderStage(void) {
     u32 listOffset;
     if (M2C_FIELD(&gRenderState, u8 *, 0x25494) == 0) {
         if (M2C_FIELD(&gRenderState, u8 *, 0x25495) != 0) {
-            func_80043A50(M2C_FIELD(&gRenderState, s32 *, 0x25688), M2C_FIELD(&gRenderState, s32 *, 0x25680)); listOffset = 0x25648;
+            nodeListAppend(M2C_FIELD(&gRenderState, s32 *, 0x25688), M2C_FIELD(&gRenderState, s32 *, 0x25680)); listOffset = 0x25648;
             func_8004261C(M2C_FIELD(&gRenderState, s32 *, 0x25680), M2C_FIELD(&gRenderState, M2C_UNK **, 0x256A0));
             func_800417EC(M2C_FIELD(&gRenderState, M2C_UNK **, 0x256A0));
-            func_8004AEF0(*(s32 *)((char *)&gRenderState + listOffset + (M2C_FIELD(&gRenderState, s32 *, 0x25490) * 4)));
-            func_800516E8();
+            refreshObjMapMarker(*(s32 *)((char *)&gRenderState + listOffset + (M2C_FIELD(&gRenderState, s32 *, 0x25490) * 4)));
+            activateSelectedHudChildren();
         } else if (M2C_FIELD(&gRenderState, u8 *, 0x25496) != 0) {
-            func_80043A50(M2C_FIELD(&gRenderState, s32 *, 0x25688), M2C_FIELD(&gRenderState, s32 *, 0x25684));
+            nodeListAppend(M2C_FIELD(&gRenderState, s32 *, 0x25688), M2C_FIELD(&gRenderState, s32 *, 0x25684));
             func_8004261C(M2C_FIELD(&gRenderState, s32 *, 0x25684), M2C_FIELD(&gRenderState, M2C_UNK **, 0x256A0));
             func_800417EC(M2C_FIELD(&gRenderState, M2C_UNK **, 0x256A0));
             func_80049EF0(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25644));
-            func_80051638();
+            updateLandmarkSelection();
         }
         setRgbaColor(M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25694), s32 *, 0xC), 0x65, 0x94, 0xAF, 0xFF);
         func_80045048();
-        setRenderFlag(0xE, 0);
-        setRenderFlag(0xF, 0);
-        setRenderFlag(0x10, 0);
-        setRenderFlag(0x11, 0);
+        setButtonSuppressed(0xE, 0);
+        setButtonSuppressed(0xF, 0);
+        setButtonSuppressed(0x10, 0);
+        setButtonSuppressed(0x11, 0);
         playSound(0x87);
         M2C_FIELD(&gRenderState, u8 *, 0x25494) = 1U;
     }

@@ -1,15 +1,15 @@
 s32 func_8002DB1C(void);
-s32 actorListReady(s32);
+s32 allTeamInSpawnBox(s32);
 s32 func_80032AE8(s32);
-s32 func_80032B10(s32);
-s32 actorListIdle(s32);
+s32 getSlotQueueCount(s32);
+s32 isTeamIdle(s32);
 void processLevelTriggers(void);
 void setDoneActionFlags(s32);
 s32 getDoneActionHiFlags(void);
 s32 renderSlotsSettled1(void);
 s32 renderSlotsSettled4(void);
 
-extern s32 pendingActionFlags;
+extern s32 gPendingActionFlags;
 extern s32 doneActionFlags;
 extern f32 sequenceTimer;
 extern s32 updateParity;
@@ -45,25 +45,25 @@ extern f32 gFrameTime;
     if (doneActionFlags & 0x80) {
         return 1;
     }
-    busyCount = func_80032B10(2);
-    busyCount += func_80032B10(3);
-    busyCount += func_80032B10(4);
-    busyCount += func_80032B10(5);
+    busyCount = getSlotQueueCount(2);
+    busyCount += getSlotQueueCount(3);
+    busyCount += getSlotQueueCount(4);
+    busyCount += getSlotQueueCount(5);
     if (busyCount == 0) {
         setDoneActionFlags(0x20000);
         return -1;
     }
-    pending = pendingActionFlags;
+    pending = gPendingActionFlags;
     if (pending == 0) {
         return 0;
     }
     while (pending != 0) {
         if (pending & 4) {
-            if (actorListReady(1)) {
+            if (allTeamInSpawnBox(1)) {
                 doneActionFlags |= 4;
                 return 1;
             }
-            if (actorListIdle(0)) {
+            if (isTeamIdle(0)) {
                 doneActionFlags |= 2;
                 return 1;
             }
@@ -73,7 +73,7 @@ extern f32 gFrameTime;
                 doneActionFlags |= 0x10;
                 return 1;
             }
-            if (actorListIdle(0)) {
+            if (isTeamIdle(0)) {
                 doneActionFlags |= 2;
                 return 1;
             }
@@ -83,10 +83,10 @@ extern f32 gFrameTime;
             pending &= ~0x40;
             doneActionFlags |= 0x40;
         } else if (pending & 8) {
-            if (!actorListReady(2)) return 0;
-            if (!actorListReady(3)) return 0;
-            if (!actorListReady(4)) return 0;
-            if (!actorListReady(5)) return 0;
+            if (!allTeamInSpawnBox(2)) return 0;
+            if (!allTeamInSpawnBox(3)) return 0;
+            if (!allTeamInSpawnBox(4)) return 0;
+            if (!allTeamInSpawnBox(5)) return 0;
             pending &= ~8;
         } else if (pending & 0x20) {
             if (!renderSlotsSettled4()) return 0;
@@ -96,7 +96,7 @@ extern f32 gFrameTime;
             if (!func_80032AE8(0)) {
                 return 0;
             }
-            if (!actorListIdle(0)) return 0;
+            if (!isTeamIdle(0)) return 0;
             pending &= ~2;
             doneActionFlags |= 2;
         }

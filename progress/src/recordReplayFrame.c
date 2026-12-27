@@ -36,7 +36,7 @@ typedef struct {
 } Pad;
 
 extern Replay *heapAlloc(s32);
-extern void func_80029D60(void);
+extern void saveReplayFile(void);
 extern void func_80029AC0(void);
 
 extern s32 gActorCount;
@@ -78,7 +78,7 @@ extern f32 gFrameTime;
         if (replay->count < 900) {
             replay->count++;
         } else {
-            func_80029D60();
+            saveReplayFile();
             func_80029AC0();
             replayActive = 0;
         }

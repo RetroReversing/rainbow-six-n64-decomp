@@ -4,10 +4,10 @@ typedef struct {
 } Obj;
 
 Obj *newLayoutNode(s32, s32);
-void objAppendChild(Obj *, s32);
+void appendWidgetChild(Obj *, s32);
 void readToken(void *, void *);
 s32 lookupNamedValue(void *, s32);
-s32 readParsedValue(s32);
+s32 readConfigValue(s32);
 s32 strCompare(void *, const char *);
 extern const char *kTokenOpenBrace;
 extern const char *kTokenCloseBrace;
@@ -19,8 +19,8 @@ extern s32 gRenderState;
 
 /* Parses one layout block: a layout keyword (VERTICAL, STACKED or SCATTERED; anything else is horizontal), two values, then the child names inside braces, and returns the new layout node holding them. */ Obj *parseLayoutBlock(void) {
     s32 layout = 0;
-    s32 initialValue = readParsedValue(2);
-    s32 sizeRef = readParsedValue(3);
+    s32 initialValue = readConfigValue(2);
+    s32 sizeRef = readConfigValue(3);
     char *parser;
     char *token;
     char *parserNext;
@@ -52,7 +52,7 @@ extern s32 gRenderState;
 loop_9:
     readToken((char *)&gRenderState + 0x24AD0, tokenNext);
     if (strCompare(tokenNext, kTokenCloseBrace) != 0) {
-        objAppendChild(layoutNode, lookupNamedValue(tokenNext, 0xF));
+        appendWidgetChild(layoutNode, lookupNamedValue(tokenNext, 0xF));
         goto loop_9;
     }
     return layoutNode;

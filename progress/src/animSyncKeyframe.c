@@ -8,15 +8,15 @@ typedef struct {
     f32 *table;
 } Track;
 
-void func_8001ABF0(Track *);
-void func_8001AC20(Track *);
+void animStepNextKey(Track *);
+void animStepPrevKey(Track *);
 
-void animSyncKeyframe(Track *arg0) {
-    f32 val = arg0->val;
-    while (arg0->table[arg0->idx + 1] < val && arg0->idx < arg0->count - 2) {
-        func_8001ABF0(arg0);
+/* Moves the track's key index forward or back until the current sample value lies between the neighbouring keys. */ void animSyncKeyframe(Track *track) {
+    f32 val = track->val;
+    while (track->table[track->idx + 1] < val && track->idx < track->count - 2) {
+        animStepNextKey(track);
     }
-    while (val < arg0->table[arg0->idx] && arg0->idx > 0) {
-        func_8001AC20(arg0);
+    while (val < track->table[track->idx] && track->idx > 0) {
+        animStepPrevKey(track);
     }
 }

@@ -3,7 +3,7 @@ typedef struct {
     u32 w1;
 } Gfx;
 
-void func_80014F64(void *, s32);
+void applyMaterialState(void *, s32);
 extern u8 D_80084C50[];
 extern u8 D_80084CBC[];
 extern u8 D_80084CBD;
@@ -17,7 +17,7 @@ void drawRectRgba(s32 x, s32 y, s32 w, s32 h, s32 red, s32 green, s32 blue, s32 
         u16 color;
 
         color = (((red << 8) & 0xF800) | ((green << 3) & 0x7C0) | ((blue >> 2) & 0x3E) | 1);
-        func_80014F64(D_80084C50, 1);
+        applyMaterialState(D_80084C50, 1);
         {
             Gfx *g = gGfxPtr++;
             g->w0 = 0xF7000000;
@@ -37,7 +37,7 @@ void drawRectRgba(s32 x, s32 y, s32 w, s32 h, s32 red, s32 green, s32 blue, s32 
         D_80084CBD = green;
         D_80084CBE = blue;
         D_80084CBF = alpha;
-        func_80014F64(D_80084CBC - 0x2C, 1);
+        applyMaterialState(D_80084CBC - 0x2C, 1);
         {
             Gfx *g = gGfxPtr++;
             g->w0 = 0xE4000000 | (((x + w) & 0xFFF) << 12) | ((y + h) & 0xFFF);

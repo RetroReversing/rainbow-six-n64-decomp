@@ -10,7 +10,7 @@
 /* identical to __osSiRawStartDma in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSiRawStartDma in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8029C638 in South Park (local match library) (matched), with its names changed by decompdecomp */
-s32 func_80076680(void) ;
+s32 siStatusBusy(void) ;
                                                   
  
 
@@ -28,24 +28,24 @@ s32 osVirtualToPhysical(s32);
 s32 osInvalDCache(s32, s32);
 s32 osWritebackDCache(s32, s32);
 
-s32 __osSiRawStartDma(s32 arg0, s32 arg1) {
-    if (arg1 & 3) {
+/* Starts a raw serial-interface DMA of 64 bytes at ramAddr: direction 0 reads from the PIF into RAM, 1 writes RAM to the PIF (writing back the cache first). Returns -1 if the SI is busy. */ s32 __osSiRawStartDma(s32 direction, s32 ramAddr) {
+    if (ramAddr & 3) {
         osAssertFail(&D_8008F420, &D_8008F424, 0x37);
     }
-    if (func_80076680() != 0) {
+    if (siStatusBusy() != 0) {
         return -1;
     }
-    if (arg0 == 1) {
-        osWritebackDCache(arg1, 0x40);
+    if (direction == 1) {
+        osWritebackDCache(ramAddr, 0x40);
     }
-    *(volatile s32 *)0xA4800000 = osVirtualToPhysical(arg1);
-    if (arg0 == 0) {
+    *(volatile s32 *)0xA4800000 = osVirtualToPhysical(ramAddr);
+    if (direction == 0) {
         *(volatile s32 *)0xA4800004 = 0x1FC007C0;
     } else {
         *(volatile s32 *)0xA4800010 = 0x1FC007C0;
     }
-    if (arg0 == 0) {
-        osInvalDCache(arg1, 0x40);
+    if (direction == 0) {
+        osInvalDCache(ramAddr, 0x40);
     }
     return 0;
 }

@@ -8,32 +8,32 @@ extern Node *heapAllocList;
 extern Node *heapFreeList;
 extern s32 heapBytesUsed;
 extern s32 heapBytesFree;
-void func_8001E0EC(Node *);
+void mergeFreeBlocks(Node *);
 
-s32 heapFree(s32 arg0) {
-    Node *prev;
-    Node *cur;
+/* Returns the block at addr from the allocated list to the free list, merging it with neighbours; returns 0 on success, or addr if it was not allocated. */ s32 heapFree(s32 addr) {
+    Node *prevNode;
+    Node *allocNode;
 
-    if (arg0 != 0) {
-        prev = NULL;
-        cur = heapAllocList;
-        while (cur != NULL) {
-            if (cur->ptr == arg0) {
-                if (prev != NULL) {
-                    prev->next = cur->next;
+    if (addr != 0) {
+        prevNode = NULL;
+        allocNode = heapAllocList;
+        while (allocNode != NULL) {
+            if (allocNode->ptr == addr) {
+                if (prevNode != NULL) {
+                    prevNode->next = allocNode->next;
                 } else {
-                    heapAllocList = cur->next;
+                    heapAllocList = allocNode->next;
                 }
-                cur->next = heapFreeList;
-                heapFreeList = cur;
-                heapBytesUsed -= cur->size;
-                heapBytesFree += cur->size;
-                func_8001E0EC(cur);
+                allocNode->next = heapFreeList;
+                heapFreeList = allocNode;
+                heapBytesUsed -= allocNode->size;
+                heapBytesFree += allocNode->size;
+                mergeFreeBlocks(allocNode);
                 return 0;
             }
-            prev = cur;
-            cur = cur->next;
+            prevNode = allocNode;
+            allocNode = allocNode->next;
         }
     }
-    return arg0;
+    return addr;
 }

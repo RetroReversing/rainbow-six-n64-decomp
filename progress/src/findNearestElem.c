@@ -24,28 +24,28 @@ void vec3fCopy(Vec3f *, Vec3f *);
 f32 vec3DistanceBetween(Vec3f *, Vec3f *);
 extern Obj *gCurLevel;
 
-Elem *findNearestElem(Vec3f *arg0) {
-    Vec3f mid;
-    Vec3f cur;
+/* Returns the level element whose centre in the XY plane is nearest to pos (z is ignored), or NULL if none is within 65535 units. */ Elem *findNearestElem(Vec3f *pos) {
+    Vec3f center;
+    Vec3f probe;
     f32 bestDist;
-    s32 i;
-    Elem *best;
+    s32 index;
+    Elem *nearest;
 
     bestDist = 65535.0f;
-    best = NULL;
-    for (i = 0; i < gCurLevel->count; i++) {
+    nearest = NULL;
+    for (index = 0; index < gCurLevel->count; index++) {
         f32 dist;
 
-        mid.x = (gCurLevel->elems[i].x0 + gCurLevel->elems[i].x1) / 2.0f;
-        mid.y = (gCurLevel->elems[i].y0 + gCurLevel->elems[i].y1) / 2.0f;
-        mid.z = 0.0f;
-        vec3fCopy(&cur, arg0);
-        cur.z = 0.0f;
-        dist = vec3DistanceBetween(&mid, &cur);
+        center.x = (gCurLevel->elems[index].x0 + gCurLevel->elems[index].x1) / 2.0f;
+        center.y = (gCurLevel->elems[index].y0 + gCurLevel->elems[index].y1) / 2.0f;
+        center.z = 0.0f;
+        vec3fCopy(&probe, pos);
+        probe.z = 0.0f;
+        dist = vec3DistanceBetween(&center, &probe);
         if (dist < bestDist) {
             bestDist = dist;
-            best = &gCurLevel->elems[i];
+            nearest = &gCurLevel->elems[index];
         }
     }
-    return best;
+    return nearest;
 }

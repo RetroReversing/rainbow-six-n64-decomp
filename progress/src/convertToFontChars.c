@@ -1,31 +1,31 @@
-extern u8 D_8007E530[];
-extern u8 D_8007E531[];
+extern u8 gFontGlyphMap[];
+extern u8 gFontSourceMap[];
 
-void convertToFontChars(u8 *arg0, u8 *arg1, s32 arg2) {
+/* Copies up to maxLen chars from src to dst as font glyph codes (unknown chars become 0x2A) and 0-terminates dst. */ void convertToFontChars(u8 *src, u8 *dst, s32 maxLen) {
     s32 i;
     s32 j;
     s32 found;
-    u8 c;
+    u8 ch;
 
     i = 0;
-    while (i < arg2) {
-        c = arg0[i];
-        if (c == 0) {
+    while (i < maxLen) {
+        ch = src[i];
+        if (ch == 0) {
             break;
         }
         found = 0;
         for (j = 0; j < 0x66; j += 2) {
-            if (c == D_8007E531[j]) {
-                c = D_8007E530[j];
+            if (ch == gFontSourceMap[j]) {
+                ch = gFontGlyphMap[j];
                 found = 1;
                 break;
             }
         }
         if (!found) {
-            c = 0x2A;
+            ch = 0x2A;
         }
-        arg1[i] = c;
+        dst[i] = ch;
         i++;
     }
-    arg1[i] = 0;
+    dst[i] = 0;
 }

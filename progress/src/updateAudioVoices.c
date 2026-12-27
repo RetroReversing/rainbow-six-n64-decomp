@@ -2,20 +2,20 @@
 /* identical to func_8019C3EC in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to updateAudioVoices in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 s32 alSynStopVoice(s32 *, s32);
-s32 func_80066164(s32);
+s32 runAudioCommand(s32);
 s32 seqChannelPlayNote(s32 *, s32);
-s32 func_80066ADC(s32 *, s32);
+s32 restartSynVoice(s32 *, s32);
 s32 updateVoiceVolumePan(s32 *, s32);
-s32 func_80066CCC(s32 *, s32, f32);
+s32 updateVoicePitch(s32 *, s32, f32);
 s32 updateVoiceEnvelope(s32 *);
-s32 func_80067060(s32 *);
+s32 stepVoiceVolumeEnvelope(s32 *);
 f32 func_80067118(s32 *);
 f32 func_80067170(s32 *);
-s32 func_800671D4(s32 *);
-s32 func_80067298(s32 *);
-extern s32 audioVoiceCount;
+s32 stepVoiceVolumeSeq(s32 *);
+s32 advanceVoiceSequence(s32 *);
+extern s32 gAudioVoiceCount;
 extern s32 synVoiceBuf;
-extern s32 *audioVoices;
+extern s32 *gAudioVoices;
 extern s32 audioFrameUsec;
 extern s32 D_800BB2A4;
 extern s32 D_800BB2A8;
@@ -41,7 +41,7 @@ inline static int inline_fn(int arg0)
   {
     do
     {
-      func_80066164(D_800BB2B0 + (D_800BB2A4 * 8));
+      runAudioCommand(D_800BB2B0 + (D_800BB2A4 * 8));
       nextHead = D_800BB2A4 + 1;
       D_800BB2A4 = nextHead;
       if (nextHead == D_800BB2AC)
@@ -52,8 +52,8 @@ inline static int inline_fn(int arg0)
     while (D_800BB2A4 != D_800BB2A8);
   }
   voiceNum = inline_fn(4);
-  voiceBase = audioVoices;
-  if ((audioVoiceCount - 4) > inline_fn(4))
+  voiceBase = gAudioVoices;
+  if ((gAudioVoiceCount - 4) > inline_fn(4))
   {
     s32 noRemain = inline_fn(1);
     fields = ((s8 *) voiceBase) + 0xAA;
@@ -64,7 +64,7 @@ inline static int inline_fn(int arg0)
       {
         if ((*((s32 *) (((s8 *) fields) + inline_fn(0xA2)))) != 0)
         {
-          func_80066ADC(voiceBase, voiceNum);
+          restartSynVoice(voiceBase, voiceNum);
         }
         newPosition = (*((s32 *) (((s8 *) fields) + (-0x9E)))) + (*((u16 *) (((s8 *) fields) + (-0xE))));
         *((s32 *) (((s8 *) fields) + inline_fn(0x9E))) = newPosition;
@@ -99,12 +99,12 @@ inline static int inline_fn(int arg0)
           block_15:
           if (((*((s32 *) (((s8 *) fields) + (-0x72)))) != 0) && (((*((s32 *) (((s8 *) fields) + (-0x96)))) - (*((s32 *) (((s8 *) fields) + (-0x9E))))) < 0))
           {
-            func_800671D4(voiceBase);
+            stepVoiceVolumeSeq(voiceBase);
           }
 
           if (((*((s32 *) (((s8 *) fields) + (-0x76)))) != 0) && (((*((s32 *) (((s8 *) fields) + (-0x92)))) - (*((s32 *) (((s8 *) fields) + inline_fn(0x9E))))) < 0))
           {
-            func_80067298(voiceBase);
+            advanceVoiceSequence(voiceBase);
           }
           remainCount = *((s32 *) (((s8 *) fields) + (-0x9A)));
           if ((remainCount != noRemain) && ((*((s32 *) (((s8 *) fields) + inline_fn(0x9A))) = remainCount - 1, (remainCount - 1) == noRemain)))
@@ -134,7 +134,7 @@ inline static int inline_fn(int arg0)
               }
               if (((*((u8 *) (((s8 *) fields) + 0x2A))) != 0) && (((*((s32 *) (((s8 *) fields) + inline_fn(0x16)))) - (*((s32 *) (((s8 *) fields) + (-0x9E))))) < 0))
               {
-                func_80067060(voiceBase);
+                stepVoiceVolumeEnvelope(voiceBase);
               }
               voiceGain = *((f32 *) (((s8 *) fields) + inline_fn(0x7A)));
               if ((*((u8 *) (((s8 *) fields) + 0x2B))) != 0)
@@ -147,7 +147,7 @@ inline static int inline_fn(int arg0)
               }
               if ((*((s32 *) (((s8 *) fields) + inline_fn(0xA2)))) == 0)
               {
-                func_80066CCC(voiceBase, voiceNum, voiceGain);
+                updateVoicePitch(voiceBase, voiceNum, voiceGain);
                 updateVoiceVolumePan(voiceBase, voiceNum);
               }
             }
@@ -162,7 +162,7 @@ inline static int inline_fn(int arg0)
       voiceBase += 79;
     }
 
-    if (voiceNum < (audioVoiceCount - 4))
+    if (voiceNum < (gAudioVoiceCount - 4))
     {
       goto loop_1;
     }

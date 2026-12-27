@@ -19,25 +19,25 @@ typedef struct {
     f32 m3C;
 } Rec_func_800108E8_arg0;
 
-void setRotationZ(void *arg0, f32 arg1) {
-    f32 sp10;
-    f32 sp14;
+/* Sets the 2x2 rotation part of mtx to a rotation of angleDeg around Z, clearing the other fields and setting the diagonal to 1. */ void setRotationZ(void *mtx, f32 angleDeg) {
+    f32 sinVal;
+    f32 cosVal;
 
-    sinCosDeg(arg1, &sp10, &sp14);
-    (((Rec_func_800108E8_arg0 *) arg0)->m20) = 0;
-    (((Rec_func_800108E8_arg0 *) arg0)->m30) = 0;
-    (((Rec_func_800108E8_arg0 *) arg0)->m24) = 0;
-    (((Rec_func_800108E8_arg0 *) arg0)->m34) = 0;
-    (((Rec_func_800108E8_arg0 *) arg0)->m8) = 0;
-    (((Rec_func_800108E8_arg0 *) arg0)->m18) = 0;
-    (((Rec_func_800108E8_arg0 *) arg0)->m38) = 0;
-    (((Rec_func_800108E8_arg0 *) arg0)->mC) = 0;
-    (((Rec_func_800108E8_arg0 *) arg0)->m1C) = 0;
-    (((Rec_func_800108E8_arg0 *) arg0)->m2C) = 0;
-    (((Rec_func_800108E8_arg0 *) arg0)->m0) = sp14;
-    (((Rec_func_800108E8_arg0 *) arg0)->m4) = sp10;
-    (((Rec_func_800108E8_arg0 *) arg0)->m14) = sp14;
-    (((Rec_func_800108E8_arg0 *) arg0)->m28) = 1.0f;
-    (((Rec_func_800108E8_arg0 *) arg0)->m3C) = 1.0f;
-    (((Rec_func_800108E8_arg0 *) arg0)->m10) = (f32) -sp10;
+    sinCosDeg(angleDeg, &sinVal, &cosVal);
+    (((Rec_func_800108E8_arg0 *) mtx)->m20) = 0;
+    (((Rec_func_800108E8_arg0 *) mtx)->m30) = 0;
+    (((Rec_func_800108E8_arg0 *) mtx)->m24) = 0;
+    (((Rec_func_800108E8_arg0 *) mtx)->m34) = 0;
+    (((Rec_func_800108E8_arg0 *) mtx)->m8) = 0;
+    (((Rec_func_800108E8_arg0 *) mtx)->m18) = 0;
+    (((Rec_func_800108E8_arg0 *) mtx)->m38) = 0;
+    (((Rec_func_800108E8_arg0 *) mtx)->mC) = 0;
+    (((Rec_func_800108E8_arg0 *) mtx)->m1C) = 0;
+    (((Rec_func_800108E8_arg0 *) mtx)->m2C) = 0;
+    (((Rec_func_800108E8_arg0 *) mtx)->m0) = cosVal;
+    (((Rec_func_800108E8_arg0 *) mtx)->m4) = sinVal;
+    (((Rec_func_800108E8_arg0 *) mtx)->m14) = cosVal;
+    (((Rec_func_800108E8_arg0 *) mtx)->m28) = 1.0f;
+    (((Rec_func_800108E8_arg0 *) mtx)->m3C) = 1.0f;
+    (((Rec_func_800108E8_arg0 *) mtx)->m10) = (f32) -sinVal;
 }

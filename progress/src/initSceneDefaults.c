@@ -4,17 +4,17 @@ void *slabAlloc(s32, s32);
 s32 nodeListPush(void **, void *);
 void *memcpy(void *, const void *, u32);
 
-void initSceneDefaults(void) {
-    u8 buf[0x40];
+/* Takes a 64-byte sample of the default table at D_800B3CFC (every 16th byte), copies it into a new slab block and pushes that block onto gPoolSnapshots. */ void initSceneDefaults(void) {
+    u8 sample[0x40];
     s32 i;
-    u8 *s;
-    void *d;
+    u8 *cursor;
+    void *node;
 
-    s = buf;
+    cursor = sample;
     for (i = 0; i < 0x400; i += 0x10) {
-        *s++ = D_800B3CFC[i];
+        *cursor++ = D_800B3CFC[i];
     }
-    d = slabAlloc(0x40, 0);
-    memcpy(d, buf, 0x40);
-    nodeListPush(&gPoolSnapshots, d);
+    node = slabAlloc(0x40, 0);
+    memcpy(node, sample, 0x40);
+    nodeListPush(&gPoolSnapshots, node);
 }

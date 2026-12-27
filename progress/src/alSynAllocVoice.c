@@ -2606,7 +2606,7 @@ extern u32		osGetCount(void);
 
 
 extern s32 	osRomType;	 
-extern void 	*D_80000308;	 
+extern void 	*osRomBase;	 
 extern s32 	osTvType;	 
 extern s32 	osResetType;	 
 extern s32 	osCicId;
@@ -8104,12 +8104,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocSynParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -8123,17 +8123,17 @@ void            func_800978E0 (ALLowPass *lp);
 
 
 
-s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
+s32 allocPVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
 
-s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
+s32 allocPVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
-/* Allocates a physical voice for a virtual voice. If the physical voice was stolen from another voice, queues a volume ramp and a stop on its filter so the old sound is cut off. Returns nonzero when a voice was allocated. */ s32 alSynAllocVoice(ALSynth *synth, ALVoice *voice, ALVoiceConfig *config)
+/* Allocates a physical voice for a virtual voice. If the physical voice was stolen from another voice, queues a volume ramp and a stop on its filter so the old sound is cut off. Returns nonzero when a voice was allocated. */ /* Allocates a physical voice for a virtual voice. If the physical voice was stolen from another voice, queues a volume ramp and a stop on its filter so the old sound is cut off. Returns nonzero when a voice was allocated. */ s32 alSynAllocVoice(ALSynth *synth, ALVoice *voice, ALVoiceConfig *config)
 {
     PVoice  *pvoice = 0;
     ALFilter *filter;
     ALParam *param;
-    s32 stolen;
+    s32 wasStolen;
 
 
 
@@ -8144,20 +8144,20 @@ s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
     voice->state        = 0 ;
     voice->pvoice       = 0;
 
-    stolen = _allocatePVoice(synth, &pvoice, config->priority);
+    wasStolen = allocPVoice(synth, &pvoice, config->priority);
 
     if (pvoice) {     
 
         filter = pvoice->channelKnob;
 
-        if (stolen) {
+        if (wasStolen) {
 
             pvoice->offset = 512;
             pvoice->vvoice->pvoice = 0;  
 
 
 
-            param = __allocParam();
+            param = allocSynParam();
             param->delta      = synth->paramSamples;
             param->type       = AL_FILTER_SET_VOLUME;
             param->data.i     = 0;
@@ -8166,7 +8166,7 @@ s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
 
 
-            param = __allocParam();
+            param = allocSynParam();
             if (param) {
                 param->delta  = synth->paramSamples + pvoice->offset;
                 param->type   = AL_FILTER_STOP_VOICE;

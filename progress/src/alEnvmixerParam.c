@@ -1,92 +1,49 @@
-/* identical to func_80074900 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8002875C in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80071A30 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80018680 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003557C in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80036200 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8018C4E0 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001E88C in WCW / nWo  REVENGE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007EE4C in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800B7134 in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007441C in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80101D20 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in Glover (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80060680 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001663C in Forsaken (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001C110 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000F08C in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80072C2C in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80066C5C in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009F5FC in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80046BF0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 alEnvmixerParam(char *arg0, s32 arg1, s32 *arg2)
+/* Applies one parameter change to an envelope mixer. Type 1 sets the first list entry, 3 appends to the list, 4 and 9 set state flags and notify the head filter, and any other type is forwarded to the head filter's handler. */
+s32 alEnvmixerParam(char *envmix, s32 paramType, s32 *value)
 {
-    char *temp_v1 = arg0;
-    s32 *temp_a0;
-    s32 *temp_v0;
-    s32 (*var_v0)(s32 *, s32);
+    char *node = envmix;
+    s32 *filter;
+    s32 *tail;
+    s32 (*handler)(s32 *, s32);
 
-    switch (arg1) {
+    switch (paramType) {
     case 1:
-        *(s32 **)arg0 = arg2;
+        *(s32 **)envmix = value;
         break;
     case 3:
-        temp_v0 = *(s32 **)(arg0 + 0x40);
-        if (temp_v0 != NULL) {
-            *temp_v0 = (s32)arg2;
+        tail = *(s32 **)(envmix + 0x40);
+        if (tail != NULL) {
+            *tail = (s32)value;
         } else {
-            *(s32 **)(arg0 + 0x3C) = arg2;
+            *(s32 **)(envmix + 0x3C) = value;
         }
-        *(s32 **)(temp_v1 + 0x40) = arg2;
+        *(s32 **)(node + 0x40) = value;
         break;
     case 4:
-        temp_v1 = *(char **)arg0;
-        *(s32 *)(arg0 + 0x38) = 1;
-        *(s32 *)(arg0 + 0x48) = 0;
-        *(s16 *)(arg0 + 0x1A) = 1;
-        if (temp_v1 != NULL) {
-            temp_a0 = (s32 *)temp_v1;
-            var_v0 = *(s32 (**)(s32 *, s32))((char *)temp_a0 + 8);
-            var_v0(temp_a0, 4);
+        node = *(char **)envmix;
+        *(s32 *)(envmix + 0x38) = 1;
+        *(s32 *)(envmix + 0x48) = 0;
+        *(s16 *)(envmix + 0x1A) = 1;
+        if (node != NULL) {
+            filter = (s32 *)node;
+            handler = *(s32 (**)(s32 *, s32))((char *)filter + 8);
+            handler(filter, 4);
         }
         break;
     case 9:
-        temp_v1 = *(char **)arg0;
-        *(s32 *)(arg0 + 0x48) = 1;
-        if (temp_v1 != NULL) {
-            temp_a0 = (s32 *)temp_v1;
-            var_v0 = *(s32 (**)(s32 *, s32))((char *)temp_a0 + 8);
-            var_v0(temp_a0, 9);
+        node = *(char **)envmix;
+        *(s32 *)(envmix + 0x48) = 1;
+        if (node != NULL) {
+            filter = (s32 *)node;
+            handler = *(s32 (**)(s32 *, s32))((char *)filter + 8);
+            handler(filter, 9);
         }
         break;
     default:
-        temp_a0 = *(s32 **)arg0;
-        if (temp_a0 != NULL) {
-            var_v0 = *(s32 (**)(s32 *, s32))((char *)temp_a0 + 8);
-            var_v0(temp_a0, arg1);
+        filter = *(s32 **)envmix;
+        if (filter != NULL) {
+            handler = *(s32 (**)(s32 *, s32))((char *)filter + 8);
+            handler(filter, paramType);
         }
         break;
     }

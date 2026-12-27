@@ -14,14 +14,14 @@ typedef struct {
     s32 addr;
     s32 len;
 } AudBuf;
-void func_8006FDB0(s32, s32);
+void audioDmaStart(s32, s32);
 Acmd *alAudioFrame(Acmd *, s32 *, s32, s32);
-void func_80069404(void);
+void updateDmaCache(void);
 s32 func_80069D08(u32);
 u32 func_8006FC60(void);
 s32 func_8006FC70(void);
 s32 osVirtualToPhysical(s32);
-extern u8 D_80000520[];
+extern u8 gRspBootCodeEnd[];
 extern u8 D_8007B580[];
 extern AudFuncs *gAudFuncs;
 extern AudBuf *gAudPrevBuf;
@@ -39,7 +39,7 @@ void audioThreadMain(void) {
     Acmd *cmdEnd;
 
     audMsg.list = gAudCmdList;
-    audMsg.a = D_80000520;
+    audMsg.a = gRspBootCodeEnd;
     audMsg.b = D_8007B580;
     bufIndex = 0;
     gAudFuncs->init();
@@ -49,9 +49,9 @@ void audioThreadMain(void) {
             audStatus = func_8006FC70();
             frameLen = func_8006FC60() >> 2;
         } while (audStatus & 0x80000000);
-        func_80069404();
+        updateDmaCache();
         if (gAudPrevBuf != NULL && cmdBytes != 0) {
-            func_8006FDB0(gAudPrevBuf->addr, gAudPrevBuf->len << 2);
+            audioDmaStart(gAudPrevBuf->addr, gAudPrevBuf->len << 2);
         }
         frameBuf = &gAudFrameBufs[bufIndex];
         frameBuf->len = func_80069D08(frameLen);

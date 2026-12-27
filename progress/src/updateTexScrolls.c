@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002858C(void *, s16 *, s16); /* matched callee */
+void scrollTexCoordsU(void *, s16 *, s16); /* matched callee */
 void scrollTexCoords(void *, s16 *, s16); /* matched callee */
 void *getTexTable(s32);                           /* extern */
 
@@ -96,13 +96,13 @@ typedef struct {
     }
     layer4 = M2C_FIELD(gRenderState.m3502C, M2C_UNK **, 0x290);
     if ((((Rec_func_8002A610_temp_v1_5 *) layer4)->m4) & 1) {
-        func_8002858C(getTexTable((((Rec_func_8002A610_temp_v1_5 *) layer4)->mC) + 0x200000), gRenderState.m3502C + 0x320, 0x100);
+        scrollTexCoordsU(getTexTable((((Rec_func_8002A610_temp_v1_5 *) layer4)->mC) + 0x200000), gRenderState.m3502C + 0x320, 0x100);
     } else {
         M2C_FIELD(gRenderState.m3502C, s16 *, 0x320) = 0;
     }
     layer5 = M2C_FIELD(gRenderState.m3502C, M2C_UNK **, 0x314);
     if ((((Rec_func_8002A610_temp_v1_6 *) layer5)->m4) & 1) {
-        func_8002858C(getTexTable((((Rec_func_8002A610_temp_v1_6 *) layer5)->mC) + 0x200000), gRenderState.m3502C + 0x322, 0x100);
+        scrollTexCoordsU(getTexTable((((Rec_func_8002A610_temp_v1_6 *) layer5)->mC) + 0x200000), gRenderState.m3502C + 0x322, 0x100);
         return;
     }
     M2C_FIELD(gRenderState.m3502C, s16 *, 0x322) = 0;

@@ -19,7 +19,7 @@ s32 alHeapDBAlloc();
 s32 loadSynFxParams();
 s32 func_800691AC();
 s32 func_800691F0();
-s32 func_8006DC90();
+s32 initAudioFilter();
 extern s32 gFxBuffers;
 extern s32 D_800E85BC;
 extern s32 D_800E85C0;
@@ -28,10 +28,10 @@ extern s32 D_800E85C8;
 extern s32 D_800E85CC;
 extern s32 setFxParam;
 extern s32 alFxPull;
-extern s32 func_8006E480;
+extern s32 synCommandStore;
 
 /* Sets up an effect in fx from its record fxRec: registers the effect hooks, allocates the synth's shared FX delay, filter and resampler buffers from heap, and loads the effect's parameters. */ void allocFxBuffers(void *fx, void *fxRec, s32 heap) {
-    func_8006DC90(fx, 0, &func_8006E480, 5);
+    initAudioFilter(fx, 0, &synCommandStore, 5);
     M2C_FIELD(fx, s32 **, 4) = &alFxPull;
     M2C_FIELD(fx, s32 **, 0x28) = &setFxParam;
     gFxBuffers = alHeapDBAlloc(0, 0, heap, func_800691AC(), 0x28);

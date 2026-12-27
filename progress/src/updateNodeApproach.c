@@ -41,8 +41,8 @@ s32 walkToPoint(Obj *, void *, f32);
 void pushWaypoint(Obj *, Vec4f *);
 void *popWaypoint(Obj *);
 void *peekWaypoint(Obj *);
-void func_800331C8(Obj *);
-void func_80033290(Obj *);
+void updatePartAnimByPhase(Obj *);
+void startActorPartAnims(Obj *);
 void func_80033320(Obj *);
 void func_80033348(Obj *);
 void func_80033370(Obj *);
@@ -84,7 +84,7 @@ extern f32 gFrameTime;
             pushWaypoint(actor, &pos);
             yawDiff = angleDiffDeg(actor->yaw, heading);
             if ((yawDiff >= -45.0f) & (yawDiff <= 45.0f)) {
-                func_800331C8(actor);
+                updatePartAnimByPhase(actor);
             } else if ((yawDiff > -135.0f) & (yawDiff < -45.0f)) {
                 func_80033348(actor);
             } else if ((yawDiff < 135.0f) & (yawDiff > 45.0f)) {
@@ -98,7 +98,7 @@ extern f32 gFrameTime;
                 return 0;
             }
             popWaypoint(actor);
-            func_80033290(actor);
+            startActorPartAnims(actor);
             actor->state = 2;
         case 2:
             actor->state = 3;
@@ -108,7 +108,7 @@ extern f32 gFrameTime;
             if (actor->timer > 0.0f) {
                 return 0;
             }
-            func_80033290(actor);
+            startActorPartAnims(actor);
             return 1;
         default:
             return 1;

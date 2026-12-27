@@ -16,41 +16,41 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80043D4C();                            /* extern */
+M2C_UNK layoutWidgetChain();                            /* extern */
 
-void objRemoveChild(void *arg0, void *arg1) {
-    void *temp_v0;
-    void *temp_v1;
-    void *var_v0;
+/* Unlinks a child from its parent's sibling ring, moving the active-child pointer off it first if needed, then re-runs the layout chain. */ void objRemoveChild(void *parent, void *child) {
+    void *nextFirst;
+    void *active;
+    void *sibling;
 
-    if (M2C_FIELD(arg0, M2C_UNK **, 0x2C) == arg1) {
-        M2C_FIELD(arg1, s8 *, 0x2E) = 0;
-        var_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x2C), M2C_UNK **, 0x38);
-        M2C_FIELD(arg0, M2C_UNK **, 0x2C) = var_v0;
+    if (M2C_FIELD(parent, M2C_UNK **, 0x2C) == child) {
+        M2C_FIELD(child, s8 *, 0x2E) = 0;
+        sibling = M2C_FIELD(M2C_FIELD(parent, M2C_UNK **, 0x2C), M2C_UNK **, 0x38);
+        M2C_FIELD(parent, M2C_UNK **, 0x2C) = sibling;
 loop_2:
-        if (M2C_FIELD(var_v0, u8 *, 0x2C) != 0) {
-            var_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x2C), M2C_UNK **, 0x38);
-            M2C_FIELD(arg0, M2C_UNK **, 0x2C) = var_v0;
-            if (var_v0 == arg1) {
-                M2C_FIELD(arg0, M2C_UNK **, 0x2C) = NULL;
+        if (M2C_FIELD(sibling, u8 *, 0x2C) != 0) {
+            sibling = M2C_FIELD(M2C_FIELD(parent, M2C_UNK **, 0x2C), M2C_UNK **, 0x38);
+            M2C_FIELD(parent, M2C_UNK **, 0x2C) = sibling;
+            if (sibling == child) {
+                M2C_FIELD(parent, M2C_UNK **, 0x2C) = NULL;
             } else {
                 goto loop_2;
             }
         }
-        temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x2C);
-        if (temp_v1 != NULL) {
-            M2C_FIELD(temp_v1, s8 *, 0x2E) = 1;
+        active = M2C_FIELD(parent, M2C_UNK **, 0x2C);
+        if (active != NULL) {
+            M2C_FIELD(active, s8 *, 0x2E) = 1;
         }
     }
-    M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 0x38), M2C_UNK **, 0x3C) = (void *) M2C_FIELD(arg1, M2C_UNK **, 0x3C);
-    M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 0x3C), M2C_UNK **, 0x38) = (void *) M2C_FIELD(arg1, M2C_UNK **, 0x38);
-    if (M2C_FIELD(arg0, M2C_UNK **, 0x24) == arg1) {
-        temp_v0 = M2C_FIELD(arg1, M2C_UNK **, 0x3C);
-        M2C_FIELD(arg0, M2C_UNK **, 0x24) = temp_v0;
-        if (temp_v0 == arg1) {
-            M2C_FIELD(arg0, M2C_UNK **, 0x24) = NULL;
-            M2C_FIELD(arg0, M2C_UNK **, 0x2C) = NULL;
+    M2C_FIELD(M2C_FIELD(child, M2C_UNK **, 0x38), M2C_UNK **, 0x3C) = (void *) M2C_FIELD(child, M2C_UNK **, 0x3C);
+    M2C_FIELD(M2C_FIELD(child, M2C_UNK **, 0x3C), M2C_UNK **, 0x38) = (void *) M2C_FIELD(child, M2C_UNK **, 0x38);
+    if (M2C_FIELD(parent, M2C_UNK **, 0x24) == child) {
+        nextFirst = M2C_FIELD(child, M2C_UNK **, 0x3C);
+        M2C_FIELD(parent, M2C_UNK **, 0x24) = nextFirst;
+        if (nextFirst == child) {
+            M2C_FIELD(parent, M2C_UNK **, 0x24) = NULL;
+            M2C_FIELD(parent, M2C_UNK **, 0x2C) = NULL;
         }
     }
-    func_80043D4C();
+    layoutWidgetChain();
 }

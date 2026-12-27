@@ -6,8 +6,8 @@ typedef struct {
 
 extern s32 nodeListRemove(void **, s32);
 extern s32 nodeListPush(void **, Vec3f *);
-extern void func_80025088(s32, s32, Vec3f *, Vec3f *, f32);
-extern void func_8002F908(s32, void **);
+extern void getObjSidePoints(s32, s32, Vec3f *, Vec3f *, f32);
+extern void flushWaypointList(s32, void **);
 extern s32 findPathBetweenPoints(void **, Vec3f *, Vec3f *, s32, s32, s32);
 extern s32 findPortalRoute(void **, void **, s32, s32, Vec3f *, Vec3f *, s32);
 
@@ -37,21 +37,21 @@ void buildPathAroundObstacles(s32 route, Vec3f *from, Vec3f *to, s32 fromLevel, 
             nodeListRemove(&objs, obj);
             nodeListRemove(&ids, *(s32 *)ids);
             if (obj != 0) {
-                func_80025088(obj, id, &a, &b, 76.2f);
+                getObjSidePoints(obj, id, &a, &b, 76.2f);
                 path = NULL;
                 if (!findPathBetweenPoints(&path, &cur, &a, id, flags, 1)) {
                     return;
                 }
-                func_8002F908(route, &path);
+                flushWaypointList(route, &path);
                 path = NULL;
                 nodeListPush(&path, &b);
-                func_8002F908(route, &path);
+                flushWaypointList(route, &path);
                 cur = b;
             }
         }
     }
     path = NULL;
     if (findPathBetweenPoints(&path, &cur, &dst, toLevel, flags, 1)) {
-        func_8002F908(route, &path);
+        flushWaypointList(route, &path);
     }
 }

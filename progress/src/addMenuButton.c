@@ -20,23 +20,24 @@ M2C_UNK nodeListPush(void **, void *);             /* extern */
 void *slabAlloc(M2C_UNK, M2C_UNK *);            /* extern */
 M2C_UNK strCompare(s32, s32);                    /* extern */
 M2C_UNK strcpy(void *, s32);                 /* extern */
-extern void *D_8008495C;
-extern M2C_UNK func_800463E4;
+extern void *gScopedNameList;
+extern M2C_UNK gMenuButtonSlab;
 
-void addMenuButton(s32 arg0, s32 arg1, s32 arg2) {
-    void *temp_v0;
-    void *var_s2;
+/* Allocates a 0x28-byte menu button named label, stores action and param in it, and pushes it onto gScopedNameList. The list is walked with strCompare first, but the result is not used. */
+void addMenuButton(s32 label, s32 action, s32 param) {
+    void *button;
+    void *node;
 
-    var_s2 = D_8008495C;
-    temp_v0 = slabAlloc(0x28, &func_800463E4);
-    strcpy(temp_v0, arg0);
-    M2C_FIELD(temp_v0, s32 *, 0x20) = arg1;
-    M2C_FIELD(temp_v0, s32 *, 0x24) = arg2;
-    if (var_s2 != NULL) {
+    node = gScopedNameList;
+    button = slabAlloc(0x28, &gMenuButtonSlab);
+    strcpy(button, label);
+    M2C_FIELD(button, s32 *, 0x20) = action;
+    M2C_FIELD(button, s32 *, 0x24) = param;
+    if (node != NULL) {
         do {
-            strCompare(M2C_FIELD(var_s2, s32 *, 0), arg0);
-            var_s2 = M2C_FIELD(var_s2, M2C_UNK **, 4);
-        } while (var_s2 != NULL);
+            strCompare(M2C_FIELD(node, s32 *, 0), label);
+            node = M2C_FIELD(node, M2C_UNK **, 4);
+        } while (node != NULL);
     }
-    nodeListPush(&D_8008495C, temp_v0);
+    nodeListPush(&gScopedNameList, button);
 }

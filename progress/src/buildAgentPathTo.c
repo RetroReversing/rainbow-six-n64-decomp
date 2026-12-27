@@ -68,12 +68,12 @@ typedef struct {
 s32 playSound(s32);
 s32 nodeListRemove(void **, void *);
 Room *findRoomAtPoint(Vec3f *, LevelObj *);
-void func_80025088(void *, Room *, Vec3f *, Vec3f *, f32);
+void getObjSidePoints(void *, Room *, Vec3f *, Vec3f *, f32);
 void applyAgentPathLink(Agent *, PathQueue *, LevelObj *, Room *);
 void appendPathStep(PathQueue *, Vec3f *, s16, s16, s32, s32);
-void func_80058958(PathQueue *, void **, s16, s16, s32, s32);
-void func_80058A4C(PathQueue *);
-void func_80058AC0(PathQueue *, Vec3f *, s16, s16);
+void appendPendingPathSteps(PathQueue *, void **, s16, s16, s32, s32);
+void dropPathHead(PathQueue *);
+void setAgentWaypoint(PathQueue *, Vec3f *, s16, s16);
 u8 isSegmentClear(Vec3f *, Vec3f *, Room *, LevelObj *);
 s32 findPathBetweenPoints(void **, Vec3f *, Vec3f *, Room *, LevelObj *, s32);
 s32 findPortalRoute(void **, void **, Room *, Room *, Vec3f *, Vec3f *, LevelObj *);
@@ -134,7 +134,7 @@ extern Level *gCurLevel;
         dy = ABS(start.y - end.y);
         if (dx < 60.96 && dy < 60.96) {
             if (queue->f48 != queue->tail && isSegmentClear(&start, &end, endRoom, obj)) {
-                func_80058AC0(agent->queue, &end, endRoom->id, obj->mask);
+                setAgentWaypoint(agent->queue, &end, endRoom->id, obj->mask);
             }
             return;
         }
@@ -153,7 +153,7 @@ extern Level *gCurLevel;
             if (portal != NULL) {
                 Vec3f midA;
                 Vec3f midB;
-                func_80025088(portal, room, &midA, &midB, 76.2f);
+                getObjSidePoints(portal, room, &midA, &midB, 76.2f);
                 pathList = NULL;
                 pathLen = findPathBetweenPoints(&pathList, &start, &midA, room, obj, 0);
                 if (pathLen == 0 || (agent->queue->count + pathLen) >= 0x81) {
@@ -161,12 +161,12 @@ extern Level *gCurLevel;
                         nodeListRemove(&pathList, *(void **)pathList);
                     }
                     while (lastNode != queue->tail) {
-                        func_80058A4C(agent->queue);
+                        dropPathHead(agent->queue);
                     }
                     playSound(0x81);
                     return;
                 }
-                func_80058958(agent->queue, &pathList, room->id, obj->mask, 1, 1);
+                appendPendingPathSteps(agent->queue, &pathList, room->id, obj->mask, 1, 1);
                 if (*(s32 *)portal & 1) {
                     queue->tail->f14 = 0x18;
                 }
@@ -183,11 +183,11 @@ extern Level *gCurLevel;
             nodeListRemove(&pathList, *(void **)pathList);
         }
         while (lastNode != queue->tail) {
-            func_80058A4C(agent->queue);
+            dropPathHead(agent->queue);
         }
         playSound(0x81);
     } else {
-        func_80058958(agent->queue, &pathList, endRoom->id, obj->mask, 2, 1);
+        appendPendingPathSteps(agent->queue, &pathList, endRoom->id, obj->mask, 2, 1);
         applyAgentPathLink(agent, queue, obj, endRoom);
         playSound(0x80);
     }

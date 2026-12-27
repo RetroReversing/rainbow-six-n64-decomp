@@ -17,23 +17,23 @@ extern f32 m2c_fbits;
 #endif
 
 s32 acquireTexture(s32);                             /* extern */
-M2C_UNK func_800220E0(s32);                         /* extern */
+M2C_UNK releaseTexture(s32);                         /* extern */
 M2C_UNK func_80042C34(void *, M2C_UNK);             /* extern */
 
-void updateKitSlot(void *arg0, void *arg1, s32 arg2) {
-    s32 temp_s0;
+/* Swaps the slot's texture to texId when it changed (releasing the old one), then copies srcTex into the slot or, if it is NULL, copies the slot's loadout halfwords. */ void updateKitSlot(void *slot, void *srcTex, s32 texId) {
+    s32 newTexHandle;
 
-    if (arg2 != M2C_FIELD(arg0, s32 *, 0x24)) {
-        temp_s0 = acquireTexture(arg2);
-        func_800220E0(M2C_FIELD(arg0, s32 *, 0x24));
-        M2C_FIELD(arg0, s32 *, 0x24) = arg2;
-        M2C_FIELD(arg0, s32 *, 0x28) = temp_s0;
+    if (texId != M2C_FIELD(slot, s32 *, 0x24)) {
+        newTexHandle = acquireTexture(texId);
+        releaseTexture(M2C_FIELD(slot, s32 *, 0x24));
+        M2C_FIELD(slot, s32 *, 0x24) = texId;
+        M2C_FIELD(slot, s32 *, 0x28) = newTexHandle;
     }
-    func_80042C34(arg0, 0);
-    if (arg1 != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 8) = arg1;
+    func_80042C34(slot, 0);
+    if (srcTex != NULL) {
+        M2C_FIELD(slot, M2C_UNK **, 8) = srcTex;
         return;
     }
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), u16 *, 0) = (u16) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x2C), u16 *, 2);
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), u16 *, 2) = (u16) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x2C), u16 *, 4);
+    M2C_FIELD(M2C_FIELD(slot, M2C_UNK **, 8), u16 *, 0) = (u16) M2C_FIELD(M2C_FIELD(slot, M2C_UNK **, 0x2C), u16 *, 2);
+    M2C_FIELD(M2C_FIELD(slot, M2C_UNK **, 8), u16 *, 2) = (u16) M2C_FIELD(M2C_FIELD(slot, M2C_UNK **, 0x2C), u16 *, 4);
 }

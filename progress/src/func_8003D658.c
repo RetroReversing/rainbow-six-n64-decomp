@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK heapFree(s32);                         /* extern */
-extern s32 D_80084800;
+extern s32 levelEntryTable;
 
 void func_8003D658(void) {
-    if (D_80084800 != 0) {
-        heapFree(D_80084800);
+    if (levelEntryTable != 0) {
+        heapFree(levelEntryTable);
     }
-    D_80084800 = 0;
+    levelEntryTable = 0;
 }

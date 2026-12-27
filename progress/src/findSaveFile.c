@@ -28,29 +28,29 @@ void signalRumbleThread(void);
 extern Ext D_80087D80;
 extern GfxCtx gRenderState;
 
-s32 findSaveFile(s32 arg0, s32 arg1, s32 *arg2) {
-    Ext ext = D_80087D80;
-    s32 file_no;
-    s32 res;
+/* Looks up this game's save file (company code, game code, name and .ext) on a controller pak slot, initialising the slot first if needed. Writes the file number to outFileNo and returns the osPfsFindFile result. */ s32 findSaveFile(s32 slot, s32 arg1, s32 *outFileNo) {
+    Ext extension = D_80087D80;
+    s32 fileNo;
+    s32 result;
 
-    if (arg0 < 0) {
+    if (slot < 0) {
         return 0x12D;
     }
-    if (gRenderState.slots[arg0].ready == 0) {
-        initPakSlot(arg0);
-        if (gRenderState.slots[arg0].ready == 0) {
-            return gRenderState.slots[arg0].err;
+    if (gRenderState.slots[slot].ready == 0) {
+        initPakSlot(slot);
+        if (gRenderState.slots[slot].ready == 0) {
+            return gRenderState.slots[slot].err;
         }
     }
     waitForPakReady();
-    res = osPfsFindFile(
-        gRenderState.slots[arg0].pfs,
+    result = osPfsFindFile(
+        gRenderState.slots[slot].pfs,
         gRenderState.company,
         gRenderState.game_code,
         gRenderState.game_name,
-        ext.bytes,
-        &file_no);
-    *arg2 = file_no;
+        extension.bytes,
+        &fileNo);
+    *outFileNo = fileNo;
     signalRumbleThread();
-    return res;
+    return result;
 }

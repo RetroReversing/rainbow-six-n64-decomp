@@ -32,18 +32,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 alHeapDBAlloc();
-s32 func_8006DC90();
+s32 initAudioFilter();
 extern s32 alResamplePull;
 extern s32 alResampleParam;
 
-void alResampleNew(void *arg0, s32 arg1) {
-    func_8006DC90(arg0, &alResamplePull, &alResampleParam, 1);
-    M2C_FIELD(arg0, s32 *, 0x14) = alHeapDBAlloc(0, 0, arg1, 1, 0x20);
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 1;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x18) = 1.0f;
+/* Sets up a resampler object: installs the resample filter, allocates its history buffer from the audio heap and zeroes its state with a unit rate. */ void alResampleNew(void *resample, s32 bufLen) {
+    initAudioFilter(resample, &alResamplePull, &alResampleParam, 1);
+    M2C_FIELD(resample, s32 *, 0x14) = alHeapDBAlloc(0, 0, bufLen, 1, 0x20);
+    M2C_FIELD(resample, s32 *, 0x20) = 0;
+    M2C_FIELD(resample, s32 *, 0x24) = 1;
+    M2C_FIELD(resample, s32 *, 0x30) = 0;
+    M2C_FIELD(resample, s32 *, 0x1C) = 0;
+    M2C_FIELD(resample, s32 *, 0x28) = 0;
+    M2C_FIELD(resample, s32 *, 0x2C) = 0;
+    M2C_FIELD(resample, f32 *, 0x18) = 1.0f;
 }

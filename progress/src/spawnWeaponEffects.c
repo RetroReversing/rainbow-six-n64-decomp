@@ -23,8 +23,8 @@ void *allocEffect();
 extern f64 D_80087470;
 extern f64 D_80087478;
 extern s32 func_8000B3E0;
-extern s32 func_8000B40C;
-extern s32 func_8000B514;
+extern s32 drawFlickerEffect;
+extern s32 stepEffectParticle;
 extern s32 func_8000B594;
 extern s32 func_8000B5FC;
 
@@ -40,7 +40,7 @@ extern s32 func_8000B5FC;
         if (flash != NULL) {
             vec3fCopy(flash + 0x2C, weapon + 0x84);
             M2C_FIELD(flash, s32 **, 4) = &func_8000B3E0;
-            M2C_FIELD(flash, s32 **, 8) = &func_8000B40C;
+            M2C_FIELD(flash, s32 **, 8) = &drawFlickerEffect;
             M2C_FIELD(flash, s16 *, 0) = 3;
             M2C_FIELD(flash, u8 *, 0x1C) = 0xFF;
             M2C_FIELD(flash, u8 *, 0x1D) = 0xFF;
@@ -56,7 +56,7 @@ extern s32 func_8000B5FC;
         if (M2C_FIELD(weapon, s32 *, 0x80) != 0) {
             sparks = allocEffect(1);
             if (sparks != NULL) {
-                M2C_FIELD(sparks, s32 **, 4) = &func_8000B514;
+                M2C_FIELD(sparks, s32 **, 4) = &stepEffectParticle;
                 M2C_FIELD(sparks, s32 **, 8) = &func_8000B594;
                 M2C_FIELD(sparks, s32 **, 0xC) = &func_8000B5FC;
                 M2C_FIELD(sparks, s16 *, 0) = 0x10;

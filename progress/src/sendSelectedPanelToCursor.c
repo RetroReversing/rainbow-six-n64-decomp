@@ -26,7 +26,7 @@ s32 updateSelectionLabel(void);
 extern s32 hudSelectedPanel;
 extern u8 D_800B4AC4;
 extern void *D_800B4C70;
-extern void *D_800B4C74;
+extern void *gLandmarkSelect;
 extern Entry *hudPanelList[];
 
 /* Sends the selected HUD panel's agent to the world point under the menu cursor. If a
@@ -42,9 +42,9 @@ void sendSelectedPanelToCursor(void) {
         screenToWorld(D_800B4C70, cursorX, cursorY, &worldX, &worldY);
         buildAgentPathTo(hudPanelList[hudSelectedPanel], worldX, worldY, 0);
         if (agent->unk54 != NULL && (
-            findElemNearPoint(D_800B4C74, worldX, worldY, 0xA, 91.44f) ||
-            findElemNearPoint(D_800B4C74, worldX, worldY, 0xB, 91.44f) ||
-            findElemNearPoint(D_800B4C74, worldX, worldY, 0xC, 91.44f))) {
+            findElemNearPoint(gLandmarkSelect, worldX, worldY, 0xA, 91.44f) ||
+            findElemNearPoint(gLandmarkSelect, worldX, worldY, 0xB, 91.44f) ||
+            findElemNearPoint(gLandmarkSelect, worldX, worldY, 0xC, 91.44f))) {
             agent->unk54->unk14 = 0x18;
         }
         updateSelectionLabel();

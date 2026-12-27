@@ -22,25 +22,25 @@ typedef s32 M2C_UNK32;
 s32 __osContRamRead(s32, s32, M2C_UNK, u8 *);         /* extern */
 s32 __osPfsSelectBank();                                /* extern */
 
-s32 __osCheckId(void *arg0) {
+/* Reads the 32-byte ID block of a controller pak bank and compares it with the copy held in the handle. Returns 0 when they match, 2 on mismatch, or the read error. */ s32 __osCheckId(void *pfsHandle) {
     u8 __repair_read_buffer[32];
     s32 __repair_read_error;
     s32 __repair_read_index;
     u8 *__repair_read_cursor;
 
-    if (M2C_FIELD(arg0, u8 *, 101) != 0) {
-        M2C_FIELD(arg0, u8 *, 101) = 0;
+    if (M2C_FIELD(pfsHandle, u8 *, 101) != 0) {
+        M2C_FIELD(pfsHandle, u8 *, 101) = 0;
         __repair_read_error = __osPfsSelectBank();
         if (__repair_read_error != 0) return __repair_read_error;
     }
-    __repair_read_error = __osContRamRead(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1, __repair_read_buffer);
+    __repair_read_error = __osContRamRead(M2C_FIELD(pfsHandle, s32 *, 4), M2C_FIELD(pfsHandle, s32 *, 8), 1, __repair_read_buffer);
     if (__repair_read_error == 0) goto __repair_read_compare;
     if (__repair_read_error != 2) return __repair_read_error;
-    __repair_read_error = __osContRamRead(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1, __repair_read_buffer);
+    __repair_read_error = __osContRamRead(M2C_FIELD(pfsHandle, s32 *, 4), M2C_FIELD(pfsHandle, s32 *, 8), 1, __repair_read_buffer);
     if (__repair_read_error != 0) return __repair_read_error;
 __repair_read_compare:
     for (__repair_read_index = 0, __repair_read_cursor = __repair_read_buffer; __repair_read_index < 32; __repair_read_index++, __repair_read_cursor++) {
-        u8 *__repair_read_item = (u8 *)arg0 + __repair_read_index;
+        u8 *__repair_read_item = (u8 *)pfsHandle + __repair_read_index;
         if (__repair_read_item[12] != *__repair_read_cursor) return 2;
     }
     return 0;

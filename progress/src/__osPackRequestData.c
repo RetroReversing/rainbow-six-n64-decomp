@@ -11,31 +11,31 @@ typedef struct {
  * packet (0xFF, 1, 3, cmd, 0xFF x4) for each controller and ends the list with 0xFE. */
 void __osPackRequestData(u8 cmd)
 {
-    Pkt packet;
+    Pkt request;
     s32 i;
-    s32 *slot;
-    Pkt *out;
+    s32 *wordPtr;
+    Pkt *outPkt;
 
     i = 0xE;
-    slot = (s32 *) (D_800BE4B0 + 0x1288);
+    wordPtr = (s32 *) (D_800BE4B0 + 0x1288);
     do {
-        *slot = 0;
+        *wordPtr = 0;
         i -= 1;
-        slot -= 1;
+        wordPtr -= 1;
     } while (i >= 0);
     *(s32 *) (D_800BE4B0 + 0x128C) = 1;
-    out = (Pkt *) (D_800BE4B0 + 0x128C - 0x3C);
-    packet.b[0] = 0xFF;
-    packet.b[1] = 1;
-    packet.b[2] = 3;
-    packet.b[3] = cmd;
-    packet.b[4] = 0xFF;
-    packet.b[5] = 0xFF;
-    packet.b[6] = 0xFF;
-    packet.b[7] = 0xFF;
+    outPkt = (Pkt *) (D_800BE4B0 + 0x128C - 0x3C);
+    request.b[0] = 0xFF;
+    request.b[1] = 1;
+    request.b[2] = 3;
+    request.b[3] = cmd;
+    request.b[4] = 0xFF;
+    request.b[5] = 0xFF;
+    request.b[6] = 0xFF;
+    request.b[7] = 0xFF;
     for (i = 0; i < gContChannelCount; i++) {
-        *out = packet;
-        out += 1;
+        *outPkt = request;
+        outPkt += 1;
     }
-    *(u8 *) out = 0xFE;
+    *(u8 *) outPkt = 0xFE;
 }

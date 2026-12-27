@@ -85,3 +85,60 @@ typedef struct PiHandle {
 } PiHandle;
 
 #define PI_STATUS_REG 0xA4600010
+
+/* Audio voice: one playing sequence. The volume sequence is a byte stream read through seqPtr. */
+typedef struct AudioVoice {
+    u8 pad00[0xC];
+    s32 endPos;       /* 0x0C: position where the voice stops */
+    u8 pad10[0x8];
+    s32 position;     /* 0x18: 8.8 fixed point, advances 0x100 per step */
+    u8 pad1C[0x8];
+    f32 outVolume;    /* 0x24: level * volumeScale */
+    u8 pad28[0xC];
+    u8 *seqPtr;       /* 0x34: next byte of the volume sequence */
+    u8 pad38[0x34];
+    f32 volumeScale;  /* 0x6C */
+    f32 level;        /* 0x70: current volume step, biased by -64 */
+    u8 pad74[0x30];
+    u16 ticksLeft;    /* 0xA4: ticks until the next step */
+} AudioVoice;
+
+/* Float vector, and a plane as normal + distance (dot(normal, p) + d = 0). */
+typedef struct Vec3 {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3;
+
+typedef struct Plane {
+    Vec3 normal;
+    f32 d;
+} Plane;
+
+/* Axis-aligned bounding box: min corner, then max corner. */
+typedef struct Aabb {
+    Vec3 min;
+    Vec3 max;
+} Aabb;
+
+/* One level entry, 0x60 bytes each. Its bounds sit at 0x1C. */
+typedef struct LevelEntry {
+    u8 pad00[0x1C];
+    Aabb bounds;     /* 0x1C */
+    u8 pad34[0x2C];
+} LevelEntry;
+
+/* Current level state: the entry table is at 0x1C. */
+typedef struct LevelState {
+    u8 pad00[0x1C];
+    LevelEntry *entries;  /* 0x1C */
+} LevelState;
+
+/* Audio voice slot, 0x13C bytes each, in the gAudioVoices array. */
+typedef struct AudioVoiceSlot {
+    s32 flags;
+    s32 active;      /* 0x04: nonzero while the slot is playing */
+    u8 pad08[0x70];
+    s32 typeBit;     /* 0x78: selects which mask bit the slot counts under */
+    u8 pad7C[0xC0];
+} AudioVoiceSlot;

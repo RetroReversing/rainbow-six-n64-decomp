@@ -41,14 +41,14 @@ typedef struct {
     s16 m52;
 } Obj;
 
-extern void *func_80041214(void);
+extern void *createEffectTimer(void);
 extern void func_80041364(void *, s32, s32);
-extern void func_80041454(void *, f32, f32);
+extern void setObjVec2(void *, f32, f32);
 extern void func_8004232C(void);
 extern void func_800425E8(Obj *, s16);
 extern void *slabAlloc(s32, void *);
 extern void func_80048744(void);
-extern void func_80048768(void);
+extern void hudBarDraw(void);
 extern void updateObjBounds(Obj *, s32);
 extern void hudBarInit(void *);
 extern void setHudMapObjRect(void *, s32, s32, s32, s32);
@@ -69,8 +69,8 @@ extern State *gCurLevel;
 
     bar = slabAlloc(0x54, func_8004232C);
     bar->fn0 = func_80048744;
-    bar->fn4 = func_80048768;
-    bar->mC = func_80041214();
+    bar->fn4 = hudBarDraw;
+    bar->mC = createEffectTimer();
     bar->m10 = 0;
     bar->m14 = 0;
     bar->m18 = 0;
@@ -106,6 +106,6 @@ extern State *gCurLevel;
     }
     updateObjBounds(bar, found->id);
     func_80041364(bar->mC, bar->m34, bar->m38);
-    func_80041454(bar->mC, 0.15f, 0.15f);
+    setObjVec2(bar->mC, 0.15f, 0.15f);
     return bar;
 }

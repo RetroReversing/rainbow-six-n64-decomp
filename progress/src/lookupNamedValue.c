@@ -1,32 +1,32 @@
-s32 func_80046468();
+s32 findGlobalName();
 s32 strCompare();
 s32 strlen();
-extern s32 *D_80084910;
+extern s32 *gGlobalNameList;
 
-s32 lookupNamedValue(s32 arg0, s32 arg1) {
-    s32 *node;
-    s32 *found;
+/* Finds a named entry and returns its value field. Searches the global list first, then the list for scope; scope 0 is handled by findGlobalName. */ s32 lookupNamedValue(s32 name, s32 scope) {
+    s32 *listNode;
+    s32 *entry;
 
-    if (arg1 == 0) {
-        return func_80046468(arg0, &arg1);
+    if (scope == 0) {
+        return findGlobalName(name, &scope);
     }
-    strlen(arg0);
-    node = D_80084910;
-    while (node != NULL) {
-        found = (s32 *)node[0];
-        if (strCompare(found, arg0) != 0) {
-            node = (s32 *)node[1];
+    strlen(name);
+    listNode = gGlobalNameList;
+    while (listNode != NULL) {
+        entry = (s32 *)listNode[0];
+        if (strCompare(entry, name) != 0) {
+            listNode = (s32 *)listNode[1];
         } else {
-            return found[9];
+            return entry[9];
         }
     }
-    node = (&D_80084910)[arg1];
-    while (node != NULL) {
-        found = (s32 *)node[0];
-        if (strCompare(found, arg0) != 0) {
-            node = (s32 *)node[1];
+    listNode = (&gGlobalNameList)[scope];
+    while (listNode != NULL) {
+        entry = (s32 *)listNode[0];
+        if (strCompare(entry, name) != 0) {
+            listNode = (s32 *)listNode[1];
         } else {
-            return found[9];
+            return entry[9];
         }
     }
     return 0;

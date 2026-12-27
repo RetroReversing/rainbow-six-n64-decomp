@@ -11,7 +11,7 @@ struct TimerNode {
 extern s8 gRenderState[];
 void func_80005218(TimerNode *node);
 
-void updateTimers(void) {
+/* Ticks every timer in the seven timer lists in gRenderState. Each timer counts down; on reaching zero its dtor runs and it is unlinked and freed. Otherwise its tick callback runs. */ void updateTimers(void) {
     s32 count;
     s32 off;
     s32 row;

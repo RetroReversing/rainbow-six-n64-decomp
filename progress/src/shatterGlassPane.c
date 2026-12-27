@@ -27,7 +27,7 @@ typedef struct {
 } Obj;
 
 extern s32 queueEffect(Vec3f *, s32, f32, s32);
-extern void func_800251D4(Obj *);
+extern void updateObjTextureRefs(Obj *);
 extern Glass *getTexTable(s32);
 extern f32 randomFloat(void);
 extern void spawnGlassShard(Vec3f *, Vec3f *, Vec3f *);
@@ -54,7 +54,7 @@ extern s32 gBounceEffectType;
     f32 jitter;
 
     queueEffect(hitPos, gBounceEffectType, 0.0f, (gSweepSeed & 1) + 0x53);
-    func_800251D4(pane);
+    updateObjTextureRefs(pane);
     if (pane->flags & 1) {
         glassTex = getTexTable(pane->id + 0x200000);
         verts = glassTex->verts;

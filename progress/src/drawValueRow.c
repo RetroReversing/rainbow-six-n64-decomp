@@ -7,7 +7,7 @@ typedef struct {
 } Obj;
 
 void setFont(s32);
-void setTextClipRect(void);
+void setTextStateAndScissor(void);
 void setTextPos(f32, f32);
 void setTextAlpha(u8);
 void setTextColor(u8, u8, u8);
@@ -35,7 +35,7 @@ void drawValueRow(Obj *row, f32 posX, f32 posY, u8 selected, f32 fade) {
     } else {
         setTextAlpha((u8)(fade * 128.0f));
     }
-    setTextClipRect();
+    setTextStateAndScissor();
     setTextPos(posX, (posY + obj->y) - 4.0f);
     drawText(getTextById(*obj->ptr));
     setTextPos(posX + 140.0f, (posY + obj->y) - 4.0f);

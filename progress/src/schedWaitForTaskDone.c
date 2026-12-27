@@ -16,22 +16,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000E698(s32, s32 *, s32);
-s32 func_8000E6F4(s32, s32 *);
+s32 schedAddClient(s32, s32 *, s32);
+s32 schedRemoveClient(s32, s32 *);
 s32 func_80070100();                                /* extern */
 s32 func_80070140(void);                             /* extern */
 s32 osRecvMesg(s32, s32 *, s32);            /* extern */
 
-/* Waits on the scheduler message queue, re-registering as a client each round, until neither scheduler slot still holds the given task type. */ /* Registers a scheduler client and waits on its message queue until the scheduler reports the task type as done; returns once it is. */ void schedWaitForTaskDone(s32 sched, void *task) {
+/* Registers as a scheduler client and waits on its reply queue, re-registering each round, until neither scheduler slot still holds the task type. */ /* Waits on the scheduler message queue, re-registering as a client each round, until neither scheduler slot still holds the given task type. */ /* Registers a scheduler client and waits on its message queue until the scheduler reports the task type as done; returns once it is. */ void schedWaitForTaskDone(s32 sched, void *taskDesc) {
     s32 client[2];
-    s32 msg;
-    s32 msgQueue;
+    s32 replyMsg;
+    s32 replyQueue;
     s32 taskType;
 
     {
-    taskType = *(s32 *)((s8 *)task + 0xC);
-    msgQueue = sched + 0x11C;
-    msg = 0;
+    taskType = *(s32 *)((s8 *)taskDesc + 0xC);
+    replyQueue = sched + 0x11C;
+    replyMsg = 0;
     }
 loop_1:
     if (func_80070100() != taskType) {
@@ -39,9 +39,9 @@ loop_1:
             return;
         }
     }
-    func_8000E698(sched, client, msgQueue);
-    osRecvMesg(msgQueue, &msg, 1);
-    func_8000E6F4(sched, client);
+    schedAddClient(sched, client, replyQueue);
+    osRecvMesg(replyQueue, &replyMsg, 1);
+    schedRemoveClient(sched, client);
     goto loop_1;
 }
 

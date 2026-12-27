@@ -54,13 +54,13 @@ typedef struct {
     Slot slots[1];
 } GameData;
 
-extern void func_8002CE4C(Obj *, s32);
+extern void initTeamActorStats(Obj *, s32);
 extern s32 func_8002CF2C(s32);
 extern Obj *spawnTeamMember(s32, s32, s32, void *);
 extern void setActorLoadout(Obj *, s32, s32, s32, s32);
 
 extern GlobalData gRenderState;
-extern GameData D_800E2FB0;
+extern GameData gWorld;
 
 /* Spawns one actor per roster entry of each team (team ids run from 2), then numbers the tail roster's slots from 1. */ void spawnTeamActors(void) {
     s32 i;
@@ -77,12 +77,12 @@ extern GameData D_800E2FB0;
             gRenderState.teams[i].p50->f1C = 0;
             gRenderState.teams[i].p54 = gRenderState.teams[i].p50;
             gRenderState.teams[i].p58 = gRenderState.teams[i].p50;
-            do { obj = spawnTeamMember(gRenderState.entries[id].f0 + 2, func_8002CF2C(gRenderState.entries[id].fC), 0, (gRenderState.teams[0].name + nameOffset)); obj->f760 = id; func_8002CE4C(obj, id); } while (0);
+            do { obj = spawnTeamMember(gRenderState.entries[id].f0 + 2, func_8002CF2C(gRenderState.entries[id].fC), 0, (gRenderState.teams[0].name + nameOffset)); obj->f760 = id; initTeamActorStats(obj, id); } while (0);
             setActorLoadout(obj, gRenderState.entries[(s16)id].f4, gRenderState.entries[(s16)id].f6, gRenderState.entries[(s16)id].f8, gRenderState.entries[(s16)id].fA);
         }
     }
     for (i = 0; i < gRenderState.tail.count; i++) {
-        D_800E2FB0.slots[gRenderState.tail.ids[i] + 2].obj->f764 = i + 1;
+        gWorld.slots[gRenderState.tail.ids[i] + 2].obj->f764 = i + 1;
     }
 }
 

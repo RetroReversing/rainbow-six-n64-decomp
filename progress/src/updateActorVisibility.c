@@ -49,7 +49,7 @@ extern Player *gCurObj;
 extern Cam *gCurViewport;
 extern s32 gStatDifficulty;
 extern s32 D_80083F34;
-extern s32 D_800E9910;
+extern s32 gHudMode;
 
 /* Marks the actor visible to the current player when its body point is near enough, in front of the camera, inside the viewport's safe area and in clear line of sight. */ void updateActorVisibility(Actor *actor) {
     Vec3f viewPos;
@@ -69,7 +69,7 @@ extern s32 D_800E9910;
     w = gCurViewport->w;
     h = gCurViewport->h;
 
-    if (D_800E9910 == 4) {
+    if (gHudMode == 4) {
         safeMinX = gCurViewport->minX + w / 4.0;
         safeMaxX = gCurViewport->maxX - w / 4.0;
         safeMinY = gCurViewport->minY + 8.0;

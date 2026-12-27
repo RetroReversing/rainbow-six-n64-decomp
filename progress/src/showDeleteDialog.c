@@ -16,22 +16,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80040C5C();                                /* extern */
-M2C_UNK func_80043A50(s32, s32);                    /* extern */
-M2C_UNK setRenderFlag(M2C_UNK, M2C_UNK);            /* extern */
+s32 getCurrentSceneObj();                                /* extern */
+M2C_UNK nodeListAppend(s32, s32);                    /* extern */
+M2C_UNK setButtonSuppressed(M2C_UNK, M2C_UNK);            /* extern */
 s32 findNamedObj(M2C_UNK *, M2C_UNK);              /* extern */
-extern M2C_UNK D_8008DA50;
+extern M2C_UNK kDeleteConfirmLabel;
 extern M2C_UNK gRenderState;
 
-void showDeleteDialog(void) {
-    s32 temp_s0;
+/* Opens the delete-confirm dialog: sets the dialog flag, appends the confirm entry to the scene's list, and turns on the dialog render flags. */ void showDeleteDialog(void) {
+    s32 sceneObj;
 
     M2C_FIELD(&gRenderState, s8 *, 0x253CC) = 1;
-    temp_s0 = func_80040C5C();
-    func_80043A50(temp_s0, findNamedObj(&D_8008DA50, 0xF));
-    setRenderFlag(6, 1);
-    setRenderFlag(7, 1);
-    setRenderFlag(0xA, 1);
-    setRenderFlag(0xB, 1);
-    setRenderFlag(0, 1);
+    sceneObj = getCurrentSceneObj();
+    nodeListAppend(sceneObj, findNamedObj(&kDeleteConfirmLabel, 0xF));
+    setButtonSuppressed(6, 1);
+    setButtonSuppressed(7, 1);
+    setButtonSuppressed(0xA, 1);
+    setButtonSuppressed(0xB, 1);
+    setButtonSuppressed(0, 1);
 }

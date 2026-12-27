@@ -28,12 +28,12 @@ typedef struct {
     Vec4 nodes[0x14];
 } Player;
 
-void func_80030F90(Obj *);
+void clearWaypoints(Obj *);
 f32 vec3DistanceBetween(Vec3 *, Vec3 *);
 void steerActorToWaypoint(Obj *);
 void pushWaypoint(Obj *, Vec4 *);
 Player *getPlayer(void);
-void func_800331C8(Obj *);
+void updatePartAnimByPhase(Obj *);
 s32 isSightLineClear(Vec3 *, Vec3 *);
 
 /* Chase AI: when first idle, picks the nearest point on the player's path, queues waypoints to it, then steers along them. Returns 1 when the chase is over, 0 while it runs. */ s32 updateChaseRoute(Obj *actor) {
@@ -53,7 +53,7 @@ s32 isSightLineClear(Vec3 *, Vec3 *);
         }
         switch (actor->state) {
         case 0:
-            func_80030F90(actor);
+            clearWaypoints(actor);
             bestDist = 304769.53f;
             for (i = 0x13; i >= 0; i--) {
                 dist = vec3DistanceBetween((Vec3 *)&target->nodes[i], &actor->pos6E4);
@@ -110,7 +110,7 @@ s32 isSightLineClear(Vec3 *, Vec3 *);
             return 0;
         }
         actor->speed = 18.2f;
-        func_800331C8(actor);
+        updatePartAnimByPhase(actor);
         steerActorToWaypoint(actor);
         if (actor->count != 0) {
             goto ret0;

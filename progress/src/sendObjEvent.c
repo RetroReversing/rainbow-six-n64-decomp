@@ -1,23 +1,23 @@
-void sendObjEvent(void *arg0, s8 arg1) {
-    char *s0;
-    char *v1;
-    char *a0;
+/* Sends eventId to every handler on obj's event list when obj is enabled; a handler with no context gets obj. */ void sendObjEvent(void *obj, s8 eventId) {
+    char *node;
+    char *handler;
+    char *target;
 
-    if (*(u8 *)((char *)arg0 + 0x2C) == 0) {
-        s0 = *(char **)((char *)arg0 + 0x34);
-        *(s8 *)((char *)arg0 + 0x2E) = arg1;
-        if (s0 != NULL) {
+    if (*(u8 *)((char *)obj + 0x2C) == 0) {
+        node = *(char **)((char *)obj + 0x34);
+        *(s8 *)((char *)obj + 0x2E) = eventId;
+        if (node != NULL) {
             do {
-                v1 = *(char **)s0;
-                if (*(u8 *)(v1 + 0xC) == (u8)arg1) {
-                    a0 = *(char **)(v1 + 4);
-                    if (a0 == NULL) {
-                        a0 = arg0;
+                handler = *(char **)node;
+                if (*(u8 *)(handler + 0xC) == (u8)eventId) {
+                    target = *(char **)(handler + 4);
+                    if (target == NULL) {
+                        target = obj;
                     }
-                    (*(void (**)(void *, s32))v1)(a0, *(s32 *)(v1 + 8));
+                    (*(void (**)(void *, s32))handler)(target, *(s32 *)(handler + 8));
                 }
-                s0 = *(char **)(s0 + 4);
-            } while (s0 != NULL);
+                node = *(char **)(node + 4);
+            } while (node != NULL);
         }
     }
 }

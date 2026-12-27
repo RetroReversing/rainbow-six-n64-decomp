@@ -39,8 +39,8 @@ extern M2C_UNK D_8008E7B0;
 extern M2C_UNK D_8008E7BC;
 extern M2C_UNK gRenderState;
 extern M2C_UNK assignRosterSlots;
-extern M2C_UNK func_80051268;
-extern M2C_UNK func_80051390;
+extern M2C_UNK cycleSlotTeam;
+extern M2C_UNK moveSlotWidgetDown;
 
 /* Loads the location data file for the current screen step, then loads the shared data and adds the three menu buttons. */ void setupLocationScreen(void) {
     M2C_UNK *dest;
@@ -98,6 +98,6 @@ extern M2C_UNK func_80051390;
     }
     loadDataFile(D_80089674, &D_8008E798);
     addMenuButton((s32) &D_8008E7A4, 0, (s32) &assignRosterSlots);
-    addMenuButton((s32) &D_8008E7B0, 0, (s32) &func_80051268);
-    addMenuButton((s32) &D_8008E7BC, 0, (s32) &func_80051390);
+    addMenuButton((s32) &D_8008E7B0, 0, (s32) &cycleSlotTeam);
+    addMenuButton((s32) &D_8008E7BC, 0, (s32) &moveSlotWidgetDown);
 }

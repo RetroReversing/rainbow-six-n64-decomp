@@ -38,7 +38,7 @@ typedef struct {
 u32 getSaveSize(void *, void *, u32, u32);
 void func_80063750(Hash *);
 void packEntry(Pair *, Node *, s32);
-void func_8006375C(Hash *, void *, u32);
+void accumulateSaveChecksum(Hash *, void *, u32);
 
 /* Copies a save block into dst, writes each entry list as value pairs, then appends a checksum. */
 void writeEntryBlock(u8 *dst, u8 *src, u32 srcSize, u32 flags) {
@@ -83,6 +83,6 @@ void writeEntryBlock(u8 *dst, u8 *src, u32 srcSize, u32 flags) {
         }
     }
     func_80063750(&checksum);
-    func_8006375C(&checksum, dst, dataSize - 8);
+    accumulateSaveChecksum(&checksum, dst, dataSize - 8);
     *checksumSlot = checksum;
 }

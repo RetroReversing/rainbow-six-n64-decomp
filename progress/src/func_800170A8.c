@@ -18,7 +18,7 @@ typedef struct {
 } State8F;
 
 void func_80016CD0(void *);
-void func_80016DF0(void *, f32, f32);
+void boundsAddPoint2d(void *, f32, f32);
 
 extern Cam *gCurViewport;
 extern State8F gRenderState;
@@ -30,12 +30,12 @@ extern State8F gRenderState;
     if (w <= 0.0) {                                                           \
         px = midX + x * halfW;                                                \
         py = midY - y * halfH;                                                \
-        func_80016DF0(arg1, px, py);                                          \
+        boundsAddPoint2d(arg1, px, py);                                          \
         outCount++;                                                           \
     } else {                                                                  \
         px = midX + (x / w) * halfW;                                          \
         py = midY - (y / w) * halfH;                                          \
-        func_80016DF0(arg1, px, py);                                          \
+        boundsAddPoint2d(arg1, px, py);                                          \
         if (((w < 0.0f) ? -w : w) > arg2) {                                   \
             outCount++;                                                       \
         }                                                                     \

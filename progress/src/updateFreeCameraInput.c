@@ -20,7 +20,7 @@ typedef struct {
 } Obj;
 
 extern void vec3fSet(Vec3f *, f32, f32, f32);
-extern void func_800196FC(Obj *);
+extern void savePrevPosition(Obj *);
 extern void func_800196B4(Obj *, Vec3f *);
 extern void func_800196D8(Obj *, Vec3f *);
 extern void Vec3f_Add(Vec3f *, Vec3f *, Vec3f *);
@@ -29,13 +29,13 @@ extern void vec3fCopy(Vec3f *, Vec3f *);
 extern f32 angleFromToXY(Vec3f *, Vec3f *);
 extern f32 vec3fDistance(Vec3f *, Vec3f *);
 extern void sinCosDeg(f32, f32 *, f32 *);
-extern s16 func_80029444(s32);
+extern s16 isPortActionHeld(s32);
 extern s16 func_800294B8(s32);
 extern s16 func_8002950C(s32);
 extern s16 func_80029560(s32);
 extern s16 func_800295B4(s32);
-extern s16 func_8002974C(s32);
-extern void func_80029858(s32);
+extern s16 getPadStickX(s32);
+extern void getPadStickY(s32);
 
 /* Free-camera step for camera camIdx: the pad moves it forward, back and sideways, the turn input swings its look point around it, and the look point is set at eye height (152.4 units above the camera). */
 void updateFreeCameraInput(Obj *cam, s32 camIdx) {
@@ -52,14 +52,14 @@ void updateFreeCameraInput(Obj *cam, s32 camIdx) {
     f32 dist;
 
     vec3fSet(&cam->vel, 0.0f, 0.0f, 30.48f);
-    func_800196FC(cam);
+    savePrevPosition(cam);
     fwdDir.x = -cam->mA4;
     fwdDir.y = -cam->mB4;
     fwdDir.z = 0.0f;
     sideDir.x = cam->m9C;
     sideDir.y = cam->mAC;
     sideDir.z = 0.0f;
-    if (func_80029444(camIdx)) {
+    if (isPortActionHeld(camIdx)) {
         speed = 30.48f;
     } else {
         speed = 15.24f;
@@ -86,8 +86,8 @@ void updateFreeCameraInput(Obj *cam, s32 camIdx) {
         func_800196D8(cam, &sideDir);
         Vec3f_Sub(&cam->dst, &cam->dst, &sideDir);
     }
-    turnRate = func_8002974C(camIdx);
-    func_80029858(camIdx);
+    turnRate = getPadStickX(camIdx);
+    getPadStickY(camIdx);
     if (turnRate != 0.0f) {
         vec3fCopy(&posFlat, &cam->pos);
         vec3fCopy(&dstFlat, &cam->dst);

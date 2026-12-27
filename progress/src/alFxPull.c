@@ -53,7 +53,7 @@ void osAssertFail(char *, char *, s32);
 Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
-Acmd *_filterBuffer(void *lp, s32 buff, s32 count, Acmd *p);
+Acmd *filterBufferDL(void *lp, s32 buff, s32 count, Acmd *p);
 
 /* Builds the reverb command list for one audio frame: mixes the source filter output into the
  * delay lines, runs each section's feedback and gain, then moves the result to the output buffer. */
@@ -114,7 +114,7 @@ Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
             cmd = _saveBuffer(fx, inPtr, bufA, outCount, cmd);
         }
         if (delay->lp) {
-            cmd = _filterBuffer(delay->lp, bufB, outCount, cmd);
+            cmd = filterBufferDL(delay->lp, bufB, outCount, cmd);
         }
         if (!delay->rs) {
             cmd = _saveBuffer(fx, outPtr, bufB, outCount, cmd);

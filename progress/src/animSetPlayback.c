@@ -1,19 +1,19 @@
 extern void animSyncKeyframe(void *);
 extern void animPostEvent(void *, s32);
 
-void animSetPlayback(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    f32 *p = arg0;
-    if (0.0 <= arg1) {
-        p[2] = arg1;
+/* Sets an animation's speed and blend weight (negative values keep the current ones), clamps the requested frame to the animation length, then syncs the keyframe and posts event 7. */ void animSetPlayback(void *anim, f32 speed, f32 blendWeight, f32 frame) {
+    f32 *fields = anim;
+    if (0.0 <= speed) {
+        fields[2] = speed;
     }
-    if (0.0 <= arg2) {
-        p[14] = arg2;
+    if (0.0 <= blendWeight) {
+        fields[14] = blendWeight;
     }
-    if (arg3 < 0.0 || p[3] < arg3) {
-        p[15] = p[3];
+    if (frame < 0.0 || fields[3] < frame) {
+        fields[15] = fields[3];
     } else {
-        p[15] = arg3;
+        fields[15] = frame;
     }
-    animSyncKeyframe(arg0);
-    animPostEvent(arg0, 7);
+    animSyncKeyframe(anim);
+    animPostEvent(anim, 7);
 }

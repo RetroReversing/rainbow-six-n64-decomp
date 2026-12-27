@@ -1,33 +1,33 @@
 extern char gRenderState[];
 
-void heapScan(s32 arg0) {
-    char *p;
-    s32 a1;
-    s32 a2;
-    s32 a3;
+/* Debug heap scan. For a nonzero level it walks the main heap list to find the smallest and largest block sizes; at level 2 or more it also walks the other two heap lists. The results are computed but not used. */ void heapScan(s32 level) {
+    char *node;
+    s32 blockSize;
+    s32 minSize;
+    s32 maxSize;
 
-    if (arg0 != 0) {
-        a3 = 0;
-        p = *(char **) (gRenderState + 0x35080);
-        a2 = 0x7FFFFFFF;
-        while (p != NULL) {
-            a1 = *(s32 *) (p + 4);
-            if (a3 < a1) {
-                a3 = a1;
+    if (level != 0) {
+        maxSize = 0;
+        node = *(char **) (gRenderState + 0x35080);
+        minSize = 0x7FFFFFFF;
+        while (node != NULL) {
+            blockSize = *(s32 *) (node + 4);
+            if (maxSize < blockSize) {
+                maxSize = blockSize;
             }
-            if (a1 < a2) {
-                a2 = a1;
+            if (blockSize < minSize) {
+                minSize = blockSize;
             }
-            p = *(char **) (p + 8);
+            node = *(char **) (node + 8);
         }
-        if (arg0 >= 2) {
-            p = *(char **) (gRenderState + 0x30538);
-            while (p != NULL) {
-                p = *(char **) (p + 8);
+        if (level >= 2) {
+            node = *(char **) (gRenderState + 0x30538);
+            while (node != NULL) {
+                node = *(char **) (node + 8);
             }
-            p = *(char **) (gRenderState + 0x35080);
-            while (p != NULL) {
-                p = *(char **) (p + 8);
+            node = *(char **) (gRenderState + 0x35080);
+            while (node != NULL) {
+                node = *(char **) (node + 8);
             }
         }
     }

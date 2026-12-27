@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 pointInBox(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    s32 var_v0;
+/* Returns 1 if (x, y, z) lies inside box, where the box stores min x/y/z at offsets 0/4/8 and max x/y/z at 0xC/0x10/0x14; otherwise 0. */ s32 pointInBox(void *box, f32 x, f32 y, f32 z) {
+    s32 inside;
 
-    var_v0 = 0;
-    if (!(M2C_FIELD(arg0, f32 *, 0xC) < arg1) && !(arg1 < M2C_FIELD(arg0, f32 *, 0)) && !(M2C_FIELD(arg0, f32 *, 0x10) < arg2) && !(arg2 < M2C_FIELD(arg0, f32 *, 4)) && !(M2C_FIELD(arg0, f32 *, 0x14) < arg3) && !(arg3 < M2C_FIELD(arg0, f32 *, 8))) {
-        var_v0 = 1;
+    inside = 0;
+    if (!(M2C_FIELD(box, f32 *, 0xC) < x) && !(x < M2C_FIELD(box, f32 *, 0)) && !(M2C_FIELD(box, f32 *, 0x10) < y) && !(y < M2C_FIELD(box, f32 *, 4)) && !(M2C_FIELD(box, f32 *, 0x14) < z) && !(z < M2C_FIELD(box, f32 *, 8))) {
+        inside = 1;
     }
-    return var_v0;
+    return inside;
 }

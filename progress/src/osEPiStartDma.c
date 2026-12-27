@@ -1,26 +1,3 @@
-/* identical to osEPiStartDma in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80025660 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80016020 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007E250 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80085B80 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8005B980 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80019F10 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osEPiStartDma in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -38,24 +15,27 @@ typedef s32 M2C_UNK32;
 s32 osJamMesg(s32, void *, M2C_UNK);                /* extern */
 s32 osPiGetCmdQueue();                              /* extern */
 s32 osSendMesg(s32, void *, M2C_UNK);               /* extern */
-extern s32 D_80086E30;
+extern s32 gPiManagerInited;
 
-s32 osEPiStartDma(s32 arg0, void *arg1, s32 arg2) {
+/* Queues a PI DMA request in the io message mb for the PI handle piHandle. direction 0 is a read
+ * and anything else a write. Returns -1 if the PI manager is not initialised. A high-priority
+ * message is jammed to the front of the queue; others are sent to the back. */
+s32 osEPiStartDma(s32 piHandle, void *mb, s32 direction) {
     s32 ret;
 
-    if (D_80086E30 == 0) {
+    if (gPiManagerInited == 0) {
         return -1;
     }
-    M2C_FIELD(arg1, s32 *, 0x14) = arg0;
-    if (arg2 == 0) {
-        M2C_FIELD(arg1, s16 *, 0) = 0xF;
+    M2C_FIELD(mb, s32 *, 0x14) = piHandle;
+    if (direction == 0) {
+        M2C_FIELD(mb, s16 *, 0) = 0xF;
     } else {
-        M2C_FIELD(arg1, s16 *, 0) = 0x10;
+        M2C_FIELD(mb, s16 *, 0) = 0x10;
     }
-    if (M2C_FIELD(arg1, u8 *, 2) == 1) {
-        ret = osJamMesg(osPiGetCmdQueue(), arg1, 0);
+    if (M2C_FIELD(mb, u8 *, 2) == 1) {
+        ret = osJamMesg(osPiGetCmdQueue(), mb, 0);
     } else {
-        ret = osSendMesg(osPiGetCmdQueue(), arg1, 0);
+        ret = osSendMesg(osPiGetCmdQueue(), mb, 0);
     }
     return ret;
 }

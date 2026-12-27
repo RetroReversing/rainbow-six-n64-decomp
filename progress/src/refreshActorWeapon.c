@@ -18,31 +18,31 @@ typedef struct {
     s32 curSlot;
 } Player;
 
-s32 func_80039E24(void *);
+s32 getSlotActorIndex(void *);
 void func_80039F38(void *, s32);
-extern Weapon gObjEntries[];
+extern Weapon gActorEntries[];
 extern Slot D_80083FD4;
 
-void refreshActorWeapon(Player *arg0) {
+/* Resets the type 7 and 8 loadout slots to the default slot, then points the player's weapon at the current slot's object. */ void refreshActorWeapon(Player *player) {
     s32 i;
-    Slot *s;
+    Slot *slot;
 
     for (i = 0; i < 4; i++) {
-        s = &arg0->slots[i];
-        switch (s->type) {
+        slot = &player->slots[i];
+        switch (slot->type) {
             case 7:
-                func_80039F38(arg0->slots[0].ptr, s->f3);
-                *s = D_80083FD4;
+                func_80039F38(player->slots[0].ptr, slot->f3);
+                *slot = D_80083FD4;
                 break;
             case 8:
-                func_80039F38(arg0->slots[1].ptr, s->f3);
-                *s = D_80083FD4;
+                func_80039F38(player->slots[1].ptr, slot->f3);
+                *slot = D_80083FD4;
                 break;
         }
     }
-    arg0->weapon = NULL;
-    s = &arg0->slots[arg0->curSlot];
-    if (s->ptr != NULL) {
-        arg0->weapon = &gObjEntries[func_80039E24(s->ptr)];
+    player->weapon = NULL;
+    slot = &player->slots[player->curSlot];
+    if (slot->ptr != NULL) {
+        player->weapon = &gActorEntries[getSlotActorIndex(slot->ptr)];
     }
 }

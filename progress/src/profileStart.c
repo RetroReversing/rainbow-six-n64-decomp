@@ -1,10 +1,10 @@
 u64 osGetTime(void);
-extern u8 D_800CC968[];
-extern s32 D_800BDDA0[];
-extern u64 D_800C40E0[];
+extern u8 profileActive[];
+extern s32 profileTags[];
+extern u64 gProfileStartTicks[];
 
-void profileStart(s32 arg0, s32 arg1) {
-    D_800CC968[arg0] = 1;
-    D_800BDDA0[arg0] = arg1;
-    D_800C40E0[arg0] = (osGetTime() * 64) / 3000;
+/* Starts timing a profile slot: marks it active, stores its tag and the start time in ticks. */ void profileStart(s32 slot, s32 tag) {
+    profileActive[slot] = 1;
+    profileTags[slot] = tag;
+    gProfileStartTicks[slot] = (osGetTime() * 64) / 3000;
 }

@@ -45,9 +45,9 @@ typedef struct {
 } OpEntry;
 
 void func_80005448(void);
-void func_80005D44(s32, f32, f32, f32, f32, u8 *);
-void func_800061F0(s32, s32, f32, f32, f32, f32, u8, u8 *);
-void func_80014F64(u8 *, s32);
+void drawTexEntryTinted(s32, f32, f32, f32, f32, u8 *);
+void drawTexEntryRangeTinted(s32, s32, f32, f32, f32, f32, u8, u8 *);
+void applyMaterialState(u8 *, s32);
 void *getTexTable(s32);
 void drawHudLabelPanel(s32, s32, s32, s32, s32, u8 *, s32, f32);
 s32 getTextById(s32);
@@ -103,8 +103,8 @@ extern Gfx *gGfxPtr;
     x = (s32)((gRenderState.x1 - (f32)tw) + 4.0f);
     y = (s32)((gRenderState.y1 - (f32)th) + 3.0f); }
     func_80005448();
-    func_80014F64(D_80084FB0, 1);
-    func_800061F0(tex2Id, tex2Id + 3, x, y, 1.0f, 1.0f, 0, gHudTint);
+    applyMaterialState(D_80084FB0, 1);
+    drawTexEntryRangeTinted(tex2Id, tex2Id + 3, x, y, 1.0f, 1.0f, 0, gHudTint);
     x = (s32)(gRenderState.x1 - 105.0f);
     y = (s32)(gRenderState.y1 - 72.0f);
     fontTexId = tex1Id;
@@ -153,14 +153,14 @@ extern Gfx *gGfxPtr;
             drawHudLabelPanel(x, y, w, h, iconId, gTeamColors[i], 0, arg0);
             textY = y + 5;
             func_80005448();
-            func_80014F64(D_80084FB0, 1);
+            applyMaterialState(D_80084FB0, 1);
             {
                 s32 tx = x + 0x48;
                 for (j = 0; j < gTeamGroups[i].count; j++) {
                     {
                         u8 (*tbl)[4] = gMemberColors;
                         s32 idx = gTeamGroups[i].members[j];
-                        func_80005D44(fontTexId + 1, (f32)tx, (f32)textY, 1.0f, 1.0f, tbl[menuItemSettings[idx].unk0]);
+                        drawTexEntryTinted(fontTexId + 1, (f32)tx, (f32)textY, 1.0f, 1.0f, tbl[menuItemSettings[idx].unk0]);
                     }
                     textY += 5;
                 }

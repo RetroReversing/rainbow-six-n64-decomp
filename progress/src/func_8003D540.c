@@ -4,9 +4,9 @@ typedef struct {
     s32 count;
     s32 key;
 } Entry;
-extern s32 D_80084800;
+extern s32 levelEntryTable;
 s32 func_8003D540(s32 arg0, s32 arg1, s32 arg2) {
-    Entry *e = (Entry *)((arg2 << 5) + D_80084800);
+    Entry *e = (Entry *)((arg2 << 5) + levelEntryTable);
     if (e->count != 0) {
         if (e->count == 6) {
             return 0;

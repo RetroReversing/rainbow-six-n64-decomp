@@ -23,7 +23,7 @@ typedef struct {
 } State8F;
 
 extern State8F gRenderState;
-extern Sub8F D_800CCA18;
+extern Sub8F gViewports;
 extern Gfx *gGfxPtr;
 
 #define gDPPipeSync(pkt) \
@@ -69,7 +69,7 @@ extern Gfx *gGfxPtr;
 }
 
 /* When the sub-viewport is enabled, draws a thin border along its right and bottom edges wherever they do not meet the screen edge. */ void drawSubViewportBorder(void) {
-    Sub8F *subView = &D_800CCA18;
+    Sub8F *subView = &gViewports;
     if (subView->flags & 1) {
         gDPPipeSync(gGfxPtr++);
         gDPSetScissorFull(gGfxPtr++, 0, 0, 0, gRenderState.w - 1, gRenderState.h - 1);

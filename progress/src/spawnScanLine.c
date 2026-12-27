@@ -19,27 +19,27 @@ extern f32 m2c_fbits;
 void vec3fCopy();
 void *allocEffect();
 f32 atan2Deg(f32, f32);                        /* extern */
-extern s32 func_8000A044;
-extern s32 func_8000A0E8;
+extern s32 updateScanLine;
+extern s32 drawScanLine;
 
-void spawnScanLine(void *arg0, void *arg1) {
-    void *temp_v0;
+/* Creates a scan line effect running from start to end, wired to updateScanLine and drawScanLine. */ void spawnScanLine(void *start, void *end) {
+    void *line;
 
-    temp_v0 = allocEffect(3);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 **, 4) = &func_8000A044;
-        M2C_FIELD(temp_v0, s32 **, 8) = &func_8000A0E8;
-        M2C_FIELD(temp_v0, s16 *, 0) = -1;
-        M2C_FIELD(temp_v0, u8 *, 0x14) = 0x80;
-        M2C_FIELD(temp_v0, u8 *, 0x15) = 0x80;
-        M2C_FIELD(temp_v0, u8 *, 0x16) = 0x80;
-        M2C_FIELD(temp_v0, u8 *, 0x17) = 0xFF;
-        M2C_FIELD(temp_v0, s32 *, 0x48) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x3C) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x40) = 0;
-        M2C_FIELD(temp_v0, f32 *, 0x44) = atan2Deg(M2C_FIELD(arg1, f32 *, 4) - M2C_FIELD(arg0, f32 *, 4), M2C_FIELD(arg1, f32 *, 0) - M2C_FIELD(arg0, f32 *, 0));
-        vec3fCopy(temp_v0 + 0x18, arg0);
-        vec3fCopy(temp_v0 + 0x24, arg0);
-        vec3fCopy(temp_v0 + 0x30, arg1);
+    line = allocEffect(3);
+    if (line != NULL) {
+        M2C_FIELD(line, s32 **, 4) = &updateScanLine;
+        M2C_FIELD(line, s32 **, 8) = &drawScanLine;
+        M2C_FIELD(line, s16 *, 0) = -1;
+        M2C_FIELD(line, u8 *, 0x14) = 0x80;
+        M2C_FIELD(line, u8 *, 0x15) = 0x80;
+        M2C_FIELD(line, u8 *, 0x16) = 0x80;
+        M2C_FIELD(line, u8 *, 0x17) = 0xFF;
+        M2C_FIELD(line, s32 *, 0x48) = 0;
+        M2C_FIELD(line, s32 *, 0x3C) = 0;
+        M2C_FIELD(line, s32 *, 0x40) = 0;
+        M2C_FIELD(line, f32 *, 0x44) = atan2Deg(M2C_FIELD(end, f32 *, 4) - M2C_FIELD(start, f32 *, 4), M2C_FIELD(end, f32 *, 0) - M2C_FIELD(start, f32 *, 0));
+        vec3fCopy(line + 0x18, start);
+        vec3fCopy(line + 0x24, start);
+        vec3fCopy(line + 0x30, end);
     }
 }

@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 
 void heapFree(void *); /* matched callee */
 M2C_UNK func_80028830();                            /* extern */
-extern void *D_800C465C;
+extern void *gActorPool;
 
 /* Pushes the selected submenu, then unlinks the node after the active menu. */ void pushAndUnlinkActiveMenuNode(void) {
     func_80028830();
-    heapFree(D_800C465C);
+    heapFree(gActorPool);
 }

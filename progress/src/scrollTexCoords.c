@@ -11,22 +11,22 @@ typedef struct {
     Vtx vtx[1];
 } Mesh;
 
-void scrollTexCoords(Mesh *arg0, s16 *arg1, s16 arg2) {
-    Vtx *vtx = arg0->vtx;
+/* Advances a texture scroll offset by step, wrapping at 0x1000, then shifts the T coordinate of every mesh vertex by the wrapped step. */ void scrollTexCoords(Mesh *mesh, s16 *scrollOffset, s16 step) {
+    Vtx *vtx = mesh->vtx;
     s32 i;
-    s32 v = *arg1;
-    s32 n = arg2;
+    s32 offset = *scrollOffset;
+    s32 stepDelta = step;
 
-    if (n >= 0) {
-        *arg1 = v + n;
+    if (stepDelta >= 0) {
+        *scrollOffset = offset + stepDelta;
     } else {
-        *arg1 = v - n;
+        *scrollOffset = offset - stepDelta;
     }
-    if (*arg1 >= 0x1000) {
-        *arg1 -= 0x1000;
-        arg2 += (arg2 > 0) ? -0x1000 : 0x1000;
+    if (*scrollOffset >= 0x1000) {
+        *scrollOffset -= 0x1000;
+        step += (step > 0) ? -0x1000 : 0x1000;
     }
-    for (i = 0; i < arg0->count; i++, vtx++) {
-        vtx->tc[1] += arg2;
+    for (i = 0; i < mesh->count; i++, vtx++) {
+        vtx->tc[1] += step;
     }
 }

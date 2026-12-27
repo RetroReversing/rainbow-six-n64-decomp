@@ -16,23 +16,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void boundsAddPoint(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    if (arg1 < M2C_FIELD(arg0, f32 *, 0)) {
-        M2C_FIELD(arg0, f32 *, 0) = arg1;
+typedef struct {
+    f32 minX, minY, minZ;
+    f32 maxX, maxY, maxZ;
+} Bounds3f;
+
+/* Grows a bounding box so it contains the point (x, y, z). */
+void boundsAddPoint(Bounds3f *bounds, f32 x, f32 y, f32 z) {
+    if (x < bounds->minX) {
+        bounds->minX = x;
     }
-    if (M2C_FIELD(arg0, f32 *, 0xC) < arg1) {
-        M2C_FIELD(arg0, f32 *, 0xC) = arg1;
+    if (bounds->maxX < x) {
+        bounds->maxX = x;
     }
-    if (arg2 < M2C_FIELD(arg0, f32 *, 4)) {
-        M2C_FIELD(arg0, f32 *, 4) = arg2;
+    if (y < bounds->minY) {
+        bounds->minY = y;
     }
-    if (M2C_FIELD(arg0, f32 *, 0x10) < arg2) {
-        M2C_FIELD(arg0, f32 *, 0x10) = arg2;
+    if (bounds->maxY < y) {
+        bounds->maxY = y;
     }
-    if (arg3 < M2C_FIELD(arg0, f32 *, 8)) {
-        M2C_FIELD(arg0, f32 *, 8) = arg3;
+    if (z < bounds->minZ) {
+        bounds->minZ = z;
     }
-    if (M2C_FIELD(arg0, f32 *, 0x14) < arg3) {
-        M2C_FIELD(arg0, f32 *, 0x14) = arg3;
+    if (bounds->maxZ < z) {
+        bounds->maxZ = z;
     }
 }

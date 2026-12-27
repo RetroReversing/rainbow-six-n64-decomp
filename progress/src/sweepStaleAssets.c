@@ -13,26 +13,26 @@ typedef struct {
 } Table;
 
 s32 func_80021EB0(s32);
-void func_800220E0(s32);
-void func_80025160(Entry *);
+void releaseTexture(s32);
+void freeObjTextures(Entry *);
 extern s32 gSweepSeed;
 extern Table *gCurLevel;
-extern Entry gObjEntries[];
+extern Entry gActorEntries[];
 extern s32 D_80089398;
 extern s32 D_80089488;
 extern s32 heapBytesFree;
-extern s32 D_800E83E4;
+extern s32 heapSize;
 
 /* Frees cached assets that have not been used for more than maxAge sweep
  * ticks. maxAge 0 means "derive from free heap in KB", with a floor of 3.
- * Skipped entirely when D_800E83E4 is over 4 MB. */
+ * Skipped entirely when heapSize is over 4 MB. */
 void sweepStaleAssets(s32 maxAge) {
     s32 i;
     s32 lastUse;
     s32 blockEnd;
     Entry *entry;
 
-    if (D_800E83E4 <= 0x400000) {
+    if (heapSize <= 0x400000) {
         if (maxAge == 0) {
             maxAge = heapBytesFree / 1024;
         }
@@ -45,7 +45,7 @@ void sweepStaleAssets(s32 maxAge) {
             do {
                 lastUse = func_80021EB0(i);
                 if (lastUse != 0 && (gSweepSeed - lastUse) > maxAge) {
-                    func_800220E0(i);
+                    releaseTexture(i);
                 }
                 i += 0x100;
             } while (i < blockEnd);
@@ -55,16 +55,16 @@ void sweepStaleAssets(s32 maxAge) {
             if (entry->flags & 1) {
                 lastUse = func_80021EB0(entry->id);
                 if (lastUse != 0 && (gSweepSeed - lastUse) > maxAge) {
-                    func_80025160(entry);
+                    freeObjTextures(entry);
                 }
             }
         }
         for (i = 0; i < 0x47; i++) {
-            entry = &gObjEntries[i];
+            entry = &gActorEntries[i];
             if (entry->flags & 1) {
                 lastUse = func_80021EB0(entry->id);
                 if (lastUse != 0 && (gSweepSeed - lastUse) > maxAge) {
-                    func_80025160(entry);
+                    freeObjTextures(entry);
                 }
             }
         }

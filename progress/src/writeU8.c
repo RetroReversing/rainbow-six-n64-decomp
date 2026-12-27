@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 void writeU8(s8 arg0) {
     s8 *temp_v1;
 
-    temp_v1 = M2C_FIELD(&D_800E2FB0, s32 *, 0x7C84) + M2C_FIELD(&D_800E2FB0, s32 *, 0x5270);
-    M2C_FIELD(&D_800E2FB0, s32 *, 0x5270) = (s32) (M2C_FIELD(&D_800E2FB0, s32 *, 0x5270) + 1);
+    temp_v1 = M2C_FIELD(&gWorld, s32 *, 0x7C84) + M2C_FIELD(&gWorld, s32 *, 0x5270);
+    M2C_FIELD(&gWorld, s32 *, 0x5270) = (s32) (M2C_FIELD(&gWorld, s32 *, 0x5270) + 1);
     *temp_v1 = arg0;
 }

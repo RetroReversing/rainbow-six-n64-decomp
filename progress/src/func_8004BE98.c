@@ -25,10 +25,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80060980();                            /* extern */
+M2C_UNK resetMenuItemSettings();                            /* extern */
 M2C_UNK clearRenderSlotTable();                            /* extern */
 
 void func_8004BE98(void) {
-    func_80060980();
+    resetMenuItemSettings();
     clearRenderSlotTable();
 }

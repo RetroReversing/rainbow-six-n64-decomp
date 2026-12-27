@@ -29,41 +29,41 @@ extern M2C_UNK D_8008F378;
 extern M2C_UNK D_8008F37C;
 
 typedef struct { unsigned char pad[628]; void * value; } __repair_field_274;
-void __scHandleRSP(void *arg0) {
-    s32 sp10;
-    s32 sp14;
-    s32 var_s0;
-    void *temp_s0;
+/* RSP-finished handler (libultra __scHandleRSP): takes the finished task off the RSP, requeues it if it yielded, completes it otherwise, then schedules and starts the next task. */ void __scHandleRSP(void *sched) {
+    s32 spTask;
+    s32 dpTask;
+    s32 pending;
+    void *task;
 
-    sp10 = 0;
-    sp14 = 0;
-    if (((__repair_field_274 *)arg0)->value == NULL) {
+    spTask = 0;
+    dpTask = 0;
+    if (((__repair_field_274 *)sched)->value == NULL) {
         osAssertFail(&D_8008F378, &D_8008F37C, 0x110);
     }
-    temp_s0 = ((__repair_field_274 *)arg0)->value;
-    ((__repair_field_274 *)arg0)->value = NULL;
-    if (M2C_FIELD(temp_s0, s32 *, 4) & 0x10) {
-        if (osSpTaskYielded(temp_s0 + 0x10) == 0) {
+    task = ((__repair_field_274 *)sched)->value;
+    ((__repair_field_274 *)sched)->value = NULL;
+    if (M2C_FIELD(task, s32 *, 4) & 0x10) {
+        if (osSpTaskYielded(task + 0x10) == 0) {
             goto block_9;
         }
-        M2C_FIELD(temp_s0, s32 *, 4) = (s32) (M2C_FIELD(temp_s0, s32 *, 4) | 0x20);
-        if ((M2C_FIELD(temp_s0, s32 *, 8) & 7) == 3) {
-            M2C_FIELD(temp_s0, void **, 0) = (void *) M2C_FIELD(arg0, void **, 0x268);
-            M2C_FIELD(arg0, void **, 0x268) = temp_s0;
-            if (M2C_FIELD(arg0, void **, 0x270) == NULL) {
-                M2C_FIELD(arg0, void **, 0x270) = temp_s0;
+        M2C_FIELD(task, s32 *, 4) = (s32) (M2C_FIELD(task, s32 *, 4) | 0x20);
+        if ((M2C_FIELD(task, s32 *, 8) & 7) == 3) {
+            M2C_FIELD(task, void **, 0) = (void *) M2C_FIELD(sched, void **, 0x268);
+            M2C_FIELD(sched, void **, 0x268) = task;
+            if (M2C_FIELD(sched, void **, 0x270) == NULL) {
+                M2C_FIELD(sched, void **, 0x270) = task;
             }
         }
     } else {
 block_9:
-        M2C_FIELD(temp_s0, s32 *, 4) = (s32) (M2C_FIELD(temp_s0, s32 *, 4) & ~2);
-        __scTaskComplete(arg0, temp_s0);
+        M2C_FIELD(task, s32 *, 4) = (s32) (M2C_FIELD(task, s32 *, 4) & ~2);
+        __scTaskComplete(sched, task);
     }
-    var_s0 = (((__repair_field_274 *)arg0)->value == NULL) * 2;
-    if (M2C_FIELD(arg0, s32 *, 0x278) == 0) {
-        var_s0 |= 1;
+    pending = (((__repair_field_274 *)sched)->value == NULL) * 2;
+    if (M2C_FIELD(sched, s32 *, 0x278) == 0) {
+        pending |= 1;
     }
-    if (__scSchedule(arg0, &sp10, &sp14, var_s0) != var_s0) {
-        __scExec(arg0, sp10, sp14);
+    if (__scSchedule(sched, &spTask, &dpTask, pending) != pending) {
+        __scExec(sched, spTask, dpTask);
     }
 }

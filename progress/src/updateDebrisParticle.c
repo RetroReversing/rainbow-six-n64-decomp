@@ -5,8 +5,8 @@ typedef struct {
 } Vec3f;
 
 void *findTriBelow(s32, s32 *);
-s32 func_80028420(s32, void *, s32 *, f32);
-s32 func_8002850C(s32);
+s32 fadeSurfaceMeshes(s32, void *, s32 *, f32);
+s32 commitSurfaceObjs(s32);
 extern s32 D_8007C600;
 extern void *gCurLevel;
 extern f64 D_80087330;
@@ -68,12 +68,12 @@ void updateDebrisParticle(void *arg0)
     temp_v1 = ((Particle *) arg0)->kind;
     if (temp_v1 >= 0xB)
     {
-      func_80028420(var_a0, arg0 + 0x20, &D_8007C600, 1219.2f);
+      fadeSurfaceMeshes(var_a0, arg0 + 0x20, &D_8007C600, 1219.2f);
     }
     else
       if (temp_v1 == 0xA)
     {
-      func_8002850C(var_a0);
+      commitSurfaceObjs(var_a0);
     }
   }
   ((Particle *) arg0)->pos.x = (f32) (((Particle *) arg0)->pos.x + ((Particle *) arg0)->vel.x);

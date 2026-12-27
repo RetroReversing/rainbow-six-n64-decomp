@@ -1,35 +1,35 @@
 extern u8 gRenderState[];
 s32 randomUpTo(s32);
-s32 func_80065740(s32);
+s32 startSeqWithVoiceBank(s32);
 void func_80065DC0(void *);
 void func_80065FE4(s32);
-void func_80065C00(s32, f32);
+void setOwnerVoiceValue(s32, f32);
 
-s32 playSound(s32 arg0) {
-    s32 s0;
-    s32 s1;
-    s32 v1;
-    s32 s2;
-    f32 f;
+/* Plays a sound by id: a negative id picks a random entry of its group, the top nibble selects the bank and the low 12 bits the sound. Returns the voice, or 0 if nothing plays. */ s32 playSound(s32 soundId) {
+    s32 resolvedId;
+    s32 voice;
+    s32 bank;
+    s32 bankOffset;
+    f32 volume;
 
-    s0 = arg0;
-    if (arg0 < 0) {
-        s0 = *(s32 *)((char *)arg0 + randomUpTo(*(s32 *)arg0 - 1) * 4 + 4);
+    resolvedId = soundId;
+    if (soundId < 0) {
+        resolvedId = *(s32 *)((char *)soundId + randomUpTo(*(s32 *)soundId - 1) * 4 + 4);
     }
-    v1 = (s0 & 0xF000) >> 12;
-    s2 = v1 * 20;
-    s0 = s0 & 0xFFF;
-    s1 = 0;
-    if (s0 < *(s32 *)(gRenderState + 0x2F984 + s2)) {
-        if (v1 != 0) {
-            func_80065DC0(*(void **)(gRenderState + 0x2F97C + s2));
-            func_80065FE4(*(s32 *)(gRenderState + 0x2F980 + s2));
+    bank = (resolvedId & 0xF000) >> 12;
+    bankOffset = bank * 20;
+    resolvedId = resolvedId & 0xFFF;
+    voice = 0;
+    if (resolvedId < *(s32 *)(gRenderState + 0x2F984 + bankOffset)) {
+        if (bank != 0) {
+            func_80065DC0(*(void **)(gRenderState + 0x2F97C + bankOffset));
+            func_80065FE4(*(s32 *)(gRenderState + 0x2F980 + bankOffset));
         }
-        s1 = func_80065740(s0);
-        f = *(f32 *)(gRenderState + 0x2F988 + s2);
-        if ((f64)f != 0.0) {
-            func_80065C00(s1, f);
+        voice = startSeqWithVoiceBank(resolvedId);
+        volume = *(f32 *)(gRenderState + 0x2F988 + bankOffset);
+        if ((f64)volume != 0.0) {
+            setOwnerVoiceValue(voice, volume);
         }
     }
-    return s1;
+    return voice;
 }

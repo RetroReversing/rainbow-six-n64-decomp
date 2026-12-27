@@ -1,11 +1,11 @@
 s32 isPlayerTeamActor(void *);
 f32 vec3DistanceBetween(void *, void *);
-s32 func_8002DAD0(void *);
+s32 isNonPlayerActorIdle(void *);
 s32 setActorAction(void *, s32, void *);
 s32 isActorAction(void *, s32);
 s32 nullActorHook(void);
 void *getActorGroupHead(void *);
-void *getNextGroupActor(void *);
+void *getNextGroupMember(void *);
 s32 actorHasSightLine(void *, void *, s32);
 s32 setActorChaseTarget(void *, void *);
 s32 isActorIdle(void *);
@@ -32,7 +32,7 @@ extern f64 D_8008AD78;
     if (targetState == 1) return;
     if (targetState == 2) return;
     if (*(s32 *)((u8 *)actor + 0x748) == *(s32 *)((u8 *)target + 0x748)) return;
-    if (func_8002DAD0(actor) != 0 && func_8002DAD0(target) != 0) return;
+    if (isNonPlayerActorIdle(actor) != 0 && isNonPlayerActorIdle(target) != 0) return;
     ally = getActorGroupHead(actor);
     if (ally != NULL) {
         do {
@@ -54,7 +54,7 @@ extern f64 D_8008AD78;
                     if (isActorAction(ally, 0x14) != 0) {
                         actionId = 0x25; actionArg = NULL;
                         setActorAction(ally, actionId, actionArg);
-                    } else if (func_8002DAD0(actor) != 0) {
+                    } else if (isNonPlayerActorIdle(actor) != 0) {
                         setActorChaseTarget(ally, *(void **)((u8 *)actor + 0x7BC));
                     } else {
                         actionId = 0x16; actionArg = target;
@@ -62,7 +62,7 @@ extern f64 D_8008AD78;
                     }
                 }
             }
-            ally = getNextGroupActor(ally);
+            ally = getNextGroupMember(ally);
         } while (ally != NULL);
     }
 }

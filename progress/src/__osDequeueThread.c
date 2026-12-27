@@ -1,7 +1,7 @@
 /* identical to func_800799B0 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDequeueThread in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006CF90 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80045F50 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
+/* identical to atTerminator in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001BBB0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800692C0 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001F750 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */

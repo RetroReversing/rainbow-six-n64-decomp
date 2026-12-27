@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void *allocEffect(M2C_UNK);                       /* extern */
 extern M2C_UNK updateBounceMotion;
-extern M2C_UNK func_8000A42C;
+extern M2C_UNK drawTransformedObj;
 extern M2C_UNK detonateGrenade;
 
 void *spawnGrenade(void) {
@@ -27,7 +27,7 @@ void *spawnGrenade(void) {
     temp_v0 = allocEffect(0);
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateBounceMotion;
-        M2C_FIELD(temp_v0, M2C_UNK **, 8) = &func_8000A42C;
+        M2C_FIELD(temp_v0, M2C_UNK **, 8) = &drawTransformedObj;
         M2C_FIELD(temp_v0, M2C_UNK **, 0xC) = &detonateGrenade;
         M2C_FIELD(temp_v0, s16 *, 0) = 0x3C;
         M2C_FIELD(temp_v0, s32 *, 0x2C) = 0;

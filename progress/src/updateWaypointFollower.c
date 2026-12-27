@@ -1,9 +1,9 @@
-void func_80030F90(void *);
+void clearWaypoints(void *);
 void *peekWaypoint(void *);
 s32 steerActorToWaypoint(void *);
 s32 pushWaypoint(void *, f32 *);
-s32 func_800331C8(void *);
-s32 func_80033290(void *);
+s32 updatePartAnimByPhase(void *);
+s32 startActorPartAnims(void *);
 extern f64 D_8008AC98;
 extern char gRenderState[];
 
@@ -18,15 +18,15 @@ void updateWaypointFollower(void *actor) {
         waypoint[2] = (*(f32 *)(gRenderState + 0x3D800) + *(f32 *)(gRenderState + 0x3D80C)) / 2.0f;
         waypoint[3] = 0;
         waypoint[0] = (f32) ((f64) waypoint[0] + ((f64) *(s32 *)((char *)actor + 0x75C) * D_8008AC98));
-        func_80030F90(actor);
+        clearWaypoints(actor);
         pushWaypoint(actor, waypoint);
         *(s32 *)((char *)actor + 0x2C0) = 1;
     case 1:
         if (peekWaypoint(actor) != NULL) {
-            func_800331C8(actor);
+            updatePartAnimByPhase(actor);
             steerActorToWaypoint(actor);
         } else {
-            func_80033290(actor);
+            startActorPartAnims(actor);
             *(s32 *)((char *)actor + 0x2C0) = 2;
         }
         break;

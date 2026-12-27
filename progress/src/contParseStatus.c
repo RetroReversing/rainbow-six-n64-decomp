@@ -48,26 +48,26 @@ typedef struct {
 extern u8 gContPif[];
 extern u8 gContChannelCount;
 
-void contParseStatus(u8 *pattern, OSContStatus *data)
+/* Parses each controller's status block in the PIF buffer, filling its status and error code, and sets a bit in connectedMask for each controller that answered. */ void contParseStatus(u8 *connectedMask, OSContStatus *controllers)
 {
-    u8 *ptr;
-    __OSContRequesFormat requestformat;
+    u8 *block;
+    __OSContRequesFormat response;
     int i;
-    u8 bits = 0;
+    u8 mask = 0;
 
-    ptr = gContPif;
+    block = gContPif;
 
-    for (i = 0; i < gContChannelCount; i++, ptr += sizeof(requestformat), data++) {
-        requestformat = *((__OSContRequesFormat *)ptr);
-        data->errno = ((requestformat.rxsize & 0xC0) >> 4);
+    for (i = 0; i < gContChannelCount; i++, block += sizeof(response), controllers++) {
+        response = *((__OSContRequesFormat *)block);
+        controllers->errno = ((response.rxsize & 0xC0) >> 4);
 
-        if (data->errno != 0) {
+        if (controllers->errno != 0) {
             continue;
         }
 
-        data->type = (requestformat.typel << 8) | requestformat.typeh;
-        data->status = requestformat.status;
-        bits |= (1 << i);
+        controllers->type = (response.typel << 8) | response.typeh;
+        controllers->status = response.status;
+        mask |= (1 << i);
     }
-    *pattern = bits;
+    *connectedMask = mask;
 }

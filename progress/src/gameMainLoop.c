@@ -9,7 +9,7 @@ extern u8 D_800BF040[];
 extern f32 gGravity;
 extern f32 gFrameTime;
 void osCreateMesgQueue(void *, void *, s32);
-void func_8000E698(void *, void *, void *);
+void schedAddClient(void *, void *, void *);
 void runLevelLoop(void);
 void updateFrameTime(void);
 void profileStart(s32, void *);
@@ -17,9 +17,9 @@ void pollPads(void);
 void func_80029B28(void);
 void func_8000D324(void);
 void func_8001C148(void);
-void func_800147BC(void);
-void func_8000D394(void);
-void func_8000DA50(void);
+void renderViewports(void);
+void updateSoundSlots(void);
+void updateSoundQueue(void);
 void animAdvanceChain(void *, f32);
 void func_80011C4C(void);
 void func_8001D850(s32);
@@ -34,7 +34,7 @@ void gameMainLoop(void) {
     u8 client[8];
 
     osCreateMesgQueue(mq, msgs, 8);
-    func_8000E698(D_800BF040, client, mq);
+    schedAddClient(D_800BF040, client, mq);
     spawnTask(0x400, 0x5000, runLevelLoop, 0, 0x800);
     while (1) {
         gSweepSeed++;
@@ -47,10 +47,10 @@ void gameMainLoop(void) {
         if (gPaused == 0) {
             func_8001C148();
         }
-        func_800147BC();
+        renderViewports();
         if (gPaused == 0) {
-            func_8000D394();
-            func_8000DA50();
+            updateSoundSlots();
+            updateSoundQueue();
             animAdvanceChain(gMainAnimChain, 1.0f);
         }
         func_80011C4C();
