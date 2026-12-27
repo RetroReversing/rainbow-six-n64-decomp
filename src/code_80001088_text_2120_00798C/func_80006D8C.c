@@ -97,14 +97,14 @@ extern s32 gBounceEffectType;
 extern s32 gItemNextSlot;
 extern s32 gItemCount;
 
-extern s32 func_80007BE0;
+extern s32 particleStep;
 extern s32 func_80007C70;
 extern s32 updateParticle;
 extern s32 func_8000838C;
 extern s32 func_8000B630;
 extern s32 func_8000B648;
 
-void func_80006D8C(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
+void handleBulletImpact(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
     u8 mtx[0x40];
     Vec3f norm;
     Vec3f dir;
@@ -257,7 +257,7 @@ void func_80006D8C(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
         p->pos.y = arg1->y + norm.y * 15.24;
         p->pos.z = arg1->z + norm.z * 15.24;
         p->vel.z = 0.3175f;
-        p->update = &func_80007BE0;
+        p->update = &particleStep;
         p->draw = &func_80007C70;
         p->unk0 = 0x3F;
         { s32 t = D_800894C4;

@@ -20,14 +20,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK slerpQuat(s32, void *, s32, s32);       /* extern */
 M2C_UNK lerpQuat(s32, void *, s32, s32);       /* extern */
-M2C_UNK func_8001AF04();                            /* extern */
+M2C_UNK animSampleRotation();                            /* extern */
 
-void func_8001B000(void *arg0) {
+void animUpdateRotation(void *arg0) {
     s32 temp_a0;
     u16 temp_v1;
     void *temp_a1;
 
-    func_8001AF04();
+    animSampleRotation();
     temp_v1 = M2C_FIELD(arg0, u16 *, 2);
     if (temp_v1 & 2) {
         temp_a0 = M2C_FIELD(arg0, s32 *, 0x34);

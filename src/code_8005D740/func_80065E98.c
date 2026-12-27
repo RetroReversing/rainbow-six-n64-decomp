@@ -33,7 +33,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800661E4(s8 *);                        /* extern */
+M2C_UNK ringBufferPush(s8 *);                        /* extern */
 
 void func_80065E98(s32 arg0) {
     struct {
@@ -43,5 +43,5 @@ void func_80065E98(s32 arg0) {
 
     __repair_frame.f10 = 1;
     __repair_frame.f14 = arg0;
-    func_800661E4(&__repair_frame);
+    ringBufferPush(&__repair_frame);
 }

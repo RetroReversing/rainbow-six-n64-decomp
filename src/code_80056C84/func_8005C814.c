@@ -54,7 +54,7 @@ typedef struct {
     Gfx *gfx;
 } GlobalE2;
 
-extern s32 D_8007C644;
+extern s32 gCurrentSoundClip;
 extern s32 gHudFont;
 extern s32 D_80084C24;
 extern u8 gLabelColorR;
@@ -100,12 +100,12 @@ extern char D_8008EC20[];
 typedef struct { f32 x0; f32 y0; u32 pad; f32 x1; f32 y1; } Sc;
 extern Global8F gRenderState;
 extern Sc gMenuRect;
-extern GlobalE2 D_800E2FB0;
+extern GlobalE2 gWorld;
 extern Gfx *gGfxPtr;
 
 extern void playSoundClip(s32, s32);
 extern void setFont(s32);
-extern void setTextClipRect(void);
+extern void setTextStateAndScissor(void);
 extern void setTextPos(f32, f32);
 extern void setTextAlpha(u8);
 extern void setTextColor(u8, u8, u8);
@@ -116,9 +116,9 @@ extern void setDoneActionFlags(s32);
 extern s32 func_80039200(void);
 extern s32 getDoneActionHiFlags(void);
 extern f32 getAnimClock(void);
-extern f32 func_80053C94(f32 *, f32, f32);
+extern f32 getAnimRampFraction(f32 *, f32, f32);
 extern void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_8005557C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void drawTableTexture(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void drawButtonRow(s32, s32, s32, s32, f32);
 extern u8 drawSlidingPanel(Obj *, f32);
 extern void func_80060C1C(char *);
@@ -176,14 +176,14 @@ void func_8005C814(Obj *arg0, f32 arg1) {
             drawRectGradient(gPanelMidX, gPanelTopY, 0x3C, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
         }
     } else {
-        if (func_80053C94(&obj->f24, 0.0f, 2.0f) == 1.0) {
+        if (getAnimRampFraction(&obj->f24, 0.0f, 2.0f) == 1.0) {
             img = D_800895BC + ((((s16)gRenderState.missionIdx % 2) & 0x1FFF) << 8);
-            if (img != D_8007C644) {
+            if (img != gCurrentSoundClip) {
                 playSoundClip(img, gRenderState.param32A50);
             }
-            t = func_80053C94(&obj->f24, 2.0f, 4.0f);
-            func_8005557C(D_8008A010 + (((u16)gRenderState.missionIdx & 0x1FFF) << 8), 0, 8, 8, 0x1F0, 0xE0, 0xFF, 0xFF, 0xFF, (s32)(t * 255.0f));
-            t2 = func_80053C94(&obj->f24, 6.5f, 7.5f);
+            t = getAnimRampFraction(&obj->f24, 2.0f, 4.0f);
+            drawTableTexture(D_8008A010 + (((u16)gRenderState.missionIdx & 0x1FFF) << 8), 0, 8, 8, 0x1F0, 0xE0, 0xFF, 0xFF, 0xFF, (s32)(t * 255.0f));
+            t2 = getAnimRampFraction(&obj->f24, 6.5f, 7.5f);
             if (t2 > 0.0f) {
                 showBody = 1;
                 arg1 *= t2;
@@ -204,16 +204,16 @@ void func_8005C814(Obj *arg0, f32 arg1) {
             setTextColor(0xFF, 0xFF, 0xFF);
         }
         setTextAlpha((u8)(arg1 * 192.0f));
-        setTextClipRect();
+        setTextStateAndScissor();
 
-        if (isMission && gRenderState.missionIdx == 0xB && (u32)(D_800E2FB0.state - 2) < 2U) {
+        if (isMission && gRenderState.missionIdx == 0xB && (u32)(gWorld.state - 2) < 2U) {
             x = obj->x + 10;
             y = obj->y + 10;
-            t2 = func_80053C94(&obj->f24, 6.5f, 7.5f);
-            func_8005557C(D_8008995C, 0, x, y, 0x50, 0x28, 0xFF, 0xFF, 0xFF, (s32)(t2 * 255.0f));
+            t2 = getAnimRampFraction(&obj->f24, 6.5f, 7.5f);
+            drawTableTexture(D_8008995C, 0, x, y, 0x50, 0x28, 0xFF, 0xFF, 0xFF, (s32)(t2 * 255.0f));
             drawButtonRow(0xC3, 0, 0, D_8008A268, arg1 * t2);
             y = gPanelBottomY;
-            t = func_80053C94(&obj->f24, 6.5f, 20.0f);
+            t = getAnimRampFraction(&obj->f24, 6.5f, 20.0f);
             h = y - 0x46;
             setTextPos((f32)x, (f32)y - t * (f32)(h - gPanelTopY));
             gDPSetScissor(gGfxPtr, 0, gMenuRect.x0, gPanelTopY, gMenuRect.x1, gPanelBottomY - 0x1E);
@@ -265,7 +265,7 @@ void func_8005C814(Obj *arg0, f32 arg1) {
             } else if (flags & 0x40) {
                 drawText(getTextById(D_8008A2B0));
             }
-            if ((u32)(D_800E2FB0.state - 2) < 2U) {
+            if ((u32)(gWorld.state - 2) < 2U) {
                 gRenderState.missionIdx++;
                 func_80060C1C(sp30);
                 flag157 = 1;
@@ -328,7 +328,7 @@ void func_8005C814(Obj *arg0, f32 arg1) {
             spriteSetScale(1.5f, 1.0f);
             setTextColor(0xFF, 0xFF, 0xFF);
             setTextAlpha((u8)(pulse * arg1));
-            setTextClipRect();
+            setTextStateAndScissor();
             setTextPos((f32)(x + 0x4B), (f32)y);
             drawText(sp30);
             spriteSetScale(1.0f, 1.0f);

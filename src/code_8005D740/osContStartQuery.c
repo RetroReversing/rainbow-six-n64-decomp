@@ -12,23 +12,23 @@ extern s32 func_800767B4();
 extern s32 func_80076820();
 extern s32 __osSiRawStartDma(s32, void *);
 extern u8 gContPif[];
-extern u8 D_800CCF08;
+extern u8 gPfsReqState;
 
-/* Starts a controller status query on the message queue mq. If D_800CCF08 is set, it first
+/* Starts a controller status query on the message queue mq. If gPfsReqState is set, it first
  * packs and writes a request to PIF RAM and waits for the reply on mq. Then it reads the
- * PIF RAM result, clears D_800CCF08, and returns the read's status. */
+ * PIF RAM result, clears gPfsReqState, and returns the read's status. */
 s32 osContStartQuery(s32 mq)
 {
     s32 result;
 
     func_800767B4();
-    if (D_800CCF08 != 0) {
+    if (gPfsReqState != 0) {
         __osPackRequestData(0);
         __osSiRawStartDma(1, gContPif);
         osRecvMesg(mq, 0, 1);
     }
     result = __osSiRawStartDma(0, gContPif);
-    D_800CCF08 = 0;
+    gPfsReqState = 0;
     func_80076820();
     return result;
 }

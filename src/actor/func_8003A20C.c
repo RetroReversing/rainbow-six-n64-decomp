@@ -6,11 +6,11 @@ void func_8002F41C(void *, s32, s32, s32);
 u8 func_80039DA4(void *);
 u8 func_80039DE8(void *);
 s32 func_80039E30(void *);
-void func_8003A14C(void *);
+void consumeWeaponShot(void *);
 void fireHitscan(void *, f32 *, f32 *, void *);
 void spawnWeaponEffects(void *, void *);
 void vec3fNormalize(f32 *);
-s32 func_8002DAD0(void *);
+s32 isNonPlayerActorIdle(void *);
 void alertNearbyActors(void *, void *, f32, s32);
 extern s32 D_80083F1C;
 extern f64 D_8008B360;
@@ -41,7 +41,7 @@ extern u8 gRenderState[];
     spread = 0.0f;
     queueEffect(muzzle, *(s32 *)(gRenderState + 0x3294C), 0.0f, func_80039E30(weapon));
     spawnWeaponEffects(shooter, weapon);
-    func_8003A14C(weapon);
+    consumeWeaponShot(weapon);
     if (D_80083F1C == 0) {
         spread = (f32)((f64)*(f32 *)((u8 *)shooter + 0x720) * D_8008B368);
     }
@@ -49,7 +49,7 @@ extern u8 gRenderState[];
     spreadDir[1] = *(f32 *)((u8 *)aimDir + 4) + (func_800197F4() * spread);
     spreadDir[2] = *(f32 *)((u8 *)aimDir + 8) + (func_800197F4() * spread);
     vec3fNormalize(spreadDir);
-    if (func_8002DAD0(shooter) != 0) {
+    if (isNonPlayerActorIdle(shooter) != 0) {
         statSlot = *(s32 *)((u8 *)shooter + 0x760) * 0xC;
         *(s32 *)(gRenderState + 0x350DC + statSlot) = *(s32 *)(gRenderState + 0x350DC + statSlot) + 1;
     }

@@ -25,7 +25,7 @@ void *getNextGroupActor(void *);                        /* extern */
 M2C_UNK func_80033290(void *);                      /* extern */
 extern f64 D_8008AFB0;
 extern f64 D_8008AFB8;
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 /* Actor AI state machine: finds the nearest group actor in range, turns to face it, then sweeps ±30 degrees around that yaw. */ void updateTargetSweep(void *actor) {
 char *__repair_addr;
@@ -53,7 +53,7 @@ __repair_addr = (char *)((actor + (M2C_FIELD(actor, s32 *, 0x2C8) * 8)));
             var_fv1 += D_8008AFB0;
         }
         M2C_FIELD(actor, f32 *, 0x928) = (f32) var_fv1;
-        candidate = M2C_FIELD(&D_800E2FB0, M2C_UNK **, 0x6510);
+        candidate = M2C_FIELD(&gWorld, M2C_UNK **, 0x6510);
         if (candidate != NULL) {
             temp_fs0 = D_8008AFB8;
             do {

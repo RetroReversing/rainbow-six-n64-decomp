@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 void osCreateMesgQueue(void *, s32, s32); /* matched callee */
-M2C_UNK func_8000E698(void *, void *, void *);      /* extern */
+M2C_UNK schedAddClient(void *, void *, void *);      /* extern */
 extern M2C_UNK gRenderState;
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 void func_8000C5B0(void) {
     void *temp_s0;
 
     temp_s0 = (char *)&gRenderState + 0x3D848;
     osCreateMesgQueue(temp_s0, (s32) ((char *)&gRenderState + 0x35070), 3);
-    func_8000E698((char *)&gRenderState + 0x2FA10, (char *)&D_800E2FB0 + 0x57DC, temp_s0);
+    schedAddClient((char *)&gRenderState + 0x2FA10, (char *)&gWorld + 0x57DC, temp_s0);
 }

@@ -1,9 +1,9 @@
 #include "common.h"
 
 extern s32 isPlayerTeamActor(void *);
-extern s32 func_8002DAD0(void *);
+extern s32 isNonPlayerActorIdle(void *);
 extern void setActorAction(void *, s32, s32);
-extern void func_8002DE9C(void *, s32, s32);
+extern void replaceActorAction(void *, s32, s32);
 extern void pushWaypoint(void *, f32 *);
 extern u32 func_80031CE8(void *);
 extern void nullActorHook(void *);
@@ -28,8 +28,8 @@ extern f64 D_8008AF68;
             return;
         }
     }
-    if (func_8002DAD0(actor) != 0) {
-        if (func_8002DAD0(target) != 0) {
+    if (isNonPlayerActorIdle(actor) != 0) {
+        if (isNonPlayerActorIdle(target) != 0) {
             return;
         }
     }
@@ -49,7 +49,7 @@ extern f64 D_8008AF68;
     if (mode < 0xA) {
         goto block_458;
     }
-    func_8002DE9C(actor, 4, 0);
+    replaceActorAction(actor, 4, 0);
 block_448:
     setActorAction(actor, 0x2D, 0);
 block_458:
@@ -57,7 +57,7 @@ block_458:
     *(f32 *)((u8 *)actor + 0x6E4) = *(f32 *)((u8 *)actor + 0);
     *(f32 *)((u8 *)actor + 0x6E8) = *(f32 *)((u8 *)actor + 4);
     *(f32 *)((u8 *)actor + 0x6EC) = *(f32 *)((u8 *)actor + 8);
-    if (func_8002DAD0(actor) != 0) {
+    if (isNonPlayerActorIdle(actor) != 0) {
         action = 0xE;
     
     setActorAction(actor, action, 0);} else {

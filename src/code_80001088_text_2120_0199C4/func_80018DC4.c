@@ -11,7 +11,7 @@ typedef struct Node {
 
 extern Node *gTaskList;
 
-Node *func_80018DC4(void) {
+Node *taskListNextReady(void) {
     if (gTaskList == NULL) {
         return NULL;
     }

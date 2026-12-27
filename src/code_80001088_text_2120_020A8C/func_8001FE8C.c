@@ -1,6 +1,6 @@
 #include "common_local_source_940597838356.h"
 
-extern s32 D_8007E5A4;
+extern s32 rumbleQueueReady;
 extern u8 gRenderState[];
 void osSendMesg(void *, s32, s32);
 
@@ -8,7 +8,7 @@ void func_8001FE8C(void) {
     s32 pad[2];
     s32 temp_a1;
 
-    if (D_8007E5A4 != 0) {
+    if (rumbleQueueReady != 0) {
         temp_a1 = pad[0] & 0x0FFFFFFF;
         temp_a1 |= 0x50000000;
         temp_a1 |= 0x0F000000;

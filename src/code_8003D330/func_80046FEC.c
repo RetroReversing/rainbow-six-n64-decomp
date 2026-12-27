@@ -1,7 +1,7 @@
 #include "common_local_source_940597839014.h"
 
 f64 func_80041050(void *);
-void *func_800416E0(f32, s32, s32, s32);
+void *createTimedEffect(f32, s32, s32, s32);
 s32 readToken(void *, void *);
 s32 parseDecimal(void *);
 extern s32 gRenderState;
@@ -18,5 +18,5 @@ void func_80046FEC(void) {
     readToken(s0, s1);
     f = (f32)func_80041050(s1);
     readToken(s0, s1);
-    func_800416E0(f, parseDecimal(s1), 0, 0);
+    createTimedEffect(f, parseDecimal(s1), 0, 0);
 }

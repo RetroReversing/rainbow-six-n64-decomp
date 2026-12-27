@@ -5,14 +5,14 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-extern Node *D_800E93E0;
+extern Node *gNodeFreeHead;
 
 Node *func_8001A598(void) {
-    Node *node = D_800E93E0;
+    Node *node = gNodeFreeHead;
     if (node != NULL) {
         Node *next = node->next;
         node->next = NULL;
-        D_800E93E0 = next;
+        gNodeFreeHead = next;
     }
     return node;
 }

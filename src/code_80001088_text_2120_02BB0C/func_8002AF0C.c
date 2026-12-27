@@ -16,12 +16,12 @@ typedef struct {
 void scrollTexCoords(void *, s16 *, s16);
 void *getTexTable(s32);
 
-extern State *D_800E8788;
+extern State *gSwayEffects;
 void func_8002AF0C(void) {
-    Sub *sub = D_800E8788->sub;
+    Sub *sub = gSwayEffects->sub;
     if (sub->flags & 1) {
-        scrollTexCoords(getTexTable(sub->mC + 0x200000), &D_800E8788->m108, 2);
+        scrollTexCoords(getTexTable(sub->mC + 0x200000), &gSwayEffects->m108, 2);
     } else {
-        D_800E8788->m108 = 0;
+        gSwayEffects->m108 = 0;
     }
 }

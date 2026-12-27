@@ -18,8 +18,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK nodeListRemove(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_8008495C;
+extern M2C_UNK gScopedNameList;
 
-void func_800463E4(s32 arg0) {
-    nodeListRemove(&D_8008495C, arg0);
+void gMenuButtonSlab(s32 arg0) {
+    nodeListRemove(&gScopedNameList, arg0);
 }

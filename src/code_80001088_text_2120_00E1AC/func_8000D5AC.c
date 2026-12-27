@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 s32 func_8000D5AC(s32 arg0) {
-    return *((M2C_UNK *)((s8 *)&D_800E2FB0 + 0x6984 + (arg0 << 5)));
+    return *((M2C_UNK *)((s8 *)&gWorld + 0x6984 + (arg0 << 5)));
 }

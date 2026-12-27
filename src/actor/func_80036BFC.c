@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_8002DAB8(void *);
 M2C_UNK func_8000DCE4();
-s32 func_8002DAD0(void *);
+s32 isNonPlayerActorIdle(void *);
 M2C_UNK setActorAction(void *, M2C_UNK, M2C_UNK);
 M2C_UNK nullActorHook();
 M2C_UNK func_80034710(void *);
@@ -23,7 +23,7 @@ M2C_UNK tryReassignActor(void *);
 M2C_UNK setDoneActionFlags(M2C_UNK);
 void setHudBarValue(s32, f32);
 extern M2C_UNK gRenderState;
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 /* Starts an actor's move toward a target: sets its move timer, updates the team's pending count, alerts allies and switches the actor to the attack action. */ void beginActorMove(void *actor, void *target) {
     s32 countOffset;
@@ -32,11 +32,11 @@ extern M2C_UNK D_800E2FB0;
     nullActorHook();
     M2C_FIELD(actor, f32 *, 0x10C) = 1.0f;
     if ((M2C_FIELD(actor, s32 *, 0x758) & 1) && ((u32) (M2C_FIELD(actor, s32 *, 0x74C) - 1) >= 2U)) {
-        group = (M2C_FIELD(actor, s32 *, 0x748) * 0xD0) + ((char *)&D_800E2FB0 + 0x6440);
+        group = (M2C_FIELD(actor, s32 *, 0x748) * 0xD0) + ((char *)&gWorld + 0x6440);
         if (M2C_FIELD(actor, s32 *, 0x778) != 0) {
             setHudBarValue(M2C_FIELD(actor, s32 *, 0x764) - 1, 1.0f);
         }
-        if ((target != NULL) && (func_8002DAD0(target) != 0) && (func_8002DAB8(actor) != 0)) {
+        if ((target != NULL) && (isNonPlayerActorIdle(target) != 0) && (func_8002DAB8(actor) != 0)) {
             countOffset = M2C_FIELD(target, s32 *, 0x760) * 0xC;
             *((M2C_UNK *)(0x800C4708 + countOffset)) = *((M2C_UNK *)(0x800C4708 + countOffset)) + 1;
         }
@@ -45,13 +45,13 @@ extern M2C_UNK D_800E2FB0;
         setActorAction(actor, 0xF, 0);
         M2C_FIELD(actor, s32 *, 0x758) = (s32) ((M2C_FIELD(actor, s32 *, 0x758) & ~1) | 2);
         M2C_FIELD(group, s32 *, 0xCC) = (s32) (M2C_FIELD(group, s32 *, 0xCC) - 1);
-        if ((func_8002DAB8(actor) != 0) && (M2C_FIELD(&D_800E2FB0, s32 *, 0x650C) == (M2C_FIELD(&D_800E2FB0, s32 *, 0x6508) - 1))) {
+        if ((func_8002DAB8(actor) != 0) && (M2C_FIELD(&gWorld, s32 *, 0x650C) == (M2C_FIELD(&gWorld, s32 *, 0x6508) - 1))) {
             func_8000DCE4();
         }
         if (M2C_FIELD(actor, s32 *, 0x748) == 1) {
             setDoneActionFlags(0x40000);
         }
-        if (func_8002DAD0(actor) != 0) {
+        if (isNonPlayerActorIdle(actor) != 0) {
             if (M2C_FIELD(actor, s32 *, 0x764) == 0) {
                 tryReassignActor(actor);
             }

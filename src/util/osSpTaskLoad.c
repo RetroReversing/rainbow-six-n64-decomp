@@ -27,7 +27,7 @@ void osWritebackDCache(void *, s32);
 void func_80076420(s32);
 s32 __osSpSetPc(u32);
 s32 __osSpRawStartDma(s32, u32, void *, u32);
-s32 func_800763F0(void);
+s32 osSpDeviceBusy(void);
 
 /* Loads an RSP task: copies it into the global work block, converts its pointers to physical
    addresses, switches a yielded task to its saved data, then boots the RSP microcode. */
@@ -72,7 +72,7 @@ void osSpTaskLoad(RspTask *inTask) {
     do {
     } while (__osSpRawStartDma(1, 0x04000FC0, task, 0x40) == -1);
     do {
-    } while (func_800763F0() != 0);
+    } while (osSpDeviceBusy() != 0);
     do {
     } while (__osSpRawStartDma(1, 0x04001000, (void *)task->boot, task->bootSize) == -1);
 }

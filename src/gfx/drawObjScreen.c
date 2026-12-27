@@ -19,15 +19,15 @@ void setMatrixScale(Mtx *, f32, f32, f32);
 void buildEulerMatrix(Mtx *, f32, f32, f32);
 void setMatrixTranslation(Mtx *, f32, f32, f32);
 void floatMtxToFixed(Mtx *, Mtx *);
-void func_80014F64(void *, s32);
+void applyMaterialState(void *, s32);
 void drawObjIfVisible(EntryA8 *, s32);
-extern EntryA8 gObjEntries[];
+extern EntryA8 gActorEntries[];
 extern u8 D_80084D90[];
 extern s32 gScreenWidth;
 extern s32 gScreenHeight;
 extern Gfx *gGfxPtr;
 
-/* Draws gObjEntries[objIndex] at screen position (x, y), rotated by rotX/Y/Z and scaled by scale, under an ortho projection. */
+/* Draws gActorEntries[objIndex] at screen position (x, y), rotated by rotX/Y/Z and scaled by scale, under an ortho projection. */
 void drawObjScreen(s32 objIndex, s32 x, s32 y, s32 rotX, s32 rotY, s32 rotZ, f32 scale) {
     Mtx sp20;
     Mtx sp60;
@@ -57,6 +57,6 @@ void drawObjScreen(s32 objIndex, s32 x, s32 y, s32 rotX, s32 rotY, s32 rotZ, f32
     gGfxPtr = dlModel + 1;
     dlModel->w0 = 0xDA380003;
     dlModel->w1 = (u32)modelMtx - 0x80000000;
-    func_80014F64(D_80084D90, 1);
-    drawObjIfVisible(&gObjEntries[objIndex], 0);
+    applyMaterialState(D_80084D90, 1);
+    drawObjIfVisible(&gActorEntries[objIndex], 0);
 }

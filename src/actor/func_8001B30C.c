@@ -21,7 +21,7 @@ extern void func_8001A5D8(Node **);
 extern Node *func_8001A598(void);
 extern void func_8001A62C(Node **, Node *);
 extern void initModelPart(Node *, s16, s32, s16, void *, void *, void *);
-extern void func_8001E1F4(s32);
+extern void pushHeapMode(s32);
 extern void func_8001E230(void);
 extern void *getTexTable(s32);
 
@@ -48,7 +48,7 @@ typedef struct {
     u8 flags;
 
     func_8001A5D8(nodeList);
-    func_8001E1F4(0x14);
+    pushHeapMode(0x14);
     model = getTexTable(modelId);
     func_8001E230();
     modelPart = (Part *)((u8 *)model + 8);

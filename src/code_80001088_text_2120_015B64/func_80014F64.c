@@ -49,7 +49,7 @@ extern Color D_800EACBC;
 
 #define PKT(a, b) { Gfx *_g = gGfxPtr++; _g->w0 = (a); _g->w1 = (b); }
 
-void func_80014F64(Mat *arg0, s32 arg1) {
+void applyMaterialState(Mat *arg0, s32 arg1) {
     s32 force;
     s32 synced;
     u32 rm1;

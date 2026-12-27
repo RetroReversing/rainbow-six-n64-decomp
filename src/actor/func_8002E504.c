@@ -29,14 +29,14 @@ void setBoxMin(f32 *, f32, f32, f32);
 void setBoxMax(f32 *, f32, f32, f32);
 Obj *allocObject(s32, void *);
 Part *getObjPart(Obj *, s32);
-void func_80019A40(Obj *, s32, void *);
-void func_80019B90(Obj *, s32, s32);
+void setObjPartTexture(Obj *, s32, void *);
+void setObjPartAnim(Obj *, s32, s32);
 void func_80019EA0(Obj *, s32, void *);
-void func_8001B064(Data28 *, s32);
+void initItemMatrices(Data28 *, s32);
 void func_8002E988(void);
 
 extern char D_80063820[];
-extern EntryA8 gObjEntries[];
+extern EntryA8 gActorEntries[];
 extern char D_80083C44[];
 extern char D_80083C60[];
 
@@ -51,16 +51,16 @@ Obj *spawnRouteActor(s32 entryIndex, s32 unused, s32 routeParam) {
     vec3fSet(actor->mA8, 0.25f, 0.25f, 0.25f);
     setBoxMin(actor->mB4, -91.44f, -91.44f, 0.0f);
     setBoxMax(actor->mB4, 91.44f, 91.44f, 213.36f);
-    actor->mA0 = &gObjEntries[entryIndex];
+    actor->mA0 = &gActorEntries[entryIndex];
     actor->mA4 = 0;
-    func_80019A40(actor, 2, D_80063820);
-    func_80019A40(actor, 3, D_80063820);
+    setObjPartTexture(actor, 2, D_80063820);
+    setObjPartTexture(actor, 3, D_80063820);
     func_80019EA0(actor, 2, D_80083C44);
     func_80019EA0(actor, 3, D_80083C60);
-    func_8001B064(&partData, routeParam);
+    initItemMatrices(&partData, routeParam);
     getObjPart(actor, 2)->m40 = partData;
     getObjPart(actor, 3)->m40 = partData;
-    func_80019B90(actor, 2, 0x10001);
-    func_80019B90(actor, 3, 0x10001);
+    setObjPartAnim(actor, 2, 0x10001);
+    setObjPartAnim(actor, 3, 0x10001);
     return actor;
 }

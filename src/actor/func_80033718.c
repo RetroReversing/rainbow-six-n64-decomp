@@ -35,7 +35,7 @@ f32 vec3DistanceBetween(Vec3 *, Vec3 *);
 void steerActorToWaypoint(Obj *);
 void pushWaypoint(Obj *, Vec4 *);
 Player *getPlayer(void);
-void func_800331C8(Obj *);
+void updatePartAnimByPhase(Obj *);
 s32 isSightLineClear(Vec3 *, Vec3 *);
 
 /* Chase AI: when first idle, picks the nearest point on the player's path, queues waypoints to it, then steers along them. Returns 1 when the chase is over, 0 while it runs. */ s32 updateChaseRoute(Obj *actor) {
@@ -112,7 +112,7 @@ s32 isSightLineClear(Vec3 *, Vec3 *);
             return 0;
         }
         actor->speed = 18.2f;
-        func_800331C8(actor);
+        updatePartAnimByPhase(actor);
         steerActorToWaypoint(actor);
         if (actor->count != 0) {
             goto ret0;

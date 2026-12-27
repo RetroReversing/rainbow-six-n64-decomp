@@ -22,7 +22,7 @@ M2C_UNK drawTexQuad(s32, s32, f32 *, s32, s32);   /* extern */
 extern s32 gSweepSeed;
 extern s32 D_800894B4;
 
-void func_8000A0E8(s32 arg0) {
+void drawScanLine(s32 arg0) {
     f32 sp18[3];
 
     sp18[0] = 0.2f;

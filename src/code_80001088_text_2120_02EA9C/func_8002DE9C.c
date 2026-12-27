@@ -9,7 +9,7 @@ typedef struct {
     s32 idx;
 } Obj;
 void func_8002E2B8(Obj *);
-void func_8002DE9C(Obj *arg0, s32 arg1, s32 arg2) {
+void replaceActorAction(Obj *arg0, s32 arg1, s32 arg2) {
     arg0->saved = arg0->entries[arg0->idx];
     arg0->idx = 0;
     arg0->entries[0].a = arg1;

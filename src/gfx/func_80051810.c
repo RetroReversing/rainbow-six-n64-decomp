@@ -24,19 +24,19 @@ typedef struct {
 
 void hudPanelSetColor(void *, Color *);
 void setRgbaColor(void *, s32, s32, s32, s32);
-void func_80043A50(void *, void *);
+void nodeListAppend(void *, void *);
 void func_80043ACC(void *, void *);
 void func_80049E2C(void *, s32);
 void func_8004AD34(void *, s32);
 void updateSelectionLabel(void);
-void func_80051638(void);
-void func_800516E8(void);
-void func_80052054(void);
+void updateLandmarkSelection(void);
+void activateSelectedHudChildren(void);
+void clearHudHighlight(void);
 
 extern Color panelBaseColors[];
 extern Color hudPanelColors[];
 extern s32 hudSelectedPanel;
-extern Item *D_800B4C74;
+extern Item *gLandmarkSelect;
 extern Item *hudPanelList[];
 extern Item *gRectOverviewOutline;
 extern Item *D_800B4CC8;
@@ -47,7 +47,7 @@ extern Item *D_800B4CCC;
 
     prevIndex = hudSelectedPanel;
     hudSelectedPanel = newIndex;
-    func_80052054();
+    clearHudHighlight();
     if (prevIndex != -1) {
         func_8004AD34(hudPanelList[prevIndex], 0);
         hudPanelList[prevIndex]->unk24->r = panelBaseColors[prevIndex].r;
@@ -55,7 +55,7 @@ extern Item *D_800B4CCC;
         hudPanelList[prevIndex]->unk24->b = panelBaseColors[prevIndex].b;
         hudPanelList[prevIndex]->unk24->a = panelBaseColors[prevIndex].a;
     } else {
-        func_80049E2C(D_800B4C74, 0);
+        func_80049E2C(gLandmarkSelect, 0);
     }
     if (newIndex != -1) {
         func_8004AD34(hudPanelList[newIndex], 1);
@@ -63,14 +63,14 @@ extern Item *D_800B4CCC;
         setRgbaColor(gRectOverviewOutline->unkC, hudPanelColors[newIndex].r, hudPanelColors[newIndex].g, hudPanelColors[newIndex].b, hudPanelColors[newIndex].a);
         setRgbaColor(D_800B4CCC->unkC, hudPanelColors[newIndex].r >> 1, hudPanelColors[newIndex].g >> 1, hudPanelColors[newIndex].b >> 1, hudPanelColors[newIndex].a);
         func_80043ACC(D_800B4CC8, hudPanelList[newIndex]);
-        func_80043A50(D_800B4CC8, hudPanelList[newIndex]);
+        nodeListAppend(D_800B4CC8, hudPanelList[newIndex]);
         func_80043ACC(D_800B4CC8, gRectOverviewOutline);
-        func_80043A50(D_800B4CC8, gRectOverviewOutline);
-        func_800516E8();
+        nodeListAppend(D_800B4CC8, gRectOverviewOutline);
+        activateSelectedHudChildren();
     } else {
-        func_80049E2C(D_800B4C74, 1);
+        func_80049E2C(gLandmarkSelect, 1);
         setRgbaColor(gRectOverviewOutline->unkC, 0x80, 0x80, 0x80, 0xFF);
-        func_80051638();
+        updateLandmarkSelection();
     }
     updateSelectionLabel();
 }

@@ -2,7 +2,7 @@
 
 extern u8 gRenderState[];
 
-s32 func_8003A840(void) {
+s32 areTeamSlotsDone(void) {
     s32 i;
     s32 ok;
     u8 *p;

@@ -2,7 +2,7 @@
 
 void *allocEffect(s32);
 extern s32 D_800894C4;
-extern s32 func_80007BE0;
+extern s32 particleStep;
 extern s32 func_80007C70;
 
 typedef struct {
@@ -28,7 +28,7 @@ void *func_800079D0(void) {
     temp_v0 = allocEffect(3);
     if (temp_v0 != NULL) {
         temp_val = D_800894C4;
-        (((Rec_func_800079D0 *) temp_v0)->m4) = &func_80007BE0;
+        (((Rec_func_800079D0 *) temp_v0)->m4) = &particleStep;
         (((Rec_func_800079D0 *) temp_v0)->m8) = &func_80007C70;
         (((Rec_func_800079D0 *) temp_v0)->m0) = 0x3F;
         (((Rec_func_800079D0 *) temp_v0)->m34) = 0;

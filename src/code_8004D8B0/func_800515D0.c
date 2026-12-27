@@ -3,7 +3,7 @@
 s32 func_80048D30(void *);
 s32 sprintf(char *, const char *, ...);
 extern char *D_80084C14;
-extern char D_8008E800[];
+extern char sFmtDecimal[];
 extern u8 gRenderState[];
 
 void updateSelectionLabel(void) {
@@ -13,5 +13,5 @@ void updateSelectionLabel(void) {
         s0 <<= 1;
         s1++;
     }
-    sprintf(D_80084C14, D_8008E800, s1);
+    sprintf(D_80084C14, sFmtDecimal, s1);
 }

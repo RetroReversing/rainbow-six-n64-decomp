@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* identical to func_8007675C in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __allocParam in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocSynParam in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800242CC in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80069D0C in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802B3B28 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
@@ -25,7 +25,7 @@ typedef s32 M2C_UNK32;
 
 extern void *D_800860B0;
 
-M2C_UNK *__allocParam(void) {
+M2C_UNK *allocSynParam(void) {
     M2C_UNK *temp_v0;
     M2C_UNK *var_v1;
 

@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 void func_8003A084(void *arg0, void *arg1) {
     f32 temp_fv0;
     f32 temp_fv0_2;
 
     if (arg0 != NULL) {
-        temp_fv0 = M2C_FIELD(arg0, f32 *, 0x58) - M2C_FIELD(&D_800E2FB0, f32 *, 0x3248);
+        temp_fv0 = M2C_FIELD(arg0, f32 *, 0x58) - M2C_FIELD(&gWorld, f32 *, 0x3248);
         M2C_FIELD(arg0, f32 *, 0x58) = temp_fv0;
         if (temp_fv0 < 0.0f) {
             M2C_FIELD(arg0, f32 *, 0x58) = 0.0f;
         }
     }
     if (arg1 != NULL) {
-        temp_fv0_2 = M2C_FIELD(arg1, f32 *, 0x58) - M2C_FIELD(&D_800E2FB0, f32 *, 0x3248);
+        temp_fv0_2 = M2C_FIELD(arg1, f32 *, 0x58) - M2C_FIELD(&gWorld, f32 *, 0x3248);
         M2C_FIELD(arg1, f32 *, 0x58) = temp_fv0_2;
         if (temp_fv0_2 < 0.0f) {
             M2C_FIELD(arg1, f32 *, 0x58) = 0.0f;

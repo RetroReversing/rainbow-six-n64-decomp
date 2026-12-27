@@ -27,7 +27,7 @@ typedef struct {
 
 void func_80005448(void);
 void drawTexEntry3D(s32, Vec3f *, Vec3f *, Vec3f *);
-void func_80014F64(void *, s32);
+void applyMaterialState(void *, s32);
 s32 func_80048D30(Sub *);
 void applyViewTransform(void *);
 
@@ -53,7 +53,7 @@ extern Gfx *gGfxPtr;
     v3 = D_8008CA7C;
     markerPulseTimer = (markerPulseTimer + 0x10) % 512;
     func_80005448();
-    func_80014F64(D_80084B40, 1);
+    applyMaterialState(D_80084B40, 1);
     marker = widget->markers;
     for (markerIndex = 0; markerIndex < widget->count; markerIndex++, marker++) {
         if (marker->mask & func_80048D30(widget->sub)) {

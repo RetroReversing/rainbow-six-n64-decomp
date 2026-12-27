@@ -3,7 +3,7 @@
 s32 isPlayerTeamActor(void *);
 s32 func_8002DAB8(void *);
 
-s32 func_8002DAD0(void *arg0) {
+s32 isNonPlayerActorIdle(void *arg0) {
     if (arg0 == NULL) {
         return 0;
     }

@@ -17,21 +17,21 @@ typedef struct {
     Squad squads[8];
 } GameData;
 
-void func_8002DE9C(void *, s32, s32);
+void replaceActorAction(void *, s32, s32);
 void pushWaypoint(void *, Waypoint *);
 void func_80030F90(void *);
 
 extern s32 gSquadRouteIndex;
-extern GameData D_800E2FB0;
+extern GameData gWorld;
 
 /* Gives each unit in a squad a waypoint route: a per-unit start point from gSquadRouteIndex, then two fixed points. */ void assignSquadRoute(s32 squadIdx) {
     s32 unitIdx;
     void *soldier;
     Waypoint waypoint;
 
-    for (unitIdx = 0; unitIdx < D_800E2FB0.squads[squadIdx].count; unitIdx++) {
-        soldier = D_800E2FB0.squads[squadIdx].units[unitIdx];
-        func_8002DE9C(soldier, 0x2E, 0);
+    for (unitIdx = 0; unitIdx < gWorld.squads[squadIdx].count; unitIdx++) {
+        soldier = gWorld.squads[squadIdx].units[unitIdx];
+        replaceActorAction(soldier, 0x2E, 0);
         func_80030F90(soldier);
         switch (gSquadRouteIndex) {
             case 0:

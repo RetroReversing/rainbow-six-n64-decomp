@@ -53,7 +53,7 @@ typedef struct OSMesgQueue_s {
 extern OSThread *gRunningThread;
 extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
-extern void func_80075B44(OSThread **);
+extern void __osDispatchThread(OSThread **);
 extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
@@ -69,7 +69,7 @@ extern void osStartThread(OSThread *);
     while ((((  mq  )->validCount)  >= ( mq )->msgCount) ) {
         if (flags == 1 ) {
             gRunningThread->state = (1 << 3) ;
-            func_80075B44(&mq->fullqueue);
+            __osDispatchThread(&mq->fullqueue);
         } else {
             __osRestoreInt(saveMask);
             return -1;

@@ -31,7 +31,7 @@ void loadDataFile(s32, char *);
 void func_80050084(s32);
 void rebuildRosterLists(void);
 void func_800500AC(void);
-void func_800500D0(void);
+void setRosterEntryLoaded(void);
 
 extern s32 D_80089668;
 extern s32 D_80089674;
@@ -107,5 +107,5 @@ extern s16 missionIndex;
     menuAddEntry(D_8008E3B4, 6, (s32)&rosterDobObj);
     addMenuButton(D_8008E3C0, 0, rebuildRosterLists);
     addMenuButton(D_8008E3CC, 0, func_800500AC);
-    addMenuButton(D_8008E3E0, 0, func_800500D0);
+    addMenuButton(D_8008E3E0, 0, setRosterEntryLoaded);
 }

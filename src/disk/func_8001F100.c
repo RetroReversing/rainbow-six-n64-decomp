@@ -14,7 +14,7 @@ extern s32 gPakGameCode;
 extern u8 gPakFileName[];
 extern u8 gPakMesgQueue[];
 void func_8001EE94(void *);
-void func_8001EBD0(void);
+void initPakMesgQueuesOnce(void);
 void waitForPakReady(void);
 void signalRumbleThread(void);
 void copyPakFileName(s32, void *);
@@ -26,7 +26,7 @@ void osPfsIsPlug(void *, u8 *);
     s32 ret = 0;
     s32 err;
 
-    func_8001EBD0();
+    initPakMesgQueuesOnce();
     waitForPakReady();
     *errSlot = -1;
     osPfsIsPlug(gPakMesgQueue, &gPakPresentMask);

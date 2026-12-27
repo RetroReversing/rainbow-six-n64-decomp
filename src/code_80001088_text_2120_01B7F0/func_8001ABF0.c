@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001ABF0(void *arg0) {
+void animStepNextKey(void *arg0) {
     s16 temp_v1;
 
     temp_v1 = M2C_FIELD(arg0, s16 *, 6);

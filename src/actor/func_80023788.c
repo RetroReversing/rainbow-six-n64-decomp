@@ -48,7 +48,7 @@ extern void func_80024E9C(void);
 extern s32 queueEffect(Vec3f *, s32, f32, s32);
 extern s32 pointInBox(f32 *, f32, f32, f32);
 
-extern s32 D_8007E2EC;
+extern s32 gLevelActive;
 extern Level *gCurLevel;
 extern s32 gActorCount;
 extern s32 gBounceEffectType;
@@ -74,9 +74,9 @@ void updateDoorsAndZones(void) {
     updateAmbientSounds();
     if (D_800EBD0C++ >= 0xB) {
         if (gCurLevel->flags & 2) {
-            D_8007E2EC = 1;
+            gLevelActive = 1;
         } else {
-            D_8007E2EC = 0;
+            gLevelActive = 0;
         }
     }
     func_80024E9C();

@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_80039DB0(void *arg0) {
+u8 getSlotBestValue(void *arg0) {
     return M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x52) + arg0), u8 *, 0x41);
 }

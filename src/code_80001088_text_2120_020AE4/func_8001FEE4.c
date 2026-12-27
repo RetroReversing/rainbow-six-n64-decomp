@@ -5,7 +5,7 @@ u32 readPakEntry();
 void osDestroyThread(void *); /* matched callee */
 s32 pfsInitPak();
 s32 osStopThread();
-extern s32 D_8007E5A4;
+extern s32 rumbleQueueReady;
 extern char gRenderState[];
 
 void func_8001FEE4(void) {
@@ -13,8 +13,8 @@ void func_8001FEE4(void) {
     s32 var_s1;
     void *temp_s0;
 
-    if (D_8007E5A4 != 0) {
-        D_8007E5A4 = 0;
+    if (rumbleQueueReady != 0) {
+        rumbleQueueReady = 0;
         temp_s0 = (char *)gRenderState + 0x2E310;
         osStopThread(temp_s0);
         osDestroyThread(temp_s0);

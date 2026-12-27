@@ -19,21 +19,21 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8000F288(s32, void *, s32, s32);       /* extern */
-M2C_UNK func_8000F2E0(s32, void *, s32, s32);       /* extern */
-M2C_UNK func_8001AD8C();                            /* extern */
+M2C_UNK vec3SineLerp(s32, void *, s32, s32);       /* extern */
+M2C_UNK animSampleTrack();                            /* extern */
 
-void func_8001AEA0(void *arg0) {
+void animUpdateTrack(void *arg0) {
     s32 temp_a0;
     u16 temp_v1;
     void *temp_a1;
 
-    func_8001AD8C();
+    animSampleTrack();
     temp_v1 = M2C_FIELD(arg0, u16 *, 2);
     if (temp_v1 & 2) {
         temp_a0 = M2C_FIELD(arg0, s32 *, 0x34);
         temp_a1 = arg0 + 0x1C;
         if (temp_v1 & 8) {
-            func_8000F2E0(temp_a0, temp_a1, temp_a0, M2C_FIELD(arg0, s32 *, 0x2C));
+            vec3SineLerp(temp_a0, temp_a1, temp_a0, M2C_FIELD(arg0, s32 *, 0x2C));
             return;
         }
         func_8000F288(temp_a0, temp_a1, temp_a0, M2C_FIELD(arg0, s32 *, 0x2C));

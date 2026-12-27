@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_80087318;
-extern f64 D_80087320;
+extern f64 kSparkMaxSize;
+extern f64 kSparkGrowStep;
 
-void func_80008EA8(void *arg0) {
+void growSparkSize(void *arg0) {
     f64 temp_fv1;
 
     temp_fv1 = (f64) M2C_FIELD(arg0, f32 *, 0x18);
-    if (temp_fv1 < D_80087318) {
-        M2C_FIELD(arg0, f32 *, 0x18) = (f32) (temp_fv1 + D_80087320);
+    if (temp_fv1 < kSparkMaxSize) {
+        M2C_FIELD(arg0, f32 *, 0x18) = (f32) (temp_fv1 + kSparkGrowStep);
     }
 }

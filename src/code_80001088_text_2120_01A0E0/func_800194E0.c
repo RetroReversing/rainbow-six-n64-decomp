@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800199B4(void *, s32);                 /* extern */
+M2C_UNK freeObjPartList(void *, s32);                 /* extern */
 M2C_UNK heapFree(void *);                      /* extern */
 
 void func_800194E0(void *arg0, s32 arg1) {
@@ -29,6 +29,6 @@ void func_800194E0(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, s32 *, 0x78) = 0;
         return;
     }
-    func_800199B4(arg0, temp_a1);
+    freeObjPartList(arg0, temp_a1);
     heapFree(arg0);
 }

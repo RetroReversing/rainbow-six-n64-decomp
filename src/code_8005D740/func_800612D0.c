@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 #endif
 
 s32 acquireTexture();                                /* extern */
-M2C_UNK func_800220E0(s32);                         /* extern */
+M2C_UNK releaseTexture(s32);                         /* extern */
 M2C_UNK copySaveIfValid(s32, void *);                 /* extern */
 extern M2C_UNK gRenderState;
 
 void func_800612D0(s32 arg0) {
     copySaveIfValid(acquireTexture(), (char *)&gRenderState + 0x32628);
-    func_800220E0(arg0);
+    releaseTexture(arg0);
 }

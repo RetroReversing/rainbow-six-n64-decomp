@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK memSet(void *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 void func_80032FFC(void) {
-    memSet((char *)&D_800E2FB0 + 0x6440, 0, 0x4E0);
+    memSet((char *)&gWorld + 0x6440, 0, 0x4E0);
 }

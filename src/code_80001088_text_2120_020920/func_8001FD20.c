@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001FD54(s32, s32, s32, s32);          /* extern */
+M2C_UNK queueRumbleMsg(s32, s32, s32, s32);          /* extern */
 
 void func_8001FD20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_8001FD54((1 << arg0) & 0xFF, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF);
+    queueRumbleMsg((1 << arg0) & 0xFF, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF);
 }

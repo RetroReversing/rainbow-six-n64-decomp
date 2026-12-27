@@ -25,7 +25,7 @@ typedef struct {
 
 void getSurfaceNormal(void *, Vec3f *);
 f32 atan2Deg(f32, f32);
-void func_80019B90(Actor *, s32, s32);
+void setObjPartAnim(Actor *, s32, s32);
 void func_8002E014(Actor *, Vec3f);
 void updateActorSurface(Actor *, s32);
 s32 turnActorToYaw(Actor *, f32, f32);
@@ -62,8 +62,8 @@ s32 updateChargeMove(Actor *arg0) {
         arg0->step.x = (arg0->pos.x - arg0->start.x) / 70.0f;
         arg0->step.y = (arg0->pos.y - arg0->start.y) / 70.0f;
         arg0->step.z = (arg0->pos.z - arg0->start.z) / 70.0f;
-        func_80019B90(arg0, 3, 0x12016);
-        func_80019B90(arg0, 2, 0x12016);
+        setObjPartAnim(arg0, 3, 0x12016);
+        setObjPartAnim(arg0, 2, 0x12016);
         if (arg0->hudView) {
             initHudBar(idx, D_8008A154);
             arg0->barActive = 1;

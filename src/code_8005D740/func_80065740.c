@@ -17,23 +17,23 @@ typedef s32 M2C_UNK32;
 
 s32 startSeqOnVoice(void *, s32, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 gSeqDefaultBank;
-extern void *D_800BB298;
-extern void *D_800BB29C;
+extern void *gCurrentVoiceBank;
+extern void *gPendingVoiceBank;
 
 s32 func_80065740(s32 arg0) {
     s32 temp_v0;
     void *var_a0;
 
-    var_a0 = D_800BB29C;
+    var_a0 = gPendingVoiceBank;
     if (var_a0 == NULL) {
-        var_a0 = D_800BB298;
+        var_a0 = gCurrentVoiceBank;
         if (var_a0 == NULL) {
             gSeqDefaultBank = 0;
             return 0;
         }
         goto block_4;
     }
-    D_800BB29C = NULL;
+    gPendingVoiceBank = NULL;
 block_4:
     if (gSeqDefaultBank == 0) {
         gSeqDefaultBank = M2C_FIELD(var_a0, s32 *, 0x10);

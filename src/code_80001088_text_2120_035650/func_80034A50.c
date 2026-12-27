@@ -75,8 +75,8 @@ void vec3fNormalize(Vec3f *);
 f32 sinDeg(f32);
 f32 cosDeg(f32);
 f32 atan2Deg(f32, f32);
-void func_80019628(Obj *);
-s32 func_80019B90(Obj *, s16, s32);
+void applyActorVelocity(Obj *);
+s32 setObjPartAnim(Obj *, s16, s32);
 s32 pushOutOfWalls(s32, Vec3f *, Obj *);
 s16 func_8002939C(s32);
 s16 func_80029444(s32);
@@ -89,17 +89,17 @@ s16 func_80029684(s32);
 s16 func_800296AC(s32);
 s16 func_800296D4(s32);
 s16 func_800296FC(s32);
-s16 func_8002974C(s32);
+s16 getPadStickX(s32);
 void func_8002E2B8(Obj *);
 void updateActorSurface(Obj *, s32);
-s32 func_8002FFD8(Obj *);
-void func_800331C8(Obj *);
+s32 slideActorInBox(Obj *);
+void updatePartAnimByPhase(Obj *);
 void func_80033320(Obj *);
 void func_80033348(Obj *);
 void func_80033370(Obj *);
 void updatePositionHistory(Obj *);
 s32 stepActorAction(Obj *, s16, s16);
-s32 func_8003492C(Obj *);
+s32 chooseActorState(Obj *);
 s32 func_800395A4(Obj *);
 void func_80039730(Obj *);
 void updateWeaponSlot(Obj *, s16);
@@ -111,7 +111,7 @@ extern Obj *debugPosOffset;
 extern f32 debugFloatValue;
 extern s32 D_80083F20;
 extern GlobalData gRenderState;
-extern GameData D_800E2FB0;
+extern GameData gWorld;
 extern s32 D_800E6018;
 
 void func_80034A50(Obj *arg0) {
@@ -143,7 +143,7 @@ void func_80034A50(Obj *arg0) {
     if (!(arg0->flags & 1)) {
         return;
     }
-    if (func_800296FC(idx) && arg0->state == 0 && func_8003492C(arg0) != 0) {
+    if (func_800296FC(idx) && arg0->state == 0 && chooseActorState(arg0) != 0) {
         return;
     }
     while (arg0->yaw < 0.0f) {
@@ -157,7 +157,7 @@ void func_80034A50(Obj *arg0) {
     dirVec.x = 0.0f;
     dirVec.y = 0.0f;
     dirVec.z = 0.0f;
-    turn = func_8002974C(idx);
+    turn = getPadStickX(idx);
     noise = turn * 0.01;
     dir = 0;
     if (noise < 0.0) {
@@ -172,7 +172,7 @@ void func_80034A50(Obj *arg0) {
     } else {
         turn = turn * 0.1;
     }
-    arg0->yawTarget -= turn * D_800E2FB0.dt;
+    arg0->yawTarget -= turn * gWorld.dt;
     arg0->yaw = arg0->yawTarget;
     arg0->sinYaw = cosDeg(arg0->yawTarget);
     arg0->cosYaw = sinDeg(arg0->yawTarget);
@@ -256,9 +256,9 @@ void func_80034A50(Obj *arg0) {
     }
     if (dirVec.x == 0.0f && dirVec.y == 0.0f) {
         if (!func_8002939C(idx)) {
-            func_80019B90(arg0, 2, 0x10001);
+            setObjPartAnim(arg0, 2, 0x10001);
         }
-        func_80019B90(arg0, 3, 0x10001);
+        setObjPartAnim(arg0, 3, 0x10001);
         return;
     }
     angle = atan2Deg(dirVec.x, dirVec.y) + arg0->yawTarget;
@@ -276,7 +276,7 @@ void func_80034A50(Obj *arg0) {
         case 5:
         case 6:
             arg0->flags |= 0x1000;
-            func_800331C8(arg0);
+            updatePartAnimByPhase(arg0);
             break;
         case 2:
         case 7:
@@ -296,12 +296,12 @@ void func_80034A50(Obj *arg0) {
     if (D_80083F20 != 0) {
         arg0->moveSpeed *= 2.0f;
     }
-    arg0->speed = arg0->moveSpeed * D_800E2FB0.dt;
+    arg0->speed = arg0->moveSpeed * gWorld.dt;
     arg0->moveDir.x = dirVec.x;
     arg0->moveDir.y = dirVec.y;
     arg0->moveDir.z = dirVec.z;
-    if (func_8002FFD8(arg0) == 0) {
-        func_80019628(arg0);
+    if (slideActorInBox(arg0) == 0) {
+        applyActorVelocity(arg0);
         arg0->f118++;
         arg0->f110 = pushOutOfWalls(arg0->f18, &arg0->pos, arg0);
         updateActorSurface(arg0, 0);

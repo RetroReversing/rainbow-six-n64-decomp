@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_800E2FB0[];
+extern u8 gWorld[];
 
 s32 func_800330FC(void) {
     s32 i;
@@ -10,7 +10,7 @@ s32 func_800330FC(void) {
     i = 0;
     off = 0;
     do {
-        v = *((s32 *)(D_800E2FB0 + 0x6440 + off));
+        v = *((s32 *)(gWorld + 0x6440 + off));
         if (v != 0) {
             return v;
         }

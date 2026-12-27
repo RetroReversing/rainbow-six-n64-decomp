@@ -22,10 +22,10 @@ M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
 M2C_UNK osInitialize();                            /* extern */
 extern M2C_UNK D_800E85D8;
 extern M2C_UNK D_8008F830;
-extern M2C_UNK func_8000C500;
+extern M2C_UNK bootThread;
 
 void main(void) {
     osInitialize();
-    osCreateThread(&D_800E85D8, 1, &func_8000C500, 0, &D_8008F830, 0xA);
+    osCreateThread(&D_800E85D8, 1, &bootThread, 0, &D_8008F830, 0xA);
     osStartThread(&D_800E85D8);
 }

@@ -20,7 +20,7 @@ typedef struct {
 
 void func_8000DB94(void *);
 void func_800333EC(void *);
-void func_80039808(void *, void *, s32);
+void runWeaponSlotAction(void *, void *, s32);
 u8 func_80039DA4(void *);
 s32 func_8003A0FC(void *);
 void fireWeapon(void *, void *, void *, void *);
@@ -41,7 +41,7 @@ void updateWeaponSlot(Actor *actor, s32 triggerHeld) {
             break;
         }
         if (func_8003A0FC(slot->obj) == 0) {
-            func_80039808(actor, slot->obj, 1);
+            runWeaponSlotAction(actor, slot->obj, 1);
             break;
         }
         if (func_80039DA4(slot->obj) == 2) {
@@ -65,7 +65,7 @@ void updateWeaponSlot(Actor *actor, s32 triggerHeld) {
             break;
         }
         if (func_8003A0FC(slot->obj) == 0) {
-            func_80039808(actor, slot->obj, 1);
+            runWeaponSlotAction(actor, slot->obj, 1);
             break;
         }
         if (slot->active != 0) {

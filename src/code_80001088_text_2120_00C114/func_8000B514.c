@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 extern f64 D_80087488;
 extern M2C_UNK gRenderState;
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 typedef struct {
     char pad0[0x20];
@@ -37,9 +37,9 @@ typedef struct {
 void func_8000B514(void *arg0) {
     f32 temp_fv1;
 
-    (((Rec_func_8000B514_arg0 *) arg0)->m20) = (f32) ((((Rec_func_8000B514_arg0 *) arg0)->m20) + ((((Rec_func_8000B514_arg0 *) arg0)->m38) * M2C_FIELD(&D_800E2FB0, f32 *, 0x3248)));
-    (((Rec_func_8000B514_arg0 *) arg0)->m24) = (f32) ((((Rec_func_8000B514_arg0 *) arg0)->m24) + ((((Rec_func_8000B514_arg0 *) arg0)->m3C) * M2C_FIELD(&D_800E2FB0, f32 *, 0x3248)));
-    temp_fv1 = (((Rec_func_8000B514_arg0 *) arg0)->m28) + ((((Rec_func_8000B514_arg0 *) arg0)->m40) * M2C_FIELD(&D_800E2FB0, f32 *, 0x3248));
+    (((Rec_func_8000B514_arg0 *) arg0)->m20) = (f32) ((((Rec_func_8000B514_arg0 *) arg0)->m20) + ((((Rec_func_8000B514_arg0 *) arg0)->m38) * M2C_FIELD(&gWorld, f32 *, 0x3248)));
+    (((Rec_func_8000B514_arg0 *) arg0)->m24) = (f32) ((((Rec_func_8000B514_arg0 *) arg0)->m24) + ((((Rec_func_8000B514_arg0 *) arg0)->m3C) * M2C_FIELD(&gWorld, f32 *, 0x3248)));
+    temp_fv1 = (((Rec_func_8000B514_arg0 *) arg0)->m28) + ((((Rec_func_8000B514_arg0 *) arg0)->m40) * M2C_FIELD(&gWorld, f32 *, 0x3248));
     (((Rec_func_8000B514_arg0 *) arg0)->m34) = (f32) ((f64) (((Rec_func_8000B514_arg0 *) arg0)->m34) + D_80087488);
     (((Rec_func_8000B514_arg0 *) arg0)->m40) = (f32) ((((Rec_func_8000B514_arg0 *) arg0)->m40) - M2C_FIELD(&gRenderState, f32 *, 0x30114));
     (((Rec_func_8000B514_arg0 *) arg0)->m28) = temp_fv1;

@@ -29,7 +29,7 @@ void setActorAction(Obj *, s32, s32);
 void func_8002DDBC(Obj *);
 s32 turnActorToYaw(Obj *, f32, f32);
 
-extern GfxCtx D_800E2FB0;
+extern GfxCtx gWorld;
 
 /* Turns the actor to face its target (or keeps its current yaw if there is none), waits
    about 30 frames while turning, then plays action 0xE. Returns 1 once the sequence is done. */
@@ -49,7 +49,7 @@ s32 updateActorTurnToTarget(Obj *actor) {
         actor->state = 1;
     case 1:
         turnActorToYaw(actor, actor->f928, 270.0f);
-        actor->f924 += D_800E2FB0.dt;
+        actor->f924 += gWorld.dt;
         if (actor->f924 < 30.0) {
             break;
         }

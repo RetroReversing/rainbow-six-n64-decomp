@@ -2,8 +2,8 @@
 
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern int D_800B4A00;
-s32 func_80040C5C();
-s32 func_80043A50();
+s32 getCurrentSceneObj();
+s32 nodeListAppend();
 s32 setRenderFlag();
 s32 findNamedObj();
 extern char D_8008DAE4[];
@@ -18,7 +18,7 @@ void func_8004DF10(s32 arg0) {
         var_v0 = D_8008DAE4;
     }
     D_800B4A00 = findNamedObj(var_v0, 0xF);
-    func_80043A50(func_80040C5C(), D_800B4A00);
+    nodeListAppend(getCurrentSceneObj(), D_800B4A00);
     setRenderFlag(6, 1);
     setRenderFlag(7, 1);
     setRenderFlag(0xA, 1);

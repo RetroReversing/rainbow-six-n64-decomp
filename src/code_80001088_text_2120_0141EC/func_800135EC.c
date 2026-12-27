@@ -23,7 +23,7 @@ typedef struct {
     u8 pad3D834[0x10]; s32 stride;
 } Global8F;
 extern s32 gCurOwnerId;
-extern s32 D_8007E2EC;
+extern s32 gLevelActive;
 extern Global8F gRenderState;
 extern Gfx *gGfxPtr;
 extern s32 osVirtualToPhysical(s32 vaddr);
@@ -52,7 +52,7 @@ void func_800135EC(Viewport *arg0) {
     gDPSetOtherMode(0xE3000A01U, 0x00300000U);
     gDPSetOtherMode(0xE200001CU, 0x0F0A4000U);
 
-    if (D_8007E2EC != 0 && arg0->clearColor != 0) {
+    if (gLevelActive != 0 && arg0->clearColor != 0) {
         gDPSetColorImage(0, 2, gRenderState.width, osVirtualToPhysical(cimg));
         col = GPACK_RGBA5551(gRenderState.r, gRenderState.g, gRenderState.b, gRenderState.a);
         col |= col << 16;

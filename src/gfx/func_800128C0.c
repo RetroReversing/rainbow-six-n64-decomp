@@ -3,9 +3,9 @@
 extern void setTextPos(f32, f32);
 extern void setTextColor(u8, u8, u8);
 extern s32 setFont(s32);
-extern s32 setTextClipRect(void);
+extern s32 setTextStateAndScissor(void);
 extern s32 drawText(char *);
-extern s32 func_80053EE8(s32, s32 *, s32 *, s32 *, s32 *, s32 *);
+extern s32 queryHudMapObj(s32, s32 *, s32 *, s32 *, s32 *, s32 *);
 extern s32 sprintf(char *, char *, ...);
 extern s32 menuFont;
 extern char D_800878DC[];
@@ -28,7 +28,7 @@ extern u8 gRenderState[];
     u8 var_a2;
     void *actorInfo;
 
-    func_80053EE8(0, &mapLevel, &nonCollideLines, &collideLines, &portalLines, &totalLines);
+    queryHudMapObj(0, &mapLevel, &nonCollideLines, &collideLines, &portalLines, &totalLines);
     actorInfo = *(void **)(*(u8 **)(*(u8 **)((u8 *)&gRenderState + 0x32A80) + 0x1A4) + 0x114);
     actorLevel = 0;
     if (actorInfo != NULL) {
@@ -40,12 +40,12 @@ extern u8 gRenderState[];
     } else {
         setTextColor(0xFF, (u8) 0xFF, (u8) 0xFF);
     }
-    setTextClipRect();
+    setTextStateAndScissor();
     sprintf(text, D_800878DC, actorLevel);
     setTextPos(64.0f, 32.0f);
     drawText(text);
     setTextColor(0xFF, 0xFF, 0xFF);
-    setTextClipRect();
+    setTextStateAndScissor();
     sprintf(text, D_800878EC, mapLevel);
     drawText(text);
     sprintf(text, D_800878FC, collideLines);
@@ -64,5 +64,5 @@ extern u8 gRenderState[];
     setTextPos(64.0f, 112.0f);
     drawText(text);
     setTextColor(0xFF, 0xFF, 0xFF);
-    setTextClipRect();
+    setTextStateAndScissor();
 }

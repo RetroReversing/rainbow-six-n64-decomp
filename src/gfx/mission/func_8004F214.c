@@ -27,7 +27,7 @@ extern M2C_UNK kMissionListName;
 extern M2C_UNK kSlideListName;
 extern M2C_UNK kObjectivesListName;
 extern M2C_UNK gRenderState;
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 /* Advances the mission, slide and objectives lists by the current count, activates those children and sends event 1; unless the 0x1000 flag is set, removes the children past the count. */ /* Rewinds the mission, slide and objectives lists to the current index, activates those children and sends event 1; unless the 0x1000 flag is set, removes the children past the index. */ void resetMissionLists(void) {
     volatile u64 scratch;
@@ -60,7 +60,7 @@ extern M2C_UNK D_800E2FB0;
     sendObjEvent(missionCur, 1);
     sendObjEvent(slideCur, 1);
     sendObjEvent(objectivesCur, 1);
-    if (!(*M2C_FIELD(&D_800E2FB0, u16 **, 0x3108) & 0x1000)) {
+    if (!(*M2C_FIELD(&gWorld, u16 **, 0x3108) & 0x1000)) {
         i = M2C_FIELD(&gRenderState, s16 *, 0x328E0) + 1;
         if (i < 0xC) {
             do {

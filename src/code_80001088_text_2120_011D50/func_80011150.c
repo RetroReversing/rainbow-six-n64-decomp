@@ -11,7 +11,7 @@ typedef struct {
 } Mtx;
 
 void vec3fNormalize(Vec3f *);
-void func_8000F100(Vec3f *, Vec3f *, Vec3f *);
+void vec3Cross(Vec3f *, Vec3f *, Vec3f *);
 void vec3fCopy(Vec3f *, Vec3f *);
 
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
@@ -34,13 +34,13 @@ void func_80011150(Mtx *arg0, Vec3f *arg1) {
     d1 = VDIST(v1, v3);
     d2 = VDIST(v2, v3);
     if (d1 < d2) {
-        func_8000F100(&v1, &v2, &v3);
+        vec3Cross(&v1, &v2, &v3);
         vec3fNormalize(&v1);
-        func_8000F100(&v2, &v3, &v1);
+        vec3Cross(&v2, &v3, &v1);
     } else {
-        func_8000F100(&v2, &v3, &v1);
+        vec3Cross(&v2, &v3, &v1);
         vec3fNormalize(&v2);
-        func_8000F100(&v1, &v2, &v3);
+        vec3Cross(&v1, &v2, &v3);
     }
     arg0->m[0][0] = v1.x;
     arg0->m[0][1] = v1.y;

@@ -56,7 +56,7 @@ void drawText(s8 *);
 s32 func_80031CE8(Actor *);
 s32 func_80031D20(Actor *);
 s8 *getActionName(s32);
-s8 *func_8007A770(s8 *, s8 *);
+s8 *appendString(s8 *, s8 *);
 s32 sprintf(s8 *, s8 *, ...);
 
 extern s32 gDebugPage;
@@ -77,7 +77,7 @@ extern s8 D_800877DC[];
 extern s8 D_800877EC[];
 extern s8 D_800877F0[];
 extern GlobalData gRenderState;
-extern GameData D_800E2FB0;
+extern GameData gWorld;
 
 /* Draws the debug menu page. Pad up/down moves the cursor (wrapping), the last row shows the position offset and the one before shows the reticle target; other rows toggle their cheat on/off. */
 void drawDebugMenu(void) {
@@ -89,14 +89,14 @@ void drawDebugMenu(void) {
 
     setTextPos(32.0f, 32.0f);
     lastRow = 15;
-    if (D_800E2FB0.m3108->button & 0x400) {
+    if (gWorld.m3108->button & 0x400) {
         debugMenuCursor++;
         if (debugMenuCursor > lastRow) {
             debugMenuCursor = 0;
             gDebugPage = 0;
         }
     }
-    if (D_800E2FB0.m3108->button & 0x800) {
+    if (gWorld.m3108->button & 0x800) {
         debugMenuCursor--;
         if (debugMenuCursor < 0) {
             debugMenuCursor = lastRow;
@@ -117,41 +117,41 @@ void drawDebugMenu(void) {
             buf[0] = 0;
             if (gRenderState.m32A80->f18 != NULL) {
                 sprintf(tmp, D_800877B8, gCurLevel->id, gRenderState.m32A80->f18->f2);
-                func_8007A770(buf, tmp);
+                appendString(buf, tmp);
             }
             if (debugPosOffset->x < 0.0f) {
                 sprintf(tmp, D_800877C0, debugPosOffset->x / 30.48);
             } else {
                 sprintf(tmp, D_800877C8, debugPosOffset->x / 30.48);
             }
-            func_8007A770(buf, tmp);
+            appendString(buf, tmp);
             if (debugPosOffset->y < 0.0f) {
                 sprintf(tmp, D_800877C0, debugPosOffset->y / 30.48);
             } else {
                 sprintf(tmp, D_800877C8, debugPosOffset->y / 30.48);
             }
-            func_8007A770(buf, tmp);
+            appendString(buf, tmp);
             if (debugPosOffset->z < 0.0f) {
                 sprintf(tmp, D_800877C0, debugPosOffset->z / 30.48);
             } else {
                 sprintf(tmp, D_800877C8, debugPosOffset->z / 30.48);
             }
-            func_8007A770(buf, tmp);
+            appendString(buf, tmp);
             if (debugFloatValue < 0.0f) {
                 sprintf(tmp, D_800877D0, debugFloatValue);
             } else {
                 sprintf(tmp, D_800877D0, debugFloatValue);
             }
-            func_8007A770(buf, tmp);
+            appendString(buf, tmp);
         }
     } else {
-        if (D_800E2FB0.m3108->button & 0x300) {
+        if (gWorld.m3108->button & 0x300) {
             *debugCheats[debugMenuCursor].flag = 1 - *debugCheats[debugMenuCursor].flag;
         }
-        D_800E2FB0.m3108->button &= ~0x200;
-        D_800E2FB0.m3108->button &= ~0x100;
-        D_800E2FB0.m3108->button &= ~0x400;
-        D_800E2FB0.m3108->button &= ~0x800;
+        gWorld.m3108->button &= ~0x200;
+        gWorld.m3108->button &= ~0x100;
+        gWorld.m3108->button &= ~0x400;
+        gWorld.m3108->button &= ~0x800;
         setTextPos(32.0f, 32.0f);
     lastRow = 15;
         sprintf(buf, D_800877DC, debugCheats[debugMenuCursor].name, (*debugCheats[debugMenuCursor].flag != 0) ? D_800877EC : D_800877F0);

@@ -6,8 +6,8 @@
 /* identical to func_8003C8E0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 extern s32 D_80086E20[];
 extern u8 D_800C1F80[];
-extern u8 D_800E93A0[];
-extern u8 D_800CCF08;
+extern u8 gContPifRam[];
+extern u8 gPfsReqState;
 extern u8 D_800C2088[];
 void osRecvMesg(s32, s32, s32);
 u8 __osContDataCrc(void *);
@@ -19,14 +19,14 @@ void *memcpy(void *, const void *, u32);
 /* Same as readPakEntry, but reads from the second pak channel table (D_800C1F80 and D_800C2088). */ u32 readPakEntryAlt(s32 *req)
 {
   u8 entry[0x28];
-  u8 *src = D_800E93A0;
+  u8 *src = gContPifRam;
   s32 i;
   u32 result;
 
   if (D_80086E20[req[2]] == 0)
     return 5;
   func_800767B4();
-  D_800CCF08 = 3;
+  gPfsReqState = 3;
   __osSiRawStartDma(1, D_800C1F80 + (req[2] << 6));
   osRecvMesg(req[1], 0, 1);
   __osSiRawStartDma(0, src);

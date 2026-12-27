@@ -13,7 +13,7 @@ typedef struct {
 
 extern s32 sendObjEvent(s32, s32);
 extern s32 objSetActiveChild(s32, s32);
-extern s32 objAppendChild(s32, s32);
+extern s32 appendWidgetChild(s32, s32);
 extern s32 objRemoveChild(s32, s32);
 extern s32 findChildById(s32, s32);
 extern s32 findNamedObj(char *, s32);
@@ -53,6 +53,6 @@ void rebuildRosterLists(void) {
     for (i = 0; i < gRosterSlots.count; i++) {
         node = findChildById(gRosterListOut, gRosterSlots.items[i]);
         objRemoveChild(gRosterListOut, node);
-        objAppendChild(gRosterListIn, node);
+        appendWidgetChild(gRosterListIn, node);
     }
 }

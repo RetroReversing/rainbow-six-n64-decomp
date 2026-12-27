@@ -36,15 +36,15 @@ typedef struct {
 } Level;
 
 void initNodePool(s32);
-void func_80006CF0(s32);
-CamObj *func_8000B6A0(char *, s32);
+void resetItemTable(s32);
+CamObj *createCameraObj(char *, s32);
 void func_8000B7C0(CamObj *, s32);
 void updateChaseCamera(void);
 void func_8000D478(void);
 void func_8000D970(void);
 void updateDebugMenu(void);
 void func_80012F60(void);
-View *func_80012F84(s32, s32, s32, s32);
+View *allocCamera(s32, s32, s32, s32);
 void func_800135E4(View *, void *);
 void func_800140E4(s32, s32, s32, s32);
 void reallocRenderBuffers(s32);
@@ -58,19 +58,19 @@ void func_8001C094(void (*)(void), CamObj *);
 void func_8001C148(void);
 void func_8001D850(s32);
 void heapScan(s32);
-s32 func_8001E324(void);
-void func_800208D4(void);
+s32 hasExpansionRam(void);
+void initControllerPaks(void);
 void func_80021EDC(void);
 void acquireTexture(s32);
 void startMission(s16);
-void func_80024374(void);
-s32 func_80024490(CamObj *);
+void drawLevelFrame(void);
+s32 findZoneContainingPoint(CamObj *);
 void func_80024B08(s32, Vec3f *);
 void updateTargetReticle(void);
 void func_80029DD8(s32);
 void initTeamSpawn(s16, Vec3f *);
 void func_8002D378(s32);
-void func_8002D3D0(void);
+void updateAiTimersAndTick(void);
 void func_80032F70(void);
 void hudInit(void);
 void drawHudFrame(void);
@@ -112,11 +112,11 @@ extern s32 gViewportWidth;         /* 0x3D828 */
 extern s32 gViewportHeight;         /* 0x3D830 */
 extern s32 replayActive;         /* 0x3D898 */
 
-extern s32 D_800E6018;         /* D_800E2FB0 + 0x3068 */
-extern CamObj *D_800E85D4;     /* D_800E2FB0 + 0x5624 */
-extern s32 D_800E9910;         /* D_800E2FB0 + 0x6960 */
-extern s32 D_800EAC30;         /* D_800E2FB0 + 0x7C80 */
-extern s32 D_800EACB0;         /* D_800E2FB0 + 0x7D00 */
+extern s32 D_800E6018;         /* gWorld + 0x3068 */
+extern CamObj *D_800E85D4;     /* gWorld + 0x5624 */
+extern s32 gHudMode;         /* gWorld + 0x6960 */
+extern s32 D_800EAC30;         /* gWorld + 0x7C80 */
+extern s32 D_800EACB0;         /* gWorld + 0x7D00 */
 
 void func_800211F0(void) {
     Vec3f spawn;
@@ -132,7 +132,7 @@ void func_800211F0(void) {
     func_8001D850(2);
     func_800144E0();
     if (missionIndex.f4 == 2) {
-        if (func_8001E324() != 0) {
+        if (hasExpansionRam() != 0) {
             func_800140E4(3, 0x200, 0xF0, 1);
         } else {
             func_800140E4(2, 0x200, 0xF0, 1);
@@ -160,7 +160,7 @@ void func_800211F0(void) {
     acquireTexture(D_80089940);
     acquireTexture(D_8008A040);
     initNodePool(0x80);
-    func_80006CF0(0x40);
+    resetItemTable(0x40);
     func_8000D970();
     D_800C1BEC = func_80014644(0x19);
     D_800EACB0 = func_80014644(0xA);
@@ -209,35 +209,35 @@ void func_800211F0(void) {
 
     switch (gCamViewCount) {
         case 1:
-            gCamViews[0] = func_80012F84(0, 0, w - 1, h - 1);
+            gCamViews[0] = allocCamera(0, 0, w - 1, h - 1);
             break;
         case 2:
             if (D_800C46E2 == 0) {
-                gCamViews[0] = func_80012F84(0, 0, w - 1, hh - 1);
-                gCamViews[1] = func_80012F84(0, hh, w - 1, h - 1);
+                gCamViews[0] = allocCamera(0, 0, w - 1, hh - 1);
+                gCamViews[1] = allocCamera(0, hh, w - 1, h - 1);
             } else {
-                gCamViews[0] = func_80012F84(0, 0, hw - 1, h - 1);
-                gCamViews[1] = func_80012F84(hw, 0, w - 1, h - 1);
+                gCamViews[0] = allocCamera(0, 0, hw - 1, h - 1);
+                gCamViews[1] = allocCamera(hw, 0, w - 1, h - 1);
             }
             break;
         case 4:
-            gCamViews[0] = func_80012F84(0, 0, hw - 1, hh - 1);
-            gCamViews[1] = func_80012F84(hw, 0, w - 1, hh - 1);
-            gCamViews[2] = func_80012F84(0, hh, hw - 1, h - 1);
-            gCamViews[3] = func_80012F84(hw, hh, w - 1, h - 1);
+            gCamViews[0] = allocCamera(0, 0, hw - 1, hh - 1);
+            gCamViews[1] = allocCamera(hw, 0, w - 1, hh - 1);
+            gCamViews[2] = allocCamera(0, hh, hw - 1, h - 1);
+            gCamViews[3] = allocCamera(hw, hh, w - 1, h - 1);
             break;
     }
 
-    D_800CC9F0 = func_80012F84(0, 0, w - 1, h - 1);
+    D_800CC9F0 = allocCamera(0, 0, w - 1, h - 1);
     D_800CC9F0->x = 0;
     D_800CC9F0->y = 0;
 
     for (i = 0; i < D_800E6018; i++) {
-        gDebugObj[i] = func_8000B6A0(D_80087DB8, 0x1B8);
+        gDebugObj[i] = createCameraObj(D_80087DB8, 0x1B8);
         gDebugObj[i]->f88 = i;
         nodeListPush(&D_800BF748[i], gDebugObj[i]);
         setVec3IfValid(gDebugObj[i], spawn.x, spawn.y, spawn.z);
-        gDebugObj[i]->f18 = func_80024490(gDebugObj[i]);
+        gDebugObj[i]->f18 = findZoneContainingPoint(gDebugObj[i]);
         gDebugObj[i]->f94 = D_800C46D2.f0;
         if (D_800C46D2.f6 != 0) {
             gDebugObj[i]->f18C = 1;
@@ -248,7 +248,7 @@ void func_800211F0(void) {
         func_8000B7C0(gDebugObj[i], D_800C1BEC);
     }
 
-    D_800E85D4 = func_8000B6A0(D_80087DC0, 0x1B8);
+    D_800E85D4 = createCameraObj(D_80087DC0, 0x1B8);
     nodeListPush(&D_800C1C50, D_800E85D4);
     func_8000B7C0(D_800E85D4, D_800EACB0);
 
@@ -260,19 +260,19 @@ void func_800211F0(void) {
 
     func_800135E4(D_800CC9F0, D_800C1C50);
     hudInit();
-    func_8001C094(func_8002D3D0, NULL);
+    func_8001C094(updateAiTimersAndTick, NULL);
     func_8001C094(func_80032F70, NULL);
     initTeamSpawn(missionIndex.f0, &spawn);
     func_8002D378(D_800C1BEC);
-    func_800146E4(D_800C1BEC, 0x5A, func_80024374, 0);
+    func_800146E4(D_800C1BEC, 0x5A, drawLevelFrame, 0);
     func_800146E4(D_800C1BEC, 0x1E, updateDebugMenu, 0);
     func_800146E4(D_800C1BEC, 0x14, updateTargetReticle, 0);
     func_800146E4(D_800C1BEC, 0, func_8000D478, 0);
     func_800146E4(D_800EACB0, 0xA, drawHudFrame, 0);
     func_8001C148();
-    func_800208D4();
+    initControllerPaks();
 
-    if (D_800E9910 == 4) {
+    if (gHudMode == 4) {
         func_80029DD8(D_80089FE0 + ((missionIndex.f0 & 0x1FFF) << 8));
         replayActive = 2;
         D_80083F00 = 1;

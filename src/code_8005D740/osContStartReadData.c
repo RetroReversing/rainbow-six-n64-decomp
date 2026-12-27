@@ -10,11 +10,11 @@
 /* identical to func_80072C90 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osContStartReadData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char gContPif[];
-extern u8 D_800CCF08;
+extern u8 gPfsReqState;
 s32 osRecvMesg(s32, s32, s32);
 void func_800767B4(void);
 void func_80076820(void);
-void __osPackReadData(void);
+void packContReadData(void);
 s32 __osSiRawStartDma(s32, void *);
 
 /* Starts a controller read: if the last PIF command was not a button read, sends the
@@ -25,13 +25,13 @@ s32 osContStartReadData(s32 mq)
     s32 ret;
 
     func_800767B4();
-    if (D_800CCF08 != 1) {
-        __osPackReadData();
+    if (gPfsReqState != 1) {
+        packContReadData();
         __osSiRawStartDma(1, gContPif);
         osRecvMesg(mq, 0, 1);
     }
     ret = __osSiRawStartDma(0, gContPif);
-    D_800CCF08 = 1;
+    gPfsReqState = 1;
     func_80076820();
     return ret;
 }

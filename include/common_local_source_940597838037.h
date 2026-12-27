@@ -21,3 +21,6 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct Mat4 { f32 m[4][4]; } Mat4;
+void sinCosDeg(f32 angleDeg, f32 *sinOut, f32 *cosOut);

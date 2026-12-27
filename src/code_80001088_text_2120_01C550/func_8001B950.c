@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800CC980;
-extern s32 D_8007E44C;
+extern M2C_UNK gBoneMtxStack;
+extern s32 gBoneMtxDepth;
 
 void func_8001B950(s32 arg0) {
-    *(&D_800CC980 + D_8007E44C) = arg0;
-    D_8007E44C += 1;
+    *(&gBoneMtxStack + gBoneMtxDepth) = arg0;
+    gBoneMtxDepth += 1;
 }

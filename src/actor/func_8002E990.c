@@ -67,9 +67,9 @@ f32 cosDeg(f32);
 Part *getObjPart(Obj *, s32);
 void updateSeqChannels(Obj *);
 void animAdvanceChain(void *, f32);
-void func_8001BA90(void *, Skel *);
+void applyBoneOverrides(void *, Skel *);
 void func_8001BB64(void *, Skel *, MtxF *);
-void func_8001BB8C(void *, Skel *);
+void updateBoneTree(void *, Skel *);
 void getTexTable(s32);
 void flagNearbyEntities(Obj *, void *);
 
@@ -118,8 +118,8 @@ extern s32 gFrameCount;
     mtxScale(&obj->mtx, obj->scale.x, obj->scale.y, obj->scale.z);
     skel = part3->m4C;
     node = part2->m48;
-    func_8001BA90(anim3, skel);
-    func_8001BA90(anim2, skel);
+    applyBoneOverrides(anim3, skel);
+    applyBoneOverrides(anim2, skel);
     func_8001BB64(node, skel, &obj->mtx);
     if (obj->m758 & 1) {
         obj->mD0 += obj->mCC;
@@ -136,7 +136,7 @@ extern s32 gFrameCount;
         mtxMultiplyCopy(&skel->m78, &rotMtx, &skel->m78);
         mtxMultiplyCopy(&skel->mD4, &rotMtx, &skel->mD4);
     }
-    func_8001BB8C(node, skel);
+    updateBoneTree(node, skel);
     if (obj->m758 & 1) {
         wobbleScale = cosVal * 0.1 + 1.0;
         mtxScale(&skel->mD4, wobbleScale, wobbleScale, wobbleScale);

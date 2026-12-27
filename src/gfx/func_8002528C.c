@@ -60,15 +60,15 @@ void updateViewportProjection(void *);
 s32 isBoxInView(Box *, s32);
 s32 classifyBoxFrustum(Box *, s32);
 s32 pointInBoxXY(void *, f32, f32);
-void func_80020AD0(void *, u8 *, u8 *, u8 *, s32);
+void emitObjDisplayCmds(void *, u8 *, u8 *, u8 *, s32);
 u8 *getTexTable(s32);
-void func_800251D4(Obj *);
+void updateObjTextureRefs(Obj *);
 
 extern Player *gCurObj;
 extern s32 sObjsDrawnLabel;
 extern s32 sTrisDrawnLabel;
 extern s32 gTrisDrawn;
-extern World D_800E2FB0;
+extern World gWorld;
 extern s32 gObjsDrawn;
 
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
@@ -125,7 +125,7 @@ extern s32 gObjsDrawn;
         facing = vec3Dot(&toObj, &obj->normal);
         if (ABS(dotToAngleDeg(facing)) > 120.0) { return; }
     }
-    func_800251D4(obj);
+    updateObjTextureRefs(obj);
     if (obj->m20 != NULL) {
         drawWithObjMaterial(obj->m20, 0);
     }
@@ -133,7 +133,7 @@ extern s32 gObjsDrawn;
     texTableB = getTexTable(obj->id1 + 0x200000);
     texTableC = getTexTable(obj->id2);
     if ((texTableA != NULL) & (texTableB != NULL) && (texTableC != NULL)) {
-        func_80020AD0(&D_800E2FB0.list, texTableA, texTableC, texTableB, 0);
+        emitObjDisplayCmds(&gWorld.list, texTableA, texTableC, texTableB, 0);
         gObjsDrawn++;
         gTrisDrawn += obj->score;
         setDebugCounter(6, &sObjsDrawnLabel, gObjsDrawn);

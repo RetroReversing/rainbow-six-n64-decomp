@@ -9,7 +9,7 @@ typedef struct {
 } Item;
 
 void osCreateMesgQueue(void *, void *, s32);
-void func_8000E698(s32, void *, void *);
+void schedAddClient(s32, void *, void *);
 void func_80013E74(s8, s8, s8, s8);
 void func_80013E9C(s8, s8, s8, s8);
 void func_800140BC(s8, s8, s8, s8);
@@ -18,7 +18,7 @@ void func_80016300(Item *);
 extern Mtx D_8007E1E0;
 extern s32 gDitherFilterWanted;
 extern s32 D_8007E2E8;
-extern s32 D_8007E2EC;
+extern s32 gLevelActive;
 extern Item D_800B1730[2];
 extern Mtx D_800BEFF8;
 extern s32 D_800BF6B8;
@@ -38,7 +38,7 @@ extern u8 gRenderMesgBuf[];
 
 /* Resets the render context: creates its message queue, sets up the buffer descriptors, and clears the display and viewport state. */ void initRenderContext(s32 renderCtx) {
     osCreateMesgQueue(gRenderMesgQueue, gRenderMesgBuf, 1);
-    func_8000E698(renderCtx, D_800CCE18, gRenderMesgQueue);
+    schedAddClient(renderCtx, D_800CCE18, gRenderMesgQueue);
     func_80016300(&D_800B1730[0]);
     func_80016300(&D_800B1730[1]);
     D_800BF6B8 = 0;
@@ -47,7 +47,7 @@ extern u8 gRenderMesgBuf[];
     func_80013E9C(0, 0, 0, 0);
     func_800140BC(0, 0, 0, 0);
     gDitherFilterWanted = 1;
-    D_8007E2EC = 1;
+    gLevelActive = 1;
     D_8007E2E8 = 0;
     D_800BEFF8 = D_8007E1E0;
     D_800CCE40 = 0;

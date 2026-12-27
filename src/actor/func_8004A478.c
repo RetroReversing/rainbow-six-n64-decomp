@@ -37,9 +37,9 @@ typedef struct {
 
 void func_80048F98(Sub28 *);
 void func_80048FBC(Sub28 *);
-void func_8004A364(void *, void *, void *, f32);
+void getSegmentEndpoints(void *, void *, void *, f32);
 s32 updateMapMarker(Sub28 *, Sub54 *, s32);
-s32 func_8004A164(Sub54 *, s16);
+s32 getZoneTypeAt(Sub54 *, s16);
 void *findNearestElem(Sub54 *);
 s32 appendPathStep(s32, void *, s16, s16, s32, s32);
 
@@ -52,7 +52,7 @@ void applyAgentPathLink(Arg0 *agent, Arg1 *node, Arg2 *link, s16 *zone) {
     s32 linkType;
     void *nodePos;
 
-    linkType = func_8004A164(node->unk54, link->unk2);
+    linkType = getZoneTypeAt(node->unk54, link->unk2);
     if (linkType != 0) {
         switch (linkType) {
         case 0x10:
@@ -67,7 +67,7 @@ void applyAgentPathLink(Arg0 *agent, Arg1 *node, Arg2 *link, s16 *zone) {
         if (linkType == 0x30 || linkType == 0x40) {
             nodePos = findNearestElem(node->unk54);
             appendPathStep(agent->unk24, node->unk54, *zone, link->unk2, 0, 0x1B);
-            func_8004A364(nodePos, &posA, &posB, 152.4f);
+            getSegmentEndpoints(nodePos, &posA, &posB, 152.4f);
             if (linkType == 0x30) {
                 appendPathStep(agent->unk24, &posA, *zone, link->unk2, 2, 1);
             } else {

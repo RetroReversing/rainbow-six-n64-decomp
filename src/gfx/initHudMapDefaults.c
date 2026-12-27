@@ -1,7 +1,7 @@
 #include "common_local_source_940597839363.h"
 
 extern unsigned int gRenderState[];
-s32 func_8001E324(void);
+s32 hasExpansionRam(void);
 void applyDisplayConfig(s32);
 
 typedef struct Blk {
@@ -22,7 +22,7 @@ typedef struct Blk {
     defaults->f[7] = 0x80;
     defaults->f[8] = 0x80;
     defaults->f[9] = 0;
-    defaults->f[10] = (s16)(func_8001E324() == 0);
+    defaults->f[10] = (s16)(hasExpansionRam() == 0);
     defaults->f[14] = 0xA;
     defaults->f[11] = 0xFF;
     defaults->f[12] = 0xFF;

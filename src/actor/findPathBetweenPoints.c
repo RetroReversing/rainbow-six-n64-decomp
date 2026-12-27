@@ -15,9 +15,9 @@ s32 nodeListRemove(Node **, void *);
 s32 nodeListPush(Node **, void *);
 Vec3 *func_8005F420(void);
 void func_8005F46C(Node **, Node *);
-void func_8005F83C(Node **, void *, void *, s32, s32);
+void collectRegionCrossings(Node **, void *, void *, s32, s32);
 void extendSegmentEnds(Vec3 *, Vec3 *, void *);
-void func_8005FA7C(Node **, s32, s32);
+void pruneNodeShortcuts(Node **, s32, s32);
 void func_8005FB44(Node **, s32, s32);
 s32 concatNodeLists(Node **, Node *, Node *, s32);
 u8 isSegmentClear(Vec3 *, void *, s32, s32);
@@ -93,12 +93,12 @@ extern u8 gRenderState[];
             for (nodeB = listB; nodeB != NULL; nodeB = nodeB->next) {
                 pathA = nodeA->val;
                 pathB = nodeB->val;
-                func_8005F83C(&hits, pathA->val, pathB->val, arg3, arg4);
+                collectRegionCrossings(&hits, pathA->val, pathB->val, arg3, arg4);
                 hitCount = 0;
                 if (hits == NULL) {
                     ret = concatNodeLists(outPath, pathA, pathB, allowDirect != 0);
                     if (!allowDirect) {
-                        func_8005FA7C(outPath, arg3, arg4);
+                        pruneNodeShortcuts(outPath, arg3, arg4);
                         func_8005FB44(outPath, arg3, arg4);
                     }
                     nodeListRemove(outPath, startVec);

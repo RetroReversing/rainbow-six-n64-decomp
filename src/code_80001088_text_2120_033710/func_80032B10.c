@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
-s32 func_80032B10(s32 arg0) {
-    return *((M2C_UNK *)((s8 *)&D_800E2FB0 + 0x650C + (arg0 * 0xD0)));
+s32 getSlotQueueCount(s32 arg0) {
+    return *((M2C_UNK *)((s8 *)&gWorld + 0x650C + (arg0 * 0xD0)));
 }

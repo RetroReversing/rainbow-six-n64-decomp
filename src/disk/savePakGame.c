@@ -16,7 +16,7 @@ extern s32 heapFree(s32);
 extern s32 preparePakSlots(u16, s32, s32, s32 *);
 extern s32 findSaveFile(s32, s32, s32 *);
 extern s32 createSaveFile(s32, s32, u32, s32 *);
-extern s32 func_8001F770(s32, s32, s32, u32);
+extern s32 pakSlotWriteFile(s32, s32, s32, u32);
 extern s32 findFreePakSlot(s32 *, s32);
 extern s32 writeEntryBlock(s32, void *);
 extern s32 compareMemory(u8 *, u8 *, u32);
@@ -61,7 +61,7 @@ s32 savePakGame(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     }
     block = heapAlloc(size);
     writeEntryBlock(block, gSlotTeams);
-    ret = func_8001F770(slot, fileIdx, block, size);
+    ret = pakSlotWriteFile(slot, fileIdx, block, size);
     heapFree(block);
     if (ret != 0) {
         return 7;

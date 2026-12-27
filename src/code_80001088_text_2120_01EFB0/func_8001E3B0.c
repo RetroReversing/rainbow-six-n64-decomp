@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001E3E8();                            /* extern */
-M2C_UNK func_8001E4E8(s32);                         /* extern */
-M2C_UNK func_8001EBD0();                            /* extern */
+M2C_UNK initPadSystem();                            /* extern */
+M2C_UNK scanControllers(s32);                         /* extern */
+M2C_UNK initPakMesgQueuesOnce();                            /* extern */
 
 void func_8001E3B0(s32 arg0) {
-    func_8001EBD0();
-    func_8001E4E8(arg0);
-    func_8001E3E8();
+    initPakMesgQueuesOnce();
+    scanControllers(arg0);
+    initPadSystem();
 }

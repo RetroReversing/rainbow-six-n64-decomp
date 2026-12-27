@@ -18,7 +18,7 @@ typedef struct {
 void setActorAnim(Actor *, s32);
 void playSoundClip(Sound *, s32);
 s32 randomUpTo(s32);
-s32 func_8002FF08(Actor *);
+s32 stepActorMove(Actor *);
 void turnActorToYaw(Actor *, f32, f32);
 void updateAlertBar(Actor *);
 void tryReassignActor(Actor *);
@@ -29,8 +29,8 @@ s32 stepObjectiveProgress(Actor *);
 s32 updateTaskObjective(Actor *);
 s32 updateChargeMove(Actor *);
 void func_8003C4C8(Actor *);
-s32 func_8003D7D4(Actor *);
-void func_8003DB80(Actor *, s32);
+s32 updateActorHoldTimer(Actor *);
+void updateActorFollowLeader(Actor *, s32);
 
 extern Sound *gActorSounds;
 extern f32 gFrameTime;
@@ -38,7 +38,7 @@ extern f32 gFrameTime;
 /* Runs the actor's current action state machine; returns 1 while the action is busy, 0 when idle. */ s32 stepActorAction(Actor *actor, s32 mode, s32 hudMode) {
     switch (actor->action) {
     case 12:
-        func_8003DB80(actor, mode);
+        updateActorFollowLeader(actor, mode);
         break;
     case 2:
         func_8003C4C8(actor);
@@ -72,7 +72,7 @@ extern f32 gFrameTime;
     case 0:
         return 0;
     case 8:
-        if (func_8003D7D4(actor) != 0) {
+        if (updateActorHoldTimer(actor) != 0) {
             actor->action = 0;
             return 0;
         }
@@ -96,12 +96,12 @@ extern f32 gFrameTime;
             return 0;
         }
     case 11:
-        if (func_8002FF08(actor) != 0) {
+        if (stepActorMove(actor) != 0) {
             actor->action = 0;
         }
         return 1;
     case 13:
-        if (func_8002FF08(actor) != 0) {
+        if (stepActorMove(actor) != 0) {
             setActorAnim(actor, actor->m93C);
             beginActorMove(actor, 0);
             playSoundClip(&gActorSounds[randomUpTo(2) & 0x1FFF], 0x80);

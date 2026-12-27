@@ -2,7 +2,7 @@
 
 extern char D_80081758[];
 extern char gRenderState[];
-extern char D_800E2FB0[];
+extern char gWorld[];
 
 s16 func_80029444(s32 arg0) {
     s16 idx;
@@ -14,6 +14,6 @@ s16 func_80029444(s32 arg0) {
     if (mask == -1) {
         return 1;
     }
-    p = *(u16 **)(D_800E2FB0 + 0x3100 + arg0 * 4);
+    p = *(u16 **)(gWorld + 0x3100 + arg0 * 4);
     return (s16)(*p & mask);
 }

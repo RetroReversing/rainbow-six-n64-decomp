@@ -7,10 +7,10 @@ typedef struct Node {
 } Node;
 
 extern Node *D_800E61F4;
-extern s32 D_800C4900;
+extern s32 heapNodeCount;
 
-void func_8001DA90(Node *node) {
+void blockPoolFree(Node *node) {
     node->next = D_800E61F4;
     D_800E61F4 = node;
-    D_800C4900++;
+    heapNodeCount++;
 }

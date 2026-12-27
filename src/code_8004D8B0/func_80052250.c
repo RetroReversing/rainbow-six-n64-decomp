@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK playSound(M2C_UNK);                     /* extern */
 M2C_UNK func_800440C8(s32);                         /* extern */
 M2C_UNK func_80049EA4(s32);                         /* extern */
-M2C_UNK func_80051638();                            /* extern */
+M2C_UNK updateLandmarkSelection();                            /* extern */
 M2C_UNK func_80051788();                            /* extern */
 s32 func_80051A74();                                /* extern */
 extern M2C_UNK gRenderState;
@@ -35,6 +35,6 @@ void func_80052250(void) {
     }
     if (M2C_FIELD(&gRenderState, u8 *, 0x25496) != 0) {
         func_80049EA4(M2C_FIELD(&gRenderState, s32 *, 0x25644));
-        func_80051638();
+        updateLandmarkSelection();
     }
 }

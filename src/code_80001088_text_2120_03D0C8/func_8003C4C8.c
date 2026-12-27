@@ -73,7 +73,7 @@ extern f32 gFrameTime;
 f32 sinDeg(f32);
 f32 cosDeg(f32);
 f32 atan2Deg(f32, f32);
-s32 func_80019B90(Actor *, s16, s32);
+s32 setObjPartAnim(Actor *, s16, s32);
 s16 func_80029560(s32);
 s16 func_800295B4(s32);
 void func_8002E014(Actor *, Vec3f);
@@ -82,17 +82,17 @@ void updateActorSurface(Actor *, s32);
 s32 turnActorToYaw(Actor *, f32, f32);
 void steerActorToWaypoint(Actor *);
 s32 walkToPoint(Actor *, Vec3f *, f32);
-s32 func_80030E9C(Actor *, Vec3f *, f32);
+s32 isNearPoint2D(Actor *, Vec3f *, f32);
 void pushWaypoint(Actor *, Waypoint4 *);
 Vec3f *peekWaypoint(Actor *);
-void func_800331C8(Actor *);
+void updatePartAnimByPhase(Actor *);
 void func_80033290(Actor *);
 void func_80033468(Actor *);
 void func_800334B0(Actor *);
-s32 func_8003C0B4(Actor *, f32 *);
-void func_8003C1B0(Actor *, s32);
+s32 findOverlappingActor(Actor *, f32 *);
+void syncLadderGroupState(Actor *, s32);
 void func_8003C2BC(Actor *, s32);
-void func_8003C33C(Actor *, s32);
+void assignGroupToLadder(Actor *, s32);
 void func_8003C44C(Actor *);
 
 s32 func_8003C4C8(Actor *arg0) {
@@ -121,7 +121,7 @@ s32 func_8003C4C8(Actor *arg0) {
         } else {
             arg0->unk938 = 0;
         }
-        func_8003C33C(arg0, arg0->unk938);
+        assignGroupToLadder(arg0, arg0->unk938);
         if (arg0->unk938 == 1) {
             arg0->unk94C = arg0->unk940 - ladder->unk8 * 22.86;
             arg0->unk950 = arg0->unk944 - ladder->unkC * 22.86;
@@ -171,11 +171,11 @@ s32 func_8003C4C8(Actor *arg0) {
         sp10.z = arg0->unk954;
         sp10.unkC = 0;
         pushWaypoint(arg0, &sp10);
-        func_800331C8(arg0);
+        updatePartAnimByPhase(arg0);
         arg0->unk2C0 = 2;
         /* fallthrough */
     case 2:
-        if (func_80030E9C(arg0, peekWaypoint(arg0), 76.2f) == 0) {
+        if (isNearPoint2D(arg0, peekWaypoint(arg0), 76.2f) == 0) {
             arg0->unk6F8 = 14.0f;
             steerActorToWaypoint(arg0);
             return 0;
@@ -192,7 +192,7 @@ s32 func_8003C4C8(Actor *arg0) {
         }
         break;
     case 8:
-        func_800331C8(arg0);
+        updatePartAnimByPhase(arg0);
         if (walkToPoint(arg0, peekWaypoint(arg0), 91.44f) != 0) {
             wp = peekWaypoint(arg0);
             arg0->pos.x = wp->x;
@@ -206,10 +206,10 @@ s32 func_8003C4C8(Actor *arg0) {
         }
         break;
     case 9:
-        func_8003C33C(arg0, 0);
+        assignGroupToLadder(arg0, 0);
         arg0->unk10C = 1.0f;
         if (idx >= 0 && func_800295B4(idx) != 0) {
-            func_8003C1B0(arg0, 1);
+            syncLadderGroupState(arg0, 1);
             arg0->unk938 = 1;
             func_800334B0(arg0);
             arg0->unk2C0 = 7;
@@ -220,7 +220,7 @@ s32 func_8003C4C8(Actor *arg0) {
             sp30[4] = arg0->pos.y + 121.92;
             sp30[2] = arg0->pos.z;
             sp30[5] = arg0->pos.z + 198.12;
-            if (func_8003C0B4(arg0, sp30) != -1) {
+            if (findOverlappingActor(arg0, sp30) != -1) {
                 arg0->unk10C = 0.0f;
                 return 0;
             } else if (ladder->unk28 - 91.44 < arg0->pos.z) {
@@ -242,7 +242,7 @@ s32 func_8003C4C8(Actor *arg0) {
         }
         break;
     case 4:
-        func_800331C8(arg0);
+        updatePartAnimByPhase(arg0);
         if (walkToPoint(arg0, peekWaypoint(arg0), 91.44f) != 0) {
             wp = peekWaypoint(arg0);
             arg0->pos.x = wp->x;
@@ -280,10 +280,10 @@ s32 func_8003C4C8(Actor *arg0) {
         arg0->unk2C0 = 7;
         /* fallthrough */
     case 7:
-        func_8003C33C(arg0, 1);
+        assignGroupToLadder(arg0, 1);
         arg0->unk10C = 1.0f;
         if (idx >= 0 && func_80029560(idx) != 0) {
-            func_8003C1B0(arg0, 0);
+            syncLadderGroupState(arg0, 0);
             arg0->unk938 = 0;
             func_80033468(arg0);
             arg0->unk2C0 = 9;
@@ -294,7 +294,7 @@ s32 func_8003C4C8(Actor *arg0) {
             sp30[4] = arg0->pos.y + 60.96;
             sp30[2] = arg0->pos.z - 198.12;
             sp30[5] = arg0->pos.z;
-            if (func_8003C0B4(arg0, sp30) != -1) {
+            if (findOverlappingActor(arg0, sp30) != -1) {
                 arg0->unk10C = 0.0f;
                 return 0;
             } else {
@@ -333,10 +333,10 @@ s32 func_8003C4C8(Actor *arg0) {
         arg0->unk2C0 = 15;
         /* fallthrough */
     case 15:
-        if (func_80030E9C(arg0, peekWaypoint(arg0), 76.2f) == 0) {
+        if (isNearPoint2D(arg0, peekWaypoint(arg0), 76.2f) == 0) {
         shared_walk:
             arg0->unk6F8 = 4.0f;
-            func_800331C8(arg0);
+            updatePartAnimByPhase(arg0);
             steerActorToWaypoint(arg0);
             return 0;
         }
@@ -354,8 +354,8 @@ s32 func_8003C4C8(Actor *arg0) {
         arg0->unk940 = (arg0->pos.x - arg0->unk728.x) / 70.0f;
         arg0->unk944 = (arg0->pos.y - arg0->unk728.y) / 70.0f;
         arg0->unk948 = (arg0->pos.z - arg0->unk728.z) / 70.0f;
-        func_80019B90(arg0, 3, 0x12016);
-        func_80019B90(arg0, 2, 0x12016);
+        setObjPartAnim(arg0, 3, 0x12016);
+        setObjPartAnim(arg0, 2, 0x12016);
         arg0->unk924 = 0.0f;
         arg0->unk2C0 = 11;
         /* fallthrough */
@@ -390,7 +390,7 @@ s32 func_8003C4C8(Actor *arg0) {
         arg0->unk2C0 = 16;
         /* fallthrough */
     case 16:
-        if (func_80030E9C(arg0, peekWaypoint(arg0), 76.2f) == 0) {
+        if (isNearPoint2D(arg0, peekWaypoint(arg0), 76.2f) == 0) {
             goto shared_walk;
         }
         arg0->unk2C0 = 12;

@@ -19,7 +19,7 @@ typedef struct {
 
 extern Root *gTextFont;
 
-Entry *func_8001C828(s32 arg0) {
+Entry *findFontGlyph(s32 arg0) {
     Table *t = gTextFont->table;
     s32 n = t->count;
     Entry *p = t->entries;

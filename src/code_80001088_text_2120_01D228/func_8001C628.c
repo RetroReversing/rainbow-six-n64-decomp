@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800220E0(s32);                         /* extern */
+M2C_UNK releaseTexture(s32);                         /* extern */
 extern s32 gTextFont;
 
 void func_8001C628(s32 *arg0) {
@@ -27,7 +27,7 @@ void func_8001C628(s32 *arg0) {
 
     temp_a0 = *arg0;
     if (temp_a0 != 0) {
-        func_800220E0(temp_a0);
+        releaseTexture(temp_a0);
         *arg0 = 0;
     }
     if (gTextFont == arg0) {

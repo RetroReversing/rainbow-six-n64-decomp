@@ -22,11 +22,11 @@ M2C_UNK clampMenuScrollItem();                            /* extern */
 M2C_UNK updateObjBounds(void *, s32);                 /* extern */
 M2C_UNK func_80048F98(void *);                      /* extern */
 M2C_UNK updateSelectionLabel();                            /* extern */
-M2C_UNK func_80052054();                            /* extern */
+M2C_UNK clearHudHighlight();                            /* extern */
 extern M2C_UNK gRenderState;
 
 void func_8005247C(void) {
-    func_80052054();
+    clearHudHighlight();
     if (M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), s32 *, 0x28) != M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), s32 *, 0x30)) {
         func_80048F98(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640));
     } else {

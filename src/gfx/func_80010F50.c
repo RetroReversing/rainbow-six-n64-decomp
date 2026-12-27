@@ -12,7 +12,7 @@ typedef struct {
 
 f32 vec3Dot(Vec3f *a, Vec3f *b);
 void vec3fNormalize(Vec3f *v);
-void func_8000F100(Vec3f *out, Vec3f *a, Vec3f *b);
+void vec3Cross(Vec3f *out, Vec3f *a, Vec3f *b);
 
 /* Builds a view matrix for a camera at eye looking at target: forward is the normalised direction from target back to eye, up is upHint made orthogonal to it, and side is their cross product; the last row holds the translation. */ /* Builds a view matrix looking from eye toward target: forward is the normalised eye-to-target direction, up is upHint made orthogonal to it, and side is their cross product; the last row holds the translation. */ void mtxLookAt(MtxF *mtx, Vec3f *eye, Vec3f *target, Vec3f *upHint) {
     Vec3f side;
@@ -34,7 +34,7 @@ void func_8000F100(Vec3f *out, Vec3f *a, Vec3f *b);
     up.z -= upDot * forward.z;
     vec3fNormalize(&up);
 
-    func_8000F100(&side, &forward, &up);
+    vec3Cross(&side, &forward, &up);
 
     mtx->m[0][0] = side.x;
     mtx->m[0][1] = up.x;

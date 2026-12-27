@@ -40,12 +40,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006DC90();
+s32 initAudioFilter();
 extern s32 alMainBusPull;
-extern s32 func_8006DDF0;
+extern s32 synCommandAppend;
 
 void alMainBusNew(void *arg0, s32 arg1, s32 arg2) {
-    func_8006DC90(arg0, &alMainBusPull, &func_8006DDF0, 7);
+    initAudioFilter(arg0, &alMainBusPull, &synCommandAppend, 7);
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;

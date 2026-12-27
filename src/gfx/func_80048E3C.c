@@ -2,7 +2,7 @@
 
 void mapObjSetPos(void *, s32, s32);
 s32 func_80041364(s32, s32, s32);
-void *func_800416E0(f32, s32, s32, s32);
+void *createTimedEffect(f32, s32, s32, s32);
 s32 func_800417EC(void *);
 s32 func_8004261C(void *, void *);
 s32 func_80044F38(s32, s32);
@@ -14,7 +14,7 @@ void updateMapMarker(char *marker, f32 *worldPos, s32 useTempObj) {
     char *tempObj;
 
     if (useTempObj & 0xFF) {
-        tempObj = func_800416E0(0.25f, 1, 0, 8);
+        tempObj = createTimedEffect(0.25f, 1, 0, 8);
         func_80041364(*(s32 *)(tempObj + 0xC), (s32)worldPos[0], (s32)worldPos[1]);
         func_8004261C(marker, tempObj);
         func_800417EC(tempObj);

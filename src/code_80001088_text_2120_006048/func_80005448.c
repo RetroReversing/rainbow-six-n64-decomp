@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK gRenderState;
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 void func_80005448(void) {
-    M2C_FIELD(&D_800E2FB0, s32 *, 0x5538) = 0;
+    M2C_FIELD(&gWorld, s32 *, 0x5538) = 0;
     M2C_FIELD(&gRenderState, s32 *, 0x51950) = 0;
 }

@@ -20,12 +20,12 @@ extern f32 m2c_fbits;
 
 void *getNextGroupActor(void *);                        /* extern */
 M2C_UNK beginActorMove(void *, M2C_UNK);             /* extern */
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 void func_80032900(void) {
     void *var_s0;
 
-    var_s0 = M2C_FIELD(&D_800E2FB0, M2C_UNK **, 0x6440);
+    var_s0 = M2C_FIELD(&gWorld, M2C_UNK **, 0x6440);
     if (var_s0 != NULL) {
         do {
             if (M2C_FIELD(var_s0, s32 *, 0x758) & 1) {

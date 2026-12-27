@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 s32 queueEffect(void *arg0, s16 arg1, f32 arg2, s32 arg3) {
     s32 var_a2;
     void *var_v1;
 
     var_a2 = 0;
-    var_v1 = (char *)&D_800E2FB0 + 0x6980;
+    var_v1 = (char *)&gWorld + 0x6980;
 loop_1:
     if (M2C_FIELD(var_v1, s32 *, 4) != 0) {
         var_a2 += 1;

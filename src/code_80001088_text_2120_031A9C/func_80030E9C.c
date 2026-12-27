@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80030E9C(void *arg0, void *arg1, f32 arg2) {
+s32 isNearPoint2D(void *arg0, void *arg1, f32 arg2) {
     f32 temp_ft0;
     f32 temp_ft0_2;
     f32 temp_ft1;

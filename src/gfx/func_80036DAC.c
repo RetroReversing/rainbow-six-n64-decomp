@@ -36,28 +36,28 @@ f32 angleFromToXY(Actor *, Actor *);
 f32 atan2Deg(f32, f32);
 s32 func_80019D88(Actor *, s16);
 s32 isPlayerTeamActor(Actor *);
-s32 func_8002DAD0(Actor *);
+s32 isNonPlayerActorIdle(Actor *);
 void setActorAction(Actor *, s32, s32);
 void func_8002DDBC(Actor *);
-void func_8002DE9C(Actor *, s32, s32);
+void replaceActorAction(Actor *, s32, s32);
 s32 turnActorToYaw(Actor *, f32, f32);
 void steerActorToWaypoint(Actor *);
-s32 func_80030E9C(Actor *, Vec3f *, f32);
+s32 isNearPoint2D(Actor *, Vec3f *, f32);
 void *popWaypoint(Actor *);
 void func_80030F98(Actor *);
 Vec3f *peekWaypoint(Actor *);
 s32 isActorAction(Actor *, s32);
-void func_800331C8(Actor *);
+void updatePartAnimByPhase(Actor *);
 void func_800332D8(Actor *);
 void func_80033398(Actor *);
-void func_800352A0(Actor *);
+void resolveBlockedSightLine(Actor *);
 s32 actorHasSightLine(Actor *, Actor *, s32);
 s32 isActorBlockingPath(Actor *, Actor *);
 void func_80037378(Actor *);
 void updateWeaponSlot(Actor *, s32);
 f32 sqrtf(f32);
 extern s32 gStatDifficulty;
-extern u8 D_800E2FB0[];
+extern u8 gWorld[];
 
 /* Runs one step of an actor's attack state machine: approach the target, aim at it, fire and return to idle. Sets state and returns 1 once the attack is idle-ready. */ s32 updateActorAttackState(Actor *actor) {
     s32 pad[4];
@@ -74,11 +74,11 @@ extern u8 D_800E2FB0[];
     if (target == NULL || !(target->flags & 1) || isActorAction(target, 0x17) != 0) {
         actor->state = 7;
     }
-    actor->timer += *(f32 *)(D_800E2FB0 + 0x3248);
+    actor->timer += *(f32 *)(gWorld + 0x3248);
     switch (actor->state) {
     case 0:
         if (vec3DistanceBetween(target, actor) > 457.2 && actorHasSightLine(actor, target, 1) == 0) {
-            if (func_8002DAD0(actor) != 0) {
+            if (isNonPlayerActorIdle(actor) != 0) {
                 actor->state = 7;
                 popWaypoint(actor);
                 return 0;
@@ -87,14 +87,14 @@ extern u8 D_800E2FB0[];
             return 0;
         }
         if (!(actor->flags & 0x1000)) {
-            func_800331C8(actor);
+            updatePartAnimByPhase(actor);
         }
         actor->state = 1;
     case 1:
         if (vec3DistanceBetween(target, actor) > 3657.6 && actor->f110 == 0) {
 stop_and_wait:
             actor->f6F8 = 14.0f;
-            func_800331C8(actor);
+            updatePartAnimByPhase(actor);
             steerActorToWaypoint(actor);
             return 0;
         }
@@ -120,7 +120,7 @@ stop_and_wait:
         actor->state = 6;
     case 6:
         if (actorHasSightLine(actor, target, 1) == 0) {
-            if (func_8002DAD0(actor) != 0) {
+            if (isNonPlayerActorIdle(actor) != 0) {
                 actor->state = 7;
                 popWaypoint(actor);
                 return 0;
@@ -153,7 +153,7 @@ stop_and_wait:
             boneIndex = 4;
             break;
         }
-        if (isPlayerTeamActor(target) != 0 || func_8002DAD0(actor) != 0) {
+        if (isPlayerTeamActor(target) != 0 || isNonPlayerActorIdle(actor) != 0) {
             boneIndex = 4;
         }
         muzzlePos.x = actor->pos.x;
@@ -161,7 +161,7 @@ stop_and_wait:
         muzzlePos.z = actor->pos.z + 152.4;
         Vec3f_Sub(&actor->dir, getActorPartPos(target, boneIndex), &muzzlePos);
         vec3fNormalize(&actor->dir);
-        if (func_8002DAD0(actor) != 0) {
+        if (isNonPlayerActorIdle(actor) != 0) {
             actor->spread = 0.05f;
         } else {
             actor->spread = (2.0 - gStatDifficulty) / 20.0 + 0.1;
@@ -187,7 +187,7 @@ to_state4:
             actor->state = 4;
             return 0;
         }
-        if (func_8002DAD0(actor) != 0) {
+        if (isNonPlayerActorIdle(actor) != 0) {
             actor->state = 7;
             return 0;
         }
@@ -210,7 +210,7 @@ to_state4:
     case 9:
         func_80037378(actor);
         point = peekWaypoint(actor);
-        if (func_80030E9C(actor, point, 60.96f) == 0) {
+        if (isNearPoint2D(actor, point, 60.96f) == 0) {
             if (actor->f110 == 0) {
                 goto stop_and_wait;
             }
@@ -218,7 +218,7 @@ to_state4:
         }
         if (actor->f110 != 0) {
 do_52a0:
-            func_800352A0(actor);
+            resolveBlockedSightLine(actor);
             return 0;
         }
         toTarget.x = target->pos.x - point->x;
@@ -226,7 +226,7 @@ do_52a0:
         toTarget.z = target->pos.z - point->z;
         aimAngle = atan2Deg(toTarget.y, toTarget.x);
         func_8002DDBC(actor);
-        func_8002DE9C(actor, 0x12, aimAngle);
+        replaceActorAction(actor, 0x12, aimAngle);
         return 0;
     }
     return 0;

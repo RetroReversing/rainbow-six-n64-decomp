@@ -18,7 +18,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 loadSynFxParams();
-s32 func_8006E480();
+s32 synCommandStore();
 extern s32 D_80085D50;
 extern char D_80085D54[];
 extern void *gAlSynth;
@@ -31,7 +31,7 @@ s32 func_80069234(s32 arg0) {
     }
     loadSynFxParams(*(u32 *)(D_80085D54 + (arg0 * 4)));
     temp_a2 = M2C_FIELD(gAlSynth, s32 *, 0x34);
-    func_8006E480(temp_a2 + 0x20, 1, temp_a2);
+    synCommandStore(temp_a2 + 0x20, 1, temp_a2);
     return 0;
     return 1;
 }

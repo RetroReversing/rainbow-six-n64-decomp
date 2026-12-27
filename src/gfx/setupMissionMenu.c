@@ -51,11 +51,11 @@ extern s32 D_800B4A94;
 extern s32 menuFieldIndex;
 extern s16 missionIndex;
 extern s16 D_800C1F1C;
-extern u8 func_80050480[];
+extern u8 moveRosterToOutList[];
 extern u8 func_80050868[];
 extern u8 func_8005088C[];
 extern u8 adjustMenuField[];
-extern u8 func_80050C58[];
+extern u8 fillMenuSlots[];
 
 /* Loads the data files for the selected mission, then resets and rebuilds the menu fields that show them. */
 void setupMissionMenu(void) {
@@ -117,9 +117,9 @@ void setupMissionMenu(void) {
     menuAddEntry(D_8008E5DC, 6, &D_800B4A8C);
     menuAddEntry(D_8008E5E8, 6, &D_800B4A90);
     menuAddEntry(D_8008E5F4, 6, &D_800B4A94);
-    addMenuButton(D_8008E604, 0, func_80050480);
+    addMenuButton(D_8008E604, 0, moveRosterToOutList);
     addMenuButton(D_8008E60C, 0, func_80050868);
     addMenuButton(D_8008E620, 0, func_8005088C);
     addMenuButton(D_8008E634, 0, adjustMenuField);
-    addMenuButton(D_8008E644, 0, func_80050C58);
+    addMenuButton(D_8008E644, 0, fillMenuSlots);
 }

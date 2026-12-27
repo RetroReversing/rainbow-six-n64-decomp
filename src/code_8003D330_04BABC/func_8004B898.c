@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004340C(s32, s32);                    /* extern */
+M2C_UNK setTextFontEntry(s32, s32);                    /* extern */
 s32 findNamedObj(M2C_UNK *, M2C_UNK);              /* extern */
-extern M2C_UNK D_8008CB6C;
+extern M2C_UNK sFntFocused3;
 
 void func_8004B898(void *arg0) {
     s32 temp_s0;
 
     temp_s0 = *M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x24), s32 **, 4);
-    func_8004340C(temp_s0, findNamedObj(&D_8008CB6C, 7));
+    setTextFontEntry(temp_s0, findNamedObj(&sFntFocused3, 7));
 }

@@ -3,7 +3,7 @@
 s32 func_8002DB1C(void);
 s32 actorListReady(s32);
 s32 func_80032AE8(s32);
-s32 func_80032B10(s32);
+s32 getSlotQueueCount(s32);
 s32 actorListIdle(s32);
 void processLevelTriggers(void);
 void setDoneActionFlags(s32);
@@ -11,7 +11,7 @@ s32 getDoneActionHiFlags(void);
 s32 renderSlotsSettled1(void);
 s32 renderSlotsSettled4(void);
 
-extern s32 pendingActionFlags;
+extern s32 gPendingActionFlags;
 extern s32 doneActionFlags;
 extern f32 sequenceTimer;
 extern s32 updateParity;
@@ -47,15 +47,15 @@ extern f32 gFrameTime;
     if (doneActionFlags & 0x80) {
         return 1;
     }
-    busyCount = func_80032B10(2);
-    busyCount += func_80032B10(3);
-    busyCount += func_80032B10(4);
-    busyCount += func_80032B10(5);
+    busyCount = getSlotQueueCount(2);
+    busyCount += getSlotQueueCount(3);
+    busyCount += getSlotQueueCount(4);
+    busyCount += getSlotQueueCount(5);
     if (busyCount == 0) {
         setDoneActionFlags(0x20000);
         return -1;
     }
-    pending = pendingActionFlags;
+    pending = gPendingActionFlags;
     if (pending == 0) {
         return 0;
     }

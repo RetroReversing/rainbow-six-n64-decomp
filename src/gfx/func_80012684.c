@@ -19,7 +19,7 @@ typedef struct { u8 pad[0x32A80]; Vec3f *pos; } Big;
 extern Big gRenderState;
 extern s32 gFrameTimeUs[];
 extern u8 D_800CC968[];
-extern s32 D_800E5FD8[];
+extern s32 gProfileMaxUs[];
 
 /* Draws the debug overlay text: one line per active counter slot (name, frame time in microseconds, and a second per-slot value), then the toggle flag and camera position. */ /* Draws the debug overlay text: one line per active counter slot (name, value, frame time), then the toggle flag and camera position. */ void drawDebugStats(void) {
     char buf[0x80];
@@ -28,7 +28,7 @@ extern s32 D_800E5FD8[];
     setTextPos(32.0f, 32.0f);
     for (i = 0; i < 16; i++) {
         if (D_800CC968[i] != 0) {
-            sprintf(buf, D_800878A0, D_800BDDA0[i], gFrameTimeUs[i], D_800E5FD8[i]);
+            sprintf(buf, D_800878A0, D_800BDDA0[i], gFrameTimeUs[i], gProfileMaxUs[i]);
             drawText(buf);
         }
     }

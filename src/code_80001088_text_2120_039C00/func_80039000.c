@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setDoneActionFlags(M2C_UNK);                     /* extern */
-extern s32 D_80083ED0;
+extern s32 gActiveCheats;
 
 void func_80039000(void) {
-    if (D_80083ED0 & 0x200000) {
+    if (gActiveCheats & 0x200000) {
         setDoneActionFlags(0x200000);
     }
 }

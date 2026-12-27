@@ -32,7 +32,7 @@ extern OSPri func_80076050(OSThread *);
 extern void osSetThreadPri(OSThread *, OSPri);
 extern u32 __osDisableInt(void);
 extern void osCreateThread(OSThread *, OSId, void (*)(void *), void *, void *, OSPri);
-extern void __osViInit(void);
+extern void osViInit(void);
 extern void osStartThread(OSThread *);
 extern void __osRestoreInt(u32);
 OSDevMgr __osViDevMgr = { 0 };
@@ -76,7 +76,7 @@ static void viMgrMain(void *arg);
     __osViDevMgr.dma = 0;
     __osViDevMgr.edma = 0;
     osCreateThread(&viThreadStorage.thread, 0, viMgrMain, &__osViDevMgr, &viThreadStack[4096], pri);
-    __osViInit();
+    osViInit();
     osStartThread(&viThreadStorage.thread);
     __osRestoreInt(savedMask);
     if (oldPri != -1) {

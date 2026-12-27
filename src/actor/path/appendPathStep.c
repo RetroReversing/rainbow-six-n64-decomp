@@ -1,6 +1,6 @@
 #include "common_local_source_940597839283.h"
 
-s32 func_8003EB28();
+s32 appendLinkedNode();
 s32 func_80058018();
 /* Appends a 12-byte step record (three words from the last arguments) to the path state and links it to the current node, then advances the step count. */ /* Appends a 12-byte step record (x, y, flags) to the path state and links it to the current node, then advances the step count. */ void appendPathStep(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
@@ -34,7 +34,7 @@ s32 func_80058018();
     *((s32 *) (((char *) entry) + 0)) = arg2;
     *((s32 *) (((char *) entry) + 4)) = arg3;
     *((s32 *) (((char *) entry) + 8)) = arg4;
-    func_8003EB28(*((s32 **) (((char *) arg0) + 4)), stepBase + (stepIndex * 0x34), *((s32 *) (((char *) arg1) + 0)), *((s32 *) (((char *) arg1) + 4)), 0, arg5, sideA, sideB, 0);
+    appendLinkedNode(*((s32 **) (((char *) arg0) + 4)), stepBase + (stepIndex * 0x34), *((s32 *) (((char *) arg1) + 0)), *((s32 *) (((char *) arg1) + 4)), 0, arg5, sideA, sideB, 0);
     *((s32 **) (((char *) (*((s32 **) (((char *) (*((s32 **) (((char *) arg0) + 4)))) + 0x54)))) + 0x28)) = entry;
     ownerNode2 = *((s32 **) (((char *) arg0) + 4));
     *((s32 **) (((char *) ownerNode2) + 0x4C)) = (void *) (*((s32 **) (((char *) ownerNode2) + 0x54)));

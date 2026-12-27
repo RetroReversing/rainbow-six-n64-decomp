@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80031010();                            /* extern */
 
-void func_8002E410(void *arg0) {
+void resetHoldTimer(void *arg0) {
     if (!(M2C_FIELD(arg0, s32 *, 0x758) & 0x20)) {
         M2C_FIELD(arg0, f32 *, 0x6F8) = 30.0f;
         func_80031010();

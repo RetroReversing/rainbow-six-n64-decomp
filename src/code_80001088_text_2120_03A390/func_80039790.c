@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80039E24();
-extern char gObjEntries[];
+extern char gActorEntries[];
 extern char gRenderState[];
 
 void func_80039790(void) {
@@ -30,6 +30,6 @@ void func_80039790(void) {
     M2C_FIELD(temp_s0, s32 *, 0xA4) = 0;
     temp_a0 = M2C_FIELD(((M2C_FIELD(temp_s0, s32 *, 0x91C) * 0xC) + temp_s0), s32 *, 0x8F4);
     if (temp_a0 != 0) {
-        M2C_FIELD(temp_s0, s32 **, 0xA4) = (void *) ((func_80039E24(temp_a0) * 0xA8) + gObjEntries);
+        M2C_FIELD(temp_s0, s32 **, 0xA4) = (void *) ((func_80039E24(temp_a0) * 0xA8) + gActorEntries);
     }
 }

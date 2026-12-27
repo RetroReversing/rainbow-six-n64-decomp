@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 nodeListRemove();
-extern char D_80084910[];
+extern char gGlobalNameList[];
 
 void func_800463B0(void *arg0) {
-    nodeListRemove((M2C_FIELD(arg0, s32 *, 0x20) * 4) + D_80084910, arg0);
+    nodeListRemove((M2C_FIELD(arg0, s32 *, 0x20) * 4) + gGlobalNameList, arg0);
 }

@@ -7,7 +7,7 @@ typedef struct {
 } Obj;
 
 void setFont(s32);
-void setTextClipRect(void);
+void setTextStateAndScissor(void);
 void setTextPos(f32, f32);
 void setTextAlpha(u8);
 void setTextColor(u8, u8, u8);
@@ -29,7 +29,7 @@ extern u8 gLabelColorB;
     } else {
         setTextAlpha((u8)(alpha * 128.0f));
     }
-    setTextClipRect();
+    setTextStateAndScissor();
     setTextPos(textX, (rowY + row->y) - 4.0f);
     drawText(getTextById(*row->ptr));
 }

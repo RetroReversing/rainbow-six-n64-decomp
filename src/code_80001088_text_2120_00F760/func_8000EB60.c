@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
-M2C_UNK func_8000E698(void *, M2C_UNK *, void *);   /* extern */
-M2C_UNK func_8000E6F4(void *, M2C_UNK *);           /* extern */
+M2C_UNK schedAddClient(void *, M2C_UNK *, void *);   /* extern */
+M2C_UNK schedRemoveClient(void *, M2C_UNK *);           /* extern */
 extern u8 gRenderState[];
 
 void func_8000EB60(void) {
@@ -32,9 +32,9 @@ void func_8000EB60(void) {
     temp_s0 = (char *)gRenderState + 0x2FA10;
     temp_s1 = temp_s0 + 0x11C;
     sp18 = 0;
-    func_8000E698(temp_s0, sp10, temp_s1);
+    schedAddClient(temp_s0, sp10, temp_s1);
     do {
         osRecvMesg(temp_s1, &sp18, 1);
     } while (sp18 != ((char *)gRenderState + 0x2FA10));
-    func_8000E6F4(temp_s1 - 0x11C, sp10);
+    schedRemoveClient(temp_s1 - 0x11C, sp10);
 }

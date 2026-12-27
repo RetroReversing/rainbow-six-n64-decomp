@@ -48,11 +48,11 @@ typedef struct {
 
 void func_80005448(void);
 void drawTexEntry3D(s32, Vec3f *, Vec3f *, Vec3f *);
-void func_80013C30(void *);
-void func_80014F64(void *, s32);
+void gfxSetScissor(void *);
+void applyMaterialState(void *, s32);
 s32 mapObjGetFloorId(s32 *);
 void applyViewTransform(s32 *);
-f32 func_800581B8(Obj *, Node *, Vec3f *);
+f32 angleToNextMarker(Obj *, Node *, Vec3f *);
 
 extern void *gCurViewport;
 extern u8 D_80084F20[];
@@ -88,7 +88,7 @@ void drawMapPathNodes(Panel *panel, f32 alphaScale) {
     }
     applyViewTransform(panel->f0);
     vtx = panel->vtx + panel->startIdx;
-    func_80014F64(D_80084F20, 1);
+    applyMaterialState(D_80084F20, 1);
     { Gfx *_g = gGfxPtr++; _g->w0 = 0xFA000000; _g->w1 = (panel->r << 24) | (panel->g << 16) | (panel->b << 8) | ((u32)(panel->a * alphaScale) & 0xFF); }
     for (i = panel->startIdx; i < panel->endIdx; i += 4, vtx += 4) {
         if (vtx->flag & mapObjGetFloorId(panel->f0)) {
@@ -102,7 +102,7 @@ void drawMapPathNodes(Panel *panel, f32 alphaScale) {
     gMapPulseTimer = (gMapPulseTimer + 8) % 512;
     pos = &panel->pos;
     func_80005448();
-    func_80014F64(D_80084F60, 1);
+    applyMaterialState(D_80084F60, 1);
     cur = panel->first;
     info = &panel->info;
     baseIcon = markerIconBase;
@@ -132,9 +132,9 @@ void drawMapPathNodes(Panel *panel, f32 alphaScale) {
             { Gfx *_g = gGfxPtr++; _g->w0 = 0xFA000000; _g->w1 = 0xFFFFFF00 | (u32)(alpha * alphaScale); }
             v1.x = p->x;
             v1.y = p->y;
-            v3.z = func_800581B8(panel->obj, node, p);
+            v3.z = angleToNextMarker(panel->obj, node, p);
             drawTexEntry3D(icon, &v1, &v2, &v3);
         }
     } while (node != panel->obj->end);
-    func_80013C30(gCurViewport);
+    gfxSetScissor(gCurViewport);
 }

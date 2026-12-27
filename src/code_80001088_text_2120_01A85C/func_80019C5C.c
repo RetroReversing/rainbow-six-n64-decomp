@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 void *getObjPart();
-s32 func_80019B90();
+s32 setObjPartAnim();
 
 s32 func_80019C5C(s32 arg0, s16 arg1, s32 arg2) {
     s32 ret;
@@ -31,7 +31,7 @@ s32 func_80019C5C(s32 arg0, s16 arg1, s32 arg2) {
     } else {
         M2C_FIELD(temp_v0, s32 *, 0x20) = 0;
         M2C_FIELD(temp_v0, s32 *, 0x28) = 0;
-        ret = func_80019B90(arg0, arg1, arg2);
+        ret = setObjPartAnim(arg0, arg1, arg2);
     }
     return ret;
 }

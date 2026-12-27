@@ -22,12 +22,12 @@ typedef struct {
 
 extern s32 randomUpTo(s32);
 extern s32 memSet(char *, s8, s32);
-extern u8 *func_8002C1E0(u8 *, char *);
-extern s32 func_8002C2FC(char *, u8 *);
+extern u8 *copyNextToken(u8 *, char *);
+extern s32 findFileId(char *, u8 *);
 extern void rollActorStats(Ent *);
 extern Ent *spawnTeamMember(s32, s32, s32, Def *);
-extern void func_80039068(char *);
-extern void func_80039118(char *);
+extern void enableCheatByName(char *);
+extern void applyCheatCode(char *);
 extern void setActorLoadout(Ent *, s32, s32, s32, s32);
 extern s32 lookupNameCode(char *);
 extern void addTriggerZone(f32 *, f32, s32);
@@ -64,27 +64,27 @@ void func_8002C664(u8 *arg0) {
     p = arg0;
     while (*p != 0) {
         memSet(buf, 0, 0x32);
-        p = func_8002C1E0(p, buf);
+        p = copyNextToken(p, buf);
         if (*p == 0) {
             break;
         }
         if (strcasecmp(buf, D_8008A9C4) == 0) {
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
-            func_80039068(buf);
+            p = copyNextToken(p, buf);
+            enableCheatByName(buf);
         } else if (strcasecmp(buf, D_8008A9D0) == 0) {
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
-            func_80039118(buf);
+            p = copyNextToken(p, buf);
+            applyCheatCode(buf);
         } else if (strcasecmp(buf, D_8008A9D8) == 0) {
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
-            id = func_8002C2FC(buf, &kind);
+            p = copyNextToken(p, buf);
+            id = findFileId(buf, &kind);
             def = func_8003ED64(id);
             goto spawn;
         } else if (strcasecmp(buf, D_8008A9E4) == 0) {
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             count = parseDecimal(buf);
             r = randomUpTo(count - 1);
             id = 0;
@@ -94,9 +94,9 @@ void func_8002C664(u8 *arg0) {
             r = randomUpTo(count - 1);
             for (i = 0; i < count; i++) {
                 memSet(buf, 0, 0x32);
-                p = func_8002C1E0(p, buf);
+                p = copyNextToken(p, buf);
                 if (i == r) {
-                    id = func_8002C2FC(buf, &kind);
+                    id = findFileId(buf, &kind);
                 }
             }
             def = func_8003ED64(id);
@@ -105,34 +105,34 @@ spawn:
             ent->kind = kind;
             rollActorStats(ent);
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             id = lookupNameCode(buf);
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             setActorLoadout(ent, id, lookupNameCode(buf), 0xB, 0xB);
         } else if (strcasecmp(buf, D_8008A9F4) == 0) {
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
-            id = func_8002C2FC(buf, &kind);
+            p = copyNextToken(p, buf);
+            id = findFileId(buf, &kind);
             def = func_8003ED64(id);
             spawnTeamMember(def->m18, def->m10, 1, def);
         } else if (strcasecmp(buf, D_8008AA00) == 0) {
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             pos[0] = func_8007A570(buf);
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             pos[1] = func_8007A570(buf);
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             pos[2] = func_8007A570(buf);
             pos[0] *= 30.48;
             pos[1] *= 30.48;
             pos[2] *= 30.48;
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             rad = func_8007A570(buf);
-            id = func_8002C2FC(D_8008AA14, &kind);
+            id = findFileId(D_8008AA14, &kind);
             def = func_8003ED64(id);
             def->pos->x = pos[0];
             def->pos->y = pos[1];
@@ -141,36 +141,36 @@ spawn:
             addTriggerZone(pos, rad, 1);
         } else if (strcasecmp(buf, D_8008AA1C) == 0) {
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             pos[0] = func_8007A570(buf);
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             pos[1] = func_8007A570(buf);
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             pos[2] = func_8007A570(buf);
             pos[0] *= 30.48;
             pos[1] *= 30.48;
             pos[2] *= 30.48;
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             rad = func_8007A570(buf);
             addTriggerZone(pos, rad, 2);
         } else if (strcasecmp(buf, D_8008AA34) == 0) {
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             pos[0] = func_8007A570(buf);
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             pos[1] = func_8007A570(buf);
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             pos[2] = func_8007A570(buf);
             pos[0] *= 30.48;
             pos[1] *= 30.48;
             pos[2] *= 30.48;
             memSet(buf, 0, 0x32);
-            p = func_8002C1E0(p, buf);
+            p = copyNextToken(p, buf);
             rad = func_8007A570(buf);
             addTriggerZone(pos, rad, 4);
         }

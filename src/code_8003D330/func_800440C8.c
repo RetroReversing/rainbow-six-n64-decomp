@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK sendObjEvent(s32, M2C_UNK);                /* extern */
 s32 func_80043CE4(void *);                          /* extern */
-M2C_UNK func_80043D4C(void *);                      /* extern */
+M2C_UNK layoutWidgetChain(void *);                      /* extern */
 
 s32 func_800440C8(void *arg0) {
     s32 temp_s1;
@@ -31,7 +31,7 @@ s32 func_800440C8(void *arg0) {
         if (func_80043CE4(arg0) & 0xFF) {
             sendObjEvent(temp_s1, 0);
             sendObjEvent(M2C_FIELD(arg0, s32 *, 0x2C), 1);
-            func_80043D4C(arg0);
+            layoutWidgetChain(arg0);
             return 1;
         }
         /* Duplicate return node #4. Try simplifying control flow for better match */

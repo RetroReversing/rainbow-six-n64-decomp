@@ -23,7 +23,7 @@ M2C_UNK waitForPakReady();                            /* extern */
 M2C_UNK signalRumbleThread();                            /* extern */
 s32 func_8001EE3C(u8 *, u8 *);                      /* extern */
 s32 func_8001EE6C(u8 *);                            /* extern */
-s32 func_8001EED8(s32);                             /* extern */
+s32 setupPakSlot(s32);                             /* extern */
 s32 osPfsInitPak(void *, void *, s32);              /* extern */
 extern M2C_UNK gRenderState;
 
@@ -47,7 +47,7 @@ extern M2C_UNK gRenderState;
         M2C_FIELD(slot, s8 *, 1) = 1;
         status = osPfsInitPak((char *)&gRenderState + 0x30540, slot + 4, slotIndex);
         M2C_FIELD(slot, s32 *, 0x6C) = status;
-        if ((status == 0xA) && (func_8001EED8(slotIndex) == 0))
+        if ((status == 0xA) && (setupPakSlot(slotIndex) == 0))
         {
             M2C_FIELD(slot, s32 *, 0x6C) = 0x12E;
         }

@@ -21,7 +21,7 @@ extern char D_8008DFF8[];
 extern char D_8008E008[];
 extern char D_8008E018[];
 extern char gRenderState[];
-extern void func_8004F570(void);
+extern void clearBrieferSlots(void);
 
 /* Alternate location menu: the same as setupLocationMenu with its own data-file names and button handler, which loads the data file pair for the current step. */ void setupLocationMenuAlt(void) {
     char *dataName;
@@ -78,10 +78,10 @@ extern void func_8004F570(void);
         dataName = D_8008E008;
         break;
     default:
-        addMenuButton(D_8008E018, 0, func_8004F570);
+        addMenuButton(D_8008E018, 0, clearBrieferSlots);
         return;
     }
     loadDataFile(dataId, dataName);
     loadDataFile(D_8008966C, dataName);
-    addMenuButton(D_8008E018, 0, func_8004F570);
+    addMenuButton(D_8008E018, 0, clearBrieferSlots);
 }

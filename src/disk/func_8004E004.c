@@ -1,0 +1,53 @@
+#include "common_local_source_940597839127.h"
+
+typedef struct {
+    u8 pad0[0x28];
+    s32 m28;
+} Sub;
+
+s32 playSound(s32);
+s32 preparePakSlots(u16, s32, s32, s32 *);
+s32 func_8001FAAC(s32);
+s32 findFreePakSlot(s32 *, s32);
+s32 setSceneLoadState(void *, s32);
+Sub *func_80043FE8(void);
+s32 func_8004DF10(s32);
+void func_8004DF9C(void);
+s32 checkSaveFileSpace(s32);
+
+extern s32 D_8007E5C0;
+extern u16 saveCompanyCode;
+extern s32 saveGameCode;
+extern s32 D_80089614;
+extern s32 D_8008962C;
+extern s32 D_800B4A00;
+
+/* Runs the save-menu state: while a load is pending it shows the save screen; otherwise it picks the screen for the current state and, in state 2, finds a free pak slot and checks the save space before playing the confirm sound. */ void updateSaveState(void) {
+    s32 slotCount;
+    s32 freeSlot;
+    s32 spaceResult;
+
+    if (D_800B4A00 != 0) {
+        func_8004DF9C();
+        setSceneLoadState(&D_8008962C, 0);
+        return;
+    }
+    switch (func_80043FE8()->m28) {
+    case 0:
+        setSceneLoadState(&D_80089614, 0);
+        break;
+    case 1:
+        setSceneLoadState(&D_8008962C, 0);
+        break;
+    case 2:
+        preparePakSlots(saveCompanyCode, saveGameCode, D_8007E5C0, &slotCount);
+        spaceResult = findFreePakSlot(&freeSlot, 1);
+        if (spaceResult == 0 && freeSlot != -1) {
+            func_8001FAAC(freeSlot);
+        }
+        spaceResult = checkSaveFileSpace(0);
+        func_8004DF10((spaceResult != 5) & (spaceResult != 2));
+        playSound(0x80);
+        break;
+    }
+}

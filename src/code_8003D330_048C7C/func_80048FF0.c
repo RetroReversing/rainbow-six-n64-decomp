@@ -24,10 +24,10 @@ typedef struct {
 } Obj;
 
 s32 memSet(char *, s8, s32);
-void func_800220E0(s32);
+void releaseTexture(s32);
 s32 findPointFlagMask(Vec3f *);
-u8 *func_8002C1E0(u8 *, char *);
-s32 func_8002C2FC(char *, u8 *);
+u8 *copyNextToken(u8 *, char *);
+s32 findFileId(char *, u8 *);
 Obj *func_8003ED64(s32);
 s32 func_8007A570(char *);
 s32 parseDecimal(char *);
@@ -58,17 +58,17 @@ void func_80048FF0(Level *arg0, u8 *arg1) {
 
     while (*arg1 != 0) {
         memSet(tok, 0, 0x32);
-        arg1 = func_8002C1E0(arg1, tok);
+        arg1 = copyNextToken(arg1, tok);
         if (*arg1 == 0) {
             break;
         }
         if (strcasecmp(tok, D_8008C9E0) == 0 || strcasecmp(tok, D_8008C9EC) == 0) {
             memSet(tok, 0, 0x32);
-            arg1 = func_8002C1E0(arg1, tok);
+            arg1 = copyNextToken(arg1, tok);
         } else if (strcasecmp(tok, D_8008C9F4) == 0) {
             memSet(tok, 0, 0x32);
-            arg1 = func_8002C1E0(arg1, tok);
-            id = func_8002C2FC(tok, &kind);
+            arg1 = copyNextToken(arg1, tok);
+            id = findFileId(tok, &kind);
             obj = func_8003ED64(id);
             if (obj->pos != NULL) {
                 if (arg0->count == 0x80) {
@@ -80,9 +80,9 @@ void func_80048FF0(Level *arg0, u8 *arg1) {
                 entry->pos.z = obj->pos->z;
                 entry->room = findPointFlagMask(&entry->pos);
                 memSet(tok, 0, 0x32);
-                arg1 = func_8002C1E0(arg1, tok);
+                arg1 = copyNextToken(arg1, tok);
                 memSet(tok2, 0, 0x32);
-                arg1 = func_8002C1E0(arg1, tok2);
+                arg1 = copyNextToken(arg1, tok2);
                 if (strCompare(tok, D_8008CA00) == 0 && strCompare(tok2, D_8008CA00) == 0) {
                     if (missionIndex == 8 || missionIndex == 5 || missionIndex == 11) {
                         entry->type = 9;
@@ -97,16 +97,16 @@ void func_80048FF0(Level *arg0, u8 *arg1) {
                     }
                 }
             }
-            func_800220E0(id);
+            releaseTexture(id);
         } else if (strcasecmp(tok, D_8008CA08) == 0) {
             memSet(tok, 0, 0x32);
-            arg1 = func_8002C1E0(arg1, tok);
+            arg1 = copyNextToken(arg1, tok);
             n = parseDecimal(tok);
             first = NULL;
             for (i = 0; i < n; i++) {
                 memSet(tok, 0, 0x32);
-                arg1 = func_8002C1E0(arg1, tok);
-                id = func_8002C2FC(tok, &kind);
+                arg1 = copyNextToken(arg1, tok);
+                id = findFileId(tok, &kind);
                 obj = func_8003ED64(id);
                 if (obj->pos != NULL) {
                     if (arg0->count == 0x80) {
@@ -121,12 +121,12 @@ void func_80048FF0(Level *arg0, u8 *arg1) {
                         first = entry;
                     }
                 }
-                func_800220E0(id);
+                releaseTexture(id);
             }
             memSet(tok, 0, 0x32);
-            arg1 = func_8002C1E0(arg1, tok);
+            arg1 = copyNextToken(arg1, tok);
             memSet(tok2, 0, 0x32);
-            arg1 = func_8002C1E0(arg1, tok2);
+            arg1 = copyNextToken(arg1, tok2);
             if (strCompare(tok, D_8008CA00) == 0 && strCompare(tok2, D_8008CA00) == 0) {
                 if (missionIndex == 8 || missionIndex == 5 || missionIndex == 11) {
                         entry->type = 9;
@@ -146,13 +146,13 @@ void func_80048FF0(Level *arg0, u8 *arg1) {
             }
         } else if (strcasecmp(tok, D_8008CA18) == 0) {
             memSet(tok, 0, 0x32);
-            arg1 = func_8002C1E0(arg1, tok);
+            arg1 = copyNextToken(arg1, tok);
             pos.x = func_8007A570(tok);
             memSet(tok, 0, 0x32);
-            arg1 = func_8002C1E0(arg1, tok);
+            arg1 = copyNextToken(arg1, tok);
             pos.y = func_8007A570(tok);
             memSet(tok, 0, 0x32);
-            arg1 = func_8002C1E0(arg1, tok);
+            arg1 = copyNextToken(arg1, tok);
             pos.z = func_8007A570(tok);
             pos.x *= 30.48;
             pos.y *= 30.48;
@@ -165,13 +165,13 @@ void func_80048FF0(Level *arg0, u8 *arg1) {
             entry->type = 0xA;
         } else if (strcasecmp(tok, D_8008CA2C) == 0) {
             memSet(tok, 0, 0x32);
-            arg1 = func_8002C1E0(arg1, tok);
+            arg1 = copyNextToken(arg1, tok);
             pos.x = func_8007A570(tok);
             memSet(tok, 0, 0x32);
-            arg1 = func_8002C1E0(arg1, tok);
+            arg1 = copyNextToken(arg1, tok);
             pos.y = func_8007A570(tok);
             memSet(tok, 0, 0x32);
-            arg1 = func_8002C1E0(arg1, tok);
+            arg1 = copyNextToken(arg1, tok);
             pos.z = func_8007A570(tok);
             pos.x *= 30.48;
             pos.y *= 30.48;
@@ -184,13 +184,13 @@ void func_80048FF0(Level *arg0, u8 *arg1) {
             entry->type = 0xB;
         } else if (strcasecmp(tok, D_8008CA44) == 0) {
             memSet(tok, 0, 0x32);
-            arg1 = func_8002C1E0(arg1, tok);
+            arg1 = copyNextToken(arg1, tok);
             pos.x = func_8007A570(tok);
             memSet(tok, 0, 0x32);
-            arg1 = func_8002C1E0(arg1, tok);
+            arg1 = copyNextToken(arg1, tok);
             pos.y = func_8007A570(tok);
             memSet(tok, 0, 0x32);
-            arg1 = func_8002C1E0(arg1, tok);
+            arg1 = copyNextToken(arg1, tok);
             pos.z = func_8007A570(tok);
             pos.x *= 30.48;
             pos.y *= 30.48;

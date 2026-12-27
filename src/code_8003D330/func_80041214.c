@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 void *slabAlloc(M2C_UNK, M2C_UNK);              /* extern */
 
-void func_80041214(void) {
+void createEffectTimer(void) {
     void *temp_v0;
 
     temp_v0 = slabAlloc(0xC, 0);

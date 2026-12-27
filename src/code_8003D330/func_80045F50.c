@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80045F50(void *arg0) {
+s32 atTerminator(void *arg0) {
     return *M2C_FIELD(arg0, u8 **, 0x50) == M2C_FIELD(arg0, u8 *, 0x41);
 }

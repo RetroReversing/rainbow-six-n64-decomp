@@ -20,12 +20,12 @@ extern f32 m2c_fbits;
 
 s32 heapAlloc(M2C_UNK);                         /* extern */
 M2C_UNK memSet(s32, M2C_UNK, M2C_UNK);       /* extern */
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 void func_8002ADB0(void) {
     s32 temp_v0;
 
     temp_v0 = heapAlloc(0x108);
-    M2C_FIELD(&D_800E2FB0, s32 *, 0x8D58) = temp_v0;
+    M2C_FIELD(&gWorld, s32 *, 0x8D58) = temp_v0;
     memSet(temp_v0, 0, 0x108);
 }

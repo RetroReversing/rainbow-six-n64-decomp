@@ -4200,12 +4200,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocSynParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -4229,7 +4229,7 @@ extern void __assert(const char *, const char *, int);
 
 
 
-static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
+static s32 findNextVoice(ALSynth *drvr, ALPlayer **client);
 static s32 _timeToSamplesNoRound(ALSynth *ALSynth, s32 micros);
 
  
@@ -4246,7 +4246,7 @@ void alSynNew(ALSynth *drvr, ALSynConfig *c);
 
 
 
-ALParam *__allocParam();
+ALParam *allocSynParam();
 void __freeParam(ALParam *param);
 void _collectPVoices(ALSynth *drvr);
 void _freePVoice(ALSynth *drvr, PVoice *pvoice);
@@ -4256,8 +4256,8 @@ void _freePVoice(ALSynth *drvr, PVoice *pvoice);
 
 
 s32 _timeToSamplesNoRound(ALSynth *synth, s32 micros);
-s32 _timeToSamples(ALSynth *synth, s32 micros);
-static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
+s32 timeToSamples(ALSynth *synth, s32 micros);
+static s32 findNextVoice(ALSynth *drvr, ALPlayer **client);
 
 
 
@@ -4298,9 +4298,9 @@ static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
 
 
 
-    for (drvr->paramSamples = __nextSampleTime(drvr, &client);
+    for (drvr->paramSamples = findNextVoice(drvr, &client);
 	 drvr->paramSamples - drvr->curSamples < outLen;
-	 drvr->paramSamples = __nextSampleTime(drvr, &client))
+	 drvr->paramSamples = findNextVoice(drvr, &client))
     {
 	drvr->paramSamples &= ~0xf;
 	client->samplesLeft += _timeToSamplesNoRound(drvr, (*client->handler)(client));

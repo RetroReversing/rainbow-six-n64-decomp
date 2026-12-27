@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80039DB0();                                /* extern */
+s32 getSlotBestValue();                                /* extern */
 
 s32 func_8003A0FC(void *arg0) {
     if ((arg0 == NULL) || (M2C_FIELD(arg0, f32 *, 0x58) != 0.0f)) {
         return 0;
     }
-    return (func_80039DB0() & 0xFF) != 0;
+    return (getSlotBestValue() & 0xFF) != 0;
 }

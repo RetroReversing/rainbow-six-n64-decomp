@@ -29,7 +29,7 @@ typedef struct {
 s32 func_8002DAB8(Obj *);
 void spawnSparkEffect(void *, s32);
 s32 randomRange(s32, s32);
-s32 func_8002DAD0(Obj *);
+s32 isNonPlayerActorIdle(Obj *);
 void damageActor(Obj *, Obj *, s32, s32, f32);
 
 extern s32 D_80083F00;
@@ -48,7 +48,7 @@ void applyHitDamage(Arg0 *hit, Arg1 *shot, s32 weapon, Obj *target) {
     if (D_80083F04 != 0) {
         return;
     }
-    if (D_80083F00 != 0 && func_8002DAD0(obj) != 0) {
+    if (D_80083F00 != 0 && isNonPlayerActorIdle(obj) != 0) {
         return;
     }
     if (obj->f74C == 1) {
@@ -57,7 +57,7 @@ void applyHitDamage(Arg0 *hit, Arg1 *shot, s32 weapon, Obj *target) {
     if (obj->f74C == 2) {
         return;
     }
-    if (func_8002DAD0(target) != 0 && func_8002DAB8(obj) != 0 && shot->f90 != 0) {
+    if (isNonPlayerActorIdle(target) != 0 && func_8002DAB8(obj) != 0 && shot->f90 != 0) {
         shot->f90 = 0;
         gHitStats[target->f760].count++;
     }

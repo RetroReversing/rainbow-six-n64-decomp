@@ -2,7 +2,7 @@
 
 extern void *D_8007E450;
 extern char gRenderState[];
-extern char D_800E2FB0[];
+extern char gWorld[];
 
 void func_8001BEA8(void) {
     s32 var_a1;
@@ -11,7 +11,7 @@ void func_8001BEA8(void) {
     char *base;
     s32 n;
 
-    n = *(s32 *)(D_800E2FB0 + 0x6920);
+    n = *(s32 *)(gWorld + 0x6920);
     var_v1 = 0;
     if (var_v1 < n) {
         base = (char *)D_8007E450;
@@ -24,6 +24,6 @@ void func_8001BEA8(void) {
             var_a0 += 8;
         } while (var_v1 < n);
     }
-    *(s32 *)((char *)D_8007E450 + *(s32 *)(D_800E2FB0 + 0x6920) * 8 - 4) = 0;
+    *(s32 *)((char *)D_8007E450 + *(s32 *)(gWorld + 0x6920) * 8 - 4) = 0;
     *(void **)(gRenderState + 0x352C4) = D_8007E450;
 }

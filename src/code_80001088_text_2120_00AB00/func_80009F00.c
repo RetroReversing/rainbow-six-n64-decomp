@@ -22,7 +22,7 @@ M2C_UNK drawTexEntryQuad(s32, s32, f32 *, s32, s32);   /* extern */
 extern s32 gSweepSeed;
 extern s32 D_800894B0;
 
-void func_80009F00(s32 arg0) {
+void drawSwayEffect(s32 arg0) {
     f32 sp18[3];
 
     sp18[0] = 0.12f;

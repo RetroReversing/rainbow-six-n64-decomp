@@ -19,11 +19,11 @@ s32 osViBlack();
 s32 osViSetEvent();
 s32 osViSetMode();
 extern char gViModes[];
-extern s32 __scMain;
+extern s32 schedulerThreadMain;
 typedef struct { short field_0; unsigned char pad_2[30]; short field_20; unsigned char pad_22[574]; int field_260; int field_264; int field_268; int field_26C; int field_270; int field_274; int field_278; int field_27C; } __repair_record_arg0;
 
-/* Initializes the scheduler at sched: sets up its message queues, the VI manager and video mode, the retrace events, and starts the scheduler thread running __scMain. */
-/* Initializes the scheduler at sched: sets up its message queues, the VI manager and video mode (a 0x50-byte entry of gViModes), the retrace events, and starts the scheduler thread running __scMain. */ void osCreateScheduler(void *sched, s32 stackTop, s32 priority, u8 videoMode, u8 retraceCount) {
+/* Initializes the scheduler at sched: sets up its message queues, the VI manager and video mode, the retrace events, and starts the scheduler thread running schedulerThreadMain. */
+/* Initializes the scheduler at sched: sets up its message queues, the VI manager and video mode (a 0x50-byte entry of gViModes), the retrace events, and starts the scheduler thread running schedulerThreadMain. */ void osCreateScheduler(void *sched, s32 stackTop, s32 priority, u8 videoMode, u8 retraceCount) {
     void *msgQueue;
     void *thread;
 
@@ -48,6 +48,6 @@ typedef struct { short field_0; unsigned char pad_2[30]; short field_20; unsigne
     osSetEventMesg(0xE, msgQueue, 0x29D);
     osViSetEvent(msgQueue, 0x29A, retraceCount);
     thread = sched + 0xB0;
-    osCreateThread(thread, 4, &__scMain, sched, stackTop, priority);
+    osCreateThread(thread, 4, &schedulerThreadMain, sched, stackTop, priority);
     osStartThread(thread);
 }

@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800658D8(s32, s32); /* matched callee */
+void fadeVoiceChannelsByType(s32, s32); /* matched callee */
 M2C_UNK func_8000CB10(s32);                         /* extern */
 
 void func_8000CAD8(s32 arg0) {
-    func_800658D8(1, arg0);
+    fadeVoiceChannelsByType(1, arg0);
     func_8000CB10(arg0);
 }

@@ -66,20 +66,20 @@ typedef struct Obj {
     s32 camIdx;         /* 0x764 */
 } Obj;
 
-void func_8000B87C(Obj *);
+void updateCameraMatrix(Obj *);
 void updateFreeCameraInput(Obj *, s32);
 void repositionChaseCamera(Obj *, Obj *);
 void vec3fCopy(Vec3f *, Vec3f *);
 void setRotationX(void *, f32);
 f32 cosDeg(f32);
 f32 atan2Deg(f32, f32);
-f32 func_80012DCC(f32);
+f32 asinToDeg(f32);
 void updateCameraProjection(Cam *);
 void flagNearbyEntities(Obj *, Room *);
 s32 pushOutOfWalls(Room *, Vec3f *, Obj *);
 Hit *func_80027CB0(Room *, Vec3f *, Obj *);
 s16 func_800296D4(s32);
-s16 func_80029858(s32);
+s16 getPadStickY(s32);
 f32 func_80039A60(Obj *);
 
 extern u32 gObjAnimTick;
@@ -111,7 +111,7 @@ extern f32 gFrameTime;
     if (target != NULL) {
         if (target->m758 & 6) {
             repositionChaseCamera(chaser, target);
-            func_8000B87C(chaser);
+            updateCameraMatrix(chaser);
             return;
         }
         if (target->m6F8 == 14.0f || target->m6F8 == 16.0f) {
@@ -127,7 +127,7 @@ extern f32 gFrameTime;
             updateChaseCamera(chaser);
             return;
         }
-        yawAngle = func_80029858(camIdx);
+        yawAngle = getPadStickY(camIdx);
         if (chaser->m1A8 != 0) {
             yawAngle -= chaser->m1AC;
             yawAngle *= 0.075;
@@ -153,7 +153,7 @@ extern f32 gFrameTime;
         rawYaw = yawAngle;
     } else {
         camIdx = 0;
-        rawYaw = func_80029858(0);
+        rawYaw = getPadStickY(0);
         yawAngle = rawYaw;
         updateFreeCameraInput(chaser, 0);
     }
@@ -184,7 +184,7 @@ extern f32 gFrameTime;
                     target->m70C = target->m718;
                     target->m6FC = atan2Deg(target->m70C, target->m708);
                     chaser->m1AC = yawAngle;
-                    chaser->m1B0 = func_80012DCC(target->m71C);
+                    chaser->m1B0 = asinToDeg(target->m71C);
                 }
             }
         } else {
@@ -218,5 +218,5 @@ extern f32 gFrameTime;
             chaser->room = &gCurLevel->rooms[wallHit->idx];
         }
     }
-    func_8000B87C(chaser);
+    updateCameraMatrix(chaser);
 }

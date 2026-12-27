@@ -21,7 +21,7 @@ typedef struct {
     s32 unk14;
     BankEntry entries[1];
 } BankHeader;
-extern BankHeader *D_800BB298;
+extern BankHeader *gCurrentVoiceBank;
 
 /* Converts a sound bank's offsets to absolute addresses once, at the given base.
  * Bit 0 of flags marks the bank as already relocated. */
@@ -31,8 +31,8 @@ void func_80065F4C(s32 base) {
 
     header = (BankHeader *)base;
     if (!(header->flags & 1)) {
-        if (D_800BB298 == NULL) {
-            D_800BB298 = header;
+        if (gCurrentVoiceBank == NULL) {
+            gCurrentVoiceBank = header;
         }
         header->flags = 1;
         header->unk10 = 0;

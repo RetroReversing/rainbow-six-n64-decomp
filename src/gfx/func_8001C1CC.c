@@ -16,7 +16,7 @@ typedef struct {
     Tex *tex;
 } Obj;
 
-void setTextClipRect(void);
+void setTextStateAndScissor(void);
 extern Obj *gTextFont;
 extern Gfx *gGfxPtr;
 
@@ -27,7 +27,7 @@ extern Gfx *gGfxPtr;
 void setFont(Obj *font) {
     Tex *tex = font->tex;
     gTextFont = font;
-    setTextClipRect();
+    setTextStateAndScissor();
     if ((tex->flags & 0xF0) == 0) {
         PKT(0xE3001001, 0x8000);
         switch (tex->flags & 0xF) {

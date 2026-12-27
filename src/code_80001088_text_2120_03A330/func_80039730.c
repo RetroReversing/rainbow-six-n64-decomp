@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80019B90();
+s32 setObjPartAnim();
 
 void func_80039730(void *arg0) {
     s32 temp_v1;
@@ -30,5 +30,5 @@ void func_80039730(void *arg0) {
         var_v1 = temp_v1 & -(temp_v1 != 4);
     } while (M2C_FIELD((arg0 + (((var_v1 * 3) << 2))), u8 *, 0x8ED) == 0);
     M2C_FIELD(arg0, s32 *, 0x91C) = var_v1;
-    func_80019B90(arg0, 2, 0x43011);
+    setObjPartAnim(arg0, 2, 0x43011);
 }

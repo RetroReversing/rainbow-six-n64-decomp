@@ -52,18 +52,18 @@ typedef struct {
 
 extern void queueEvent(s32, s32);
 extern f32 atan2Deg(f32, f32);
-extern s32 func_80019B90(Obj *, s16, s32);
+extern s32 setObjPartAnim(Obj *, s16, s32);
 extern s32 turnActorToYaw(Obj *, f32, f32);
 extern void steerActorToWaypoint(Obj *);
-extern s32 func_80030E9C(Obj *, void *, f32);
+extern s32 isNearPoint2D(Obj *, void *, f32);
 extern void pushWaypoint(Obj *, Vec4 *);
 extern void *peekWaypoint(Obj *);
-extern void func_800331C8(Obj *);
+extern void updatePartAnimByPhase(Obj *);
 extern void func_80033290(Obj *);
 extern void setDoneActionFlags(s32);
 extern s32 func_80039B6C(Obj *);
 extern s32 func_80039BA0(Obj *);
-extern s32 func_8003A840(void);
+extern s32 areTeamSlotsDone(void);
 extern s32 findNearbyEntity(Obj *);
 extern void func_8003BA00(void);
 extern void initHudBar(s32, s32);
@@ -122,9 +122,9 @@ extern f32 gFrameTime;
             agent->f928 = gProxSlots[taskIdx]->dur;
             break;
         case 1:
-            if (!func_80030E9C(agent, peekWaypoint(agent), 91.44f)) {
+            if (!isNearPoint2D(agent, peekWaypoint(agent), 91.44f)) {
                 agent->f6F8 = 14.0f;
-                func_800331C8(agent);
+                updatePartAnimByPhase(agent);
                 steerActorToWaypoint(agent);
                 return 0;
             }
@@ -139,11 +139,11 @@ extern f32 gFrameTime;
             }
             agent->state = 3;
         case 3:
-            if (gProxSlots[taskIdx]->type == 1 && !func_8003A840()) {
+            if (gProxSlots[taskIdx]->type == 1 && !areTeamSlotsDone()) {
                 setDoneActionFlags(0x400000);
             }
             func_80033290(agent);
-            func_80019B90(agent, 2, 0x40015);
+            setObjPartAnim(agent, 2, 0x40015);
             agent->state = 4;
         case 4:
             if (holdTask == 0) {

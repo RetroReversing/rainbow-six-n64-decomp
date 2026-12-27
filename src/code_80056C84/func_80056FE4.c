@@ -65,8 +65,8 @@ typedef struct {
 
 void func_80005448(void);
 void drawTexEntry3D(s32, Vec3f *, Vec3f *, Vec3f *);
-void func_80013C30(s32);
-void func_80014F64(void *, s32);
+void gfxSetScissor(s32);
+void applyMaterialState(void *, s32);
 void applyViewTransform(void);
 
 extern s32 gCurViewport;
@@ -125,7 +125,7 @@ void func_80056FE4(Arg0 *arg0, f32 arg1) {
         dl = D_80084DF0;
         break;
     }
-    func_80014F64(D_80084E94, 1);
+    applyMaterialState(D_80084E94, 1);
 
     gDPSetPrimColor(gGfxPtr++, 0, 0, arg0->r0, arg0->g0, arg0->b0, (u32)((f32)arg0->a0 * arg1));
     for (i = 0; i < arg0->c0; i += D_800B4EA0) {
@@ -180,7 +180,7 @@ void func_80056FE4(Arg0 *arg0, f32 arg1) {
         c = D_8008EB30;
         idx = D_8008993C + 2;
         func_80005448();
-        func_80014F64(D_80084ED4, 1);
+        applyMaterialState(D_80084ED4, 1);
         for (i = 0; i < gActorCount; i++) {
             Obj *obj = gRenderState.objs[i];
             if (obj->sub != NULL && (obj->sub->mask & arg0->mask) && ((obj->f74C == 0) & (((obj->f758 >> 2) ^ 1) & 1))) {
@@ -209,5 +209,5 @@ void func_80056FE4(Arg0 *arg0, f32 arg1) {
             }
         }
     }
-    func_80013C30(gCurViewport);
+    gfxSetScissor(gCurViewport);
 }

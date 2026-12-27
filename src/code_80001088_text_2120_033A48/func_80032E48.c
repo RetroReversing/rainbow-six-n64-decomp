@@ -18,13 +18,13 @@ typedef struct {
     Entry entries[6];
 } BigStruct;
 
-extern BigStruct D_800E2FB0;
+extern BigStruct gWorld;
 
 s32 func_80032E48(Inner *arg0) {
     s32 i;
     for (i = 2; i < 6; i++) {
-        if (D_800E2FB0.entries[i].active != 0) {
-            Inner *p = D_800E2FB0.entries[i].ptr;
+        if (gWorld.entries[i].active != 0) {
+            Inner *p = gWorld.entries[i].ptr;
             if (p->f18 == arg0->f18 && p->f770 == 3) {
                 return i;
             }

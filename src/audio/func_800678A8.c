@@ -16,9 +16,9 @@ typedef struct {
     u8 pad0[0xC];
     s32 *ids;
 } Owner;
-extern s32 audioVoiceCount;
-extern Voice *audioVoices;
-extern Voice *D_800BB270;
+extern s32 gAudioVoiceCount;
+extern Voice *gAudioVoices;
+extern Voice *gDynVoices;
 
 /* Chooses a synth voice for a sequence channel. Voices 0-3 are reserved for
  * fixed channels (negative slot requests use them). Otherwise it prefers an inactive
@@ -32,22 +32,22 @@ s32 allocSeqVoice(Owner *seqOwner, s32 slotId) {
     s32 lowestPrio;
 
     if (slotId < 0) {
-        for (idx = 0, voice = audioVoices; idx < 4; idx++, voice++) {
+        for (idx = 0, voice = gAudioVoices; idx < 4; idx++, voice++) {
             if (voice->active == 0) {
                 return idx;
             }
         }
     }
-    for (idx = 4, voice = D_800BB270; idx < audioVoiceCount; idx++, voice++) {
+    for (idx = 4, voice = gDynVoices; idx < gAudioVoiceCount; idx++, voice++) {
         if (voice->active == 0) {
             return idx;
         }
     }
     idx = 4;
-    voice = D_800BB270;
+    voice = gDynVoices;
     lowestPrio = 0x7FFFFFFF;
     victim = 3;
-    for (; idx < audioVoiceCount; idx++, voice++) {
+    for (; idx < gAudioVoiceCount; idx++, voice++) {
         if (voice->busy != 0 && voice->prio <= lowestPrio) {
             lowestPrio = voice->prio;
             victim = idx;
@@ -56,15 +56,15 @@ s32 allocSeqVoice(Owner *seqOwner, s32 slotId) {
     if (victim >= 4) {
         return victim;
     }
-    for (idx = 4, voice = D_800BB270; idx < audioVoiceCount; idx++) {
+    for (idx = 4, voice = gDynVoices; idx < gAudioVoiceCount; idx++) {
         if (voice->busy == 0 && voice->owner != seqOwner) {
             return idx;
         }
     }
-    for (idx = 4, voice = D_800BB270; idx < audioVoiceCount; idx++, voice++) {
+    for (idx = 4, voice = gDynVoices; idx < gAudioVoiceCount; idx++, voice++) {
         if (voice->owner == seqOwner && seqOwner->ids[slotId] == voice->id) {
             return idx;
         }
     }
-    return slotId % (audioVoiceCount - 4) + 4;
+    return slotId % (gAudioVoiceCount - 4) + 4;
 }

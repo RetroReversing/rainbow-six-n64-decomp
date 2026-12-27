@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK setRgbaColor(s32, u8, u8, u8, s32);        /* extern */
-M2C_UNK func_8004340C(s32, void *);                 /* extern */
+M2C_UNK setTextFontEntry(s32, void *);                 /* extern */
 void *findNamedObj(M2C_UNK *, M2C_UNK);            /* extern */
-extern M2C_UNK D_8008CB6C;
+extern M2C_UNK sFntFocused3;
 extern M2C_UNK D_8008CB78;
 
 void func_8004B928(void *arg0) {
@@ -35,5 +35,5 @@ void func_8004B928(void *arg0) {
     temp_s1 = *M2C_FIELD(temp_v0, s32 **, 4);
     temp_v0_2 = findNamedObj(&D_8008CB78, 5);
     setRgbaColor(M2C_FIELD(temp_s0, s32 *, 0xC), M2C_FIELD(temp_v0_2, u8 *, 0), M2C_FIELD(temp_v0_2, u8 *, 1), M2C_FIELD(temp_v0_2, u8 *, 2), (s32) M2C_FIELD(temp_v0_2, u8 *, 3));
-    func_8004340C(temp_s1, findNamedObj(&D_8008CB6C, 7));
+    setTextFontEntry(temp_s1, findNamedObj(&sFntFocused3, 7));
 }

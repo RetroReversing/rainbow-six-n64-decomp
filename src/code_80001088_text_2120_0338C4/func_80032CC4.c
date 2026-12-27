@@ -11,14 +11,14 @@ typedef struct {
     Entry entries[6];
 } State;
 
-extern State D_800E2FB0;
+extern State gWorld;
 
 s32 func_80032CC4(u8 *arg0) {
     s32 idx = *(s32 *)(arg0 + 0x748);
-    s32 count = D_800E2FB0.entries[idx].count;
+    s32 count = gWorld.entries[idx].count;
 
     if (count == 0) {
         return 0;
     }
-    return D_800E2FB0.entries[idx].items[count - 1];
+    return gWorld.entries[idx].items[count - 1];
 }

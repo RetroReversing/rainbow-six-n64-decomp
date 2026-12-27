@@ -12,7 +12,7 @@ typedef struct {
 
 void nodeListPush(Node **);
 
-void func_80043A50(Obj *arg0) {
+void nodeListAppend(Obj *arg0) {
     if (arg0->head == NULL) {
         nodeListPush(&arg0->head);
     } else {

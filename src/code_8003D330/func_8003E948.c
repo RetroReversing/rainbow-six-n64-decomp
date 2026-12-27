@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003E9C4(void *, void *, f32, f32, f32); /* matched callee */
+void initListNode(void *, void *, f32, f32, f32); /* matched callee */
 void *heapAlloc(M2C_UNK);                       /* extern */
 
 void func_8003E948(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    func_8003E9C4(arg0, heapAlloc(0x34), arg1, arg2, arg3);
+    initListNode(arg0, heapAlloc(0x34), arg1, arg2, arg3);
 }

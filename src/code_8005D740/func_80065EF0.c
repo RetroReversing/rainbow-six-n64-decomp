@@ -9,7 +9,7 @@
 /* identical to func_80096370 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005BDB0 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_800661E4(s8 *);                            /* extern */
+s32 ringBufferPush(s8 *);                            /* extern */
 extern s32 D_800BB290;
 extern s32 D_800BB294;
 
@@ -27,7 +27,7 @@ void func_80065EF0(s32 arg0) {
         __base_D_800A5A84 = &D_800BB294;
         __repair_frame.f14 = (*__base_D_800A5A84);
         (*(&D_800BB294)) = (*__base_D_800A5A84);
-        var_v0 = func_800661E4(&__repair_frame);
+        var_v0 = ringBufferPush(&__repair_frame);
     }
     if (var_v0 != 0) {
         D_800BB290 = arg0;

@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80042C80(s32 *, s32);                  /* extern */
-s32 *readParsedValue(M2C_UNK);                        /* extern */
+M2C_UNK createRotatingPreview(s32 *, s32);                  /* extern */
+s32 *readConfigValue(M2C_UNK);                        /* extern */
 
 void func_80046AB0(void) {
     s32 *temp_s0;
 
-    temp_s0 = readParsedValue(3);
-    func_80042C80(temp_s0, *readParsedValue(1));
+    temp_s0 = readConfigValue(3);
+    createRotatingPreview(temp_s0, *readConfigValue(1));
 }

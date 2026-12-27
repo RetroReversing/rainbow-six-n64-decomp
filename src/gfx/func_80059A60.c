@@ -51,16 +51,16 @@ typedef struct {
 
 void func_80005448(void);
 void func_800061F0(s32, s32, f32, f32, f32, f32, s32, u8 *);
-void func_80013C30(Rect *);
-void func_80014F64(void *, s32);
+void gfxSetScissor(Rect *);
+void applyMaterialState(void *, s32);
 void setFont(s32);
-void setTextClipRect(void);
+void setTextStateAndScissor(void);
 void setTextPos(f32, f32);
 void func_8001C74C(s32, s32, s32, s32);
 void setTextAlpha(u8);
 void setTextColor(s32, s32, s32);
 void drawText(char *);
-f32 func_80053C94(f32 *, f32, f32);
+f32 getAnimRampFraction(f32 *, f32, f32);
 void drawRectFill(s32, s32, s32, s32, s32, s32, s32, s32);
 char *getTextById(s32);
 char *strcpy(char *, const char *);
@@ -91,12 +91,12 @@ extern GameData gRenderState;
     rect = gRenderState.rects[index];
     inner = gRenderState.holders[index]->inner;
     color = gRenderState.colors[index];
-    func_80013C30(rect);
+    gfxSetScissor(rect);
     timer = &gRenderState.timers[index];
     if (*timer == 0.0f) {
         return;
     }
-    t = func_80053C94(timer, 4.0f, 4.5f);
+    t = getAnimRampFraction(timer, 4.0f, 4.5f);
     if (t == 1.0) {
         *timer = 0.0f;
         return;
@@ -113,7 +113,7 @@ extern GameData gRenderState;
     x -= 0x73;
     func_80005448();
     gHudTint[3] = alpha * 192.0f;
-    func_80014F64(D_80084FB0, 1);
+    applyMaterialState(D_80084FB0, 1);
     func_800061F0(D_80089948 + 4, D_80089948 + 6, x, y - 0xA, 1.0f, 1.0f, 0, gHudTint);
     x += 9;
     y -= 4;
@@ -124,7 +124,7 @@ extern GameData gRenderState;
     y += 9;
     setTextColor(0, 0, 0);
     setTextAlpha(alpha * 255.0f);
-    setTextClipRect();
+    setTextStateAndScissor();
     setTextPos(x, y);
     drawText(buf);
 }

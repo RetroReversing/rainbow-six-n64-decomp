@@ -20,8 +20,8 @@ extern f32 m2c_fbits;
 
 M2C_UNK drawRectRgba(M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 extern M2C_UNK gRenderState;
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 void func_800543DC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    drawRectRgba(0, 0, M2C_FIELD(&gRenderState, s32 *, 0x518EC), M2C_FIELD(&D_800E2FB0, s32 *, 0x306C), arg0, arg1, arg2, arg3);
+    drawRectRgba(0, 0, M2C_FIELD(&gRenderState, s32 *, 0x518EC), M2C_FIELD(&gWorld, s32 *, 0x306C), arg0, arg1, arg2, arg3);
 }

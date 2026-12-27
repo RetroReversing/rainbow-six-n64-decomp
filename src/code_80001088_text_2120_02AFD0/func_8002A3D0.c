@@ -1,7 +1,7 @@
 #include "common_local_source_940597838488.h"
 
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern int D_800C1F78;
+extern int gTexScrollSlots2;
 s32 heapAlloc();
 s32 memSet();
 s32 bindObjEntry();
@@ -11,8 +11,8 @@ void func_8002A3D0(void) {
     s32 temp_v0;
 
     temp_v0 = heapAlloc(0x10C);
-    D_800C1F78 = temp_v0;
+    gTexScrollSlots2 = temp_v0;
     memSet(temp_v0, 0, 0x10C);
-    bindObjEntry(D_800C1F78, 0x14);
-    bindObjEntry(D_800C1F78 + 0x84, 0x15);
+    bindObjEntry(gTexScrollSlots2, 0x14);
+    bindObjEntry(gTexScrollSlots2 + 0x84, 0x15);
 }

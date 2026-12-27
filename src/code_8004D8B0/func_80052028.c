@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80052054();                            /* extern */
+M2C_UNK clearHudHighlight();                            /* extern */
 extern M2C_UNK gRenderState;
 
 void func_80052028(void) {
     if (M2C_FIELD(&gRenderState, u8 *, 0x25496) != 0) {
-        func_80052054();
+        clearHudHighlight();
     }
 }

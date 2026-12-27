@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80041CE4(s32);                         /* extern */
-s32 func_80041D10(s32);                             /* extern */
+s32 updateEffectTimer(s32);                             /* extern */
 extern void *D_800848E0;
 
 void func_80041DAC(void) {
@@ -31,7 +31,7 @@ void func_80041DAC(void) {
         do {
             temp_s1 = M2C_FIELD(var_s0, s32 *, 0);
             var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 4);
-            if (!(func_80041D10(temp_s1) & 0xFF)) {
+            if (!(updateEffectTimer(temp_s1) & 0xFF)) {
                 func_80041CE4(temp_s1);
             }
         } while (var_s0 != NULL);

@@ -20,8 +20,8 @@ extern f32 m2c_fbits;
 
 void *allocEffect(M2C_UNK);                       /* extern */
 extern M2C_UNK func_8000AEC4;
-extern M2C_UNK func_8000AEE4;
-extern M2C_UNK func_8000AF88;
+extern M2C_UNK drawObjWithTransform;
+extern M2C_UNK spawnBounceEffect;
 
 void *spawnAimLaser(void) {
     void *temp_v0;
@@ -29,8 +29,8 @@ void *spawnAimLaser(void) {
     temp_v0 = allocEffect(0);
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_8000AEC4;
-        M2C_FIELD(temp_v0, M2C_UNK **, 8) = &func_8000AEE4;
-        M2C_FIELD(temp_v0, M2C_UNK **, 0xC) = &func_8000AF88;
+        M2C_FIELD(temp_v0, M2C_UNK **, 8) = &drawObjWithTransform;
+        M2C_FIELD(temp_v0, M2C_UNK **, 0xC) = &spawnBounceEffect;
         M2C_FIELD(temp_v0, s16 *, 0) = 0x3C;
         M2C_FIELD(temp_v0, s32 *, 0x2C) = 0;
         M2C_FIELD(temp_v0, s32 *, 0x30) = 0;

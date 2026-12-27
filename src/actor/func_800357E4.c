@@ -29,12 +29,12 @@ void func_8002E00C(Obj *, s32);
 void func_80030F90(Obj *);
 void *peekWaypoint(Obj *);
 void func_80037378(Obj *);
-s32 func_8002DE9C(Obj *, s32, s32);
-s32 func_8002FB84(Obj *, Vec3f *);
+s32 replaceActorAction(Obj *, s32, s32);
+s32 tryBuildObstacleRoute(Obj *, Vec3f *);
 s32 steerActorToWaypoint(Obj *);
 s32 pushWaypoint(Obj *, f32 *);
-s32 func_800331C8(Obj *);
-s32 func_800352A0(Obj *);
+s32 updatePartAnimByPhase(Obj *);
+s32 resolveBlockedSightLine(Obj *);
 extern f32 gTargetSightTimer;
 
 /* Drives an actor through its waypoint path. State 0 starts the walk toward the
@@ -49,7 +49,7 @@ void updateActorPathState(Obj *actor) {
     case 0:
         func_8002E00C(actor, 0x64);
         actor->f6F8 = 14.0f;
-        func_800331C8(actor);
+        updatePartAnimByPhase(actor);
         target = actor->items[actor->idx].ptr;
         if (target == NULL) {
             actor->state = 2;
@@ -57,7 +57,7 @@ void updateActorPathState(Obj *actor) {
         }
         func_80030F90(actor);
         pushTarget = 1;
-        if ((gTargetSightTimer <= 0.0f) && (func_8002FB84(actor, target) != 0)) {
+        if ((gTargetSightTimer <= 0.0f) && (tryBuildObstacleRoute(actor, target) != 0)) {
             pushTarget = 0;
             gTargetSightTimer += 10.0f;
         }
@@ -74,21 +74,21 @@ void updateActorPathState(Obj *actor) {
         if (peekWaypoint(actor) != NULL) {
             if (actor->f110 == 0) {
                 actor->f6F8 = 14.0f;
-                func_800331C8(actor);
+                updatePartAnimByPhase(actor);
                 steerActorToWaypoint(actor);
                 break;
             }
-            func_800352A0(actor);
+            resolveBlockedSightLine(actor);
             break;
         }
         if (actor->f110 != 0) {
-            func_800352A0(actor);
+            resolveBlockedSightLine(actor);
             break;
         }
         actor->state = 2;
     case 2:
         func_80037378(actor);
-        func_8002DE9C(actor, 0x12, (s32)actor->f6FC);
+        replaceActorAction(actor, 0x12, (s32)actor->f6FC);
         break;
     }
 }

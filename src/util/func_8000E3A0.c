@@ -45,14 +45,14 @@ void osViSetEvent(OSMesgQueue *, s32, u8);
 void osSetEventMesg(s32, OSMesgQueue *, s32);
 void osCreateThread(OSThread *, s32, void (*)(void *), void *, void *, s32);
 void osStartThread(OSThread *);
-void func_8000E5A8(void *);
+void runGameScheduler(void *);
 void graphicsThreadLoop(void *);
 void schedulerThread(void *);
 
 extern OSViMode gViModes[];
-extern u8 D_800C40D0[];
+extern u8 gPadProfileForPort[];
 extern u8 gBoxActors[];
-extern u8 D_800E2FB0[];
+extern u8 gWorld[];
 
 /* Initialises the scheduler: message queues, the VI manager with the chosen display mode, the retrace and event messages, and three service threads, each started at its priority. */
 void initScheduler(Sched *sched, u8 viMode, u8 retraceCount) {
@@ -75,9 +75,9 @@ void initScheduler(Sched *sched, u8 viMode, u8 retraceCount) {
     osSetEventMesg(4, &sched->qAC, 0x29B);
     osSetEventMesg(9, &sched->qE4, 0x29C);
     osSetEventMesg(0xE, &sched->q74, 0x29D);
-    osCreateThread(&sched->t158, 0x13, func_8000E5A8, sched, D_800C40D0, 0x78);
+    osCreateThread(&sched->t158, 0x13, runGameScheduler, sched, gPadProfileForPort, 0x78);
     osStartThread(&sched->t158);
-    osCreateThread(&sched->t308, 0x12, graphicsThreadLoop, sched, D_800E2FB0 + 0x5270, 0x6E);
+    osCreateThread(&sched->t308, 0x12, graphicsThreadLoop, sched, gWorld + 0x5270, 0x6E);
     osStartThread(&sched->t308);
     osCreateThread(&sched->t4B8, 0x11, schedulerThread, sched, gBoxActors, 0x64);
     osStartThread(&sched->t4B8);

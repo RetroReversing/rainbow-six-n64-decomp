@@ -31,7 +31,7 @@ Bone *func_80005038(Actor *, s32);
 f32 vec3DistanceBetween(Actor *, Actor *);
 f32 atan2Deg(f32, f32);
 s32 isPlayerTeamActor(Actor *);
-s32 func_8002DAD0(Actor *);
+s32 isNonPlayerActorIdle(Actor *);
 f32 angleDiffDeg(f32, f32);
 s32 isActorAction(Actor *, s32);
 s32 actorHasSightLine(Actor *, Actor *, s32);
@@ -61,7 +61,7 @@ s32 canActorSeeTarget(Actor *viewer, Actor *target) {
     if (isPlayerTeamActor(target) != 0) {
         return 0;
     }
-    if (D_80083C20 != 0 && func_8002DAD0(viewer) != 0) {
+    if (D_80083C20 != 0 && isNonPlayerActorIdle(viewer) != 0) {
         return 0;
     }
     if (isActorAction(target, 0x17) != 0) {
@@ -74,7 +74,7 @@ s32 canActorSeeTarget(Actor *viewer, Actor *target) {
     } else {
         fov = 55.0f;
     }
-    if (func_8002DAD0(viewer) != 0) {
+    if (isNonPlayerActorIdle(viewer) != 0) {
         range = 3048.0 - gStatDifficulty * 0.0;
     } else {
         range = 2438.4 + gStatDifficulty * 304.8;

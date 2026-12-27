@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8000CC20(s32, M2C_UNK);                /* extern */
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 void func_8000D55C(s32 arg0) {
     void *temp_s0;
 
-    temp_s0 = (arg0 << 5) + ((char *)&D_800E2FB0 + 0x6980);
+    temp_s0 = (arg0 << 5) + ((char *)&gWorld + 0x6980);
     if (M2C_FIELD(temp_s0, s32 *, 4) != 0) {
         func_8000CC20(M2C_FIELD(temp_s0, s32 *, 0), 0);
         M2C_FIELD(temp_s0, s32 *, 4) = 0;

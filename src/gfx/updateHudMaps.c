@@ -60,7 +60,7 @@ extern void fillTeamSlots(void);
 extern void initLevelData(s32);
 extern void func_800236C4(void);
 extern s16 *findRoomAtPoint(Vec3f *, Room *);
-extern void func_8003E9C4(Group *, void *, f32, f32, f32);
+extern void initListNode(Group *, void *, f32, f32, f32);
 
 extern Vec3f D_8008EE80;
 extern Mission missionTable[];
@@ -123,7 +123,7 @@ void updateHudMaps(void) {
         info->f0 = *hit;
         info->f4 = room->id;
         info->f8 = 2;
-        func_8003E9C4(g, p, x, y, z);
+        initListNode(g, p, x, y, z);
         g->sub->p28 = info;
     }
 }

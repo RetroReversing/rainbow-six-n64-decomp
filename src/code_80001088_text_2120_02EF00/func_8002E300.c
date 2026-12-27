@@ -22,7 +22,7 @@ M2C_UNK func_800195A4(void *);                      /* extern */
 M2C_UNK func_80025160(s32);                         /* extern */
 M2C_UNK func_8002E2DC(s32);                         /* extern */
 
-void func_8002E300(void *arg0) {
+void freeTeamActor(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x748) < 2) {
         func_8002E2DC(M2C_FIELD(arg0, s32 *, 0x738));
     }

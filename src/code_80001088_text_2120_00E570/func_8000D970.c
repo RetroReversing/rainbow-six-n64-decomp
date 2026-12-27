@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK gRenderState;
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 void func_8000D970(void) {
     s32 var_a0;
@@ -28,8 +28,8 @@ void func_8000D970(void) {
     var_a0 = 0;
     var_v1 = 0;
     do {
-        *((M2C_UNK *)((s8 *)&D_800E2FB0 + 0x3110 + var_v1)) = 0;
-        *((M2C_UNK *)((s8 *)&D_800E2FB0 + 0x3114 + var_v1)) = 0;
+        *((M2C_UNK *)((s8 *)&gWorld + 0x3110 + var_v1)) = 0;
+        *((M2C_UNK *)((s8 *)&gWorld + 0x3114 + var_v1)) = 0;
         var_v1 += 0xC;
         var_a0 += 1;
     } while (var_a0 < 0x10);

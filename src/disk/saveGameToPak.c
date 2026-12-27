@@ -9,7 +9,7 @@ s32 preparePakSlots(u16, s32, s32, s32 *);
 s32 findFreePakSlot(s32 *, s32);
 s32 findSaveFile(s32, s32, s32 *);
 s32 heapAlloc(s32);
-s32 func_8001F860(s32, s32, s32, s32);
+s32 pakSlotReadWrite(s32, s32, s32, s32);
 s32 heapFree(s32);
 u8 copySaveIfValid(s32, void *);
 
@@ -48,7 +48,7 @@ s32 saveGameToPak(void) {
         return 3;
     }
     buf = heapAlloc(saveSize);
-    if (func_8001F860(freeBlock, fileIdx, buf, saveSize) != 0) {
+    if (pakSlotReadWrite(freeBlock, fileIdx, buf, saveSize) != 0) {
         heapFree(buf);
         return 7;
     }

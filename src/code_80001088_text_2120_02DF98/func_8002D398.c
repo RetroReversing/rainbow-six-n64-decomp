@@ -26,11 +26,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8003D658();                            /* extern */
-M2C_UNK func_80033028();                            /* extern */
+M2C_UNK clearTeamLists();                            /* extern */
 M2C_UNK func_8003BC30();                            /* extern */
 
 void func_8002D398(void) {
-    func_80033028();
+    clearTeamLists();
     func_8003D658();
     func_8003BC30();
 }

@@ -68,8 +68,8 @@ extern LevelData *acquireTexture(s32);
 extern void relocOctNode(void *);
 
 extern LevelData *gCurLevel;
-extern s32 D_800BDD4C;
-extern s32 D_800C4660;
+extern s32 gFocusSoundInfo;
+extern s32 gFocusSoundHandle;
 extern s32 D_800E83E0;
 extern s32 D_800EBD0C;
 
@@ -85,8 +85,8 @@ void initLevelData(s32 levelId) {
         gCurLevel = level;
         D_800E83E0 = -1;
         D_800EBD0C = 0;
-        D_800BDD4C = 0;
-        D_800C4660 = 0;
+        gFocusSoundInfo = 0;
+        gFocusSoundHandle = 0;
         level->f0C = levelId;
         level->f04 = (u8 *)level->f04 + (u32)level;
         level->pA8 = (RecA8 *)((u8 *)level->pA8 + (u32)level);

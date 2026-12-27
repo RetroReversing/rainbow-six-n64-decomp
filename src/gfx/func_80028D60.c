@@ -61,8 +61,8 @@ extern f32 gScreenScaleY;
 
 extern void func_80005448(void);
 extern void drawTexEntry(s32, f32, f32, f32, f32);
-extern void func_80013C30(Cam *);
-extern void func_80014F64(void *, s32);
+extern void gfxSetScissor(Cam *);
+extern void applyMaterialState(void *, s32);
 extern s32 func_80039AF4(Player *);
 extern s32 func_80039B14(Player *);
 
@@ -88,7 +88,7 @@ extern s32 func_80039B14(Player *);
     if (gPaused != 0) {
         return;
     }
-    func_80013C30(gCurViewport);
+    gfxSetScissor(gCurViewport);
     gReticleColors[0].r = 0x80;
     gReticleColors[0].g = 0;
     gReticleColors[1].r = 0x40;
@@ -149,7 +149,7 @@ extern s32 func_80039B14(Player *);
         cross->cur = 6.0f;
     }
     func_80005448();
-    func_80014F64(D_8008A4D0, 0);
+    applyMaterialState(D_8008A4D0, 0);
     cross->x += (targetX - cross->x) * 0.33;
     cross->y += (targetY - cross->y) * 0.33;
     spriteBase = D_800894A8;

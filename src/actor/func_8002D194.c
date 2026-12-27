@@ -34,10 +34,10 @@ typedef struct {
 
 void func_8002CDBC(s32, s32);
 void spawnTeamActors(s32, Vec3 *);
-void func_80032EB8(void);
+void updateTeamZones(void);
 void func_80032FFC(void);
 void resetSceneStats(void);
-void func_80039250(void);
+void resetTeamSpawnState(void);
 void func_8003BC30(void);
 void func_8003D5DC(void);
 
@@ -47,11 +47,11 @@ extern s32 gPaused;
 extern s32 gStatDifficulty;
 extern s32 gActorClass;
 extern s32 D_80083C20;
-extern s32 D_80083C24;
+extern s32 gAiEnableTimer;
 extern s32 gBoxActorCount;
 extern s32 gSquadRouteIndex;
 extern s16 D_800C1F12;
-extern Box gSpawnBox;
+extern Box gSpawnBoxMinX;
 
 /* Resets actor-class state, sets the spawn box from a marker item or the origin, then spawns the team. */ void initTeamSpawn(s32 actorClass, Vec3 *origin) {
     Item *markerItem;
@@ -61,7 +61,7 @@ extern Box gSpawnBox;
     D_80083C20 = (actorClass == 7);
     gActorAiEnabled = 0;
     gPaused = 0;
-    D_80083C24 = 0;
+    gAiEnableTimer = 0;
     gSquadRouteIndex = 0;
     gBoxActorCount = 0;
     gStatDifficulty = D_800C1F12;
@@ -76,27 +76,27 @@ extern Box gSpawnBox;
     }
 
     if (markerItem != NULL) {
-        gSpawnBox.x0 = markerItem->x0;
-        gSpawnBox.y0 = markerItem->y0;
-        gSpawnBox.z0 = markerItem->z0;
-        gSpawnBox.x1 = markerItem->x1;
-        gSpawnBox.y1 = markerItem->y1;
-        gSpawnBox.z1 = markerItem->z1;
+        gSpawnBoxMinX.x0 = markerItem->x0;
+        gSpawnBoxMinX.y0 = markerItem->y0;
+        gSpawnBoxMinX.z0 = markerItem->z0;
+        gSpawnBoxMinX.x1 = markerItem->x1;
+        gSpawnBoxMinX.y1 = markerItem->y1;
+        gSpawnBoxMinX.z1 = markerItem->z1;
     } else {
-        gSpawnBox.x0 = origin->x - 304.8;
-        gSpawnBox.y0 = origin->y - 304.8;
-        gSpawnBox.z0 = origin->z;
-        gSpawnBox.x1 = origin->x + 304.8;
-        gSpawnBox.y1 = origin->y + 304.8;
-        gSpawnBox.z1 = origin->z;
+        gSpawnBoxMinX.x0 = origin->x - 304.8;
+        gSpawnBoxMinX.y0 = origin->y - 304.8;
+        gSpawnBoxMinX.z0 = origin->z;
+        gSpawnBoxMinX.x1 = origin->x + 304.8;
+        gSpawnBoxMinX.y1 = origin->y + 304.8;
+        gSpawnBoxMinX.z1 = origin->z;
     }
 
-    func_80039250();
+    resetTeamSpawnState();
     resetSceneStats();
     func_8003BC30();
     func_8003D5DC();
     func_80032FFC();
     func_8002CDBC(actorClass, gStatDifficulty);
     spawnTeamActors(actorClass, origin);
-    func_80032EB8();
+    updateTeamZones();
 }

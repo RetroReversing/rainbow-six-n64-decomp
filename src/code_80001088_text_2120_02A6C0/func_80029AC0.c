@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK heapFree(s32);                         /* extern */
-M2C_UNK func_800220E0(s32);                         /* extern */
+M2C_UNK releaseTexture(s32);                         /* extern */
 extern M2C_UNK gRenderState;
 
 void func_80029AC0(void) {
     if (M2C_FIELD(&gRenderState, s32 *, 0x3D89C) != 0) {
-        func_800220E0(M2C_FIELD(&gRenderState, s32 *, 0x3D89C));
+        releaseTexture(M2C_FIELD(&gRenderState, s32 *, 0x3D89C));
         M2C_FIELD(&gRenderState, s32 *, 0x3D89C) = 0;
         M2C_FIELD(&gRenderState, s32 *, 0x3D8A0) = 0;
     }

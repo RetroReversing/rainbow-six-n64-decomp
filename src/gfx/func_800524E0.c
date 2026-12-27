@@ -2,7 +2,7 @@
 
 extern void *findNamedObj(void *name, s32 len);
 extern void *createMenuScroll(void *arg0, void *arg1, f32 arg2, s32 arg3);
-extern void func_80044E98(void *arg0, void *arg1, f32 arg2, s32 arg3);
+extern void setMenuScrollParams(void *arg0, void *arg1, f32 arg2, s32 arg3);
 extern void func_80043A30(void *arg0, void *arg1);
 extern void func_80051B58(void);
 extern void func_8004AEBC(void *arg0);
@@ -25,7 +25,7 @@ extern char D_8008E8EC[];
 extern s32 hudSelectedPanel;
 extern void *D_800B4C6C;
 extern u8 *D_800B4C70;
-extern void *D_800B4C74;
+extern void *gLandmarkSelect;
 extern void *hudPanelList[];
 extern void *gGoCodeList;
 extern void *gModeList;
@@ -61,7 +61,7 @@ extern Grp gTeamGroups[4];
     D_800B4CD0 = findNamedObj(D_8008E8EC, 0x11);
 
     D_800B4C6C = createMenuScroll(D_800B4CC4, D_80084BF0, 1.0f, 0);
-    func_80044E98(D_800B4C70, D_800B4C70 + 0x34, 0.15f, 1);
+    setMenuScrollParams(D_800B4C70, D_800B4C70 + 0x34, 0.15f, 1);
 
     func_80043A30(D_800B4CC8, gRectOverviewOutline);
     for (cfgIdx = 0; cfgIdx < 4; cfgIdx++) {
@@ -69,7 +69,7 @@ extern Grp gTeamGroups[4];
             func_80043A30(D_800B4CC8, hudPanelList[cfgIdx]);
         }
     }
-    func_80043A30(D_800B4CC8, D_800B4C74);
+    func_80043A30(D_800B4CC8, gLandmarkSelect);
     func_80043A30(D_800B4CC8, D_800B4C70);
     func_80043A30(D_800B4CC8, D_800B4CC0);
 

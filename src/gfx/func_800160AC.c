@@ -81,7 +81,7 @@ extern char D_80087A94[];
 extern GlobalData gRenderState;
 extern s32 D_800C20AC;
 extern u8 gRenderMesgQueue[];
-extern GameData D_800E2FB0;
+extern GameData gWorld;
 
 /* Finishes the current display list for gGfxPoolIndex, fills in an RSP task for it (ucode
  * chosen by D_800C20AC), and sends it to the render message queue. */
@@ -89,7 +89,7 @@ void submitRenderTask(void) {
     s32 dlCount;
     Task *task;
 
-    dlCount = D_800E2FB0.dlPtr - gRenderState.dl[gGfxPoolIndex];
+    dlCount = gWorld.dlPtr - gRenderState.dl[gGfxPoolIndex];
     task = &gRenderState.tasks[gGfxPoolIndex];
     if (dlCount >= 0x2000) {
         assertFail(D_80087A4C, D_80087A74, D_80087A88, 0x6F0);

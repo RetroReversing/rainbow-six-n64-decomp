@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800426D0(s32);                         /* extern */
-s32 readParsedValue(M2C_UNK);                         /* extern */
+M2C_UNK uiRectCreate(s32);                         /* extern */
+s32 readConfigValue(M2C_UNK);                         /* extern */
 
 void func_80046A48(void) {
-    func_800426D0(readParsedValue(3));
+    uiRectCreate(readConfigValue(3));
 }

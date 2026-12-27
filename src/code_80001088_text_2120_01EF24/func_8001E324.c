@@ -2,7 +2,7 @@
 
 void osWritebackDCacheAll(void);
 
-s32 func_8001E324(void) {
+s32 hasExpansionRam(void) {
     s32 saved[16];
     s32 *p = (s32 *)0x80400000;
     s32 i;

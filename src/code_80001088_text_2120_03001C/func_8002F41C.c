@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001FD54(s32, s32, s32, s32);          /* extern */
-extern M2C_UNK D_800E2FB0;
+M2C_UNK queueRumbleMsg(s32, s32, s32, s32);          /* extern */
+extern M2C_UNK gWorld;
 
 void func_8002F41C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_a0;
 
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x764);
-    if ((temp_a0 != 0) && (M2C_FIELD(&D_800E2FB0, s32 *, 0x6960) != 4)) {
-        func_8001FD54((1 << (temp_a0 - 1)) & 0xFF, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF);
+    if ((temp_a0 != 0) && (M2C_FIELD(&gWorld, s32 *, 0x6960) != 4)) {
+        queueRumbleMsg((1 << (temp_a0 - 1)) & 0xFF, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF);
     }
 }

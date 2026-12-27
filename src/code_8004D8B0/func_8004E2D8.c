@@ -1,8 +1,8 @@
 #include "common_local_source_940597839131.h"
 
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern int D_800B4A14;
-s32 func_80040C5C();
+extern int gRepairResultObj;
+s32 getCurrentSceneObj();
 s32 func_80043ACC();
 s32 setRenderFlag();
 extern char gRenderState[];
@@ -13,6 +13,6 @@ void func_8004E2D8(void) {
     setRenderFlag(0xA, 0);
     setRenderFlag(0xB, 0);
     setRenderFlag(2, 0);
-    func_80043ACC(func_80040C5C(), D_800B4A14);
-    D_800B4A14 = 0;
+    func_80043ACC(getCurrentSceneObj(), gRepairResultObj);
+    gRepairResultObj = 0;
 }

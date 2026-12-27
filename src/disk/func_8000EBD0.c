@@ -23,11 +23,11 @@ extern OSViMode gViModeActive;
 extern s32 gDisp;
 extern s32 D_800CCE54[];
 extern s32 D_800CCE74;
-extern u8 D_800E8230[];
+extern u8 gInitThread[];
 
 /* Stops the main thread, makes sure render buffers exist, points the display at the current frame buffer with the NTSC or PAL mode for this TV, blacks the screen, and then halts forever. */
 void haltGameDisplay(void) {
-    osStopThread(D_800E8230);
+    osStopThread(gInitThread);
     if (D_800CCE54[0] == 0) {
         func_800140E4(2, 0x280, 0x1E0, 0);
         reallocRenderBuffers(0);

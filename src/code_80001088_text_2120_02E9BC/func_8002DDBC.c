@@ -9,11 +9,11 @@ typedef struct {
     s32 idx;
 } Obj;
 void func_8002E2B8(Obj *);
-void func_8002DE9C(Obj *, s32, s32);
+void replaceActorAction(Obj *, s32, s32);
 void func_8002DDBC(Obj *arg0) {
     arg0->saved = arg0->entries[arg0->idx];
     if (--arg0->idx < 0) {
-        func_8002DE9C(arg0, 6, 0);
+        replaceActorAction(arg0, 6, 0);
     }
     func_8002E2B8(arg0);
 }

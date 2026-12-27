@@ -55,7 +55,7 @@ extern s32 gHudFont;
 extern s32 D_80084C24;
 extern s32 D_800899B0;
 extern s32 D_800899B8;
-extern s32 D_800E9910;
+extern s32 gHudMode;
 extern Obj *gCamViews[];
 extern u8 gMenuRect[];
 extern s32 gCamViewCount;
@@ -86,11 +86,11 @@ void hudInit(void) {
     {
         s16 barCount = gSlotPool;
         if (barCount == 1) {
-            gHudMapLayout = (D_800E9910 == 2 || D_800E9910 == 3);
+            gHudMapLayout = (gHudMode == 2 || gHudMode == 3);
             setRenderMode(4);
             gViewCount = barCount;
         } else {
-            gHudMapLayout = (D_800E9910 == 2 || D_800E9910 == 3);
+            gHudMapLayout = (gHudMode == 2 || gHudMode == 3);
             setRenderMode(4);
             gViewCount = 2;
         }
@@ -114,7 +114,7 @@ void hudInit(void) {
             func_80056D48(bar, 0, 0xFF, 0, 0x80, 0xFF, 0, 0, 0x80);
             func_80056D80(bar, 1, hudGetIndicatorValue() & 0xFF);
             hudBuildFloorGeometry(bar, barSource->unk4);
-            if ((D_800E9910 == 2 || D_800E9910 == 3)) {
+            if ((gHudMode == 2 || gHudMode == 3)) {
                 func_8005829C(&hudPanels[i], bar, 0, 0);
             }
         }

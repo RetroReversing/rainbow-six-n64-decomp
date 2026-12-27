@@ -22,12 +22,12 @@ M2C_UNK setSceneLoadState(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK pushSceneLoadNode(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_80089628;
 extern M2C_UNK D_80089638;
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 void func_8004BEC0(void) {
     M2C_UNK *var_a0;
 
-    if ((u32) (M2C_FIELD(&D_800E2FB0, s32 *, 0x6960) - 2) < 2U) {
+    if ((u32) (M2C_FIELD(&gWorld, s32 *, 0x6960) - 2) < 2U) {
         pushSceneLoadNode(&D_80089628, 0);
         var_a0 = &D_80089638;
     } else {

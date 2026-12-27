@@ -81,24 +81,24 @@ extern Actor *D_800E94C0;
 void setActorAnim(Actor *, s32);
 f32 vec3fDistance(Actor *, Actor *);
 f32 atan2Deg(f32, f32);
-void func_80019628(Actor *);
+void applyActorVelocity(Actor *);
 s32 randomUpTo(s32);
 void getSurfaceNormal(s32, Vec3f *);
-s32 func_8002DAD0(Actor *);
-void func_8002DC24(Actor *, s32);
+s32 isNonPlayerActorIdle(Actor *);
+void queueTeamStatusEvent(Actor *, s32);
 void setActorAction(Actor *, s32, s32);
 void func_8002DDBC(Actor *);
-void func_8002DE9C(Actor *, s32, s32);
+void replaceActorAction(Actor *, s32, s32);
 void func_8002DEEC(Actor *, s32);
-void func_8002DF40(Actor *, s32);
+void setActorMoveSpeed(Actor *, s32);
 void func_8002E014(Actor *, Vec3f);
 void updateActorSurface(Actor *, s32);
-s32 func_8002FF08(Actor *);
+s32 stepActorMove(Actor *);
 s32 updateNodeApproach(Actor *);
 void turnActorToYaw(Actor *, s32, f32);
 void func_80030884(Actor *, f32);
 void steerActorToWaypoint(Actor *);
-s32 func_80030E9C(Actor *, Actor *, f32);
+s32 isNearPoint2D(Actor *, Actor *, f32);
 void pushWaypoint(Actor *, Actor *);
 void func_80030F90(Actor *);
 s32 peekWaypoint(Actor *);
@@ -111,19 +111,19 @@ s32 commandTeamToSub(Actor *, s32);
 void placeTeamMember(Actor *, s32, u32);
 Actor *getActorGroupHead(Actor *);
 Actor *getNextGroupActor(Actor *);
-void func_800331C8(Actor *);
+void updatePartAnimByPhase(Actor *);
 void func_80033290(Actor *);
 void func_80033414(Actor *);
 void func_800336D4(Actor *);
 s32 updateChaseRoute(Actor *);
-void func_800339A8(Actor *);
+void updateActorLevelAction(Actor *);
 void initSegmentRow(Actor *);
 void updateSlotPositions(Actor *);
 Actor *getTrailingFocusPoint(Actor *);
-void func_800342B4(Actor *);
+void pursueTeamTarget(Actor *);
 void updateWaypointFollower(Actor *);
 void func_80034A50(Actor *);
-void func_800352A0(Actor *);
+void resolveBlockedSightLine(Actor *);
 void updateActorPathState(Actor *);
 void beginActorMove(Actor *, s32);
 s32 updateActorAttackState(Actor *);
@@ -133,7 +133,7 @@ void updateTargetSweep(Actor *);
 void func_80037BF0(Actor *);
 void func_80037C5C(Actor *);
 void func_80037CC8(Actor *);
-s32 func_80037D08(Actor *);
+s32 updateLookAroundTurn(Actor *);
 void updateActorIdleLook(Actor *);
 void updateActorPatrol(Actor *);
 s32 updateLookAround(Actor *);
@@ -149,12 +149,12 @@ void func_8003B544(Actor *);
 s32 updateChargeMove(Actor *);
 s32 func_8003C4C8(Actor *);
 void updateActorTurnToTarget(Actor *);
-s32 func_8003D7D4(Actor *);
-void func_8003DB80(Actor *);
+s32 updateActorHoldTimer(Actor *);
+void updateActorFollowLeader(Actor *);
 void func_8003DE04(Actor *);
 void func_8003E694(PathInfo *);
 void advancePathNode(Actor *);
-void func_8003E854(Actor *);
+void setActorPathWaypoint(Actor *);
 
 void func_80031010(Actor *arg0) {
     Vec3f sp10;
@@ -185,12 +185,12 @@ void func_80031010(Actor *arg0) {
     case -2:
         if (arg0->unk744 == 0) {
             func_8002DEEC(arg0, arg0->unk738->unk4C->unkC);
-            func_8002DF40(arg0, arg0->unk738->unk4C->unk10);
-            func_8002DC24(arg0, arg0->unk738->unk4C->unk18);
+            setActorMoveSpeed(arg0, arg0->unk738->unk4C->unk10);
+            queueTeamStatusEvent(arg0, arg0->unk738->unk4C->unk18);
             sp20 = arg0->unk738->unk4C->pos;
             tmp = arg0->unk12C[arg0->unk2C8].unk0;
-            if (func_8002DAD0(arg0) && arg0->unk75C == 0 && arg0->unk764 == 0) {
-                func_8003E854(arg0);
+            if (isNonPlayerActorIdle(arg0) && arg0->unk75C == 0 && arg0->unk764 == 0) {
+                setActorPathWaypoint(arg0);
             } else {
                 advancePathNode(arg0);
             }
@@ -207,7 +207,7 @@ void func_80031010(Actor *arg0) {
             setActorAction(arg0, -1, 0);
             initSegmentRow(arg0);
             updateSlotPositions(arg0);
-            func_80019628(arg0);
+            applyActorVelocity(arg0);
             updateActorSurface(arg0, 1);
             if (arg0->unk764 != 0) {
                 func_80031D9C(arg0, arg0->unk764);
@@ -256,16 +256,16 @@ void func_80031010(Actor *arg0) {
     case 0x31:
         if (peekWaypoint(arg0) == 0) {
             func_80033290(arg0);
-            func_8002DE9C(arg0, 0x36, 0);
+            replaceActorAction(arg0, 0x36, 0);
         } else {
-            func_800331C8(arg0);
+            updatePartAnimByPhase(arg0);
             steerActorToWaypoint(arg0);
         }
         break;
     case 0x18:
         if (func_8003B4D8(arg0) != 0) {
-            if (func_8002DAD0(arg0) != 0) {
-                func_8002DE9C(arg0, 1, 0);
+            if (isNonPlayerActorIdle(arg0) != 0) {
+                replaceActorAction(arg0, 1, 0);
             } else {
                 advancePathNode(arg0);
             }
@@ -282,10 +282,10 @@ void func_80031010(Actor *arg0) {
         break;
     case 1:
         if (peekWaypoint(arg0) != 0) {
-            func_800331C8(arg0);
+            updatePartAnimByPhase(arg0);
             steerActorToWaypoint(arg0);
         } else {
-            func_8002DE9C(arg0, 0, 0);
+            replaceActorAction(arg0, 0, 0);
         }
         break;
     case 0x11:
@@ -303,18 +303,18 @@ void func_80031010(Actor *arg0) {
         arg0->unk738->unk8 = 1;
         arg0->unk738->unk48->unk14 = 1;
         advancePathNode(arg0);
-        func_8002DE9C(arg0, 1, 0);
+        replaceActorAction(arg0, 1, 0);
         break;
     case 3:
         func_8003E694(arg0->unk738);
         advancePathNode(arg0);
-        func_8002DE9C(arg0, 1, 0);
+        replaceActorAction(arg0, 1, 0);
         break;
     case 7:
-        func_800331C8(arg0);
+        updatePartAnimByPhase(arg0);
         steerActorToWaypoint(arg0);
         if (arg0->unk110 != 0) {
-            func_800352A0(arg0);
+            resolveBlockedSightLine(arg0);
         } else {
             if (arg0->unk934 == 0) {
                 arg0->unk934 = 1;
@@ -333,7 +333,7 @@ void func_80031010(Actor *arg0) {
         }
         break;
     case 0x27:
-        if (func_80037D08(arg0) != 0) {
+        if (updateLookAroundTurn(arg0) != 0) {
             func_8002DDBC(arg0);
         }
         break;
@@ -366,15 +366,15 @@ void func_80031010(Actor *arg0) {
         nullActorHook(s2);
         s0 = getTrailingFocusPoint(arg0);
         nullActorHook(s0);
-        if (func_80030E9C(arg0, s0, 30.48f) != 0) {
+        if (isNearPoint2D(arg0, s0, 30.48f) != 0) {
             if (!(s2->unk758 & 0x1000)) {
                 func_80033290(arg0);
-                func_800339A8(arg0);
+                updateActorLevelAction(arg0);
             }
         } else {
             func_80030F90(arg0);
             pushWaypoint(arg0, s0);
-            func_800331C8(arg0);
+            updatePartAnimByPhase(arg0);
             arg0->unk6F8 = s2->unk6F8;
             if (!(s2->unk758 & 0x1000)) {
                 arg0->unk6F8 = 14.0f;
@@ -438,7 +438,7 @@ void func_80031010(Actor *arg0) {
         func_80037CC8(arg0);
         break;
     case 0x19:
-        func_800342B4(arg0);
+        pursueTeamTarget(arg0);
         break;
     case 0x1A:
         func_80033290(arg0);
@@ -464,13 +464,13 @@ void func_80031010(Actor *arg0) {
         }
         break;
     case 0x2B:
-        if (func_8002FF08(arg0) != 0) {
+        if (stepActorMove(arg0) != 0) {
             func_8002DDBC(arg0);
         }
         break;
     case 0x32:
         arg0->unk758 = (arg0->unk758 & ~1) | 2;
-        if (func_8002FF08(arg0) != 0) {
+        if (stepActorMove(arg0) != 0) {
             setActorAnim(arg0, arg0->unk93C);
             beginActorMove(arg0, arg0->unk920);
         }
@@ -479,7 +479,7 @@ void func_80031010(Actor *arg0) {
         updateActorTurnToTarget(arg0);
         break;
     case 0x23:
-        if (func_8003D7D4(arg0) != 0) {
+        if (updateActorHoldTimer(arg0) != 0) {
             func_8002DDBC(arg0);
         }
         break;
@@ -498,7 +498,7 @@ void func_80031010(Actor *arg0) {
         func_8003DE04(arg0);
         break;
     case 0x2E:
-        func_8003DB80(arg0);
+        updateActorFollowLeader(arg0);
         break;
     default:
         func_80031CE8(arg0);

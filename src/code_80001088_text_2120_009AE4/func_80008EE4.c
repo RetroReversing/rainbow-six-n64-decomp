@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK drawTexEntry3D(s32, void *, f32 *, void *);  /* extern */
 extern s32 D_800894C0;
 
-void func_80008EE4(void *arg0) {
+void drawSparkSprite(void *arg0) {
     f32 sp10[3];
 
     sp10[0] = M2C_FIELD(arg0, f32 *, 0x18);

@@ -7,7 +7,7 @@ typedef struct {
     u8 best;
 } Obj;
 
-void func_80039E54(Obj *arg0) {
+void updateSlotBest(Obj *arg0) {
     s32 i;
     s32 best;
     s32 max;

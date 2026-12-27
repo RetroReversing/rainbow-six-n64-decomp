@@ -46,8 +46,8 @@ typedef struct {
 
 void memSet(void *, s32, s32);
 void unpackEntry(Item34 *, void *, ItemC *);
-void func_8003E9C4(State58 *, Item34 *, s32, s32, f32);
-void func_8003EB28(State58 *, Item34 *, s32, s32, f32, s32, s32, s32, s32);
+void initListNode(State58 *, Item34 *, s32, s32, f32);
+void appendLinkedNode(State58 *, Item34 *, s32, s32, f32, s32, s32, s32, s32);
 
 /* Fills the four channel slots of a block from packed 8-byte entry streams. Each channel's first item takes the seed value from its slot, and later items are appended until an entry with no valid flag ends the stream. */
 void loadChannelStreams(Arg0 *streams, char *block) {
@@ -73,7 +73,7 @@ void loadChannelStreams(Arg0 *streams, char *block) {
             unpackEntry(it, entry, ic);
             entry += 8;
             it->unk8 = seed[i];
-            func_8003E9C4(st, it, it->unk0, it->unk4, it->unk8);
+            initListNode(st, it, it->unk0, it->unk4, it->unk8);
             st->unk48->unk28 = ic;
             for (count = 1; count < 0x80; count++) {
                 if (!(*(u32 *)(entry + 4) & 0xF0000000)) {
@@ -84,7 +84,7 @@ void loadChannelStreams(Arg0 *streams, char *block) {
                 ic = (ItemC *)((char *)(*(ItemC **)(block + i * 0x68 + 0x17C)) + count * 0xC);
                 unpackEntry(it, entry, ic);
                 entry += 8;
-                func_8003EB28(st, it, it->unk0, it->unk4, it->unk8, it->unk14, it->unkC, it->unk10, it->unk18);
+                appendLinkedNode(st, it, it->unk0, it->unk4, it->unk8, it->unk14, it->unkC, it->unk10, it->unk18);
                 st->unk54->unk28 = ic;
             }
         }

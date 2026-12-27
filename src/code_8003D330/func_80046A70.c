@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK createKitSlot(s32 *, s32);                  /* extern */
-s32 *readParsedValue(M2C_UNK);                        /* extern */
+s32 *readConfigValue(M2C_UNK);                        /* extern */
 
 void func_80046A70(void) {
     s32 *temp_s0;
 
-    temp_s0 = readParsedValue(3);
-    createKitSlot(temp_s0, *readParsedValue(1));
+    temp_s0 = readConfigValue(3);
+    createKitSlot(temp_s0, *readConfigValue(1));
 }

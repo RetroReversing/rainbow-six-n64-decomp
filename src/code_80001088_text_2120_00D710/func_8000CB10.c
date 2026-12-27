@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800658D8(s32, s32); /* matched callee */
-M2C_UNK func_800220E0(s32);                         /* extern */
-extern s32 D_8007C640;
-extern s32 D_8007C644;
+void fadeVoiceChannelsByType(s32, s32); /* matched callee */
+M2C_UNK releaseTexture(s32);                         /* extern */
+extern s32 gSoundVoice;
+extern s32 gCurrentSoundClip;
 
 void func_8000CB10(s32 arg0) {
-    func_800658D8(2, arg0);
-    if (D_8007C644 != 0) {
-        func_800220E0(D_8007C644);
+    fadeVoiceChannelsByType(2, arg0);
+    if (gCurrentSoundClip != 0) {
+        releaseTexture(gCurrentSoundClip);
     }
-    D_8007C644 = 0;
-    D_8007C640 = 0;
+    gCurrentSoundClip = 0;
+    gSoundVoice = 0;
 }

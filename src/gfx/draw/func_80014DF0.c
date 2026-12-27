@@ -36,7 +36,7 @@ extern Mat D_8007E260;
 extern Mat D_8007E2A0;
 extern Cfg *gCurObj;
 extern u32 D_800EACBC;
-extern void func_80014F64(Mat *mat, void *arg1);
+extern void applyMaterialState(Mat *mat, void *arg1);
 
 /* Draws mat with the material picked by the current object's mode flags (f94, f90, f8C): a substitute material, a copy with the render mode changed, or a red tint for the duration of the draw. */
 void drawWithObjMaterial(Mat *mat, void *drawArg) {
@@ -44,7 +44,7 @@ void drawWithObjMaterial(Mat *mat, void *drawArg) {
         D_8007E260.f2D = gCurObj->f94;
         D_8007E220.f2D = gCurObj->f94;
         if (mat == &D_8007E120) {
-            func_80014F64(&D_8007E260, drawArg);
+            applyMaterialState(&D_8007E260, drawArg);
             return;
         }
         D_8007E220.f20 = mat->f20 & ~0x10000;
@@ -58,12 +58,12 @@ void drawWithObjMaterial(Mat *mat, void *drawArg) {
             D_8007E220.fC = mat->fC;
             D_8007E220.f14 = mat->fC;
         }
-        func_80014F64(&D_8007E220, drawArg);
+        applyMaterialState(&D_8007E220, drawArg);
     } else if (gCurObj->f90 != 0) {
         D_8007E2A0.f20 = mat->f20 & ~0x10000;
         D_8007E2A0.f8 = mat->f8;
         D_8007E2A0.f10 = mat->f8;
-        func_80014F64(&D_8007E2A0, drawArg);
+        applyMaterialState(&D_8007E2A0, drawArg);
     } else if (gCurObj->f8C != 0) {
         u8 saved[4];
         Color *tint = (Color *)&D_800EACBC;
@@ -71,9 +71,9 @@ void drawWithObjMaterial(Mat *mat, void *drawArg) {
         tint->r = 0x80;
         tint->g = 0;
         tint->b = 0;
-        func_80014F64(mat, drawArg);
+        applyMaterialState(mat, drawArg);
         *(u32 *)tint = *(u32 *)saved;
     } else {
-        func_80014F64(mat, drawArg);
+        applyMaterialState(mat, drawArg);
     }
 }

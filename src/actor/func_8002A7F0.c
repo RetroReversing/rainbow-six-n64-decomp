@@ -5,7 +5,7 @@ extern int gFixedObjs;
 s32 heapAlloc();
 s32 memSet();
 s32 bindObjEntry();
-extern char D_800E2FB0[];
+extern char gWorld[];
 
 /* Allocates and zeroes the 0x860-byte fixed object pool, then binds each of its 0x84-byte slots to a fixed level entry index. */ void initFixedObjs(void) {
     s32 pool;

@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800220E0(s32);                         /* extern */
-extern s32 D_80081550;
+M2C_UNK releaseTexture(s32);                         /* extern */
+extern s32 gLoadedTextureObjCount;
 
 typedef struct {
     char pad0[0x4];
@@ -31,9 +31,9 @@ typedef struct {
 
 void func_80025160(void *arg0) {
     if ((arg0 != NULL) && ((((Rec_func_80025160_arg0 *) arg0)->m4) & 1)) {
-        func_800220E0((((Rec_func_80025160_arg0 *) arg0)->mC));
-        func_800220E0((((Rec_func_80025160_arg0 *) arg0)->m10));
+        releaseTexture((((Rec_func_80025160_arg0 *) arg0)->mC));
+        releaseTexture((((Rec_func_80025160_arg0 *) arg0)->m10));
         (((Rec_func_80025160_arg0 *) arg0)->m4) = (s32) ((((Rec_func_80025160_arg0 *) arg0)->m4) & ~1);
-        D_80081550 -= 1;
+        gLoadedTextureObjCount -= 1;
     }
 }

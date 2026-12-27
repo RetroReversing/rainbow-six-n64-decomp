@@ -34,7 +34,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-s32 func_80076680();                                /* extern */
+s32 siStatusBusy();                                /* extern */
 extern M2C_UNK D_8008F330;
 extern M2C_UNK D_8008F334;
 extern M2C_UNK D_A0000000;
@@ -43,7 +43,7 @@ s32 siWriteWordChecked(s32 arg0, s32 arg1) {
     if (arg0 & 3) {
         osAssertFail(&D_8008F330, &D_8008F334, 0x34);
     }
-    if (func_80076680() != 0) {
+    if (siStatusBusy() != 0) {
         return -1;
     }
     *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;

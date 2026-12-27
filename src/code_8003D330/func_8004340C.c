@@ -1,6 +1,6 @@
 #include "common_local_source_940597838916.h"
 
-void func_8004340C(u8 *arg0, u8 **arg1) {
+void setTextFontEntry(u8 *arg0, u8 **arg1) {
     u8 *a2 = *arg1;
     s32 i;
     *(u8 ***)(arg0 + 0x28) = arg1;

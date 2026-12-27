@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 extern int heapBytesFree;
 void *blockPoolAlloc();
-s32 func_8001E0EC();
+s32 mergeFreeBlocks();
 extern char gRenderState[];
 
 typedef struct {
@@ -45,6 +45,6 @@ void func_8001DAC0(s32 arg0, s32 arg1) {
         (((Rec_func_8001DAC0_D_8008F630 *) gRenderState)->m35080) = temp_v0;
         (((Rec_func_8001DAC0_temp_v0 *) temp_v0)->m8) = temp_v1;
         heapBytesFree = (s32) (heapBytesFree + arg1);
-        func_8001E0EC(temp_v0);
+        mergeFreeBlocks(temp_v0);
     }
 }

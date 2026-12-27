@@ -29,7 +29,7 @@ ModelObj *func_8001A598(void);
 void func_8001A5D8(void **);
 void func_8001A62C(void **, ModelObj *);
 void initModelPart(ModelObj *, s16, s32, s16, void *, void *, void *);
-void func_8001E1F4(s32);
+void pushHeapMode(s32);
 void func_8001E230(void);
 ModelPartTable *getTexTable(s32);
 
@@ -47,7 +47,7 @@ void loadModelParts(void **list, ModelSlot *slots, s32 id) {
     void *p2;
 
     func_8001A5D8(list);
-    func_8001E1F4(0x14);
+    pushHeapMode(0x14);
     table = getTexTable(id);
     func_8001E230();
     entry = table->entries;

@@ -3,7 +3,7 @@
 extern u32 __osGetSR(void);
 extern void __osSetSR(s32);
 extern u32 __osSetFpcCsr(u32);
-extern s32 func_80070A70(s32, s32 *);
+extern s32 siReadWordChecked(s32, s32 *);
 extern s32 siWriteWordChecked(s32, s32);
 extern void osWritebackDCache(s32, s32);
 extern void osInvalICache(s32, s32);
@@ -30,7 +30,7 @@ void osInitialize(void) {
     *(s32 *)(D_800E08F6 + 0x7CDA) = 1;
     __osSetSR(__osGetSR() | 0x20000000);
     __osSetFpcCsr(0x1000800);
-    do {} while (func_80070A70(0x1FC007FC, &pifStatus));
+    do {} while (siReadWordChecked(0x1FC007FC, &pifStatus));
     do {} while (siWriteWordChecked(0x1FC007FC, pifStatus | 8));
     *(VectorCode *)0x80000000 = gExceptionVectorCode;
     *(VectorCode *)0x80000080 = gExceptionVectorCode;

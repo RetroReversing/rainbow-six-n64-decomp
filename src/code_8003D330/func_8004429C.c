@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80043D4C();
+s32 layoutWidgetChain();
 
 void func_8004429C(void *arg0, void *arg1) {
     void *temp_a2;
@@ -40,6 +40,6 @@ void func_8004429C(void *arg0, void *arg1) {
         } else if (temp_v0_2 == arg1) {
             M2C_FIELD(arg0, s32 **, 0x24) = temp_a2;
         }
-        func_80043D4C(arg0, arg1, temp_a2);
+        layoutWidgetChain(arg0, arg1, temp_a2);
     }
 }

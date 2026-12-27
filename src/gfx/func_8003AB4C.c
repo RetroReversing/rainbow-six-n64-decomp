@@ -24,12 +24,12 @@ typedef struct {
 } Obj;
 
 s32 queueEffect(void *, s32, f32, s32);
-s32 func_80019B90(void *, s32, s32);
+s32 setObjPartAnim(void *, s32, s32);
 s32 toggleSlotFlag(void *);
 s32 func_80033180(void *, s32);
 s32 func_80033460(void *);
 s32 func_80039E3C(s32);
-s32 func_80039E54(s32, void *);
+s32 updateSlotBest(s32, void *);
 s32 initHudBar(s32, s32);
 s32 setHudBarValue(s32, f32);
 
@@ -50,7 +50,7 @@ extern f32 gFrameTime;
             initHudBar(idx, D_8008A17C);
             obj->m778 = 1;
         }
-        func_80019B90(obj, 2, 0x43010);
+        setObjPartAnim(obj, 2, 0x43010);
         obj->m938 = toggleSlotFlag(obj);
         func_80033460(obj);
         effectId = func_80039E3C(obj->items[obj->idx].m0);
@@ -69,7 +69,7 @@ extern f32 gFrameTime;
         obj->state = 2;
     case 2:
         func_80033180(obj, obj->m938);
-        func_80039E54(obj->items[obj->idx].m0, obj);
+        updateSlotBest(obj->items[obj->idx].m0, obj);
         if (obj->slot != 0) {
             setHudBarValue(idx, 1.0f);
         }

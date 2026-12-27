@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 void func_8004BD88(s32 arg0) {
-    M2C_FIELD(&D_800E2FB0, s32 *, 0x6960) = arg0;
+    M2C_FIELD(&gWorld, s32 *, 0x6960) = arg0;
 }

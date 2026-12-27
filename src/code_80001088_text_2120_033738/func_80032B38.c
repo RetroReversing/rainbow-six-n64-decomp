@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 
 s32 isActorAction(void *, M2C_UNK);
 void *getNextGroupActor(void *);
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 
 s32 actorListIdle(s32 arg0) {
     void *var_s0;
 
-    var_s0 = *((void **)((s8 *)&D_800E2FB0 + 0x6440 + (arg0 * 0xD0)));
+    var_s0 = *((void **)((s8 *)&gWorld + 0x6440 + (arg0 * 0xD0)));
     while (var_s0 != NULL) {
         if (M2C_FIELD(var_s0, s32 *, 0x74C) != 0 || !(M2C_FIELD(var_s0, s32 *, 0x758) & 1)) {
             var_s0 = getNextGroupActor(var_s0);

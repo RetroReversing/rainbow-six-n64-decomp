@@ -13,7 +13,7 @@ typedef struct {
     f32 timer;
 } Obj;
 
-s32 func_8002DAD0(void *);
+s32 isNonPlayerActorIdle(void *);
 f32 vec3fDistance(void *, void *);
 s32 isActorAction(void *, s32);
 void func_80034500(void *);
@@ -33,7 +33,7 @@ void updateSquadLeaderScan(Obj *leader) {
     best = -1;
     if (!(leader->timer < 60.0f)) {
         for (i = 0; i < gActorCount; i++) {
-            if (func_8002DAD0(gActorList[i]) != 0) {
+            if (isNonPlayerActorIdle(gActorList[i]) != 0) {
                 Obj *o = gActorList[i];
                 if ((o->flags & 1) && !(o->z > leader->z + 182.88) && !(1524.0 < vec3fDistance(leader, o)) && (isActorAction(gActorList[i], 0x2E) == 0)) {
                     Obj *hit = gActorList[i];

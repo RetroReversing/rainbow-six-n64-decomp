@@ -6,9 +6,9 @@ void setTextAlpha();
 void setTextColor();
 s32 func_80005448();
 s32 drawTexEntry(s32, f32, f32, f32, f32); /* extern */
-s32 func_80014F64();
+s32 applyMaterialState();
 s32 setFont();
-s32 setTextClipRect();
+s32 setTextStateAndScissor();
 s32 drawText();
 s32 getTextById();
 extern s32 gHudFont;
@@ -33,7 +33,7 @@ extern s32 gHudTexId;
     func_80005448();
     alphaByte = (u32) (alpha * 255.0f);
     gHudAlpha = (s8) alphaByte;
-    func_80014F64(gHudMaterial, 1);
+    applyMaterialState(gHudMaterial, 1);
     if (leftLabel != 0) {
         texBase = gHudTexId;
         rowY = (f32) y;
@@ -53,7 +53,7 @@ extern s32 gHudTexId;
     textAlphaF = alpha * 192.0f;
     textAlpha = (u32) textAlphaF;
     setTextAlpha(textAlpha & 0xFF);
-    setTextClipRect();
+    setTextStateAndScissor();
     if (leftLabel != 0) {
         labelY = (f32) y;
         setTextPos(113.0f, labelY);

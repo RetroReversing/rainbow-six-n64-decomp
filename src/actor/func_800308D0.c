@@ -37,14 +37,14 @@ typedef struct {
 f32 sinDeg(f32);
 f32 cosDeg(f32);
 f32 atan2Deg(f32, f32);
-void func_80019628(Obj *);
+void applyActorVelocity(Obj *);
 s32 pushOutOfWalls(s32, void *, Obj *);
-void func_8002DE9C(Obj *, s32, s32);
-s32 func_8002FC60(void);
+void replaceActorAction(Obj *, s32, s32);
+s32 chooseActorAction(void);
 void updateActorSurface(Obj *, s32);
-s32 func_8002FFD8(Obj *);
+s32 slideActorInBox(Obj *);
 f32 angleDiffDeg(f32, f32);
-s32 func_80030DC8(Obj *, Node *);
+s32 isPointInActorReach(Obj *, Node *);
 Node *popWaypoint(Obj *);
 Node *peekWaypoint(Obj *);
 void func_80033290(Obj *);
@@ -66,17 +66,17 @@ extern f32 gFrameTime;
     if (D_80083EF4 != 0) {
         return;
     }
-    if (actor->unk110 != 0 && func_8002FC60() != 0) {
+    if (actor->unk110 != 0 && chooseActorAction() != 0) {
         return;
     }
     waypoint = peekWaypoint(actor);
     actorPos = actor;
     if (waypoint == NULL) {
         func_80033290(actor);
-        func_8002DE9C(actor, 0, 0);
+        replaceActorAction(actor, 0, 0);
         return;
     }
-    if (func_80030DC8(actor, waypoint) != 0) {
+    if (isPointInActorReach(actor, waypoint) != 0) {
         if (waypoint->unkC != 0) {
             advancePathNode(actor);
             waypoint = peekWaypoint(actor);
@@ -133,8 +133,8 @@ extern f32 gFrameTime;
     actor->unk24 = dirZero;
     actor->unk34 = actor->yaw;
     actor->flags |= 0x1000;
-    if (func_8002FFD8(actor) == 0) {
-        func_80019628(actor);
+    if (slideActorInBox(actor) == 0) {
+        applyActorVelocity(actor);
         if (actor->unk74C != 1) {
             actor->unk110 = pushOutOfWalls(actor->unk18, actor->unkC, actor);
         }

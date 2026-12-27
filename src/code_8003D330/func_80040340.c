@@ -25,7 +25,7 @@ M2C_UNK pollButtonListeners();                            /* extern */
 M2C_UNK func_80045908(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
 extern s32 gSceneLoadState;
 extern M2C_UNK D_8008C358;
-extern M2C_UNK D_800E2FB0;
+extern M2C_UNK gWorld;
 extern M2C_UNK func_80040140;
 
 void func_80040340(void) {
@@ -36,7 +36,7 @@ loop_1:
     if (gSceneLoadState != 0) {
         goto loop_1;
     }
-    if (*M2C_FIELD(&D_800E2FB0, u16 **, 0x3100) != 0) {
+    if (*M2C_FIELD(&gWorld, u16 **, 0x3100) != 0) {
         advanceRandom();
     }
     pollButtonListeners();

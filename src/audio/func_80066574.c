@@ -115,7 +115,7 @@ extern char gAudioSynth[];
 s32 alSynSetFXMix();
 s32 alSynSetVol();
 s32 alSynStopVoice();
-void func_80066ADC();
+void restartSynVoice();
 void func_80066DE0();
 void func_80067044();
 inline static void setEnvelope(Channel *cp, Envelope *envelope)
@@ -270,7 +270,7 @@ inline static void setEnvelope(Channel *cp, Envelope *envelope)
       }
       else
       {
-        func_80066ADC(channel, voiceIdx);
+        restartSynVoice(channel, voiceIdx);
       }
     }
     channel->baseNote = ((f32) noteNum) + bank->detunes[waveIndex];

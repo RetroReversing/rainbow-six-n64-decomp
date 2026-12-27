@@ -61,16 +61,16 @@ void buildEulerMatrix(void *, f32, f32, f32);
 void setMatrixTranslation(void *, f32, f32, f32);
 void closestPointOnSegment(Vec3f *, Vec3f *, Vec3f *, Vec3f *);
 Part *getObjPart(Actor *, s16);
-void func_8001BA90(void *, Bone *);
+void applyBoneOverrides(void *, Bone *);
 void func_8001BB64(void *, Bone *, void *);
-void func_8001BB8C(void *, Bone *);
+void updateBoneTree(void *, Bone *);
 
 extern BoneSphere D_80081560[26];
 extern s32 gActorCount;
 extern s32 D_80083F0C;
 extern GlobalState gRenderState;
 
-Actor **func_80026A44(Vec3f *arg0, Vec3f *arg1, Actor *arg2) {
+Actor **raycastActors(Vec3f *arg0, Vec3f *arg1, Actor *arg2) {
     Vec3f delta;
     Vec3f bestPos;
     Vec3f pts[30];
@@ -136,10 +136,10 @@ Actor **func_80026A44(Vec3f *arg0, Vec3f *arg1, Actor *arg2) {
             buildEulerMatrix(&actor->mtx, actor->rot.x, actor->rot.y, actor->rot.z + 90.0);
             setMatrixTranslation(&actor->mtx, actor->pos.x, actor->pos.y, actor->pos.z);
             mtxScale(&actor->mtx, actor->scale.x, actor->scale.y, actor->scale.z);
-            func_8001BA90(part2->anim, bones);
-            func_8001BA90(part3->anim, bones);
+            applyBoneOverrides(part2->anim, bones);
+            applyBoneOverrides(part3->anim, bones);
             func_8001BB64(skel, bones, &actor->mtx);
-            func_8001BB8C(skel, bones);
+            updateBoneTree(skel, bones);
         }
         nPts = 0;
         for (j = 0; j < 25; j++) {

@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK setActorAction(s32, M2C_UNK, M2C_UNK);       /* extern */
 s32 updateTaskObjective(s32, M2C_UNK);                    /* extern */
-s32 func_8003B6C0(s32);                             /* extern */
+s32 isObjectiveTargetSettled(s32);                             /* extern */
 s32 findNearbyEntity();                                /* extern */
 
 s32 func_8003B4D8(s32 arg0) {
@@ -28,7 +28,7 @@ s32 func_8003B4D8(s32 arg0) {
     if (findNearbyEntity() != -1) {
         return updateTaskObjective(arg0, 1);
     }
-    if (func_8003B6C0(arg0) == 0) {
+    if (isObjectiveTargetSettled(arg0) == 0) {
         ret = 1;
     } else {
         setActorAction(arg0, 0x2A, 0);

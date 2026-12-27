@@ -6,7 +6,7 @@ extern f32 randomFloat(void);
 extern f32 func_800197F4(void);
 extern void *allocEffect(s32);
 extern s32 addGroundDecal(void *, s32);
-extern void *func_800091F0(void *, void *);
+extern void *spawnTrailEffect(void *, void *);
 extern s32 explodeGrenade(void *);
 extern s32 findTriBelow(void *, void *);
 extern s32 alertNearbyActors(s32, void *, f32, s32);
@@ -66,7 +66,7 @@ extern u8 gRenderState[];
     temp_fs1 = D_800873F8;
     temp_fs0 = D_80087400;
     do {
-        debris = func_800091F0(temp_s2, temp_s2);
+        debris = spawnTrailEffect(temp_s2, temp_s2);
         debrisCount += 1;
         if (debris != NULL) {
             *(f32 *)((u8 *)debris + 0x14) = (f32)((f64)func_800197F4() * temp_fs1 * temp_fs0);
