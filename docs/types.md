@@ -42,7 +42,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_80025BB0_ret` | 3 | 12 bytes | 0 | 10: `func_80006D8C`, `func_800075E0`, `func_80025BB0`, `func_80025C1C`, `func_8002623C`, … |
 | `S_func_8004A6F4_arg3` | 3 | 12 bytes | 0 | 10: `func_8004A478`, `func_8004A788`, `func_8004AC38`, `func_8004AEF0`, `func_80058128`, … |
 | `S_func_8000F288_arg0` | 4 | 16 bytes | 0 | 9: `func_8000F288`, `func_8000F2E0`, `func_800180B0`, `func_800184C0`, `func_80018650`, … |
-| `S_func_80048440_arg0` | 38 | 114 bytes | 0 | 8: `func_800559C8`, [func\_80056CBC](../src/code_80056C84/func_80056CBC.c "[[func_80056CBC]]"), [func\_80056CC4](../src/code_80056C84/func_80056CC4.c "[[func_80056CC4]]"), [func\_80056CD0](../src/code_80056C84/func_80056CD0.c "[[func_80056CD0]]"), `func_80056CD8`, … |
+| `S_func_80048440_arg0` | 38 | 114 bytes | 0 | 8: `func_800559C8`, [func\_80056CBC](../src/code_80056C84/func_80056CBC.c "[[func_80056CBC]]"), `func_80056CC4`, [func\_80056CD0](../src/code_80056C84/func_80056CD0.c "[[func_80056CD0]]"), `func_80056CD8`, … |
 | `S_func_80041780_arg0` | 14 | 64 bytes | 0 | 8: `func_80041854`, `func_800418D8`, `func_80041AB4`, `func_80042350`, `func_800424D4`, … |
 | `S_osPfsInitPak_arg1` | 13 | 102 bytes | 0 | 8: `osPfsInitPak`, `osPfsRepairId`, `__osRepairPackId`, `__osCheckPackId`, `__osGetId`, … |
 | `S_func_8001A5C0_arg0` | 11 | 68 bytes | 0 | 8: `func_8001A4E0`, `func_8001A598`, `func_8001A5C0`, `func_8001A5D8`, `func_8001A62C`, … |
