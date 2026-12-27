@@ -5,12 +5,12 @@ s32 findNamedObj(void *, s32);
 void loadDataFile(s32, s32);
 void func_8004C044(void);
 void setupPakScreen(void);
-void func_8004E1E8(void);
+void initRepairMenuButtons(void);
 void initSaveMenuButtons(void);
-void func_8004EC8C(void);
-void func_8004F154(void);
-void func_8004F390(void);
-void func_8004F520(void);
+void registerSaveMenuButtons(void);
+void initSaveErrorMenuButtons(void);
+void registerMissionMenuButtons(void);
+void registerLoadScreenButtons(void);
 void setupLocationMenuAlt(void);
 void setupLocationMenu(void);
 void initMissionMenu(void);
@@ -46,17 +46,17 @@ void loadScreen(s32 screenId) {
     } else if (screenId == gScreenIdPak) {
         setupPakScreen();
     } else if (screenId == D_8008962C) {
-        func_8004E1E8();
+        initRepairMenuButtons();
     } else if (screenId == D_80089630) {
         initSaveMenuButtons();
     } else if (screenId == D_80089634) {
-        func_8004EC8C();
+        registerSaveMenuButtons();
     } else if (screenId == D_80089638) {
-        func_8004F154();
+        initSaveErrorMenuButtons();
     } else if (screenId == D_8008965C) {
-        func_8004F390();
+        registerMissionMenuButtons();
     } else if (screenId == D_80089628) {
-        func_8004F520();
+        registerLoadScreenButtons();
     } else if (screenId == D_80089640) {
         setupLocationMenuAlt();
     } else if (screenId == D_80089644) {

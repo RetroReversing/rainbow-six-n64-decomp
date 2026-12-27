@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 s32 setObjPartAnim();
 
-void resetActorAnimParts(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xA4) = 0;
-    setObjPartAnim(arg0, (void *)2, 0x20005);
-    setObjPartAnim(arg0, 3, 0x20005);
+/* Clears the actor's word at 0xA4 and restarts its animation parts 2 and 3 on the default idle animation 0x20005. */ void resetActorAnimParts(void *actor) {
+    M2C_FIELD(actor, s32 *, 0xA4) = 0;
+    setObjPartAnim(actor, (void *)2, 0x20005);
+    setObjPartAnim(actor, 3, 0x20005);
 }

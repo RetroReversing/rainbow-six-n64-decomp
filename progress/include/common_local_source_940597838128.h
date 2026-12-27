@@ -21,3 +21,15 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* Float vector, and an axis-aligned bounding box: min corner, then max corner. */
+typedef struct Vec3 {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3;
+
+typedef struct Aabb {
+    Vec3 min;
+    Vec3 max;
+} Aabb;

@@ -5,8 +5,11 @@ s32 func_8001D840();
 s32 func_8001D904();
 extern char gRenderState[];
 
-void cancelTask(s32 arg0) {
-    if (arg0 == gTaskList) {
+/**
+ * Cancels a task and updates the task list.
+ */
+void cancelTask(s32 task) {
+    if (task == gTaskList) {
         taskListRemove();
         func_8001D840();
         func_8001D904(gTaskList);

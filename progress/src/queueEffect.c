@@ -18,26 +18,26 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK gWorld;
 
-s32 queueEffect(void *arg0, s16 arg1, f32 arg2, s32 arg3) {
-    s32 var_a2;
-    void *var_v1;
+/* Finds a free slot in the 24-entry effect queue at gWorld+0x6980, stores the effect, its scale, owner and position there, and returns the slot index (0 if the queue is full). */ s32 queueEffect(void *pos, s16 effectId, f32 scale, s32 owner) {
+    s32 index;
+    void *slot;
 
-    var_a2 = 0;
-    var_v1 = (char *)&gWorld + 0x6980;
+    index = 0;
+    slot = (char *)&gWorld + 0x6980;
 loop_1:
-    if (M2C_FIELD(var_v1, s32 *, 4) != 0) {
-        var_a2 += 1;
-        var_v1 += 0x20;
-        if (var_a2 >= 0x18) {
+    if (M2C_FIELD(slot, s32 *, 4) != 0) {
+        index += 1;
+        slot += 0x20;
+        if (index >= 0x18) {
             return 0;
         }
         goto loop_1;
     }
-    M2C_FIELD(var_v1, s32 *, 4) = arg3;
-    M2C_FIELD(var_v1, s16 *, 0xC) = arg1;
-    M2C_FIELD(var_v1, f32 *, 8) = arg2;
-    M2C_FIELD(var_v1, f32 *, 0x14) = (f32) M2C_FIELD(arg0, f32 *, 0);
-    M2C_FIELD(var_v1, f32 *, 0x18) = (f32) M2C_FIELD(arg0, f32 *, 4);
-    M2C_FIELD(var_v1, f32 *, 0x1C) = (f32) M2C_FIELD(arg0, f32 *, 8);
-    return var_a2;
+    M2C_FIELD(slot, s32 *, 4) = owner;
+    M2C_FIELD(slot, s16 *, 0xC) = effectId;
+    M2C_FIELD(slot, f32 *, 8) = scale;
+    M2C_FIELD(slot, f32 *, 0x14) = (f32) M2C_FIELD(pos, f32 *, 0);
+    M2C_FIELD(slot, f32 *, 0x18) = (f32) M2C_FIELD(pos, f32 *, 4);
+    M2C_FIELD(slot, f32 *, 0x1C) = (f32) M2C_FIELD(pos, f32 *, 8);
+    return index;
 }

@@ -1,3 +1,3 @@
 /* identical to setAnimSpeedChain (matched), with its names changed by decompdecomp */
 extern void animUpdate(void *, float);
-void animAdvanceChain(void *arg0, float arg1) { void *p = arg0; while (p != 0) { animUpdate(p, arg1); p = *(void **)((char *)p + 0x40); } }
+/* Advances every animation in a chain by dt, following the next-pointer at offset 0x40 until it is null. */ void animAdvanceChain(void *firstAnim, float dt) { void *anim = firstAnim; while (anim != 0) { animUpdate(anim, dt); anim = *(void **)((char *)anim + 0x40); } }

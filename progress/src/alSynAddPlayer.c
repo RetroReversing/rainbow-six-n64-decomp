@@ -33,12 +33,12 @@ typedef s32 M2C_UNK32;
 
 s32 osSetIntMask(s32);                             /* extern */
 
-void alSynAddPlayer(void *arg0, void *arg1) {
-    s32 temp_v0;
+/* Adds a player to the front of the synth's player list with interrupts masked, copying the synth's field at 0x20 into the player's field at 0x10. */ void alSynAddPlayer(void *synth, void *player) {
+    s32 savedIntMask;
 
-    temp_v0 = osSetIntMask(1);
-    M2C_FIELD(arg1, s32 *, 0x10) = (s32) M2C_FIELD(arg0, s32 *, 0x20);
-    M2C_FIELD(arg1, M2C_UNK **, 0) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = arg1;
-    osSetIntMask(temp_v0);
+    savedIntMask = osSetIntMask(1);
+    M2C_FIELD(player, s32 *, 0x10) = (s32) M2C_FIELD(synth, s32 *, 0x20);
+    M2C_FIELD(player, M2C_UNK **, 0) = (void *) M2C_FIELD(synth, M2C_UNK **, 0);
+    M2C_FIELD(synth, M2C_UNK **, 0) = player;
+    osSetIntMask(savedIntMask);
 }

@@ -35,11 +35,11 @@ void func_8000DB38(Obj *);
 void func_8000DB64(Obj *);
 void func_8000DBB8(Obj *);
 void func_8000DBE8(Obj *);
-void func_8000DC0C(Obj *);
+void maybeQueueHitSoundEvent(Obj *);
 void maybeQueueSweepSound(Obj *);
 f32 vec3DistanceBetween(Obj *, Obj *);
 s32 randomRange(s32, s32);
-void func_8002F41C(Obj *, s32, s32, s32);
+void queueActorRumble(Obj *, s32, s32, s32);
 void actorHitReact(Obj *, Obj *, s32, u32);
 void steerActorAroundObstacles(Obj *, s32, u32);
 
@@ -57,7 +57,7 @@ extern GameData gRenderState;
     }
     if (target->f764 != 0) {
         gRenderState.subs[target->f764]->f8C = 3;
-        func_8002F41C(target, 0x40, 5, 0);
+        queueActorRumble(target, 0x40, 5, 0);
     }
     instantKill = 0;
     if (attacker != NULL) {
@@ -131,7 +131,7 @@ extern GameData gRenderState;
         actorHitReact(target, attacker, hitSource, hitType);
         if (attacker != NULL && (target->f758 & 1)) {
             if (attacker->team >= 2 && target->team != 0) {
-                func_8000DC0C(attacker);
+                maybeQueueHitSoundEvent(attacker);
             }
             if (attacker->team == 0 && target->team != 0) {
                 maybeQueueSweepSound(attacker);

@@ -12,7 +12,7 @@ extern s32 heapModeIndex;
 extern s32 heapLockDepth;
 extern s32 heapBytesUsed;
 extern Block *heapAllocList;
-extern s32 heapModes[];
+extern s32 heapModeStack[];
 extern Block *heapFreeList;
 extern s32 heapBytesFree;
 extern void (*heapOutOfMemoryHook)(void);
@@ -32,7 +32,7 @@ u32 heapAlloc(s32 bytes) {
     heapCheckCanaries();
     if (bytes != 0) {
         size = (bytes + 0xB) & ~7;
-        switch (heapModes[heapModeIndex] & 0xF) {
+        switch (heapModeStack[heapModeIndex] & 0xF) {
         case 2: {
             Block *found = NULL;
             minSize = 0x7FFFFFF;
@@ -75,7 +75,7 @@ u32 heapAlloc(s32 bytes) {
             break;
         }
         if (best != NULL) {
-            if (heapModes[heapModeIndex] & 0x10) {
+            if (heapModeStack[heapModeIndex] & 0x10) {
                 ptr = best->addr + best->size - size;
                 best->addr = best->addr;
                 best->size -= size;

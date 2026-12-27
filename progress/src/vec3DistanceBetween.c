@@ -21,11 +21,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK vec3ApproxLen(f32 *);                       /* extern */
 
-/* Computes the difference vector between two positions and passes it to vec3ApproxLen, which gives the distance. */ /* Computes the difference vector between two positions and passes it to vec3ApproxLen, which gives the distance. */ void vec3DistanceBetween(void *from, void *to) {
-    f32 delta[3];
+/* Approximate distance between two points: forms the difference vector and passes it to vec3ApproxLen, whose result is the distance. */ /* Computes the difference vector between two positions and passes it to vec3ApproxLen, which gives the distance. */ /* Computes the difference vector between two positions and passes it to vec3ApproxLen, which gives the distance. */ void vec3DistanceBetween(void *from, void *to) {
+    f32 diff[3];
 
-    delta[0] = M2C_FIELD(from, f32 *, 0) - M2C_FIELD(to, f32 *, 0);
-    delta[1] = M2C_FIELD(from, f32 *, 4) - M2C_FIELD(to, f32 *, 4);
-    delta[2] = M2C_FIELD(from, f32 *, 8) - M2C_FIELD(to, f32 *, 8);
-    vec3ApproxLen(delta);
+    diff[0] = M2C_FIELD(from, f32 *, 0) - M2C_FIELD(to, f32 *, 0);
+    diff[1] = M2C_FIELD(from, f32 *, 4) - M2C_FIELD(to, f32 *, 4);
+    diff[2] = M2C_FIELD(from, f32 *, 8) - M2C_FIELD(to, f32 *, 8);
+    vec3ApproxLen(diff);
 }

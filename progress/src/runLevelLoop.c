@@ -4,7 +4,7 @@ typedef struct {
     s32 mC;
 } Res;
 
-extern s16 func_80029608(s32);
+extern s16 checkActorFlagBits(s32);
 extern s16 func_80029684(s32);
 extern s32 pollLevelState(s32);
 extern s32 getDoneActionHiFlags(void);
@@ -14,16 +14,16 @@ extern s32 playSound(s32);
 extern void func_800140E4(s32, s32, s32, s32);
 extern void reallocRenderBuffers(s32);
 extern void initVideoMode(void);
-extern void func_800144E0(void);
-extern void func_80018EA8(s32);
+extern void clearFrameBuffer(void);
+extern void waitForTaskById(s32);
 extern char *spawnTask(s32, s32, void *, s32, s32);
-extern void func_8001D850(s32);
+extern void yieldCurrentTask(s32);
 extern void pollPads(void);
 extern void initControllerPaks(void);
 extern void func_800211F0(void);
 extern void resetGameSubsystems(void);
 extern void releaseTexture(s32);
-extern void func_80029AC0(void);
+extern void freeRenderBuffers(void);
 extern void func_8005A450(s32);
 extern void runMenu(void *, s32);
 extern void runGameScene(s32);
@@ -47,15 +47,15 @@ extern s32 D_800EBD0C;
     while (1) {
         while (gRdpPending != 0) {
         }
-        func_800144E0();
+        clearFrameBuffer();
         func_800140E4(2, 0x280, 0x1E0, 0);
         reallocRenderBuffers(0);
-        func_800144E0();
-        func_8001D850(2);
+        clearFrameBuffer();
+        yieldCurrentTask(2);
         initVideoMode();
         func_8000CAA0();
         func_80019484(spawnTask(0x200, 0x5000, runGameScene, 0, 0x800), levelResult);
-        func_80018EA8(0x200);
+        waitForTaskById(0x200);
         pollPads();
         if (gCurLevel != NULL) {
             releaseTexture(gCurLevel->mC);
@@ -65,11 +65,11 @@ extern s32 D_800EBD0C;
         func_800211F0();
         while (1) {
             if (gHudMode == 4 && replayActive == 0) {
-                func_80029AC0();
+                freeRenderBuffers();
                 break;
             }
             for (barIndex = 0; barIndex < gSlotPool; barIndex++) {
-                if (func_80029608(barIndex)) {
+                if (checkActorFlagBits(barIndex)) {
                     gPaused = 1;
                     initControllerPaks();
                     gLevelActive = 1;
@@ -99,10 +99,10 @@ extern s32 D_800EBD0C;
                     func_8005A450(barIndex);
                 }
             }
-            func_8001D850(1);
+            yieldCurrentTask(1);
         }
         resetGameSubsystems();
-        func_8001D850(2);
-        func_800144E0();
+        yieldCurrentTask(2);
+        clearFrameBuffer();
     }
 }

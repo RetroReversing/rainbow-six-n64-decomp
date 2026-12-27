@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 extern f64 kSparkMaxSize;
 extern f64 kSparkGrowStep;
 
-void growSparkSize(void *arg0) {
-    f64 temp_fv1;
+/* Grows a spark's size (field at 0x18) by kSparkGrowStep per frame, up to kSparkMaxSize. */ void growSparkSize(void *spark) {
+    f64 size;
 
-    temp_fv1 = (f64) M2C_FIELD(arg0, f32 *, 0x18);
-    if (temp_fv1 < kSparkMaxSize) {
-        M2C_FIELD(arg0, f32 *, 0x18) = (f32) (temp_fv1 + kSparkGrowStep);
+    size = (f64) M2C_FIELD(spark, f32 *, 0x18);
+    if (size < kSparkMaxSize) {
+        M2C_FIELD(spark, f32 *, 0x18) = (f32) (size + kSparkGrowStep);
     }
 }

@@ -6,7 +6,7 @@ typedef struct OctNode {
 
 extern s32 gCurLevel;
 
-void relocOctNode(OctNode *node) {
+/* Rebases the child pointers of an octree node by the current level's base address, then does the same for each child that has children. */ void relocOctNode(OctNode *node) {
     s32 i;
 
     if (node->hasChildren != 0) {

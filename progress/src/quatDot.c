@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 quatDot(void *arg0, void *arg1) {
-    return (M2C_FIELD(arg0, f32 *, 0xC) * M2C_FIELD(arg1, f32 *, 0xC)) + (M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 0)) + (M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg1, f32 *, 4)) + (M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg1, f32 *, 8));
+/* Returns the dot product of two quaternions (x, y, z, w floats at 0..0xC). */ f32 quatDot(void *quatA, void *quatB) {
+    return (M2C_FIELD(quatA, f32 *, 0xC) * M2C_FIELD(quatB, f32 *, 0xC)) + (M2C_FIELD(quatA, f32 *, 0) * M2C_FIELD(quatB, f32 *, 0)) + (M2C_FIELD(quatA, f32 *, 4) * M2C_FIELD(quatB, f32 *, 4)) + (M2C_FIELD(quatA, f32 *, 8) * M2C_FIELD(quatB, f32 *, 8));
 }

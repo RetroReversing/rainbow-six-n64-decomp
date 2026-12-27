@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK alHeapDBAlloc(M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK, s32); /* extern */
-extern M2C_UNK D_800BB4D0;
+extern M2C_UNK gAudioHeap;
 
 void audioHeapAlloc(s32 arg0) {
-    alHeapDBAlloc(0, 0, &D_800BB4D0, 1, arg0);
+    alHeapDBAlloc(0, 0, &gAudioHeap, 1, arg0);
 }

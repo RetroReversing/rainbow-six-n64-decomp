@@ -1,6 +1,6 @@
 void vec3fCopy(void *, void *);
 void func_80018650(void *, void *);
-void func_8001A8FC(void *, s32);
+void orAnimFlags(void *, s32);
 s32 animPostEvent(void *, s32);
 extern f64 D_80087D20;
 
@@ -22,6 +22,6 @@ extern f64 D_80087D20;
         vec3fCopy((char *)anim + 0x1C, *(void **)((char *)anim + 0x34));
         break;
     }
-    func_8001A8FC(anim, 2);
+    orAnimFlags(anim, 2);
     animPostEvent(anim, 4);
 }

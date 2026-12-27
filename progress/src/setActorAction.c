@@ -1,5 +1,5 @@
 void func_8002DCF0(void *);
-void func_8002E2B8(void *);
+void resetActorAlertState(void *);
 s32 assertFail(s32 *, s32 *, s32 *, s32);
 extern s32 D_8008AAE8;
 extern s32 D_8008AB10;
@@ -23,7 +23,7 @@ __repair_literal = 8;
     *(s32 *)(actor + newCount * __repair_literal + 0x128) = action;
     paramSlot = (s32 *)(actor + *(s32 *)(actor + 0x2C8) * 8 + 0x12C);
     *paramSlot = param;
-    func_8002E2B8(actor);
+    resetActorAlertState(actor);
     if (*(s32 *)(actor + 0x7C0) != 0) {
         func_8002DCF0(actor);
     }

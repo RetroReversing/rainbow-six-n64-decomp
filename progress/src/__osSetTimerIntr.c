@@ -43,14 +43,14 @@ extern u32 gTimerLastCount;
 
 /* Schedules the next timer interrupt: the compare value is the current count plus tim.
  * Interrupts are masked while the compare register is written. */
-void __osSetTimerIntr(OSTime tim)
+/* Schedules the next timer interrupt at the current count plus interval, with interrupts masked while the compare register is written. */ void __osSetTimerIntr(OSTime interval)
 {
     OSTime newCompare;
     u32 savedMask;
 
     savedMask = __osDisableInt();
     gTimerLastCount = osGetCount();
-    newCompare = gTimerLastCount + tim;
+    newCompare = gTimerLastCount + interval;
     __osSetCompare(newCompare);
     __osRestoreInt(savedMask);
 }

@@ -17,17 +17,17 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sendObjEvent(s32, M2C_UNK);                /* extern */
-s32 func_80043CE4(void *);                          /* extern */
+s32 advanceChildCursor(void *);                          /* extern */
 M2C_UNK layoutWidgetChain(void *);                      /* extern */
 
-/* Same as refreshObjChild, but checked by func_80043CE4. */
+/* Same as refreshObjChild, but checked by advanceChildCursor. */
 s32 refreshObjChildAlt(void *obj) {
     s32 child;
 
     if (obj != 0) child = *(s32 *)obj;
     child = M2C_FIELD(obj, s32 *, 0x2C);
     if (child != 0) {
-        if (func_80043CE4(obj) & 0xFF) {
+        if (advanceChildCursor(obj) & 0xFF) {
             sendObjEvent(child, 0);
             sendObjEvent(M2C_FIELD(obj, s32 *, 0x2C), 1);
             layoutWidgetChain(obj);

@@ -16,21 +16,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setMatrixScale(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
+/* Writes a 4x4 matrix (16 words) as a pure scale: the diagonal gets scaleX, scaleY, scaleZ and 1.0, and every other entry is zero. */ void setMatrixScale(void *mtx, s32 scaleX, s32 scaleY, s32 scaleZ) {
+    M2C_FIELD(mtx, s32 *, 0) = scaleX;
+    M2C_FIELD(mtx, s32 *, 4) = 0;
+    M2C_FIELD(mtx, s32 *, 8) = 0;
+    M2C_FIELD(mtx, s32 *, 0xC) = 0;
+    M2C_FIELD(mtx, s32 *, 0x10) = 0;
+    M2C_FIELD(mtx, s32 *, 0x14) = scaleY;
+    M2C_FIELD(mtx, s32 *, 0x18) = 0;
+    M2C_FIELD(mtx, s32 *, 0x1C) = 0;
+    M2C_FIELD(mtx, s32 *, 0x20) = 0;
+    M2C_FIELD(mtx, s32 *, 0x24) = 0;
+    M2C_FIELD(mtx, s32 *, 0x28) = scaleZ;
+    M2C_FIELD(mtx, s32 *, 0x2C) = 0;
+    M2C_FIELD(mtx, s32 *, 0x30) = 0;
+    M2C_FIELD(mtx, s32 *, 0x34) = 0;
+    M2C_FIELD(mtx, s32 *, 0x38) = 0;
+    M2C_FIELD(mtx, f32 *, 0x3C) = 1.0f;
 }

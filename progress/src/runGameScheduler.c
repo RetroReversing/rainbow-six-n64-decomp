@@ -6,7 +6,7 @@ typedef struct {
 } Sched;
 
 s32 osRecvMesg(void *, void *, s32);
-void func_8000E788(Sched *, void *);
+void broadcastToMsgQueues(Sched *, void *);
 void haltGameDisplay(void);
 extern s32 D_80085DBC;
 extern volatile s32 gObjAnimTick;
@@ -17,18 +17,18 @@ extern volatile s32 gObjAnimTick;
     while (1) {
         if (D_80085DBC == 1) {
             haltGameDisplay();
-            func_8000E788(sched, &sched->type1);
+            broadcastToMsgQueues(sched, &sched->type1);
             return;
         }
         gObjAnimTick++;
         osRecvMesg(&sched->queue, &msg, 1);
         switch (msg) {
         case 0x29A:
-            func_8000E788(sched, &sched->type0);
+            broadcastToMsgQueues(sched, &sched->type0);
             break;
         case 0x29D:
             haltGameDisplay();
-            func_8000E788(sched, &sched->type1);
+            broadcastToMsgQueues(sched, &sched->type1);
             break;
         }
     }

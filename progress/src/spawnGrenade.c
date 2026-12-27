@@ -21,18 +21,18 @@ extern M2C_UNK updateBounceMotion;
 extern M2C_UNK drawTransformedObj;
 extern M2C_UNK detonateGrenade;
 
-void *spawnGrenade(void) {
-    void *temp_v0;
+/* Allocates a grenade effect and installs its bounce, draw and detonate callbacks, a 0x3C timer, and zeroed motion fields; returns NULL if no slot is free. */ void *spawnGrenade(void) {
+    void *grenade;
 
-    temp_v0 = allocEffect(0);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateBounceMotion;
-        M2C_FIELD(temp_v0, M2C_UNK **, 8) = &drawTransformedObj;
-        M2C_FIELD(temp_v0, M2C_UNK **, 0xC) = &detonateGrenade;
-        M2C_FIELD(temp_v0, s16 *, 0) = 0x3C;
-        M2C_FIELD(temp_v0, s32 *, 0x2C) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x30) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x34) = 0;
+    grenade = allocEffect(0);
+    if (grenade != NULL) {
+        M2C_FIELD(grenade, M2C_UNK **, 4) = &updateBounceMotion;
+        M2C_FIELD(grenade, M2C_UNK **, 8) = &drawTransformedObj;
+        M2C_FIELD(grenade, M2C_UNK **, 0xC) = &detonateGrenade;
+        M2C_FIELD(grenade, s16 *, 0) = 0x3C;
+        M2C_FIELD(grenade, s32 *, 0x2C) = 0;
+        M2C_FIELD(grenade, s32 *, 0x30) = 0;
+        M2C_FIELD(grenade, s32 *, 0x34) = 0;
     }
-    return temp_v0;
+    return grenade;
 }

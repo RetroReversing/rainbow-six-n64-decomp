@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800195A4(void *);                      /* extern */
+M2C_UNK destroyObject(void *);                      /* extern */
 M2C_UNK freeObjTextures(s32);                         /* extern */
-M2C_UNK func_8002E2DC(s32);                         /* extern */
+M2C_UNK freeObjBaseTexture(s32);                         /* extern */
 
-void freeTeamActor(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x748) < 2) {
-        func_8002E2DC(M2C_FIELD(arg0, s32 *, 0x738));
+/* Frees a team actor's textures and object; the sub-object at 0x738 is freed only while the count at 0x748 is below 2. */ void freeTeamActor(void *actor) {
+    if (M2C_FIELD(actor, s32 *, 0x748) < 2) {
+        freeObjBaseTexture(M2C_FIELD(actor, s32 *, 0x738));
     }
-    freeObjTextures(M2C_FIELD(arg0, s32 *, 0xA0));
-    freeObjTextures(M2C_FIELD(arg0, s32 *, 0xA4));
-    func_800195A4(arg0);
+    freeObjTextures(M2C_FIELD(actor, s32 *, 0xA0));
+    freeObjTextures(M2C_FIELD(actor, s32 *, 0xA4));
+    destroyObject(actor);
 }

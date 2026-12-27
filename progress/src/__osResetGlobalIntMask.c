@@ -9,14 +9,17 @@
 /* adapted from similar verified C in __osResetGlobalIntMask in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 s32 __osDisableInt();
 s32 __osRestoreInt(s32);
-extern s32 D_80085DC0;
+extern s32 __osGlobalIntMask;
 
 /* Clears the given interrupt bits in the global interrupt mask (keeping bits
  * 0x401 set), with interrupts disabled while the mask is changed. */
+/**
+ * libultra helper that clears interrupt bits in the global interrupt mask.
+ */
 void __osResetGlobalIntMask(s32 mask) {
-    s32 saved;
+    s32 savedInt;
 
-    saved = __osDisableInt();
-    D_80085DC0 &= ~mask | 0x401;
-    __osRestoreInt(saved);
+    savedInt = __osDisableInt();
+    __osGlobalIntMask &= ~mask | 0x401;
+    __osRestoreInt(savedInt);
 }

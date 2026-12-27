@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK nodeListPush(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_8008488C;
+extern M2C_UNK gSceneLoadList;
 
 void pushSceneLoadNode(s32 arg0) {
-    nodeListPush(&D_8008488C, arg0);
+    nodeListPush(&gSceneLoadList, arg0);
 }

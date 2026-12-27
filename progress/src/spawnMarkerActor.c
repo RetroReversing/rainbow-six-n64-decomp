@@ -27,7 +27,7 @@ Obj *allocObject(s32, void *);
 Part *getObjPart(Obj *, s32);
 void setObjPartTexture(Obj *, s32, void *);
 void setObjPartAnim(Obj *, s32, s32);
-void func_80019EA0(Obj *, s32, void *);
+void setObjPartWord3C(Obj *, s32, void *);
 void initItemMatrices(Data28 *, s32);
 void func_80004E2C(void);
 
@@ -52,8 +52,8 @@ Obj *spawnMarkerActor(s32 entryIdx, s32 altEntryIdx, s32 arg2) {
     obj->altEntry = &gActorEntries[52];
     setObjPartTexture(obj, 2, D_80063820);
     setObjPartTexture(obj, 3, D_80063820);
-    func_80019EA0(obj, 2, D_8007C470);
-    func_80019EA0(obj, 3, D_8007C48C);
+    setObjPartWord3C(obj, 2, D_8007C470);
+    setObjPartWord3C(obj, 3, D_8007C48C);
     initItemMatrices(&data, arg2);
     getObjPart(obj, 2)->m40 = data;
     getObjPart(obj, 3)->m40 = data;

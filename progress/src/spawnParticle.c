@@ -1,7 +1,7 @@
 void *allocEffect(s32);
 extern s32 D_800894C4;
 extern s32 particleStep;
-extern s32 func_80007C70;
+extern s32 drawParticleQuad;
 
 typedef struct {
     s16 timer;
@@ -29,7 +29,7 @@ void *spawnParticle(void) {
     if (particle != NULL) {
         spawnParam = D_800894C4;
         (((Particle *) particle)->update) = &particleStep;
-        (((Particle *) particle)->draw) = &func_80007C70;
+        (((Particle *) particle)->draw) = &drawParticleQuad;
         (((Particle *) particle)->timer) = 0x3F;
         (((Particle *) particle)->m34) = 0;
         (((Particle *) particle)->colorR) = 0xFF;

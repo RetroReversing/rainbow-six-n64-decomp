@@ -1,5 +1,7 @@
 extern f32 quatDot(void *, void *);
 extern f32 sqrtf(f32);
-f32 quatLength(void *vec) {
-    return sqrtf(quatDot(vec, vec));
+
+/* Returns the length of the quaternion quat. */
+f32 quatLength(void *quat) {
+    return sqrtf(quatDot(quat, quat));
 }

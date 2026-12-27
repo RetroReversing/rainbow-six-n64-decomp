@@ -6,12 +6,12 @@ typedef struct {
     u8 pad2C0[8];
     s32 idx;
 } Obj;
-void func_8002E2B8(Obj *);
+void resetActorAlertState(Obj *);
 void replaceActorAction(Obj *, s32, s32);
-void popActorActionEntry(Obj *arg0) {
-    arg0->saved = arg0->entries[arg0->idx];
-    if (--arg0->idx < 0) {
-        replaceActorAction(arg0, 6, 0);
+/* Pops the top of the actor's action stack into actor->saved. When the stack empties, it falls back to action 6 with argument 0, then refreshes the actor. */ void popActorActionEntry(Obj *actor) {
+    actor->saved = actor->entries[actor->idx];
+    if (--actor->idx < 0) {
+        replaceActorAction(actor, 6, 0);
     }
-    func_8002E2B8(arg0);
+    resetActorAlertState(actor);
 }

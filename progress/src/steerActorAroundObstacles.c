@@ -26,8 +26,8 @@ typedef struct {
 
 void setActorAnim(Actor *, s32);
 void playSoundClip(s32, s32);
-void func_8000DE50(Actor *);
-void func_8000DEB0(Actor *);
+void queueActorImpactEffect(Actor *);
+void queueBounceSound(Actor *);
 f32 sinDeg(f32);
 f32 cosDeg(f32);
 f32 atan2Deg(f32, f32);
@@ -38,7 +38,7 @@ void setActorAction(Actor *, s32, s32);
 s32 isActorAction(Actor *, s32);
 void func_80034560(Actor *);
 void beginActorMove(Actor *, void *);
-f32 func_8003BD38(Actor *);
+f32 getActorFloorHeight(Actor *);
 
 extern s32 gActorSounds;
 
@@ -128,7 +128,7 @@ void steerActorAroundObstacles(Actor *actor, Vec3f *goal, s32 mode) {
 
     actor->steerAng = bestAng - sectorAng;
     if (mode == 3 || mode == 4) {
-        func_8000DE50(actor);
+        queueActorImpactEffect(actor);
         switch (sector) {
             case 0:
                 anim = 0x10F008;
@@ -144,8 +144,8 @@ void steerActorAroundObstacles(Actor *actor, Vec3f *goal, s32 mode) {
                 break;
         }
     } else {
-        func_8000DE50(actor);
-        func_8000DEB0(actor);
+        queueActorImpactEffect(actor);
+        queueBounceSound(actor);
         switch (sector) {
             case 0:
                 anim = 0x10F004;
@@ -165,7 +165,7 @@ void steerActorAroundObstacles(Actor *actor, Vec3f *goal, s32 mode) {
     if (actor->f764 != 0) {
         if (actor->f2C4 == 1 || actor->f2C4 == 2) {
             func_80034560(actor);
-            actor->f928 = func_8003BD38(actor);
+            actor->f928 = getActorFloorHeight(actor);
             actor->f93C = 0x10F005;
             return;
         }
@@ -174,7 +174,7 @@ void steerActorAroundObstacles(Actor *actor, Vec3f *goal, s32 mode) {
         }
     } else if (isActorAction(actor, 0x1B) || isActorAction(actor, 0x29) || isActorAction(actor, 0x2B) || isActorAction(actor, 0x32)) {
         setActorAction(actor, 0x32, 0);
-        actor->f928 = func_8003BD38(actor);
+        actor->f928 = getActorFloorHeight(actor);
         actor->f93C = 0x10F005;
         return;
     }

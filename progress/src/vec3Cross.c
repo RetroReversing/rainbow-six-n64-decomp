@@ -22,8 +22,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void vec3Cross(void *arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) ((M2C_FIELD(arg1, f32 *, 4) * M2C_FIELD(arg2, f32 *, 8)) - (M2C_FIELD(arg1, f32 *, 8) * M2C_FIELD(arg2, f32 *, 4)));
-    M2C_FIELD(arg0, f32 *, 4) = (f32) ((M2C_FIELD(arg1, f32 *, 8) * M2C_FIELD(arg2, f32 *, 0)) - (M2C_FIELD(arg1, f32 *, 0) * M2C_FIELD(arg2, f32 *, 8)));
-    M2C_FIELD(arg0, f32 *, 8) = (f32) ((M2C_FIELD(arg1, f32 *, 0) * M2C_FIELD(arg2, f32 *, 4)) - (M2C_FIELD(arg1, f32 *, 4) * M2C_FIELD(arg2, f32 *, 0)));
+/* Writes the cross product lhs x rhs of two 3-float vectors into out. */ void vec3Cross(void *out, void *lhs, void *rhs) {
+    M2C_FIELD(out, f32 *, 0) = (f32) ((M2C_FIELD(lhs, f32 *, 4) * M2C_FIELD(rhs, f32 *, 8)) - (M2C_FIELD(lhs, f32 *, 8) * M2C_FIELD(rhs, f32 *, 4)));
+    M2C_FIELD(out, f32 *, 4) = (f32) ((M2C_FIELD(lhs, f32 *, 8) * M2C_FIELD(rhs, f32 *, 0)) - (M2C_FIELD(lhs, f32 *, 0) * M2C_FIELD(rhs, f32 *, 8)));
+    M2C_FIELD(out, f32 *, 8) = (f32) ((M2C_FIELD(lhs, f32 *, 0) * M2C_FIELD(rhs, f32 *, 4)) - (M2C_FIELD(lhs, f32 *, 4) * M2C_FIELD(rhs, f32 *, 0)));
 }

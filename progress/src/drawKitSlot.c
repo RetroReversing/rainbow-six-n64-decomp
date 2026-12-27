@@ -33,7 +33,7 @@ typedef struct {
     u16 *m2C;     /* 0x2C */
 } Obj;
 
-extern void func_80042C34(Obj *, s32);
+extern void skipKitSlotEntries(Obj *, s32);
 extern void drawTextureRect(u16 *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern Global848C4 *gDrawCtx;
 
@@ -43,7 +43,7 @@ extern Global848C4 *gDrawCtx;
     if (slot->m14 > 0.0f) {
         barValue = (s32)(*slot->m28 * slot->m1C);
         if (barValue != *slot->m2C) {
-            func_80042C34(slot, barValue);
+            skipKitSlotEntries(slot, barValue);
         }
     }
     w = slot->size->x * gDrawCtx->scale->x;

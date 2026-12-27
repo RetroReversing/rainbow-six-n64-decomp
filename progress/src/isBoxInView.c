@@ -17,12 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 s32 aabbOverlapXY();
-s32 func_800170A8();
+s32 projectBoxToScreen();
 extern void *gCurViewport;
 
-void isBoxInView(s32 arg0, s32 arg1) {
-    char sp10[0x18];
+/* Projects a box to screen bounds and tests them for XY overlap against screenRect. */
+void isBoxInView(s32 box, s32 screenRect) {
+    char bounds[0x18];
 
-    func_800170A8(arg0, sp10, M2C_FIELD(gCurViewport, s32 *, 0xA0));
-    aabbOverlapXY(sp10, arg1);
+    projectBoxToScreen(box, bounds, M2C_FIELD(gCurViewport, s32 *, 0xA0));
+    aabbOverlapXY(bounds, screenRect);
 }

@@ -18,12 +18,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
 M2C_UNK osInitialize();                            /* extern */
-extern M2C_UNK D_800E85D8;
-extern M2C_UNK D_8008F830;
+extern M2C_UNK gBootOsThread;
+extern M2C_UNK gBootThreadStack;
 extern M2C_UNK bootThread;
 
-void main(void) {
+/* Entry point: initialises libultra, starts the boot thread at priority 10 on its own stack, then starts it. */ void main(void) {
     osInitialize();
-    osCreateThread(&D_800E85D8, 1, &bootThread, 0, &D_8008F830, 0xA);
-    osStartThread(&D_800E85D8);
+    osCreateThread(&gBootOsThread, 1, &bootThread, 0, &gBootThreadStack, 0xA);
+    osStartThread(&gBootOsThread);
 }

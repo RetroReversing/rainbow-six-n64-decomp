@@ -22,11 +22,11 @@ M2C_UNK func_80069194(M2C_UNK);                     /* extern */
 extern s32 D_800860B0;
 extern s32 gAlSynth;
 
-void initAudioSynthPools(s32 arg0, M2C_UNK arg1) {
+/* Creates the audio synth on the first call only: keeps the synth block, runs the setup step, then initialises the synth with the config. */ void initAudioSynthPools(s32 synth, M2C_UNK config) {
     if (D_800860B0 == 0) {
-        D_800860B0 = arg0;
-        func_80069194(arg1);
+        D_800860B0 = synth;
+        func_80069194(config);
         gAlSynth = D_800860B0;
-        alSynNew(D_800860B0, arg1);
+        alSynNew(D_800860B0, config);
     }
 }

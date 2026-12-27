@@ -19,7 +19,7 @@ typedef struct {
 } Player;
 
 s32 getSlotActorIndex(void *);
-void func_80039F38(void *, s32);
+void adjustWeaponSlotCount(void *, s32);
 extern Weapon gActorEntries[];
 extern Slot D_80083FD4;
 
@@ -31,11 +31,11 @@ extern Slot D_80083FD4;
         slot = &player->slots[i];
         switch (slot->type) {
             case 7:
-                func_80039F38(player->slots[0].ptr, slot->f3);
+                adjustWeaponSlotCount(player->slots[0].ptr, slot->f3);
                 *slot = D_80083FD4;
                 break;
             case 8:
-                func_80039F38(player->slots[1].ptr, slot->f3);
+                adjustWeaponSlotCount(player->slots[1].ptr, slot->f3);
                 *slot = D_80083FD4;
                 break;
         }

@@ -1,17 +1,17 @@
 extern u8 gWorld[];
 
-s32 getPlayer(void *arg0) {
-    s32 temp_a1;
-    s32 var_v0;
-    s8 *temp_a0;
-    s32 idx;
+/* Returns the player entry for actor's slot (+0x75C) from the player table in gWorld at +0x643C, or 0 when the slot is unset. */ s32 getPlayer(void *actor) {
+    s32 slot;
+    s32 player;
+    s8 *playerTable;
+    s32 groupIndex;
 
-    temp_a1 = *(s32 *)((s8 *)arg0 + 0x75C);
-    var_v0 = 0;
-    if (temp_a1 != 0) {
-        idx = *(s32 *)((s8 *)arg0 + 0x748);
-        temp_a0 = (void *)((s8 *)gWorld); temp_a0 = (void *)((char *)temp_a0 + (s32)(0x643C));
-        var_v0 = *(s32 *)(temp_a0 + temp_a1 * 4 + ((idx * 13) << 4));
+    slot = *(s32 *)((s8 *)actor + 0x75C);
+    player = 0;
+    if (slot != 0) {
+        groupIndex = *(s32 *)((s8 *)actor + 0x748);
+        playerTable = (void *)((s8 *)gWorld); playerTable = (void *)((char *)playerTable + (s32)(0x643C));
+        player = *(s32 *)(playerTable + slot * 4 + ((groupIndex * 13) << 4));
     }
-    return var_v0;
+    return player;
 }

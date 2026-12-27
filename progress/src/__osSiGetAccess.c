@@ -65,17 +65,17 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_80086F10;
-extern M2C_UNK D_800BD930;
-extern M2C_UNK D_800EBCE0;
+extern s32 gContQueueReady;
+extern M2C_UNK gContMesgBuf;
+extern M2C_UNK gContQueue;
 
-/* Takes the PI access lock: on first use creates the access queue and posts one message so the first receive below succeeds. */ void __osSiGetAccess(void) {
-    M2C_UNK dummy;
+/* Takes the PI access lock: on first use creates the access queue and posts one message so the first receive below succeeds. */ /* Takes the PI access lock: on first use creates the access queue and posts one message so the first receive below succeeds. */ void __osSiGetAccess(void) {
+    M2C_UNK msg;
 
-    if (D_80086F10 == 0) {
-        D_80086F10 = 1;
-        osCreateMesgQueue(&D_800EBCE0, &D_800BD930, 1);
-        osSendMesg(&D_800EBCE0, 0, 0);
+    if (gContQueueReady == 0) {
+        gContQueueReady = 1;
+        osCreateMesgQueue(&gContQueue, &gContMesgBuf, 1);
+        osSendMesg(&gContQueue, 0, 0);
     }
-    osRecvMesg(&D_800EBCE0, &dummy, 1);
+    osRecvMesg(&gContQueue, &msg, 1);
 }

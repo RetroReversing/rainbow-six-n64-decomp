@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80070090();                            /* extern */
+M2C_UNK spSetYieldBit();                            /* extern */
 M2C_UNK osRecvMesg(void *, void **, M2C_UNK);       /* extern */
 M2C_UNK osSendMesg(void *, void **, M2C_UNK);       /* extern */
 M2C_UNK osSpTaskStartGo(void *);                    /* extern */
@@ -40,7 +40,7 @@ M2C_UNK osSpTaskLoad(void *);                       /* extern */
         yieldedTask = M2C_FIELD(gfxState, s32 *, 0x66C);
         { do { do { do { if (yieldedTask != 0) {
             yieldState = 2;
-            func_80070090();
+            spSetYieldBit();
             osRecvMesg(gfxState + 0xAC, &doneMsg, 1);
             if (osSpTaskYielded(yieldedTask + 0x10) != 0) {
                 yieldState = 1;

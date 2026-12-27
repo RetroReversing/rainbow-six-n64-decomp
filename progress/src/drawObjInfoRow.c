@@ -19,7 +19,7 @@ void setTextPos(f32, f32);
 void setTextAlpha(u8);
 void setTextColor(u8, u8, u8);
 void drawText(s32);
-void func_8001D44C(s32, f32 *, f32 *);
+void getTextEndPos(s32, f32 *, f32 *);
 SpriteInfo *getTexTable(s32);
 u8 func_8005A668(Obj *);
 s32 getTextById(s32);
@@ -58,7 +58,7 @@ void drawObjInfoRow(Obj *obj, f32 rowX, f32 rowY, s32 reserved, f32 alpha) {
     setTextStateAndScissor();
     rowX += 45.0f;
     setTextPos(rowX, rowY);
-    func_8001D44C(getTextById(*obj->m4), &textW, &textH);
+    getTextEndPos(getTextById(*obj->m4), &textW, &textH);
     halfW = (textW - rowX) / 2.0f;
     setTextPos(rowX - halfW, rowY);
     drawText(getTextById(*obj->m4));
@@ -82,7 +82,7 @@ void drawObjInfoRow(Obj *obj, f32 rowX, f32 rowY, s32 reserved, f32 alpha) {
     }
     rowY += iconH - 4;
     setTextPos(rowX, rowY);
-    func_8001D44C(getTextById(*subLabelId), &textW, &textH);
+    getTextEndPos(getTextById(*subLabelId), &textW, &textH);
     halfW = (textW - rowX) / 2.0f;
     setTextPos(rowX - halfW, rowY);
     drawText(getTextById(*subLabelId));

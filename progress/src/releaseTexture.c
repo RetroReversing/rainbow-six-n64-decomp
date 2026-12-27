@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int gTexCache;
+extern int gSampleIndex;
 extern int gFilesOpen;
 s32 heapFree();
 extern char gRenderState[];
@@ -29,14 +29,14 @@ typedef struct { unsigned char pad_0[16]; int field_10; unsigned char pad_14[14]
     void *entry;
 
     entryOffset = ((texId >> 8) & 0x1FFF) * 0x18;
-    entry = gTexCache + entryOffset;
+    entry = gSampleIndex + entryOffset;
     if (((__repair_record_temp_v1*)entry)->field_10 != 0) {
         refCount = ((__repair_record_temp_v1*)entry)->field_22 - 1;
         ((__repair_record_temp_v1*)entry)->field_22 = refCount;
         if ((refCount << 0x10) <= 0) {
             gFilesOpen = (s32) (gFilesOpen - 1);
             heapFree(((__repair_record_temp_v1*)entry)->field_10);
-            clearedEntry = gTexCache + entryOffset;
+            clearedEntry = gSampleIndex + entryOffset;
             M2C_FIELD(clearedEntry, s32 *, 0x10) = 0;
             M2C_FIELD(clearedEntry, s16 *, 0x22) = 0;
             M2C_FIELD(clearedEntry, s32 *, 0x24) = 0;

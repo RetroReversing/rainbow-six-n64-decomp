@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK clearObject(void *, M2C_UNK);             /* extern */
+M2C_UNK releaseObject(void *, M2C_UNK);             /* extern */
 void *heapAlloc();                              /* extern */
 M2C_UNK memSet(void *, M2C_UNK, s32);        /* extern */
 
@@ -30,7 +30,7 @@ void *allocObject(s32 size, M2C_UNK (*initFn)(void *, M2C_UNK)) {
     }
     memSet(obj, 0, size);
     M2C_FIELD(obj, M2C_UNK (**)(void *, M2C_UNK), 0x7C) = initFn;
-    clearObject(obj, 0);
+    releaseObject(obj, 0);
     if (initFn != NULL) {
         initFn(obj, 0);
     }

@@ -1,9 +1,11 @@
 s32 buildLineQuad(void *, s32, s32, s32, s32);
 
-void emitPathSegment(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 *p;
+/* Emits one path segment as a line quad into the path's vertex buffer at its
+ * current vertex index, then advances that index by the quad's four vertices. */
+void emitPathSegment(void *path, s32 start, s32 end, s32 depth) {
+    s32 *vtxIndex;
 
-    p = (s32 *)((u8 *)arg0 + 0x20);
-    buildLineQuad(arg0, *p, arg1, arg2, arg3);
-    *p = *p + 4;
+    vtxIndex = (s32 *)((u8 *)path + 0x20);
+    buildLineQuad(path, *vtxIndex, start, end, depth);
+    *vtxIndex = *vtxIndex + 4;
 }

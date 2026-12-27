@@ -1,8 +1,8 @@
-s32 func_80058EFC(void);
+s32 clearHudBarDirty(void);
 extern f64 D_8008EB80;
 extern char gRenderState[];
 
-/* Stores value in the HUD bar at barIndex when that bar is active. Values at or above the limit in D_8008EB80 are not stored; func_80058EFC is called instead. */ void setHudBarValue(s32 barIndex, f32 value) {
+/* Stores value in the HUD bar at barIndex when that bar is active. Values at or above the limit in D_8008EB80 are not stored; clearHudBarDirty is called instead. */ void setHudBarValue(s32 barIndex, f32 value) {
     s32 offset;
 
     if (barIndex >= 0) {
@@ -11,7 +11,7 @@ extern char gRenderState[];
             if ((f64)value < D_8008EB80) {
                 *(f32 *)(gRenderState + 0x25884 + offset) = value;
             } else {
-                func_80058EFC();
+                clearHudBarDirty();
             }
         }
     }

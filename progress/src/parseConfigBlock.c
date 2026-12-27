@@ -1,5 +1,5 @@
 void readToken(char *, char *);
-void func_80046410(char *);
+void skipUntilToken(char *);
 u8 parseObjectBlock(s32, u32);
 void menuAddEntry(char *, u32, s32);
 s32 strCompare(char *, char *);
@@ -21,7 +21,7 @@ void parseConfigBlock(void) {
     s32 value;
 
     tokenReady = 0;
-    func_80046410(kTokenOpenBrace);
+    skipUntilToken(kTokenOpenBrace);
     while (1) {
         if (!tokenReady) {
             readToken(gConfigParser, gTokenBuf);

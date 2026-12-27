@@ -1,12 +1,12 @@
 extern u8 gRenderState[];
 s32 nullActorHook();
-void *func_80032CC4();
+void *getGroupLastMember();
 void *getPlayer();
 void *getActorGroupHead();
 void swapActorSlots();
 void transferActorState();
 s32 resetActorState();
-void func_80031D9C();
+void setActorSlot();
 s32 isActorAction();
 void popActorActionEntry();
 s32 func_8002CE3C();
@@ -19,7 +19,7 @@ void *findActiveTeamHead();
   s32 idx;
   s16 *entryPtr;
   nullActorHook();
-  candidate = func_80032CC4(actor);
+  candidate = getGroupLastMember(actor);
   while ((candidate != NULL) && (!((*((s32 *) (((u8 *) candidate) + 0x758))) & 1)))
   {
     candidate = getPlayer(candidate);
@@ -37,7 +37,7 @@ void *findActiveTeamHead();
     {
       groupId = *((s32 *) (((u8 *) actor) + 0x764));
       resetActorState(actor, groupId);
-      func_80031D9C(candidate, groupId);
+      setActorSlot(candidate, groupId);
       popActorActionEntry(candidate);
       *((s16 *) (((u8 *) candidate) + 0x744)) = 1;
       return 1;
@@ -74,6 +74,6 @@ void *findActiveTeamHead();
 
   groupId = *((s32 *) (((u8 *) actor) + 0x764));
   resetActorState(actor);
-  func_80031D9C(candidate, groupId);
+  setActorSlot(candidate, groupId);
   return 1;
 }

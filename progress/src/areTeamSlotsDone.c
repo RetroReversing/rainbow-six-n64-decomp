@@ -1,21 +1,21 @@
 extern u8 gRenderState[];
 
-s32 areTeamSlotsDone(void) {
-    s32 i;
-    s32 ok;
-    u8 *p;
-    u8 *e;
-    s32 two;
+/* Returns 1 if every active team slot (state 2) has its +0x19 flag clear. */ s32 areTeamSlotsDone(void) {
+    s32 slotIndex;
+    s32 allDone;
+    u8 *slotPtr;
+    u8 *slot;
+    s32 expectedState;
 
-    ok = 1;
-    i = 0;
-    two = 2;
-    p = (u8 *)(gRenderState + 0x2E748);
-    for (; i < 10; i++, p += 4) {
-        e = *(u8 **)p;
-        if (e != NULL && e[0x18] == two) {
-            ok &= -(e[0x19] == 0);
+    allDone = 1;
+    slotIndex = 0;
+    expectedState = 2;
+    slotPtr = (u8 *)(gRenderState + 0x2E748);
+    for (; slotIndex < 10; slotIndex++, slotPtr += 4) {
+        slot = *(u8 **)slotPtr;
+        if (slot != NULL && slot[0x18] == expectedState) {
+            allDone &= -(slot[0x19] == 0);
         }
     }
-    return ok;
+    return allDone;
 }

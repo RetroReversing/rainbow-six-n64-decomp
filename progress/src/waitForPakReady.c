@@ -19,14 +19,15 @@ extern f32 m2c_fbits;
 
 M2C_UNK initPakMesgQueuesOnce();                            /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern s32 D_8007E520;
-extern M2C_UNK D_800B39F8;
+extern s32 gPakQueuesInited;
+extern M2C_UNK gPakReadyQueue;
 
+/* Makes sure the pak message queues exist, then blocks until the pak side posts ready. */
 void waitForPakReady(void) {
-    M2C_UNK sp10;
+    M2C_UNK msg;
 
-    if (D_8007E520 == 0) {
+    if (gPakQueuesInited == 0) {
         initPakMesgQueuesOnce();
     }
-    osRecvMesg(&D_800B39F8, &sp10, 1);
+    osRecvMesg(&gPakReadyQueue, &msg, 1);
 }

@@ -7,7 +7,7 @@ typedef struct {
     void *f2C;
 } Obj;
 
-void func_80041364(void *, s16, s16);
+void setMapPointPos(void *, s16, s16);
 void func_80043A30(void *, void *);
 void objRemoveChild(void *, void *);
 void *findChildById(Obj *, s32);
@@ -16,7 +16,7 @@ Obj *createSlotList(s32, void *);
 void func_8004E34C(void);
 s32 saveGameToPak(void);
 
-extern char D_8008DB80[];
+extern char kChooseListName[];
 extern char D_8008DB8C[];
 extern char D_8008DB98[];
 extern char D_8008DBA4[];
@@ -55,10 +55,10 @@ extern Obj *D_800B4A10;
     } else if (result == 2) {
         headingText->f24 = findNamedObj(D_8008DBC4, 6);
         D_800B4A10 = createSlotList(0xC, findNamedObj(D_8008DBD4, 7));
-        func_80041364(D_800B4A10->pC, 0x78, 0xC8);
+        setMapPointPos(D_800B4A10->pC, 0x78, 0xC8);
         func_80043A30(findNamedObj(D_8008DBE0, 0xF), D_800B4A10);
     } else {
-        chooseList = findNamedObj(D_8008DB80, 0x10);
+        chooseList = findNamedObj(kChooseListName, 0x10);
         ctlRepair = findNamedObj(D_8008DBEC, 0xF);
         objRemoveChild(chooseList, ctlRepair);
         self->f2C = findChildById(self, 1);

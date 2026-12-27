@@ -43,7 +43,7 @@ extern u8 gCheatBuffer[8];
 extern s32 gButtonMasks[0x13];
 extern u8 gCheatButtonChars[0x13];
 extern PadState *gPadState;
-extern ListNode *gButtonListeners[0x13];
+extern ListNode *gButtonListHeads[0x13];
 extern u8 gButtonSuppressed[0x13];
 extern u8 gIdleActive;
 extern f32 gIdleStartTime;
@@ -86,7 +86,7 @@ extern Cheat gCheats[2];
                 pressed = (sPressed & gButtonMasks[i]) != 0;
             }
             if (!held) {
-                for (node = gButtonListeners[i]; node != NULL; node = node->next) {
+                for (node = gButtonListHeads[i]; node != NULL; node = node->next) {
                     item = node->item;
                     item->repeat = 0;
                 }
@@ -112,7 +112,7 @@ extern Cheat gCheats[2];
         }
         if (held || pressed) {
             allIdle = 0;
-            for (node = gButtonListeners[i]; node != NULL; node = node->next) {
+            for (node = gButtonListHeads[i]; node != NULL; node = node->next) {
                 item = node->item;
                 if ((item->flag8 != 0) & !pressed) {
                     continue;

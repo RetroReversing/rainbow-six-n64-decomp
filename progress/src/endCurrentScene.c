@@ -1,7 +1,7 @@
-s32 func_8001D850(s32);
+s32 yieldCurrentTask(s32);
 s32 func_80040888(void);
-s32 func_80041B2C(void);
-s32 func_80041E0C(void);
+s32 removeAllTimedEffects(void);
+s32 clearEffectList(void);
 s32 sendObjEvent(s32, s32);
 s32 restorePoolSnapshot(void);
 extern volatile s32 gRdpPending;
@@ -16,9 +16,9 @@ extern s32 gCurrentSceneObj;
             do {
             } while (gRdpPending != 0);
         }
-        func_8001D850(2);
+        yieldCurrentTask(2);
         restorePoolSnapshot();
-        func_80041B2C();
-        func_80041E0C();
+        removeAllTimedEffects();
+        clearEffectList();
     }
 }

@@ -18,8 +18,8 @@ typedef s32 M2C_UNK32;
 
 s32 schedAddClient(s32, s32 *, s32);
 s32 schedRemoveClient(s32, s32 *);
-s32 func_80070100();                                /* extern */
-s32 func_80070140(void);                             /* extern */
+s32 readViCounter();                                /* extern */
+s32 readViCounterAlt(void);                             /* extern */
 s32 osRecvMesg(s32, s32 *, s32);            /* extern */
 
 /* Registers as a scheduler client and waits on its reply queue, re-registering each round, until neither scheduler slot still holds the task type. */ /* Waits on the scheduler message queue, re-registering as a client each round, until neither scheduler slot still holds the given task type. */ /* Registers a scheduler client and waits on its message queue until the scheduler reports the task type as done; returns once it is. */ void schedWaitForTaskDone(s32 sched, void *taskDesc) {
@@ -34,8 +34,8 @@ s32 osRecvMesg(s32, s32 *, s32);            /* extern */
     replyMsg = 0;
     }
 loop_1:
-    if (func_80070100() != taskType) {
-        if (func_80070140() != taskType) {
+    if (readViCounter() != taskType) {
+        if (readViCounterAlt() != taskType) {
             return;
         }
     }

@@ -1,6 +1,6 @@
 s32 func_8002DAB8(void *);
 void setActorAnim(void *, s32);
-void func_8000DE50(void *);
+void queueActorImpactEffect(void *);
 f32 atan2Deg(f32, f32);
 s32 getActorVar(void *, s16);
 void setActorAction(void *, s32, s32);
@@ -8,7 +8,7 @@ void popActorActionEntry(void *);
 s32 isActorAction(void *, s32);
 void alertAlliesToTarget(void *);
 void setActorChaseTarget(void *, void *);
-s32 func_80039BF4(void *);
+s32 actorCanChase(void *);
 
 /* Plays the hit-reaction animation. Picks the side the hit came from (the direction relative to the actor's facing) and the animation for that side and the hit zone, then queues the hit actions. */
 void actorHitReact(void *actor, void *attacker, void *hitDir, u32 hitZone) {
@@ -64,13 +64,13 @@ void actorHitReact(void *actor, void *attacker, void *hitDir, u32 hitZone) {
             break;
         }
     }
-    func_8000DE50(actor);
+    queueActorImpactEffect(actor);
     alertAlliesToTarget(actor);
     if ((*(s32 *)((u8 *)actor + 0x764) == 0 || (*(s32 *)((u8 *)actor + 0x2C4) != 1 && *(s32 *)((u8 *)actor + 0x2C4) != 2 && *(s32 *)((u8 *)actor + 0x2C4) != 0xD)) &&
         !isActorAction(actor, 0x1B) && !isActorAction(actor, 0x29) && !isActorAction(actor, 0x2B)) {
         if (func_8002DAB8(actor) && !func_8002DAB8(attacker)) {
             popActorActionEntry(actor);
-            if (func_80039BF4(actor)) {
+            if (actorCanChase(actor)) {
                 setActorChaseTarget(actor, attacker);
             } else {
                 if (*(s32 *)((u8 *)actor + 0x740) != 0) {

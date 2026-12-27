@@ -1,6 +1,6 @@
 void vec3fSet(void *, f32, f32, f32);
-void setVec3IfValid(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    if (arg0 != NULL) {
-        vec3fSet(arg0, arg1, arg2, arg3);
+/* Sets the vector's x, y and z when the pointer is not NULL; does nothing otherwise. */ void setVec3IfValid(void *vec, f32 x, f32 y, f32 z) {
+    if (vec != NULL) {
+        vec3fSet(vec, x, y, z);
     }
 }

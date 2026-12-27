@@ -1,13 +1,13 @@
-void setTextFontEntry(u8 *arg0, u8 **arg1) {
-    u8 *a2 = *arg1;
+/* Points the text widget at a font entry and stores the tallest glyph height (byte 0xF of each glyph record) at +0x34. */ void setTextFontEntry(u8 *widget, u8 **fontEntry) {
+    u8 *font = *fontEntry;
     s32 i;
-    *(u8 ***)(arg0 + 0x28) = arg1;
-    *(s16 *)(arg0 + 0x34) = 0;
-    for (i = 0; i < (s32)(*(u8 **)(a2 + 4))[1]; i++) {
-        u8 v = (*(u8 **)(a2 + 4) + (i << 3))[0xF];
-        if (*(s16 *)(arg0 + 0x34) < v) {
-            *(s16 *)(arg0 + 0x34) = v;
+    *(u8 ***)(widget + 0x28) = fontEntry;
+    *(s16 *)(widget + 0x34) = 0;
+    for (i = 0; i < (s32)(*(u8 **)(font + 4))[1]; i++) {
+        u8 glyphHeight = (*(u8 **)(font + 4) + (i << 3))[0xF];
+        if (*(s16 *)(widget + 0x34) < glyphHeight) {
+            *(s16 *)(widget + 0x34) = glyphHeight;
         }
     }
-    *(u8 **)(*(u8 **)(arg0 + 0xC) + 4) = a2 + 0x34;
+    *(u8 **)(*(u8 **)(widget + 0xC) + 4) = font + 0x34;
 }

@@ -1,14 +1,14 @@
 extern char *bmpBuffer;
 extern s32 bmpBufferPos;
 
-void writeU16LE(u16 arg0) {
-    s32 idx;
+/* Appends a 16-bit value to the BMP buffer in little-endian order (low byte first). */ void writeU16LE(u16 value) {
+    s32 pos;
 
-    idx = bmpBufferPos;
-    bmpBufferPos = idx + 1;
-    bmpBuffer[idx] = arg0;
+    pos = bmpBufferPos;
+    bmpBufferPos = pos + 1;
+    bmpBuffer[pos] = value;
 
-    idx = bmpBufferPos;
-    bmpBufferPos = idx + 1;
-    bmpBuffer[idx] = arg0 >> 8;
+    pos = bmpBufferPos;
+    bmpBufferPos = pos + 1;
+    bmpBuffer[pos] = value >> 8;
 }

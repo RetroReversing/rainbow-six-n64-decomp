@@ -16,24 +16,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000F288(s32, void *, s32, s32);       /* extern */
+M2C_UNK vec3Lerp(s32, void *, s32, s32);       /* extern */
 M2C_UNK vec3SineLerp(s32, void *, s32, s32);       /* extern */
 M2C_UNK animSampleTrack();                            /* extern */
 
-void animUpdateTrack(void *arg0) {
-    s32 temp_a0;
-    u16 temp_v1;
-    void *temp_a1;
+/* Samples the track, then if flag bit 2 is set pulls the output toward the base vector by the track weight (sine-eased when flag bit 8 is set). */ void animUpdateTrack(void *track) {
+    s32 out;
+    u16 flags;
+    void *base;
 
     animSampleTrack();
-    temp_v1 = M2C_FIELD(arg0, u16 *, 2);
-    if (temp_v1 & 2) {
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0x34);
-        temp_a1 = arg0 + 0x1C;
-        if (temp_v1 & 8) {
-            vec3SineLerp(temp_a0, temp_a1, temp_a0, M2C_FIELD(arg0, s32 *, 0x2C));
+    flags = M2C_FIELD(track, u16 *, 2);
+    if (flags & 2) {
+        out = M2C_FIELD(track, s32 *, 0x34);
+        base = track + 0x1C;
+        if (flags & 8) {
+            vec3SineLerp(out, base, out, M2C_FIELD(track, s32 *, 0x2C));
             return;
         }
-        func_8000F288(temp_a0, temp_a1, temp_a0, M2C_FIELD(arg0, s32 *, 0x2C));
+        vec3Lerp(out, base, out, M2C_FIELD(track, s32 *, 0x2C));
     }
 }

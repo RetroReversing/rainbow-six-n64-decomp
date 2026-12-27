@@ -17,22 +17,22 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK playSound(M2C_UNK);                     /* extern */
-M2C_UNK func_80049EF0();                            /* extern */
+M2C_UNK updateCurrentMarker();                            /* extern */
 
-void stepSelectionCounter(void *arg0) {
-    M2C_UNK var_a0;
-    s32 temp_v0;
-    s32 temp_v1;
+/* Moves the widget's selection index back one marker. At the first marker it stays put and plays the blocked sound (0x85); otherwise it refreshes the current marker and plays the select sound (0x80). */ void stepSelectionCounter(void *widget) {
+    M2C_UNK soundId;
+    s32 newIndex;
+    s32 oldIndex;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x30);
-    temp_v0 = temp_v1 - 1;
-    M2C_FIELD(arg0, s32 *, 0x30) = temp_v0;
-    if (temp_v0 < 0) {
-        M2C_FIELD(arg0, s32 *, 0x30) = temp_v1;
-        var_a0 = 0x85;
+    oldIndex = M2C_FIELD(widget, s32 *, 0x30);
+    newIndex = oldIndex - 1;
+    M2C_FIELD(widget, s32 *, 0x30) = newIndex;
+    if (newIndex < 0) {
+        M2C_FIELD(widget, s32 *, 0x30) = oldIndex;
+        soundId = 0x85;
     } else {
-        func_80049EF0();
-        var_a0 = 0x80;
+        updateCurrentMarker();
+        soundId = 0x80;
     }
-    playSound(var_a0);
+    playSound(soundId);
 }

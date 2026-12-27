@@ -9,9 +9,9 @@ typedef struct {
     s32 count;
 } Obj;
 
-void pushWaypoint(Obj *arg0, Vec4 *arg1) {
-    if (arg0->count < 0x18) {
-        arg0->entries[arg0->count] = *arg1;
-        arg0->count++;
+/* Appends a waypoint to the actor's path list if it has room (24 entries max); does nothing when full. */ void pushWaypoint(Obj *actor, Vec4 *point) {
+    if (actor->count < 0x18) {
+        actor->entries[actor->count] = *point;
+        actor->count++;
     }
 }

@@ -20,7 +20,7 @@ void func_8000DB94(void *);
 void func_800333EC(void *);
 void runWeaponSlotAction(void *, void *, s32);
 u8 func_80039DA4(void *);
-s32 func_8003A0FC(void *);
+s32 isWeaponReady(void *);
 void fireWeapon(void *, void *, void *, void *);
 
 /* Runs the current weapon slot each frame. triggerHeld is 0 when the fire button
@@ -38,7 +38,7 @@ void updateWeaponSlot(Actor *actor, s32 triggerHeld) {
             slot->active = 0;
             break;
         }
-        if (func_8003A0FC(slot->obj) == 0) {
+        if (isWeaponReady(slot->obj) == 0) {
             runWeaponSlotAction(actor, slot->obj, 1);
             break;
         }
@@ -62,7 +62,7 @@ void updateWeaponSlot(Actor *actor, s32 triggerHeld) {
             slot->active = 0;
             break;
         }
-        if (func_8003A0FC(slot->obj) == 0) {
+        if (isWeaponReady(slot->obj) == 0) {
             runWeaponSlotAction(actor, slot->obj, 1);
             break;
         }

@@ -51,8 +51,8 @@ typedef struct {
 
 void setTextPos(f32, f32);
 void drawText(s8 *);
-s32 func_80031CE8(Actor *);
-s32 func_80031D20(Actor *);
+s32 getActorAction(Actor *);
+s32 getActorActionParam(Actor *);
 s8 *getActionName(s32);
 s8 *appendString(s8 *, s8 *);
 s32 sprintf(s8 *, s8 *, ...);
@@ -103,8 +103,8 @@ void drawDebugMenu(void) {
     if (debugMenuCursor == lastRow - 1) {
         target = gReticleTarget;
         if (target != NULL) {
-            actionName = getActionName(func_80031CE8(target));
-            sprintf(buf, D_80087780, target->f748, target->f75C, actionName, func_80031D20(target), target->f2C0);
+            actionName = getActionName(getActorAction(target));
+            sprintf(buf, D_80087780, target->f748, target->f75C, actionName, getActorActionParam(target), target->f2C0);
         } else {
             sprintf(buf, D_8008779C);
         }

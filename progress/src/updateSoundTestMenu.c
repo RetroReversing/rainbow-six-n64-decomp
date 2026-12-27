@@ -11,7 +11,7 @@ typedef struct {
 
 extern void setTextPos(f32, f32);
 extern s32 func_80065EC0(s32);
-extern void func_8000CAD8(s32);
+extern void fadeAndStopSound(s32);
 extern s32 startSound(s32, s32, s32);
 extern void drawText(char *);
 extern s32 sprintf(char *, const char *, ...);
@@ -66,7 +66,7 @@ extern Pad *gPadState[];
         }
     }
     if (gPadState[padIdx]->pressed & 0x4000) {
-        func_8000CAD8(8);
+        fadeAndStopSound(8);
     }
     setTextPos(48.0f, 32.0f);
     sprintf(label, D_80087568, gSoundTestBank, gSoundTestFx);

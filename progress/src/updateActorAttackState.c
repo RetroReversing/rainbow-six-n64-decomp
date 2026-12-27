@@ -32,7 +32,7 @@ f32 vec3DistanceBetween(Actor *, Actor *);
 void vec3fNormalize(Vec3f *);
 f32 angleFromToXY(Actor *, Actor *);
 f32 atan2Deg(f32, f32);
-s32 func_80019D88(Actor *, s16);
+s32 getObjPartAnimKey(Actor *, s16);
 s32 isPlayerTeamActor(Actor *);
 s32 isNonPlayerActorIdle(Actor *);
 void setActorAction(Actor *, s32, s32);
@@ -42,12 +42,12 @@ s32 turnActorToYaw(Actor *, f32, f32);
 void steerActorToWaypoint(Actor *);
 s32 isNearPoint2D(Actor *, Vec3f *, f32);
 void *popWaypoint(Actor *);
-void func_80030F98(Actor *);
+void trimTrailingItems(Actor *);
 Vec3f *peekWaypoint(Actor *);
 s32 isActorAction(Actor *, s32);
 void updatePartAnimByPhase(Actor *);
-void func_800332D8(Actor *);
-void func_80033398(Actor *);
+void setPairedPartAnims(Actor *);
+void ensureObjPart2Anim(Actor *);
 void resolveBlockedSightLine(Actor *);
 s32 actorHasSightLine(Actor *, Actor *, s32);
 s32 isActorBlockingPath(Actor *, Actor *);
@@ -98,8 +98,8 @@ stop_and_wait:
         }
         actor->state = 2;
     case 2:
-        func_800332D8(actor);
-        func_80033398(actor);
+        setPairedPartAnims(actor);
+        ensureObjPart2Anim(actor);
         actor->state = 4;
     case 4:
         toTarget.x = target->pos.x - actor->pos.x;
@@ -138,7 +138,7 @@ stop_and_wait:
             return 0;
         }
 
-        if (func_80019D88(actor, 2) != 0x10021) {
+        if (getObjPartAnimKey(actor, 2) != 0x10021) {
             return 0;
         }
         vec3DistanceBetween(target, actor);
@@ -203,7 +203,7 @@ to_state4:
             }
             return 0;
         }
-        func_80030F98(actor);
+        trimTrailingItems(actor);
         return 1;
     case 9:
         func_80037378(actor);

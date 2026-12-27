@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002E2B8(void *); /* matched callee */
-void startActorAlert(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x2C4) == 0) {
-        func_8002E2B8(arg0);
-        M2C_FIELD(arg0, s32 *, 0x2C4) = 8;
+void resetActorAlertState(void *); /* matched callee */
+/* Starts an alert on the actor when its alert timer at +0x2C4 has run out, and sets the timer to 8. */ void startActorAlert(void *actor) {
+    if (M2C_FIELD(actor, s32 *, 0x2C4) == 0) {
+        resetActorAlertState(actor);
+        M2C_FIELD(actor, s32 *, 0x2C4) = 8;
     }
 }

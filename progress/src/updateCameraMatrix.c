@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void Vec3f_Add(void *, void *, void *); /* matched callee */
-M2C_UNK func_8000F7B8(void *, void *);              /* extern */
+M2C_UNK copyMtxRotationTransposed(void *, void *);              /* extern */
 M2C_UNK mtxMultiply(void *, void *, void *);      /* extern */
 M2C_UNK mtxLookAt(void *, M2C_UNK *, M2C_UNK *, void *); /* extern */
 
@@ -49,6 +49,6 @@ M2C_UNK mtxLookAt(void *, M2C_UNK *, M2C_UNK *, void *); /* extern */
         viewMtx = camera + 0x9C;
         mtxLookAt(viewMtx, lookAt, eye, camera + 0x174);
         mtxMultiply(viewMtx, viewMtx, camera + 0x11C);
-        func_8000F7B8(camera + 0xDC, viewMtx);
+        copyMtxRotationTransposed(camera + 0xDC, viewMtx);
     }
 }

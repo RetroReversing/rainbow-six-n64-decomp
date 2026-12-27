@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Sets a 4x4 fixed matrix to identity by zeroing the off-diagonal entries and setting the diagonal to 1.0. */ void setIdentityMtx(void *mtx) {
+/* Sets a 4x4 fixed matrix to identity: zeroes the off-diagonal entries and sets the diagonal to 1.0. */ /* Sets a 4x4 fixed matrix to identity by zeroing the off-diagonal entries and setting the diagonal to 1.0. */ void setIdentityMtx(void *mtx) {
     M2C_FIELD(mtx, s32 *, 4) = 0;
     M2C_FIELD(mtx, s32 *, 8) = 0;
     M2C_FIELD(mtx, s32 *, 0xC) = 0;

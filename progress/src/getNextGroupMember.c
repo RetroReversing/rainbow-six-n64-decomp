@@ -1,15 +1,15 @@
 extern s32 gWorld;
 
-s32 getNextGroupMember(s8 *arg0) {
-    s32 idx;
-    s32 rec;
+/* Returns the member after this one in its group's member list, or 0 at the end of the list. */ s32 getNextGroupMember(s8 *member) {
+    s32 memberIndex;
+    s32 groupOffset;
     s8 *base;
 
-    idx = *(s32 *)(arg0 + 0x75C);
-    rec = *(s32 *)(arg0 + 0x748) * 0xD0;
-    if ((idx + 1) >= *(s32 *)((s8 *)&gWorld + 0x6508 + rec)) {
+    memberIndex = *(s32 *)(member + 0x75C);
+    groupOffset = *(s32 *)(member + 0x748) * 0xD0;
+    if ((memberIndex + 1) >= *(s32 *)((s8 *)&gWorld + 0x6508 + groupOffset)) {
         return 0;
     }
     base = (s8 *)&gWorld + 0x6444;
-    return *(s32 *)(base + idx * 4 + rec);
+    return *(s32 *)(base + memberIndex * 4 + groupOffset);
 }

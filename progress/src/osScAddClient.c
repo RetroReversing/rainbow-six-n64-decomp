@@ -26,12 +26,12 @@ typedef s32 M2C_UNK32;
 
 s32 osSetIntMask(s32);                             /* extern */
 
-void osScAddClient(void *arg0, void *arg1, s32 arg2) {
-    s32 temp_v0;
+/* Adds a client to the front of the scheduler's client list, storing its message queue, with interrupts off. */ void osScAddClient(void *sched, void *client, s32 msgQ) {
+    s32 prevIntMask;
 
-    temp_v0 = osSetIntMask(1);
-    M2C_FIELD(arg1, s32 *, 4) = arg2;
-    M2C_FIELD(arg1, M2C_UNK **, 0) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0x260);
-    M2C_FIELD(arg0, M2C_UNK **, 0x260) = arg1;
-    osSetIntMask(temp_v0);
+    prevIntMask = osSetIntMask(1);
+    M2C_FIELD(client, s32 *, 4) = msgQ;
+    M2C_FIELD(client, M2C_UNK **, 0) = (void *) M2C_FIELD(sched, M2C_UNK **, 0x260);
+    M2C_FIELD(sched, M2C_UNK **, 0x260) = client;
+    osSetIntMask(prevIntMask);
 }

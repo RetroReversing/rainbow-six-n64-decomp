@@ -42,9 +42,9 @@ s32 initAudioFilter();
 extern s32 alMainBusPull;
 extern s32 synCommandAppend;
 
-void alMainBusNew(void *arg0, s32 arg1, s32 arg2) {
-    initAudioFilter(arg0, &alMainBusPull, &synCommandAppend, 7);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/* Initialises a main audio bus with the pull and command-append callbacks, then stores its id and config word. */ void alMainBusNew(void *bus, s32 id, s32 config) {
+    initAudioFilter(bus, &alMainBusPull, &synCommandAppend, 7);
+    M2C_FIELD(bus, s32 *, 0x14) = 0;
+    M2C_FIELD(bus, s32 *, 0x18) = config;
+    M2C_FIELD(bus, s32 *, 0x1C) = id;
 }

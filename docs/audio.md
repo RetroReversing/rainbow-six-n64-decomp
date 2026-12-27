@@ -83,7 +83,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8006EF20` | `alCopy` | libultra C library | Copies a number of bytes from one buffer to another; a simple audio library helper. | Exact bytes |
 | `0x8006F22C` | [alAudioFrame](../progress/src/alAudioFrame.c "[[alAudioFrame]]") | naudio | Builds the audio command list for one frame of output samples; the game calls it every audio frame and passes the list to the RSP. | Its name |
 | `0x8006F420` | `_collectPVoices` | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
-| `0x8006F474` | [\_freePVoice](../progress/src/_freePVoice.c "[[_freePVoice]]") | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
+| `0x8006F474` | `_freePVoice` | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
 | `0x8006F4B4` | `_timeToSamplesNoRound` | naudio | Helper: converts microseconds to an output sample count without rounding. | Its name |
 | `0x8006F4FC` | `_timeToSamples` | naudio | Helper: converts microseconds to an output sample count, rounded to the frame granularity. | Its name |
 | `0x8006F600` | [alSynAddPlayer](../progress/src/alSynAddPlayer.c "[[alSynAddPlayer]]") | libultra | Adds a client player (sequence or sound player) to the synthesizer's list of players called each audio frame. | Its name |

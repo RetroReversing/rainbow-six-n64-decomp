@@ -30,10 +30,10 @@ extern f32 angleFromToXY(Vec3f *, Vec3f *);
 extern f32 vec3fDistance(Vec3f *, Vec3f *);
 extern void sinCosDeg(f32, f32 *, f32 *);
 extern s16 isPortActionHeld(s32);
-extern s16 func_800294B8(s32);
-extern s16 func_8002950C(s32);
-extern s16 func_80029560(s32);
-extern s16 func_800295B4(s32);
+extern s16 getMaskedSlotFlags(s32);
+extern s16 isCamActionHeld(s32);
+extern s16 getMaskedSlotFlagsB(s32);
+extern s16 isCamAltActionHeld(s32);
 extern s16 getPadStickX(s32);
 extern void getPadStickY(s32);
 
@@ -70,19 +70,19 @@ void updateFreeCameraInput(Obj *cam, s32 camIdx) {
     sideDir.x *= speed;
     sideDir.y *= speed;
     sideDir.z *= speed;
-    if (func_80029560(camIdx)) {
+    if (getMaskedSlotFlagsB(camIdx)) {
         func_800196B4(cam, &fwdDir);
         Vec3f_Add(&cam->dst, &cam->dst, &fwdDir);
     }
-    if (func_800295B4(camIdx)) {
+    if (isCamAltActionHeld(camIdx)) {
         func_800196D8(cam, &fwdDir);
         Vec3f_Sub(&cam->dst, &cam->dst, &fwdDir);
     }
-    if (func_800294B8(camIdx)) {
+    if (getMaskedSlotFlags(camIdx)) {
         func_800196B4(cam, &sideDir);
         Vec3f_Add(&cam->dst, &cam->dst, &sideDir);
     }
-    if (func_8002950C(camIdx)) {
+    if (isCamActionHeld(camIdx)) {
         func_800196D8(cam, &sideDir);
         Vec3f_Sub(&cam->dst, &cam->dst, &sideDir);
     }

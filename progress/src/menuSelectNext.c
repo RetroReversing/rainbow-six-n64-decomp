@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 
 s32 playSound();
 
-void menuSelectNext(void *arg0) {
-    u16 temp_a1;
-    u16 temp_v0;
+/* Moves the menu cursor to the next entry. If that entry is disabled (zero), the cursor stays put; otherwise a menu sound plays. */ void menuSelectNext(void *menu) {
+    u16 oldIndex;
+    u16 newIndex;
 
-    temp_a1 = M2C_FIELD(arg0, u16 *, 0x1C);
-    temp_v0 = temp_a1 + 1;
-    M2C_FIELD(arg0, u16 *, 0x1C) = temp_v0;
-    if (*(s32 *)(((s32) (temp_v0 << 0x10) >> 0xE) + M2C_FIELD(arg0, s32 *, 0x18)) == 0) {
-        M2C_FIELD(arg0, u16 *, 0x1C) = temp_a1;
+    oldIndex = M2C_FIELD(menu, u16 *, 0x1C);
+    newIndex = oldIndex + 1;
+    M2C_FIELD(menu, u16 *, 0x1C) = newIndex;
+    if (*(s32 *)(((s32) (newIndex << 0x10) >> 0xE) + M2C_FIELD(menu, s32 *, 0x18)) == 0) {
+        M2C_FIELD(menu, u16 *, 0x1C) = oldIndex;
         return;
     }
-    playSound(0x80, temp_a1);
+    playSound(0x80, oldIndex);
 }

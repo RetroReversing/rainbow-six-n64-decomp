@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK drawTexQuad(s32, s32, f32 *, s32, s32);   /* extern */
-extern s32 gSweepSeed;
+extern s32 gSwaySeed;
 extern s32 D_800894B4;
 
-void drawScanLine(s32 arg0) {
-    f32 sp18[3];
+/* Draws one scan line as a dim grey quad, picking one of two textures from the sweep seed. */ void drawScanLine(s32 line) {
+    f32 color[3];
 
-    sp18[0] = 0.2f;
-    sp18[1] = 0.2f;
-    sp18[2] = 0.2f;
-    drawTexQuad(D_800894B4 + (gSweepSeed & 1), arg0 + 0x18, sp18, arg0 + 0x14, arg0 + 0x3C);
+    color[0] = 0.2f;
+    color[1] = 0.2f;
+    color[2] = 0.2f;
+    drawTexQuad(D_800894B4 + (gSwaySeed & 1), line + 0x18, color, line + 0x14, line + 0x3C);
 }

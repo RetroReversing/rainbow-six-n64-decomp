@@ -27,9 +27,9 @@ s32 initAudioFilter();
 extern s32 alAuxBusPull;
 extern s32 func_8006CF2C;
 
-void alAuxBusNew(void *arg0, s32 arg1, s32 arg2) {
-    initAudioFilter(arg0, &alAuxBusPull, &func_8006CF2C, 6);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/* Initialises an aux audio bus as a filter with the pull and output hooks, clears its field at 0x14 and stores the two setup values. */ void alAuxBusNew(void *aux, s32 arg1, s32 arg2) {
+    initAudioFilter(aux, &alAuxBusPull, &func_8006CF2C, 6);
+    M2C_FIELD(aux, s32 *, 0x14) = 0;
+    M2C_FIELD(aux, s32 *, 0x18) = arg2;
+    M2C_FIELD(aux, s32 *, 0x1C) = arg1;
 }

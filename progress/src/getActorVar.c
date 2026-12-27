@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 void *getObjPart();
 
-s32 getActorVar(s32 arg0, s16 arg1) {
-    void *temp_v0;
+/* Returns the word at +0x24 of the actor's object part with the given id, or 0 if the actor has no such part. */ s32 getActorVar(s32 actor, s16 partId) {
+    void *part;
 
-    temp_v0 = getObjPart(arg0, arg1);
-    if (temp_v0 != NULL) {
-        return M2C_FIELD(temp_v0, s32 *, 0x24);
+    part = getObjPart(actor, partId);
+    if (part != NULL) {
+        return M2C_FIELD(part, s32 *, 0x24);
     }
     return 0;
 }

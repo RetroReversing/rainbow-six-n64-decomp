@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 
 M2C_UNK queueEvent(s32, M2C_UNK);                /* extern */
 extern s32 gSweepLastSeed;
-extern s32 gSweepSeed;
+extern s32 gSwaySeed;
 
-/* Every 0xF1 steps of gSweepSeed, queues one of four sweep sound events chosen by the low two seed bits. */ void maybeQueueSweepSound(s32 defaultEvent) {
+/* Every 0xF1 steps of gSwaySeed, queues one of four sweep sound events chosen by the low two seed bits. */ void maybeQueueSweepSound(s32 defaultEvent) {
     s32 seedBits;
     s32 eventId;
 
     eventId = defaultEvent;
-    if ((gSweepSeed - gSweepLastSeed) >= 0xF1) {
-        gSweepLastSeed = gSweepSeed;
-        seedBits = gSweepSeed & 3;
+    if ((gSwaySeed - gSweepLastSeed) >= 0xF1) {
+        gSweepLastSeed = gSwaySeed;
+        seedBits = gSwaySeed & 3;
         switch (seedBits)
         {
         case 0:

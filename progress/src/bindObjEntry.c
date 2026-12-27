@@ -21,8 +21,8 @@ typedef struct {
 
 extern Table *gCurLevel;
 
-void bindObjEntry(Obj *arg0, s32 arg1) {
-    Entry *e = &gCurLevel->entries[arg1];
-    arg0->entry = e;
-    arg0->vec = e->vec;
+/* Binds an object to entry entryIndex of the current level's entry table: points the object at that entry and copies the entry's position into the object. */ void bindObjEntry(Obj *obj, s32 entryIndex) {
+    Entry *e = &gCurLevel->entries[entryIndex];
+    obj->entry = e;
+    obj->vec = e->vec;
 }

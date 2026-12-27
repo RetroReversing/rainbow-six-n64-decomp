@@ -10,9 +10,9 @@ typedef struct { u8 pad0[0x3248]; f32 dt; } B1;
 typedef struct { u8 pad0[0x30114]; f32 grav; } B2;
 extern B1 gWorld;
 extern B2 gRenderState;
-void updateGlassShard(Obj *arg0) {
-    f32 t = arg0->f14 * gWorld.dt;
-    arg0->f14 -= gRenderState.grav;
-    arg0->f18 += arg0->f1C;
-    arg0->f28 += t;
+/* Advances one glass shard by a frame: the shard's fall speed (+0x14) loses gravity, its height (+0x18) moves by its rate (+0x1C), and its distance (+0x28) grows by the frame step. */ void updateGlassShard(Obj *shard) {
+    f32 frameStep = shard->f14 * gWorld.dt;
+    shard->f14 -= gRenderState.grav;
+    shard->f18 += shard->f1C;
+    shard->f28 += frameStep;
 }

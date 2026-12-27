@@ -1,4 +1,3 @@
-
 typedef struct {
     u8 pad0[0x54];
     void *m54;
@@ -18,9 +17,10 @@ typedef struct {
 } Obj;
 void buildLineQuad(Obj *, s32, s32, void *, s32);
 
-void hudPanelEmitSegment(Obj *arg0) {
-    if (arg0->node != arg0->sub->m54) {
-        s32 a2 = arg0->node->m20;
-        buildLineQuad(arg0, arg0->m24, a2, arg0->m2C, arg0->m3C);
+/* Emits the line segment for the panel's current path node, unless the path has reached its end node. */
+void hudPanelEmitSegment(Obj *panel) {
+    if (panel->node != panel->sub->m54) {
+        s32 nodeValue = panel->node->m20;
+        buildLineQuad(panel, panel->m24, nodeValue, panel->m2C, panel->m3C);
     }
 }

@@ -11,7 +11,7 @@ typedef struct {
     f32 hi;
 } Obj;
 
-void func_8001A8FC(Obj *, s32);
+void orAnimFlags(Obj *, s32);
 void animPostEvent(Obj *, s32);
 void animSyncKeyframe(Obj *);
 
@@ -30,7 +30,7 @@ void animSyncKeyframe(Obj *);
             } else {
                 anim->pos = anim->hi;
                 animSyncKeyframe(anim);
-                func_8001A8FC(anim, 4);
+                orAnimFlags(anim, 4);
             }
         } else if (anim->pos < anim->lo) {
             if (anim->flags & 1) {
@@ -39,7 +39,7 @@ void animSyncKeyframe(Obj *);
             } else {
                 anim->pos = anim->lo;
                 animSyncKeyframe(anim);
-                func_8001A8FC(anim, 4);
+                orAnimFlags(anim, 4);
             }
         } else {
             animSyncKeyframe(anim);

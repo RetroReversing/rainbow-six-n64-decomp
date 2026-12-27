@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK advanceRandom();                            /* extern */
-M2C_UNK func_8001D850(M2C_UNK);                     /* extern */
+M2C_UNK yieldCurrentTask(M2C_UNK);                     /* extern */
 M2C_UNK resetInputState();                            /* extern */
 M2C_UNK pollButtonListeners();                            /* extern */
 M2C_UNK setSceneSlot(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
@@ -30,7 +30,7 @@ extern M2C_UNK commitNextSceneId;
     resetInputState();
     setSceneSlot(0, &D_8008C358, &commitNextSceneId);
 loop_1:
-    func_8001D850(1);
+    yieldCurrentTask(1);
     if (gSceneLoadState != 0) {
         goto loop_1;
     }

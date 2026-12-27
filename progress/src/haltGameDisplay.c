@@ -8,10 +8,10 @@ extern void osViSetMode(OSViMode *);
 extern void osViSetSpecialFeatures(u32);
 extern void osViSwapBuffer(s32);
 extern void osWritebackDCacheAll(void);
-extern s32 func_8000CAD8(s32);
+extern s32 fadeAndStopSound(s32);
 extern void func_800140E4(s32, s32, s32, s32);
 extern void reallocRenderBuffers(s32);
-extern void func_800144E0(void);
+extern void clearFrameBuffer(void);
 extern void resetRumbleThread(void);
 
 extern s32 osTvType;
@@ -30,7 +30,7 @@ void haltGameDisplay(void) {
         func_800140E4(2, 0x280, 0x1E0, 0);
         reallocRenderBuffers(0);
     }
-    func_800144E0();
+    clearFrameBuffer();
     osViSwapBuffer(gFrameBufferBase[0] + gDisp * gFrameBufferStride);
     if (osTvType == 1) {
         gViModeActive = gViModeNtscTemplate;
@@ -39,10 +39,10 @@ void haltGameDisplay(void) {
     }
     osViSetMode(&gViModeActive);
     osViSetSpecialFeatures(2);
-    func_8000CAD8(0);
+    fadeAndStopSound(0);
     osViBlack(1);
     resetRumbleThread();
-    func_800144E0();
+    clearFrameBuffer();
     osWritebackDCacheAll();
     while (1) {
     }

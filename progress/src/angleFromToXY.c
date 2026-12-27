@@ -6,7 +6,7 @@ typedef struct {
 
 f32 atan2Deg(f32, f32);
 
-f32 angleFromToXY(Vec3f *from, Vec3f *to) {
+/* Returns the angle in degrees from one point to another, measured in the XY plane. */ f32 angleFromToXY(Vec3f *from, Vec3f *to) {
     Vec3f delta;
 
     delta.x = to->x - from->x;

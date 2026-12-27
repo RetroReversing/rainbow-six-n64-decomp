@@ -61,7 +61,7 @@ extern void func_800571C0(OSThread *, OSId, void (*)(void *), void *, void *, OS
 extern void func_8005DF20(OSThread *);
 extern void func_8005E970(void);
 extern void func_80057950(OSThread *);
-extern void func_800691F0(OSThread *);
+extern void getMaxSynFxBufferSize(OSThread *);
 extern OSId osGetThreadId(OSThread *);
 extern void func_80057880(OSThread *, OSPri);
 extern OSPri func_8005DFF0(OSThread *);

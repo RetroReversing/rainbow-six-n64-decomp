@@ -8,7 +8,7 @@ void clearWaypoints(Actor *);
 s32 replaceActorAction(Actor *, s32, s32);
 s32 steerActorToWaypoint(Actor *);
 s32 pushWaypoint(Actor *, void *);
-s32 func_80031D20(Actor *);
+s32 getActorActionParam(Actor *);
 s32 isInSpawnBox(Actor *, s32);
 Actor *findTeamTargetActor(Actor *, s32);
 s32 updatePartAnimByPhase(Actor *);
@@ -20,7 +20,7 @@ void *func_800340B8(Actor *);
     void *targetPos;
     u8 unused[0x20];
 
-    target = findTeamTargetActor(actor, func_80031D20(actor));
+    target = findTeamTargetActor(actor, getActorActionParam(actor));
     if (target == NULL) {
         replaceActorAction(actor, 0x33, 0);
         return;

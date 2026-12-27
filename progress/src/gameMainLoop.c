@@ -2,7 +2,7 @@ extern volatile u32 gObjAnimTick;
 extern volatile u32 gObjAnimLastTick;
 extern u32 gObjAnimFrameTicks;
 extern void *gMainAnimChain;
-extern s32 gSweepSeed;
+extern s32 gSwaySeed;
 extern s32 gPaused;
 extern u8 D_80087DA4[];
 extern u8 D_800BF040[];
@@ -14,15 +14,15 @@ void runLevelLoop(void);
 void updateFrameTime(void);
 void profileStart(s32, void *);
 void pollPads(void);
-void func_80029B28(void);
+void updateReplayFrame(void);
 void func_8000D324(void);
-void func_8001C148(void);
+void runCallbackList(void);
 void renderViewports(void);
 void updateSoundSlots(void);
 void updateSoundQueue(void);
 void animAdvanceChain(void *, f32);
 void func_80011C4C(void);
-void func_8001D850(s32);
+void yieldCurrentTask(s32);
 void profileStop(s32);
 /* Main game loop. Starts the level thread, then each frame: advances the random
  * seed and frame timing, polls the pads, runs the level and camera updates
@@ -37,15 +37,15 @@ void gameMainLoop(void) {
     schedAddClient(D_800BF040, client, mq);
     spawnTask(0x400, 0x5000, runLevelLoop, 0, 0x800);
     while (1) {
-        gSweepSeed++;
+        gSwaySeed++;
         updateFrameTime();
         gGravity = gFrameTime * 1.0837333333333334;
         profileStart(0, D_80087DA4);
         pollPads();
-        func_80029B28();
+        updateReplayFrame();
         func_8000D324();
         if (gPaused == 0) {
-            func_8001C148();
+            runCallbackList();
         }
         renderViewports();
         if (gPaused == 0) {
@@ -57,7 +57,7 @@ void gameMainLoop(void) {
         while (gObjAnimTick - gObjAnimLastTick < gObjAnimFrameTicks) {
         }
         gObjAnimLastTick = gObjAnimTick;
-        func_8001D850(1);
+        yieldCurrentTask(1);
         profileStop(0);
     }
 }

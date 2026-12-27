@@ -1,18 +1,18 @@
 extern char gRenderState[];
 void *getSelectionLink(s32);
 
-s32 getSelectedHudTarget(void) {
-    s32 temp_v1;
-    s32 var_s0;
+/* Returns the HUD target matching the selected link's kind: the first or second cached target, or uninitialised if the kind is unknown. */ s32 getSelectedHudTarget(void) {
+    s32 kind;
+    s32 target;
 
-    temp_v1 = *(s32 *)((char *)getSelectionLink(*(s32 *)(gRenderState + 0x25678)) + 0x28);
-    switch (temp_v1) {
+    kind = *(s32 *)((char *)getSelectionLink(*(s32 *)(gRenderState + 0x25678)) + 0x28);
+    switch (kind) {
         case 0:
-            var_s0 = *(s32 *)(gRenderState + 0x25670);
+            target = *(s32 *)(gRenderState + 0x25670);
             break;
         case 1:
-            var_s0 = *(s32 *)(gRenderState + 0x25674);
+            target = *(s32 *)(gRenderState + 0x25674);
             break;
     }
-    return var_s0;
+    return target;
 }

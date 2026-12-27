@@ -12,15 +12,15 @@ typedef struct {
 } Globals;
 
 void restartObjPartAnim(Actor *, s32, s32);
-void func_80019CC8(Actor *, s32, s32);
-void func_8002F3D0(Actor *, s32);
+void setObjPartWord28(Actor *, s32, s32);
+void setObjPartPairAnim(Actor *, s32);
 extern Globals gWorld;
 
 /* Holds an actor in action 0x4D001 for max * 300 time units (scaled by gWorld.dt), then ends the hold and returns 1; returns 0 while still holding. */ s32 updateActorHoldTimer(Actor *actor) {
     switch (actor->state) {
         case 0:
-            func_8002F3D0(actor, 0x4D001);
-            func_80019CC8(actor, 3, 0);
+            setObjPartPairAnim(actor, 0x4D001);
+            setObjPartWord28(actor, 3, 0);
             actor->state = 1;
             actor->max *= 300.0f;
         case 1:

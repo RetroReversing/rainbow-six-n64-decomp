@@ -2,6 +2,6 @@
 s32 guRandom(void); /* matched callee */
 extern f64 D_80087B30;
 
-f32 randomFloat(void) {
+/* Returns a pseudo-random float from about -1 to 1, built from guRandom. */ f32 randomFloat(void) {
     return (f32) ((f64) (f32) guRandom() / D_80087B30);
 }

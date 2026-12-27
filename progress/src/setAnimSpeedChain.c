@@ -1,2 +1,2 @@
 extern void setAnimSpeed(void *, float);
-void setAnimSpeedChain(void *arg0, float arg1) { void *p = arg0; while (p != 0) { setAnimSpeed(p, arg1); p = *(void **)((char *)p + 0x40); } }
+/* Sets the playback speed on every animation in a chain, following the next-pointer at offset 0x40 until it is null. */ void setAnimSpeedChain(void *firstAnim, float speed) { void *anim = firstAnim; while (anim != 0) { setAnimSpeed(anim, speed); anim = *(void **)((char *)anim + 0x40); } }

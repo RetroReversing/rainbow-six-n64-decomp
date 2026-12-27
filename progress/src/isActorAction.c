@@ -16,10 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80031CE8(s32);                             /* extern */
+s32 getActorAction(s32 actor);                      /* extern */
 M2C_UNK nullActorHook();                            /* extern */
 
-s32 isActorAction(s32 arg0, s32 arg1) {
+/* Returns 1 if the actor's current action equals the given action id, 0 otherwise. */
+s32 isActorAction(s32 actor, s32 action) {
     nullActorHook();
-    return func_80031CE8(arg0) == arg1;
+    return getActorAction(actor) == action;
 }

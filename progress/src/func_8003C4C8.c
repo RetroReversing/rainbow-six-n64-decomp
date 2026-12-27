@@ -72,10 +72,10 @@ f32 sinDeg(f32);
 f32 cosDeg(f32);
 f32 atan2Deg(f32, f32);
 s32 setObjPartAnim(Actor *, s16, s32);
-s16 func_80029560(s32);
-s16 func_800295B4(s32);
+s16 getMaskedSlotFlagsB(s32);
+s16 isCamAltActionHeld(s32);
 void func_8002E014(Actor *, Vec3f);
-void func_8002E2B8(Actor *);
+void resetActorAlertState(Actor *);
 void updateActorSurface(Actor *, s32);
 s32 turnActorToYaw(Actor *, f32, f32);
 void steerActorToWaypoint(Actor *);
@@ -85,8 +85,8 @@ void pushWaypoint(Actor *, Waypoint4 *);
 Vec3f *peekWaypoint(Actor *);
 void updatePartAnimByPhase(Actor *);
 void startActorPartAnims(Actor *);
-void func_80033468(Actor *);
-void func_800334B0(Actor *);
+void startActorLadderPartAnims(Actor *);
+void setLadderClimbAnims(Actor *);
 s32 findOverlappingActor(Actor *, f32 *);
 void syncLadderGroupState(Actor *, s32);
 void popGroupActionsExcept(Actor *, s32);
@@ -206,10 +206,10 @@ s32 func_8003C4C8(Actor *arg0) {
     case 9:
         assignGroupToLadder(arg0, 0);
         arg0->unk10C = 1.0f;
-        if (idx >= 0 && func_800295B4(idx) != 0) {
+        if (idx >= 0 && isCamAltActionHeld(idx) != 0) {
             syncLadderGroupState(arg0, 1);
             arg0->unk938 = 1;
-            func_800334B0(arg0);
+            setLadderClimbAnims(arg0);
             arg0->unk2C0 = 7;
         } else {
             sp30[0] = arg0->pos.x - 121.92;
@@ -226,10 +226,10 @@ s32 func_8003C4C8(Actor *arg0) {
                 arg0->unk950 = arg0->unk944 + sinDeg(arg0->unk34) * 60.96;
                 arg0->unk2C0 = 10;
             } else {
-                func_80033468(arg0);
+                startActorLadderPartAnims(arg0);
                 if (idx < 0) {
                     arg0->pos.z += gFrameTime * 3.048;
-                } else if (func_80029560(idx) == 0) {
+                } else if (getMaskedSlotFlagsB(idx) == 0) {
                     arg0->unk10C = 0.0f;
                     return 0;
                 } else {
@@ -262,7 +262,7 @@ s32 func_8003C4C8(Actor *arg0) {
         arg0->unk940 = (arg0->pos.x - sp20.x) / 70.0f;
         arg0->unk944 = (arg0->pos.y - sp20.y) / 70.0f;
         arg0->unk948 = (arg0->pos.z - sp20.z) / 70.0f;
-        func_800334B0(arg0);
+        setLadderClimbAnims(arg0);
         arg0->unk2C0 = 6;
         /* fallthrough */
     case 6:
@@ -280,10 +280,10 @@ s32 func_8003C4C8(Actor *arg0) {
     case 7:
         assignGroupToLadder(arg0, 1);
         arg0->unk10C = 1.0f;
-        if (idx >= 0 && func_80029560(idx) != 0) {
+        if (idx >= 0 && getMaskedSlotFlagsB(idx) != 0) {
             syncLadderGroupState(arg0, 0);
             arg0->unk938 = 0;
-            func_80033468(arg0);
+            startActorLadderPartAnims(arg0);
             arg0->unk2C0 = 9;
         } else {
             sp30[0] = arg0->pos.x - 60.96;
@@ -296,10 +296,10 @@ s32 func_8003C4C8(Actor *arg0) {
                 arg0->unk10C = 0.0f;
                 return 0;
             } else {
-                func_800334B0(arg0);
+                setLadderClimbAnims(arg0);
                 if (idx < 0) {
                     arg0->pos.z -= gFrameTime * 3.048;
-                } else if (func_800295B4(idx) != 0) {
+                } else if (isCamAltActionHeld(idx) != 0) {
                     arg0->unk10C = 1.0f;
                     arg0->pos.z -= gFrameTime * 3.048;
                 } else {
@@ -314,7 +314,7 @@ s32 func_8003C4C8(Actor *arg0) {
                         arg0->unk2C0 = 13;
                     } else {
                         arg0->unk2C4 = 0;
-                        func_8002E2B8(arg0);
+                        resetActorAlertState(arg0);
                         arg0->unk724 = NULL;
                         return 1;
                     }
@@ -376,7 +376,7 @@ s32 func_8003C4C8(Actor *arg0) {
         }
         if (idx >= 0) {
             arg0->unk2C4 = 0;
-            func_8002E2B8(arg0);
+            resetActorAlertState(arg0);
             arg0->unk724 = NULL;
             return 1;
         }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 acquireTexture(s32);                             /* extern */
 M2C_UNK releaseTexture(s32);                         /* extern */
-M2C_UNK func_80042C34(void *, M2C_UNK);             /* extern */
+M2C_UNK skipKitSlotEntries(void *, M2C_UNK);             /* extern */
 
 /* Swaps the slot's texture to texId when it changed (releasing the old one), then copies srcTex into the slot or, if it is NULL, copies the slot's loadout halfwords. */ void updateKitSlot(void *slot, void *srcTex, s32 texId) {
     s32 newTexHandle;
@@ -29,7 +29,7 @@ M2C_UNK func_80042C34(void *, M2C_UNK);             /* extern */
         M2C_FIELD(slot, s32 *, 0x24) = texId;
         M2C_FIELD(slot, s32 *, 0x28) = newTexHandle;
     }
-    func_80042C34(slot, 0);
+    skipKitSlotEntries(slot, 0);
     if (srcTex != NULL) {
         M2C_FIELD(slot, M2C_UNK **, 8) = srcTex;
         return;

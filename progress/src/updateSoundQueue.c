@@ -3,7 +3,7 @@ extern int gSoundQueueTail;
 extern int gQueuedSoundHandle;
 s32 isSoundActive();
 s32 startSound();
-extern s32 gSweepSeed;
+extern s32 gSwaySeed;
 
 typedef struct {
     s32 m0;
@@ -19,7 +19,7 @@ extern IndexedRow gSoundQueue[];
     if ((gSoundQueueHead != gSoundQueueTail) && (isSoundActive(gQueuedSoundHandle) == 0)) {
         framesLeft = gSoundQueue[gSoundQueueHead].m4;
         if (framesLeft == 0) {
-            if ((gSweepSeed - gSoundQueue[gSoundQueueHead].m8) < 0x5A) {
+            if ((gSwaySeed - gSoundQueue[gSoundQueueHead].m8) < 0x5A) {
                 gQueuedSoundHandle = startSound(gSoundQueue[gSoundQueueHead].m0, 0xFF, 0x80);
             }
             nextHead = gSoundQueueHead + 1;

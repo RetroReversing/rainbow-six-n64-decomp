@@ -7,12 +7,12 @@ typedef s32 M2C_UNK;
 void func_8004EDD4(void);
 M2C_UNK playSound(M2C_UNK);
 M2C_UNK preparePakSlots(u16, s32, s32, M2C_UNK *);
-M2C_UNK func_8001FAAC(s32);
+M2C_UNK getPakSlotRepairId(s32);
 s32 findFreePakSlot(s32 *, M2C_UNK);
 M2C_UNK setSceneLoadState(M2C_UNK *, M2C_UNK);
 void *getSelectionLink();
 M2C_UNK showPakRepairResult(s32);
-M2C_UNK func_8004ED6C();
+M2C_UNK clearRepairResultObj();
 s32 checkSaveFileSpace(M2C_UNK);
 extern s32 D_8007E5C0;
 extern u16 saveCompanyCode;
@@ -27,7 +27,7 @@ extern M2C_UNK gRenderState;
     s32 var_a0;
 
     if (M2C_FIELD(&gRenderState, s32 *, 0x25404) != 0) {
-        func_8004ED6C();
+        clearRepairResultObj();
         goto block_13;
     }
     var_a0 = M2C_FIELD(getSelectionLink(), s32 *, 0x28);
@@ -56,7 +56,7 @@ block_13:
 case_2:
     preparePakSlots(saveCompanyCode, saveGameCode, D_8007E5C0, &sp10);
     if ((findFreePakSlot(&sp14, 1) == 0) && (sp14 != -1)) {
-        func_8001FAAC(sp14);
+        getPakSlotRepairId(sp14);
     }
     var_a0 = checkSaveFileSpace(-1);
     showPakRepairResult((var_a0 != 5) & (var_a0 != 2));

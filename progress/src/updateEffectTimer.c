@@ -1,4 +1,4 @@
-f32 func_80040860(void);
+f32 getCurrentTimeSec(void);
 s32 func_80041BD4(s32);
 extern f64 D_8008C4F0;
 
@@ -8,7 +8,7 @@ extern f64 D_8008C4F0;
     s32 alive;
     void *node;
 
-    now = func_80040860();
+    now = getCurrentTimeSec();
     elapsed = *(f32 *)((char *)timer + 8);
     if (now < elapsed) {
         *(f32 *)((char *)timer + 8) = (f32) ((f64) elapsed - D_8008C4F0);

@@ -9,6 +9,9 @@
 typedef struct { f32 x; f32 y; f32 z; } Vec3T;
 f32 sqrtf(f32);
 
-/* Returns the length of the vector v. */ f32 vec3fLength(Vec3T *v) {
-    return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+/**
+ * Returns the length of a 3D float vector.
+ */
+f32 vec3fLength(Vec3T *vec) {
+    return sqrtf(vec->x * vec->x + vec->y * vec->y + vec->z * vec->z);
 }

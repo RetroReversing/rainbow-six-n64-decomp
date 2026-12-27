@@ -37,7 +37,7 @@ typedef struct {
 
 extern Replay *heapAlloc(s32);
 extern void saveReplayFile(void);
-extern void func_80029AC0(void);
+extern void freeRenderBuffers(void);
 
 extern s32 gActorCount;
 extern Actor *gActorList[];
@@ -79,7 +79,7 @@ extern f32 gFrameTime;
             replay->count++;
         } else {
             saveReplayFile();
-            func_80029AC0();
+            freeRenderBuffers();
             replayActive = 0;
         }
     }

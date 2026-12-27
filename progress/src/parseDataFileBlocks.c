@@ -1,5 +1,5 @@
 void readToken(void *, void *);
-void func_80046410(const char *);
+void skipUntilToken(const char *);
 void parseConfigBlock(void);
 void parseStateScript(void);
 s32 strCompare(void *, const char *);
@@ -14,9 +14,9 @@ extern s32 gRenderState;
     char *token;
 
     if (fileName == 0) {
-        func_80046410(kTokenOpenBrace);
+        skipUntilToken(kTokenOpenBrace);
     } else {
-        func_80046410(fileName);
+        skipUntilToken(fileName);
         parserState = (char *)&gRenderState;
         parserState += 0x24AD0;
         token = (char *)&gRenderState;

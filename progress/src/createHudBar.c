@@ -42,7 +42,7 @@ typedef struct {
 } Obj;
 
 extern void *createEffectTimer(void);
-extern void func_80041364(void *, s32, s32);
+extern void setMapPointPos(void *, s32, s32);
 extern void setObjVec2(void *, f32, f32);
 extern void func_8004232C(void);
 extern void func_800425E8(Obj *, s16);
@@ -55,9 +55,9 @@ extern void setHudMapObjRect(void *, s32, s32, s32, s32);
 extern void func_80056CBC(void *, f32);
 extern void func_80056CC4(void *, f32, f32);
 extern void func_80056CD0(void *, f32);
-extern void func_80056CD8(void *, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80056D10(void *, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80056D48(void *, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void setHudObjColors(void *, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void setHudElementStyle(void *, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void setHudObjAltColors(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80056D80(void *, s8, s8);
 
 extern State *gCurLevel;
@@ -86,11 +86,11 @@ extern State *gCurLevel;
     hudBarInit(bar->m24);
     setHudMapObjRect(bar->m24, x, y, w, h);
     func_80056CBC(bar->m24, 15.0f);
-    func_80056CD8(bar->m24, 0, 0, 0x80, 0xFF, 0x80, 0, 0, 0xFF);
+    setHudObjColors(bar->m24, 0, 0, 0x80, 0xFF, 0x80, 0, 0, 0xFF);
     func_80056CC4(bar->m24, 4.0f, 6.0f);
-    func_80056D10(bar->m24, 0xFF, 0xFF, 0xFF, 0x60, 0xFF, 0xFF, 0xFF, 0xFF);
+    setHudElementStyle(bar->m24, 0xFF, 0xFF, 0xFF, 0x60, 0xFF, 0xFF, 0xFF, 0xFF);
     func_80056CD0(bar->m24, 4.0f);
-    func_80056D48(bar->m24, 0, 0xFF, 0, 0xFF, 0xFF, 0, 0, 0xFF);
+    setHudObjAltColors(bar->m24, 0, 0xFF, 0, 0xFF, 0xFF, 0, 0, 0xFF);
     func_80056D80(bar->m24, 0, 0);
     bar->m28 = -1;
     bar->m2C = 0x7FFF;
@@ -105,7 +105,7 @@ extern State *gCurLevel;
         }
     }
     updateObjBounds(bar, found->id);
-    func_80041364(bar->mC, bar->m34, bar->m38);
+    setMapPointPos(bar->mC, bar->m34, bar->m38);
     setObjVec2(bar->mC, 0.15f, 0.15f);
     return bar;
 }

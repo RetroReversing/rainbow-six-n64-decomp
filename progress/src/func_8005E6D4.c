@@ -59,8 +59,8 @@ void drawTexEntry(s32, f32, f32, f32, f32);
 void playSound(s32);
 void queueEvent(s32, s32);
 void applyMaterialState(u8 *, s32);
-void func_8002DEEC(MissionObj *, s32);
-void func_80031D9C(MissionObj *, s32);
+void setActorGroupValue(MissionObj *, s32);
+void setActorSlot(MissionObj *, s32);
 void resetActorState(MissionObj *);
 void broadcastTeamEvent(s16);
 MissionObj *getNextGroupMember(MissionObj *);
@@ -208,7 +208,7 @@ void func_8005E6D4(Screen *s_in, f32 arg1) {
             }
             D_800C1F16[gMenuPlayer] = val1;
             resetActorState(D_800B4F20);
-            func_80031D9C(obj, gMenuPlayer + 1);
+            setActorSlot(obj, gMenuPlayer + 1);
             D_800B4F20 = obj;
         }
         if (func_8005A668(arg0->items[1])) {
@@ -233,7 +233,7 @@ void func_8005E6D4(Screen *s_in, f32 arg1) {
             v0 = *arg0->items[0]->val;
             v2 = *arg0->items[2]->val;
             while (obj != NULL) {
-                func_8002DEEC(obj, v0);
+                setActorGroupValue(obj, v0);
                 obj = getNextGroupMember(obj);
             }
             switch (v2) {

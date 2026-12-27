@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000F95C(void *, void *); /* matched callee */
+void copyMotionVectors(void *, void *); /* matched callee */
 void * allocMatrix(void); /* matched callee */
 M2C_UNK floatMtxToFixed(void *, void *);              /* extern */
-M2C_UNK func_80025770(M2C_UNK, void *, void *, M2C_UNK); /* extern */
+M2C_UNK addObjGroupEntry(M2C_UNK, void *, void *, M2C_UNK); /* extern */
 extern s32 gCurOwnerId;
 extern s32 gCurObj;
 extern void *gCurLevel;
@@ -33,17 +33,17 @@ extern void *gCurLevel;
     if (M2C_FIELD(slot, s32 *, 0) != gCurOwnerId) {
         M2C_FIELD(slot, s32 *, 0) = (s32) gCurOwnerId;
         if (M2C_FIELD(slot, s32 *, 4) & 8) {
-            func_8000F95C(slot + 0x68, gCurObj + 0xDC);
+            copyMotionVectors(slot + 0x68, gCurObj + 0xDC);
         }
         mtx = allocMatrix();
         floatMtxToFixed(slot + 0x68, mtx);
         if (*M2C_FIELD(slot, s32 **, 0x20) & 0x8000)
         {
-          func_80025770(1, slot, mtx, extra);
+          addObjGroupEntry(1, slot, mtx, extra);
         }
         else
         {
-          func_80025770(0, slot, mtx, extra);
+          addObjGroupEntry(0, slot, mtx, extra);
         }
     }
 }

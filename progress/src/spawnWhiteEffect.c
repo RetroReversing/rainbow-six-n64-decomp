@@ -1,7 +1,7 @@
 void *allocEffect(s32);
 extern s32 D_800894CC;
-extern s32 func_8000914C;
-extern s32 func_80009190;
+extern s32 updateWhiteEffect;
+extern s32 drawEffectSpriteQuad;
 
 typedef struct {
     s16 m0;
@@ -24,8 +24,8 @@ typedef struct {
     effect = allocEffect(3);
     if (effect != NULL) {
         param = D_800894CC;
-        (((Rec_func_800090D0_temp_v0 *) effect)->m4) = &func_8000914C;
-        (((Rec_func_800090D0_temp_v0 *) effect)->m8) = &func_80009190;
+        (((Rec_func_800090D0_temp_v0 *) effect)->m4) = &updateWhiteEffect;
+        (((Rec_func_800090D0_temp_v0 *) effect)->m8) = &drawEffectSpriteQuad;
         (((Rec_func_800090D0_temp_v0 *) effect)->m0) = 0x10;
         (((Rec_func_800090D0_temp_v0 *) effect)->m1C) = 0xFF;
         (((Rec_func_800090D0_temp_v0 *) effect)->m1D) = 0xFF;

@@ -10,7 +10,7 @@ typedef struct {
 } Camera;
 
 f32 vec3DistanceBetween(Vec3f *, Camera *);
-void func_8000F464(Vec3f *, Vec3f *, void *);
+void vec3fTransformPoint(Vec3f *, Vec3f *, void *);
 f32 cosDeg(f32);
 f32 atan2Deg(f32, f32);
 
@@ -38,7 +38,7 @@ void sfxCalcVolPan(Vec3f *srcPos, s32 vol, s32 *outPan, s32 *outVol) {
     }
     *outVol = (s32)(vol * atten);
     if (dist > 1.0) {
-        func_8000F464(&rel, srcPos, &gCurObj->mtx);
+        vec3fTransformPoint(&rel, srcPos, &gCurObj->mtx);
         *outPan = (s32)(cosDeg(atan2Deg(rel.z, rel.x)) * 127.0 + 128.0);
     } else {
         *outPan = 0x7F;

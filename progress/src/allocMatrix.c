@@ -16,23 +16,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007E308;
+extern s32 gMatrixPoolIndex;
 extern M2C_UNK gRenderState;
 
+/* Hands out the next 64-byte matrix slot from a ring of 0x500 slots, wrapping back to the start. */
 void *allocMatrix(void) {
-    s32 temp_v0;
-    s32 temp_v1;
-    void *temp_a0;
-    void *var_v1;
+    s32 nextIndex;
+    s32 byteOffset;
+    void *poolBase;
+    void *slot;
 
-    temp_a0 = (char *)&gRenderState + 0x3D8E0;
-    temp_v1 = D_8007E308 << 6;
-    temp_v0 = D_8007E308 + 1;
-    D_8007E308 = temp_v0;
-    var_v1 = temp_v1 + temp_a0;
-    if (temp_v0 >= 0x500) {
-        var_v1 = temp_a0;
-        D_8007E308 = 1;
+    poolBase = (char *)&gRenderState + 0x3D8E0;
+    byteOffset = gMatrixPoolIndex << 6;
+    nextIndex = gMatrixPoolIndex + 1;
+    gMatrixPoolIndex = nextIndex;
+    slot = byteOffset + poolBase;
+    if (nextIndex >= 0x500) {
+        slot = poolBase;
+        gMatrixPoolIndex = 1;
     }
-    return var_v1;
+    return slot;
 }

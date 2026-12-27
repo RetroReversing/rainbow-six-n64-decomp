@@ -20,7 +20,7 @@ void osCreateMesgQueue(void *, s32, s32); /* matched callee */
 M2C_UNK contReadStatus(void *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK osSendMesg(void *, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, void *, M2C_UNK);   /* extern */
-extern s32 D_8007E520;
+extern s32 gPakQueuesInited;
 extern M2C_UNK gRenderState;
 extern M2C_UNK gWorld;
 
@@ -31,8 +31,8 @@ extern M2C_UNK gWorld;
     void *pakQueue;
     void *siEventQueue;
 
-    if (D_8007E520 == 0) {
-        D_8007E520 = 1; pakQueueOffset = 0x243C8;
+    if (gPakQueuesInited == 0) {
+        gPakQueuesInited = 1; pakQueueOffset = 0x243C8;
         pakQueue = (char *)&gRenderState + pakQueueOffset;
         osCreateMesgQueue(pakQueue, (s32) ((char *)&gRenderState + 0x243C0), 1);
         osSendMesg(pakQueue, 0, 0);

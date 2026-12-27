@@ -3,7 +3,7 @@ extern s32 isNonPlayerActorIdle(void *);
 extern void setActorAction(void *, s32, s32);
 extern void replaceActorAction(void *, s32, s32);
 extern void pushWaypoint(void *, f32 *);
-extern u32 func_80031CE8(void *);
+extern u32 getActorAction(void *);
 extern void nullActorHook(void *);
 extern s32 D_80083EF8;
 extern f64 D_8008AF68;
@@ -34,7 +34,7 @@ extern f64 D_8008AF68;
     if (isPlayerTeamActor(actor) != 0) {
         return;
     }
-    mode = func_80031CE8(actor);
+    mode = getActorAction(actor);
     if (mode == 4) {
         goto block_448;
     }

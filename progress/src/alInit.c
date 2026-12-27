@@ -1,7 +1,7 @@
 /* identical to func_80076160 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alInit in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80023DA0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80069750 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to waitForAudioSignal in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80019EE0 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alInit in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alInit in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */

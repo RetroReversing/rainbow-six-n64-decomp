@@ -19,10 +19,13 @@ extern f32 m2c_fbits;
 char * strcpy(char *, char *); /* matched callee */
 extern M2C_UNK gRenderState;
 
-void setSceneSlot(s32 arg0, s8 *arg1, s32 arg2) {
-    s32 temp_s0;
+/**
+ * Sets a scene slot's name and value in the render state.
+ */
+void setSceneSlot(s32 slot, s8 *name, s32 value) {
+    s32 slotOffset;
 
-    temp_s0 = arg0 * 0x10;
-    strcpy(temp_s0 + ((char *)&gRenderState + 0x24698), arg1);
-    *((M2C_UNK *)((s8 *)&gRenderState + 0x246A4 + temp_s0)) = arg2;
+    slotOffset = slot * 0x10;
+    strcpy(slotOffset + ((char *)&gRenderState + 0x24698), name);
+    *((M2C_UNK *)((s8 *)&gRenderState + 0x246A4 + slotOffset)) = value;
 }

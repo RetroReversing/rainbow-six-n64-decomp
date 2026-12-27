@@ -1,12 +1,12 @@
 void playSound(s32);
 
-void menuSelectPrev(void *arg0) {
-    u16 v;
+/* Moves the menu selection back one entry and plays the cursor sound; stays put at the first entry. */ void menuSelectPrev(void *menu) {
+    u16 oldIndex;
 
-    v = *(u16 *)((u8 *)arg0 + 0x1C);
-    *(u16 *)((u8 *)arg0 + 0x1C) = v - 1;
-    if ((s16)(v - 1) < 0) {
-        *(u16 *)((u8 *)arg0 + 0x1C) = v;
+    oldIndex = *(u16 *)((u8 *)menu + 0x1C);
+    *(u16 *)((u8 *)menu + 0x1C) = oldIndex - 1;
+    if ((s16)(oldIndex - 1) < 0) {
+        *(u16 *)((u8 *)menu + 0x1C) = oldIndex;
         return;
     }
     playSound(0x80);

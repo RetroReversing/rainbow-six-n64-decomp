@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80031010();                            /* extern */
 
-void resetHoldTimer(void *arg0) {
-    if (!(M2C_FIELD(arg0, s32 *, 0x758) & 0x20)) {
-        M2C_FIELD(arg0, f32 *, 0x6F8) = 30.0f;
+/* Unless flag 0x20 is set in the actor's flags at 0x758, resets its timer at 0x6F8 to 30 and runs the actor's action update. */ void resetHoldTimer(void *actor) {
+    if (!(M2C_FIELD(actor, s32 *, 0x758) & 0x20)) {
+        M2C_FIELD(actor, f32 *, 0x6F8) = 30.0f;
         func_80031010();
     }
 }

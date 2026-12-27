@@ -1,6 +1,6 @@
-extern TexCache *gTexCache;
+extern TexCache *gSampleIndex;
 extern s32 gFilesOpen;
-extern s32 gSweepSeed;
+extern s32 gSwaySeed;
 
 u8 *loadTexData(s32);
 u8 *heapAlloc(s32);
@@ -13,32 +13,32 @@ u8 *getTexTable(s32 texId) {
     s32 idx = (texId >> 8) & 0x1FFF;
     s32 sub = (texId >> 21) & 0x1FF;
 
-    gTexCache->entries[idx].stamp = gSweepSeed;
-    if (gTexCache->entries[idx].data == NULL) {
-        s16 count = gTexCache->entries[idx].decodeMode;
+    gSampleIndex->entries[idx].stamp = gSwaySeed;
+    if (gSampleIndex->entries[idx].data == NULL) {
+        s16 count = gSampleIndex->entries[idx].decodeMode;
         if (count == 0) {
-            gTexCache->entries[idx].data = loadTexData(idx);
+            gSampleIndex->entries[idx].data = loadTexData(idx);
         } else {
-            u8 *buf = heapAlloc(gTexCache->entries[idx].allocSize);
+            u8 *buf = heapAlloc(gSampleIndex->entries[idx].allocSize);
             if (buf != NULL) {
                 u8 *tmp = loadTexData(idx);
                 if (tmp != NULL) {
                     decodeTexData(tmp, buf, count);
                     heapFree(tmp);
-                    gTexCache->entries[idx].data = buf;
+                    gSampleIndex->entries[idx].data = buf;
                 } else {
                     heapFree(buf);
                 }
             }
         }
-        if (gTexCache->entries[idx].data == NULL) {
+        if (gSampleIndex->entries[idx].data == NULL) {
             return NULL;
         }
         gFilesOpen++;
     }
     if (sub != 0) {
-        return gTexCache->entries[idx].data + ((s32 *)gTexCache->entries[idx].data)[sub - 1];
+        return gSampleIndex->entries[idx].data + ((s32 *)gSampleIndex->entries[idx].data)[sub - 1];
     } else {
-        return gTexCache->entries[idx].data;
+        return gSampleIndex->entries[idx].data;
     }
 }

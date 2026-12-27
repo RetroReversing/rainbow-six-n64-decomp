@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 HuVecIsEqual(void *arg0, void *arg1) {
-    s32 var_v0;
+/* Returns 1 if the two 3-float vectors are exactly equal on x, y and z, otherwise 0. */ s32 HuVecIsEqual(void *vecA, void *vecB) {
+    s32 isEqual;
 
-    var_v0 = 0;
-    if ((M2C_FIELD(arg0, f32 *, 0) == M2C_FIELD(arg1, f32 *, 0)) && (M2C_FIELD(arg0, f32 *, 4) == M2C_FIELD(arg1, f32 *, 4)) && (M2C_FIELD(arg0, f32 *, 8) == M2C_FIELD(arg1, f32 *, 8))) {
-        var_v0 = 1;
+    isEqual = 0;
+    if ((M2C_FIELD(vecA, f32 *, 0) == M2C_FIELD(vecB, f32 *, 0)) && (M2C_FIELD(vecA, f32 *, 4) == M2C_FIELD(vecB, f32 *, 4)) && (M2C_FIELD(vecA, f32 *, 8) == M2C_FIELD(vecB, f32 *, 8))) {
+        isEqual = 1;
     }
-    return var_v0;
+    return isEqual;
 }

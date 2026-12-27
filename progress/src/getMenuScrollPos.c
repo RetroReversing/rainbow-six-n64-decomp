@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 extern void *gMenuScroll;
 
-void getMenuScrollPos(s32 *arg0, s32 *arg1) {
+/* Reads the active menu scroll's current item position into outX and outY; does nothing when no menu scroll exists. */ void getMenuScrollPos(s32 *outX, s32 *outY) {
     if (gMenuScroll != NULL) {
-        *arg0 = (s32) **M2C_FIELD(M2C_FIELD(gMenuScroll, M2C_UNK **, 4), s16 ***, 0xC);
-        *arg1 = (s32) M2C_FIELD(*M2C_FIELD(M2C_FIELD(gMenuScroll, M2C_UNK **, 4), void ***, 0xC), s16 *, 2);
+        *outX = (s32) **M2C_FIELD(M2C_FIELD(gMenuScroll, M2C_UNK **, 4), s16 ***, 0xC);
+        *outY = (s32) M2C_FIELD(*M2C_FIELD(M2C_FIELD(gMenuScroll, M2C_UNK **, 4), void ***, 0xC), s16 *, 2);
     }
 }

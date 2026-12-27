@@ -1,4 +1,4 @@
-extern void *D_8007E450;
+extern void *gNodePoolBuf;
 extern char gRenderState[];
 extern char gWorld[];
 
@@ -13,7 +13,7 @@ void buildNodeFreeList(void) {
     count = *(s32 *)(gWorld + 0x6920);
     i = 0;
     if (i < count) {
-        pool = (char *)D_8007E450;
+        pool = (char *)gNodePoolBuf;
         offset = 8;
         node = pool;
         do {
@@ -23,6 +23,6 @@ void buildNodeFreeList(void) {
             node += 8;
         } while (i < count);
     }
-    *(s32 *)((char *)D_8007E450 + *(s32 *)(gWorld + 0x6920) * 8 - 4) = 0;
-    *(void **)(gRenderState + 0x352C4) = D_8007E450;
+    *(s32 *)((char *)gNodePoolBuf + *(s32 *)(gWorld + 0x6920) * 8 - 4) = 0;
+    *(void **)(gRenderState + 0x352C4) = gNodePoolBuf;
 }

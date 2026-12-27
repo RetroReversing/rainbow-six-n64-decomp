@@ -16,23 +16,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80049EF0(void *); /* matched callee */
+void updateCurrentMarker(void *); /* matched callee */
 M2C_UNK playSound(M2C_UNK);                     /* extern */
 
-void advanceSelectionIndex(void *arg0) {
-    M2C_UNK var_a0;
-    s32 temp_a1;
-    s32 temp_v0;
+/* Moves a widget's selection index (0x30) forward by one. At the end of the list (count at 0x2C) it stays put and plays sound 0x85; otherwise it updates the current marker and plays sound 0x80. */ void advanceSelectionIndex(void *widget) {
+    M2C_UNK soundId;
+    s32 prevIndex;
+    s32 nextIndex;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0x30);
-    temp_v0 = temp_a1 + 1;
-    M2C_FIELD(arg0, s32 *, 0x30) = temp_v0;
-    if (temp_v0 == M2C_FIELD(arg0, s32 *, 0x2C)) {
-        M2C_FIELD(arg0, s32 *, 0x30) = temp_a1;
-        var_a0 = 0x85;
+    prevIndex = M2C_FIELD(widget, s32 *, 0x30);
+    nextIndex = prevIndex + 1;
+    M2C_FIELD(widget, s32 *, 0x30) = nextIndex;
+    if (nextIndex == M2C_FIELD(widget, s32 *, 0x2C)) {
+        M2C_FIELD(widget, s32 *, 0x30) = prevIndex;
+        soundId = 0x85;
     } else {
-        func_80049EF0(arg0);
-        var_a0 = 0x80;
+        updateCurrentMarker(widget);
+        soundId = 0x80;
     }
-    playSound(var_a0);
+    playSound(soundId);
 }

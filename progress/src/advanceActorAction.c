@@ -29,7 +29,7 @@ typedef struct ActorState {
     s32 queueIdx;
 } ActorState;
 
-void func_8002E2B8(ActorState *);
+void resetActorAlertState(ActorState *);
 void setActorAction(ActorState *, s32, s32);
 void popActorActionEntry(ActorState *);
 
@@ -38,5 +38,5 @@ void advanceActorAction(ActorState *actor, s32 action, s32 arg) {
     actor->curAction = actor->actionQueue[actor->queueIdx];
     popActorActionEntry(actor);
     setActorAction(actor, action, arg);
-    func_8002E2B8(actor);
+    resetActorAlertState(actor);
 }

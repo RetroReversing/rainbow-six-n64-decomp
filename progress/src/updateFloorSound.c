@@ -26,13 +26,13 @@ typedef struct {
 
 extern s32 queueEffect(Player *, s32, f32, s32);
 extern s32 advanceRandom(void);
-extern f32 func_800197F4(void);
+extern f32 randomCenteredFloat(void);
 extern s32 randomUpTo(s32);
 
 extern s32 D_8007C684;
 extern s32 D_8007C688[];
 extern s32 gFrameCount;
-extern s32 gSweepSeed;
+extern s32 gSwaySeed;
 extern Level *gCurLevel;
 extern f64 D_80087590;
 extern f64 D_80087598;
@@ -93,7 +93,7 @@ extern s32 D_800E93E4;
         case 0x90:
         case 0xA0:
             vol = 0x30;
-            snd = (gSweepSeed & 1) + 0xB6;
+            snd = (gSwaySeed & 1) + 0xB6;
             break;
         case 0x30:
             break;
@@ -103,13 +103,13 @@ extern s32 D_800E93E4;
     if (player->f748 != 0) {
         if (snd != 0 && player->f764 != 0) {
             vol -= raw >> 9;
-            queueEffect(player, vol, func_800197F4() * D_80087590, snd);
+            queueEffect(player, vol, randomCenteredFloat() * D_80087590, snd);
         }
         if (D_8007C684++ >= 6 && (advanceRandom() & 3) == 0) {
             D_8007C684 = 0;
             queueEffect(player, D_800E93E4 >> 1, 0.0f, randomUpTo(2) + 0x74);
         }
     } else if (snd != 0) {
-        queueEffect(player, vol, func_800197F4() * D_80087598, snd);
+        queueEffect(player, vol, randomCenteredFloat() * D_80087598, snd);
     }
 }

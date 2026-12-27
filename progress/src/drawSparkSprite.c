@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,11 +18,27 @@ extern f32 m2c_fbits;
 M2C_UNK drawTexEntry3D(s32, void *, f32 *, void *);  /* extern */
 extern s32 D_800894C0;
 
-void drawSparkSprite(void *arg0) {
-    f32 sp10[3];
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
 
-    sp10[0] = M2C_FIELD(arg0, f32 *, 0x18);
-    sp10[1] = M2C_FIELD(arg0, f32 *, 0x18);
-    sp10[2] = M2C_FIELD(arg0, f32 *, 0x18);
-    drawTexEntry3D(D_800894C0, arg0 + 0x20, sp10, arg0 + 0x2C);
+typedef struct {
+    u8 pad0[0x18];
+    f32 size;
+    u8 pad1C[4];
+    Vec3f pos;
+    u8 color[4];
+} SparkSprite;
+
+/* Draws a spark sprite: its texture from D_800894C0, at its position, scaled
+ * uniformly by its size and tinted by its color bytes. */
+void drawSparkSprite(SparkSprite *spark) {
+    f32 scale[3];
+
+    scale[0] = spark->size;
+    scale[1] = spark->size;
+    scale[2] = spark->size;
+    drawTexEntry3D(D_800894C0, &spark->pos, scale, spark->color);
 }

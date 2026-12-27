@@ -20,20 +20,20 @@ M2C_UNK slerpQuat(s32, void *, s32, s32);       /* extern */
 M2C_UNK lerpQuat(s32, void *, s32, s32);       /* extern */
 M2C_UNK animSampleRotation();                            /* extern */
 
-void animUpdateRotation(void *arg0) {
-    s32 temp_a0;
-    u16 temp_v1;
-    void *temp_a1;
+/* Samples the rotation track, then if flag bit 2 is set blends the output toward the base quaternion by the track weight, using lerp or slerp per flag bit 8. */ void animUpdateRotation(void *track) {
+    s32 out;
+    u16 flags;
+    void *base;
 
     animSampleRotation();
-    temp_v1 = M2C_FIELD(arg0, u16 *, 2);
-    if (temp_v1 & 2) {
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0x34);
-        temp_a1 = arg0 + 0x1C;
-        if (temp_v1 & 8) {
-            lerpQuat(temp_a0, temp_a1, temp_a0, M2C_FIELD(arg0, s32 *, 0x2C));
+    flags = M2C_FIELD(track, u16 *, 2);
+    if (flags & 2) {
+        out = M2C_FIELD(track, s32 *, 0x34);
+        base = track + 0x1C;
+        if (flags & 8) {
+            lerpQuat(out, base, out, M2C_FIELD(track, s32 *, 0x2C));
             return;
         }
-        slerpQuat(temp_a0, temp_a1, temp_a0, M2C_FIELD(arg0, s32 *, 0x2C));
+        slerpQuat(out, base, out, M2C_FIELD(track, s32 *, 0x2C));
     }
 }

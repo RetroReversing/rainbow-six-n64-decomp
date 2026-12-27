@@ -15,7 +15,7 @@ The compiler and flags each function is built with today. Matched functions are 
 | SN64 GCC 2.7.2 (0001 + 0004 assembler) | `-G0 -mips3 -O2 -mgas -meb -mhard-float` | 10: `func_8000B12C`, `func_80012B0C`, `func_80012B70`, `func_80012BA0`, `func_8001800C`, … | 10 |
 | KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O1 -g` | 5: [signalRumbleThread](../progress/src/signalRumbleThread.c "[[signalRumbleThread]]"), [Letterbox\_Init](../progress/src/Letterbox_Init.c "[[Letterbox_Init]]"), `func_80051400`, `func_8005A4E0`, [strncmp](../src/util/strncmp.c "[[strncmp]]") | 5 |
 | SN64 GCC 2.7.2 (0001) | `-G0 -mips3 -O1 -mgas -meb -mhard-float` | 3: [func\_80013E74](../src/code_80001088_text_2120_014A74/func_80013E74.c "[[func_80013E74]]"), [func\_80013E9C](../src/code_80001088_text_2120_014A9C/func_80013E9C.c "[[func_80013E9C]]"), [func\_800140BC](../src/code_80001088_text_2120_014CBC/func_800140BC.c "[[func_800140BC]]") | 3 |
-| SN64 GCC 2.7.2 (0006) | `-G0 -mips3 -mgp32 -mfp32 -O2` | 2: `func_800195A4`, [func\_80039F38](../src/code_80001088_text_2120_03AB38/func_80039F38.c "[[func_80039F38]]") | 2 |
+| SN64 GCC 2.7.2 (0006) | `-G0 -mips3 -mgp32 -mfp32 -O2` | 2: `func_800195A4`, `func_80039F38` | 2 |
 | KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2` | 2: `func_800740E4`, `func_800767B4` | 2 |
 | SN64 GCC 2.8.1 | `-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64` | 1: `Fmarker` | 1 |
 | KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char` | 1: `func_80073180` | 1 |

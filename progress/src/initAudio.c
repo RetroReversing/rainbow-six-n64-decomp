@@ -29,12 +29,12 @@ extern s32 osAiSetFrequency(u32);
 extern void osCreateMesgQueue(void *, void *, s32);
 extern void *heapAlloc(s32);
 extern void *acquireTexture(s32);
-extern void *func_8002217C(s32);
-extern void func_8000D348(void);
+extern void *lookupSampleData(s32);
+extern void resetSfxEmitters(void);
 extern void initAudioDriver(Cfg *);
-extern void func_80065D84(void *, void *);
+extern void setFallbackSoundBank(void *, void *);
 extern void func_80065DE8(void *);
-extern void func_80065EF0(s32);
+extern void requestAudioState(s32);
 extern void relocateVoiceBank(void *);
 extern s32 func_80065FD0(void *);
 extern void func_80065FD8(void *);
@@ -70,19 +70,19 @@ extern u8 D_800EBD10[];
 
     osAiSetFrequency(0x5622);
     D_800C2084 = heapAlloc(0x23280);
-    D_800BEFA8[0].f0 = func_8002217C(D_8008957C);
+    D_800BEFA8[0].f0 = lookupSampleData(D_8008957C);
     D_800BEFA8[0].f4 = acquireTexture(D_8008959C);
     D_800BEFA8[0].f8 = acquireTexture(D_8008958C);
     D_800BEFA8[0].f10 = 0.0f;
-    D_800BEFA8[1].f0 = func_8002217C(D_80089578);
+    D_800BEFA8[1].f0 = lookupSampleData(D_80089578);
     D_800BEFA8[1].f4 = acquireTexture(D_80089598);
     D_800BEFA8[1].f8 = acquireTexture(D_80089588);
     D_800BEFA8[1].f10 = 0.0f;
-    D_800BEFA8[2].f0 = func_8002217C(D_80089574);
+    D_800BEFA8[2].f0 = lookupSampleData(D_80089574);
     D_800BEFA8[2].f4 = acquireTexture(D_80089594);
     D_800BEFA8[2].f8 = acquireTexture(D_80089584);
     D_800BEFA8[2].f10 = -12.0f;
-    D_800BEFA8[3].f0 = func_8002217C(D_80089580);
+    D_800BEFA8[3].f0 = lookupSampleData(D_80089580);
     D_800BEFA8[3].f4 = acquireTexture(D_800895A0);
     D_800BEFA8[3].f8 = acquireTexture(D_80089590);
     D_800BEFA8[3].f10 = 0.0f;
@@ -112,7 +112,7 @@ extern u8 D_800EBD10[];
     gCurrentSoundClip = 0;
     gSfxMono = 0;
     for (i = 0; i < 4; i++) {
-        func_80065D84(D_800BEFA8[i].f4, D_800BEFA8[i].f0);
+        setFallbackSoundBank(D_800BEFA8[i].f4, D_800BEFA8[i].f0);
         relocateVoiceBank(D_800BEFA8[i].f8);
     }
     for (i = 0; i < 4; i++) {
@@ -120,6 +120,6 @@ extern u8 D_800EBD10[];
     }
     func_80065FD8(D_800BEFA8[0].f8);
     func_80065DE8(D_800BEFA8[0].f4);
-    func_8000D348();
-    func_80065EF0(1);
+    resetSfxEmitters();
+    requestAudioState(1);
 }

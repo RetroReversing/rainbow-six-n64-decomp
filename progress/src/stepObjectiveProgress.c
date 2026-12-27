@@ -19,7 +19,7 @@ typedef struct {
 } GameData;
 
 s32 playSound(s32);
-void func_8000E33C(void);
+void playRandomSoundIfIdle(void);
 s32 randomRollAtMost(s32, s32);
 s32 setObjPartAnim(Obj *, s16, s32);
 s32 *findObjectiveTarget(Obj *);
@@ -27,11 +27,11 @@ s32 toggleSlotFlag(Obj *);
 void func_80033180(Obj *, s32);
 void startActorPartAnims(Obj *);
 void func_80033460(Obj *);
-s32 func_80039B38(Obj *);
+s32 memberHasState3Slot(Obj *);
 void blinkObjectiveTarget(Obj *);
 void initHudBar(s32, s32);
 void setHudBarValue(s32, f32);
-void func_80058EFC(s32);
+void clearHudBarDirty(s32);
 
 extern s32 D_80083F24;
 extern s32 D_8008A170;
@@ -83,7 +83,7 @@ extern GameData gWorld;
         case 1:
             if (buttonHeld == 0) {
                 if (obj->slot != 0) {
-                    func_80058EFC(slotIndex);
+                    clearHudBarDirty(slotIndex);
                 }
                 return 1;
             }
@@ -91,7 +91,7 @@ extern GameData gWorld;
                 playSound(0x4A);
             }
             stepRate = 0.8f;
-            if (func_80039B38(obj) != 0) {
+            if (memberHasState3Slot(obj) != 0) {
                 stepRate = 1.28f;
             }
             stepRate *= gWorld.dt;
@@ -104,7 +104,7 @@ extern GameData gWorld;
             }
             break;
         case 3:
-            func_8000E33C();
+            playRandomSoundIfIdle();
             func_80033180(obj, obj->f938);
             obj->f110 = 0;
             blinkObjectiveTarget(obj);

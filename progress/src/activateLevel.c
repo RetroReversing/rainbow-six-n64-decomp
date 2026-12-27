@@ -19,12 +19,12 @@ typedef struct {
 
 void func_80013E74(s8, s8, s8, s8);
 void func_8002D398(void);
-void func_8000CAD8(s32);
-void func_8000D970(void);
-void func_8000D348(void);
+void fadeAndStopSound(s32);
+void resetWorldSlots(void);
+void resetSfxEmitters(void);
 void releaseCallbackSlot(void *, s32);
 void releaseTexture(s32);
-void func_800236C4(void);
+void releaseCurLevel(void);
 void freeObjTextures(void *);
 extern s32 gLevelActive;
 extern Obj *gCurLevel;
@@ -38,9 +38,9 @@ extern void updateDoorsAndZones(void);
     if (gCurLevel != NULL) {
         gCurLevel->flags |= 1;
         func_8002D398();
-        func_8000CAD8(0);
-        func_8000D970();
-        func_8000D348();
+        fadeAndStopSound(0);
+        resetWorldSlots();
+        resetSfxEmitters();
         gCurMission->fC();
         releaseCallbackSlot(&updateDoorsAndZones, 0);
         releaseCallbackSlot(&updateTimers, 0);
@@ -49,7 +49,7 @@ extern void updateDoorsAndZones(void);
             freeObjTextures(&gCurLevel->elems[i]);
         }
         releaseTexture(gCurLevel->f8);
-        func_800236C4();
+        releaseCurLevel();
         gLevelActive = 1;
         func_80013E74(0, 0, 0, 1);
     }

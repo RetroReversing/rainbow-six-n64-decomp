@@ -15,7 +15,7 @@ typedef struct {
     s32 count;
 } Model;
 
-extern void func_8001A5D8(Node **);
+extern void freeNodeList(Node **);
 extern Node *func_8001A598(void);
 extern void func_8001A62C(Node **, Node *);
 extern void initModelPart(Node *, s16, s32, s16, void *, void *, void *);
@@ -45,7 +45,7 @@ typedef struct {
     Node *node;
     u8 flags;
 
-    func_8001A5D8(nodeList);
+    freeNodeList(nodeList);
     pushHeapMode(0x14);
     model = getTexTable(modelId);
     func_8001E230();

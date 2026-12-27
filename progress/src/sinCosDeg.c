@@ -1,12 +1,12 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 float cosRad(float); /* matched callee */
 float sinRad(float); /* matched callee */
-extern f64 D_80087950;
+extern f64 kPiOver180;
 
-void sinCosDeg(f32 arg0, f32 *arg1, f32 *arg2) {
-    f32 temp_fs0;
+/* Converts an angle in degrees to radians and stores its sine and cosine through the out pointers. */ void sinCosDeg(f32 degrees, f32 *outSin, f32 *outCos) {
+    f32 radians;
 
-    temp_fs0 = (f32) ((f64) arg0 * D_80087950);
-    *arg2 = cosRad(temp_fs0);
-    *arg1 = sinRad(temp_fs0);
+    radians = (f32) ((f64) degrees * kPiOver180);
+    *outCos = cosRad(radians);
+    *outSin = sinRad(radians);
 }

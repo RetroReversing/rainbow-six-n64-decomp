@@ -5,21 +5,22 @@ typedef struct {
     u8 best;
 } Obj;
 
-void updateSlotBest(Obj *arg0) {
-    s32 i;
-    s32 best;
-    s32 max;
+/* Stores in obj->best the index of the largest of the first obj->count values in obj->arr. */
+void updateSlotBest(Obj *obj) {
+    s32 idx;
+    s32 bestIdx;
+    s32 maxVal;
 
-    if (arg0 != NULL) {
-        max = arg0->arr[0];
-        best = 0;
-        for (i = 0; i < arg0->count; i++) {
-            s32 v = arg0->arr[i];
-            if (v > max) {
-                best = i;
-                max = v;
+    if (obj != NULL) {
+        maxVal = obj->arr[0];
+        bestIdx = 0;
+        for (idx = 0; idx < obj->count; idx++) {
+            s32 val = obj->arr[idx];
+            if (val > maxVal) {
+                bestIdx = idx;
+                maxVal = val;
             }
         }
-        arg0->best = best;
+        obj->best = bestIdx;
     }
 }

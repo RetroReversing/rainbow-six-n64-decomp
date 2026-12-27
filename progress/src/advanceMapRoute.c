@@ -33,7 +33,7 @@ void playSound(s32);
 void updateObjBounds(void *, s32);
 s32 mapPointInRegion(void *, s32, s32);
 void updateMapMarker(void *, void *, s32);
-s32 func_8004A124(void *, s32);
+s32 findSetBitInRange(void *, s32);
 void dropPathHead(void *);
 
 /* Moves the map route to its next marked step, updating the bounds and marker for it; at the end of the route it plays the end sound 0x85 instead, otherwise plays step sound 0x80. */ void advanceMapRoute(Arg0 *ctx) {
@@ -52,7 +52,7 @@ void dropPathHead(void *);
         dropPathHead(ctx->m24);
         node = route->cur->m28;
     }
-    bit = func_8004A124(ctx->m28, node->m4);
+    bit = findSetBitInRange(ctx->m28, node->m4);
     if (bit != 0) {
         updateObjBounds(ctx->m28, bit);
     }

@@ -26,19 +26,19 @@ extern s32 gAudioVoiceCount;
 extern void *gAudioVoices;
 
 typedef struct { int field_0; unsigned char pad_4[64]; int field_44; } __repair_record_var_v1;
-void setVoiceChannelFlags(s32 arg0, s32 arg1, s32 arg2) {
-    s32 var_a3;
-    void *var_v1;
+/* For each audio voice owned by ownerId, clears the bits in clearMask from its flags and then sets the bits in setMask. */ void setVoiceChannelFlags(s32 ownerId, s32 clearMask, s32 setMask) {
+    s32 i;
+    void *voice;
 
-    var_v1 = gAudioVoices;
-    var_a3 = 0;
-    if (var_a3 < gAudioVoiceCount) {
+    voice = gAudioVoices;
+    i = 0;
+    if (i < gAudioVoiceCount) {
         do {
-            var_a3 += 1;
-            if (((__repair_record_var_v1*)var_v1)->field_44 == arg0) {
-                ((__repair_record_var_v1*)var_v1)->field_0 = (s32) ((((__repair_record_var_v1*)var_v1)->field_0 & arg1) | arg2);
+            i += 1;
+            if (((__repair_record_var_v1*)voice)->field_44 == ownerId) {
+                ((__repair_record_var_v1*)voice)->field_0 = (s32) ((((__repair_record_var_v1*)voice)->field_0 & clearMask) | setMask);
             }
-            var_v1 += 316;
-        } while (var_a3 < gAudioVoiceCount);
+            voice += 316;
+        } while (i < gAudioVoiceCount);
     }
 }

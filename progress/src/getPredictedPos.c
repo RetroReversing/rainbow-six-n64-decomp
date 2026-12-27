@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void getPredictedPos(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, f32 *, 0) = (f32) (M2C_FIELD(arg0, f32 *, 0) + (M2C_FIELD(arg0, f32 *, 0x1C) * M2C_FIELD(arg0, f32 *, 0x28)));
-    M2C_FIELD(arg1, f32 *, 4) = (f32) (M2C_FIELD(arg0, f32 *, 4) + (M2C_FIELD(arg0, f32 *, 0x20) * M2C_FIELD(arg0, f32 *, 0x28)));
-    M2C_FIELD(arg1, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 8) + (M2C_FIELD(arg0, f32 *, 0x24) * M2C_FIELD(arg0, f32 *, 0x28)));
+/* Writes the position the actor will reach after its velocity is applied for the time step at offset 0x28, into outPos. */ void getPredictedPos(void *actor, void *outPos) {
+    M2C_FIELD(outPos, f32 *, 0) = (f32) (M2C_FIELD(actor, f32 *, 0) + (M2C_FIELD(actor, f32 *, 0x1C) * M2C_FIELD(actor, f32 *, 0x28)));
+    M2C_FIELD(outPos, f32 *, 4) = (f32) (M2C_FIELD(actor, f32 *, 4) + (M2C_FIELD(actor, f32 *, 0x20) * M2C_FIELD(actor, f32 *, 0x28)));
+    M2C_FIELD(outPos, f32 *, 8) = (f32) (M2C_FIELD(actor, f32 *, 8) + (M2C_FIELD(actor, f32 *, 0x24) * M2C_FIELD(actor, f32 *, 0x28)));
 }

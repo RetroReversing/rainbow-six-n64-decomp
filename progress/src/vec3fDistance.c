@@ -21,11 +21,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK vec3fLength(f32 *);                       /* extern */
 
-/* Computes the difference vector between two positions and passes it to vec3fLength, which gives the distance. */ /* Computes the difference vector between two positions and passes it to vec3fLength, which gives the distance. */ void vec3fDistance(void *from, void *to) {
-    f32 delta[3];
+/* Computes the difference between posA and posB and passes it to vec3fLength, which leaves the distance in its return register. */ /* Computes the difference vector between two positions and passes it to vec3fLength, which gives the distance. */ /* Computes the difference vector between two positions and passes it to vec3fLength, which gives the distance. */ void vec3fDistance(void *posA, void *posB) {
+    f32 diff[3];
 
-    delta[0] = M2C_FIELD(from, f32 *, 0) - M2C_FIELD(to, f32 *, 0);
-    delta[1] = M2C_FIELD(from, f32 *, 4) - M2C_FIELD(to, f32 *, 4);
-    delta[2] = M2C_FIELD(from, f32 *, 8) - M2C_FIELD(to, f32 *, 8);
-    vec3fLength(delta);
+    diff[0] = M2C_FIELD(posA, f32 *, 0) - M2C_FIELD(posB, f32 *, 0);
+    diff[1] = M2C_FIELD(posA, f32 *, 4) - M2C_FIELD(posB, f32 *, 4);
+    diff[2] = M2C_FIELD(posA, f32 *, 8) - M2C_FIELD(posB, f32 *, 8);
+    vec3fLength(diff);
 }

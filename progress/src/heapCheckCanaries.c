@@ -18,19 +18,20 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK gRenderState;
 
+/* Walks the heap block list at gRenderState + 0x30538 and returns how many blocks have a trailing canary other than 0xDEADDEAD. */
 s32 heapCheckCanaries(void) {
-    s32 temp_v0;
-    s32 var_a1;
-    void *var_a0;
+    s32 canary;
+    s32 badCount;
+    void *block;
 
-    var_a0 = M2C_FIELD(&gRenderState, M2C_UNK **, 0x30538);
-    var_a1 = 0;
-    if (var_a0 != NULL) {
+    block = M2C_FIELD(&gRenderState, M2C_UNK **, 0x30538);
+    badCount = 0;
+    if (block != NULL) {
         do {
-            temp_v0 = M2C_FIELD((M2C_FIELD(var_a0, s32 *, 0) + M2C_FIELD(var_a0, s32 *, 4)), s32 *, -4);
-            var_a0 = M2C_FIELD(var_a0, M2C_UNK **, 8);
-            var_a1 += temp_v0 != 0xDEADDEAD;
-        } while (var_a0 != NULL);
+            canary = M2C_FIELD((M2C_FIELD(block, s32 *, 0) + M2C_FIELD(block, s32 *, 4)), s32 *, -4);
+            block = M2C_FIELD(block, M2C_UNK **, 8);
+            badCount += canary != 0xDEADDEAD;
+        } while (block != NULL);
     }
-    return var_a1;
+    return badCount;
 }

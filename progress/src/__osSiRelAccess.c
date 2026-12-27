@@ -40,8 +40,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_800EBCE0;
+extern M2C_UNK gContQueue;
 
 void __osSiRelAccess(void) {
-    osSendMesg(&D_800EBCE0, 0, 0);
+    osSendMesg(&gContQueue, 0, 0);
 }

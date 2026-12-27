@@ -21,10 +21,10 @@ typedef struct Obj {
 
 s32 nodeListRemove(Node **, void *);
 s32 nodeListPush(Node **, void *);
-s32 func_80041B70(s32, s32, s32, u8);
+s32 allocScriptEntry(s32, s32, s32, u8);
 u8 *addButtonListener(s32, s32, u8, u8);
 s32 readToken(void *, unsigned char *);
-void func_80046410(const char *);
+void skipUntilToken(const char *);
 Obj *findGlobalName(unsigned char *, s32 *);
 s32 lookupScopedValue(unsigned char *, s32);
 s32 readConfigValue(s32);
@@ -67,7 +67,7 @@ extern unsigned char gTokenBuf[];
     Node *cur;
 
     list = NULL;
-    func_80046410(kTokenOpenBrace);
+    skipUntilToken(kTokenOpenBrace);
     while (1) {
         while (list != NULL) {
             nodeListRemove(&list, list->val);
@@ -157,7 +157,7 @@ extern unsigned char gTokenBuf[];
             }
             a = lookupScopedValue(TOK, 0);
             b = readConfigValue(0);
-            val = func_80041B70(a, b, readConfigValue(0), flag);
+            val = allocScriptEntry(a, b, readConfigValue(0), flag);
             for (cur = list; cur != NULL; cur = cur->next) {
                 nodeListPush(cur->val, (void *)val);
             }

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,15 +15,43 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+typedef struct Menu {
+    u8 pad0[4];
+    u8 ok;
+    u8 cancel;
+    u8 other;
+    u8 pad7;
+    u16 okMask;
+    u16 cancelMask;
+    u16 otherMask;
+    u16 upMask;
+    u16 downMask;
+    u16 leftMask;
+    u16 rightMask;
+    u8 openSound;
+    u8 pad17;
+    struct Slider **items;
+    s16 sel;
+    u8 pad1E[6];
+    f32 openTime;
+    f32 stateTime;
+    u8 isOpen;
+    u8 done;
+    u8 pad2E[2];
+    struct Menu *next;
+} Menu;
+
 f32 getAnimClock();                                /* extern */
 
-void initMenu(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x24) = getAnimClock();
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s8 *, 0x2C) = 1;
-    M2C_FIELD(arg0, s8 *, 0x2D) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s8 *, 6) = 0;
-    M2C_FIELD(arg0, s8 *, 5) = 0;
-    M2C_FIELD(arg0, s8 *, 4) = 0;
+/* Prepares a menu to run: stamps its open time, clears the state timer and the
+ * done flag, marks it open, and resets its ok/cancel/other results. */
+void initMenu(Menu *menu) {
+    menu->openTime = getAnimClock();
+    menu->stateTime = 0;
+    menu->isOpen = 1;
+    menu->done = 0;
+    menu->next = 0;
+    menu->other = 0;
+    menu->cancel = 0;
+    menu->ok = 0;
 }

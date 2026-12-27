@@ -17,19 +17,19 @@ typedef s32 M2C_UNK32;
 
 s32 loadSynFxParams();
 s32 synCommandStore();
-extern s32 D_80085D50;
-extern char D_80085D54[];
+extern s32 gSynFxParamCount;
+extern char gSynFxParamTable[];
 extern void *gAlSynth;
 
-s32 startSynFx(s32 arg0) {
-    s32 temp_a2;
+/* Starts synth effect fxIndex: loads its parameter block into the aux bus, then stores the bus pointer. Returns 1 if fxIndex is out of range. */ s32 startSynFx(s32 fxIndex) {
+    s32 auxBus;
 
-    if (arg0 >= D_80085D50) {
+    if (fxIndex >= gSynFxParamCount) {
         return 1;
     }
-    loadSynFxParams(*(u32 *)(D_80085D54 + (arg0 * 4)));
-    temp_a2 = M2C_FIELD(gAlSynth, s32 *, 0x34);
-    synCommandStore(temp_a2 + 0x20, 1, temp_a2);
+    loadSynFxParams(*(u32 *)(gSynFxParamTable + (fxIndex * 4)));
+    auxBus = M2C_FIELD(gAlSynth, s32 *, 0x34);
+    synCommandStore(auxBus + 0x20, 1, auxBus);
     return 0;
     return 1;
 }

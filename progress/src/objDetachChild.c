@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 s32 nodeListRemove(void **, s32); /* matched callee */
 void tblCopy(void *, void *); /* matched callee */
-void objDetachChild(void *arg0, s32 arg1) {
-    nodeListRemove(arg0 + 0x10, arg1);
-    if ((M2C_FIELD(arg1, s32 *, 0x28) & 0xA) == 8) {
-        tblCopy(M2C_FIELD(arg0, M2C_UNK **, 0xC), M2C_FIELD(arg1, M2C_UNK **, 0xC));
+/* Removes a child object from its parent's child list. If the child's flags at +0x28 have the 0x8 bit and not 0x2, its table at +0xC is copied from the parent's table. */ void objDetachChild(void *parent, s32 child) {
+    nodeListRemove(parent + 0x10, child);
+    if ((M2C_FIELD(child, s32 *, 0x28) & 0xA) == 8) {
+        tblCopy(M2C_FIELD(parent, M2C_UNK **, 0xC), M2C_FIELD(child, M2C_UNK **, 0xC));
     }
 }

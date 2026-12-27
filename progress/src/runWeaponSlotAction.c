@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8002DAB8(void *); /* matched callee */
-M2C_UNK func_8000DD08(void *);                      /* extern */
+M2C_UNK maybeQueueWeaponSoundEvent(void *);                      /* extern */
 M2C_UNK setActorAction(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_80039730(void *);                      /* extern */
+M2C_UNK cycleWeaponSlot(void *);                      /* extern */
 s32 getSlotBestValue(M2C_UNK);                         /* extern */
 M2C_UNK updateSlotBest(M2C_UNK, void *);             /* extern */
 s32 slotHasValue(M2C_UNK);                         /* extern */
@@ -27,7 +27,7 @@ s32 slotHasValue(M2C_UNK);                         /* extern */
 /* When the slot's best value is zero, runs the actor's next weapon action: a pending actor callback, an idle action, the best-slot update, or a fallback when allowIdle is set. */ void runWeaponSlotAction(void *actor, M2C_UNK slot, s32 allowIdle) {
     if (!(getSlotBestValue(slot) & 0xFF)) {
         if (M2C_FIELD(actor, s32 *, 0x764) != 0) {
-            func_8000DD08(actor);
+            maybeQueueWeaponSoundEvent(actor);
             return;
         }
         if (func_8002DAB8(actor) != 0) {
@@ -39,7 +39,7 @@ s32 slotHasValue(M2C_UNK);                         /* extern */
             return;
         }
         if (allowIdle != 0) {
-            func_80039730(actor);
+            cycleWeaponSlot(actor);
         }
     }
 }

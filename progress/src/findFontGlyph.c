@@ -17,24 +17,24 @@ typedef struct {
 
 extern Root *gTextFont;
 
-Entry *findFontGlyph(s32 arg0) {
-    Table *t = gTextFont->table;
-    s32 n = t->count;
-    Entry *p = t->entries;
+/* Returns the glyph entry in the text font table whose id matches the low byte of ch, or NULL if no glyph matches. */ Entry *findFontGlyph(s32 ch) {
+    Table *fontTable = gTextFont->table;
+    s32 glyphCount = fontTable->count;
+    Entry *firstGlyph = fontTable->entries;
     s32 i = 0;
     s32 pad[2];
 
-    if (n > 0) {
-        s32 key = arg0 & 0xFF;
-        s32 bound = n;
-        Entry *e = p;
+    if (glyphCount > 0) {
+        s32 key = ch & 0xFF;
+        s32 glyphLimit = glyphCount;
+        Entry *glyph = firstGlyph;
         do {
-            if (e->id == key) {
-                return e;
+            if (glyph->id == key) {
+                return glyph;
             }
             i++;
-            e++;
-        } while (i < bound);
+            glyph++;
+        } while (i < glyphLimit);
     }
     return NULL;
 }

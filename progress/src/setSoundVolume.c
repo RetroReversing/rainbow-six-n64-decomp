@@ -1,11 +1,11 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80065B30();
-void setSoundVolume(s32 arg0, s32 arg1) {
-    s32 var_v1;
+s32 setVoiceParamByOwner();
+/* Clamps volume to 0-255 and sets it on every voice owned by owner. */ void setSoundVolume(s32 owner, s32 volume) {
+    s32 clampedVolume;
 
-    var_v1 = arg1;
-    if (var_v1 >= 0x100) {
-        var_v1 = 0xFF;
+    clampedVolume = volume;
+    if (clampedVolume >= 0x100) {
+        clampedVolume = 0xFF;
     }
-    func_80065B30(arg0, var_v1 & ((s32) ~var_v1 >> 0x1F));
+    setVoiceParamByOwner(owner, clampedVolume & ((s32) ~clampedVolume >> 0x1F));
 }

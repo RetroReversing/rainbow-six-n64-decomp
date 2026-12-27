@@ -18,7 +18,7 @@ typedef struct {
 } Obj;
 
 void vec3fCopy(Vec3f *, Vec3f *);
-void func_8000F288(Vec3f *, Vec3f *, Vec3f *, f32);
+void vec3Lerp(Vec3f *, Vec3f *, Vec3f *, f32);
 void vec3SineLerp(Vec3f *, Vec3f *, Vec3f *, f32);
 f32 func_8001A958(Obj *, f32, s32);
 
@@ -38,7 +38,7 @@ f32 func_8001A958(Obj *, f32, s32);
         if (track->flags & 8) {
             vec3SineLerp(out, keyA, keyB, blend);
         } else {
-            func_8000F288(out, keyA, keyB, blend);
+            vec3Lerp(out, keyA, keyB, blend);
         }
     }
 }

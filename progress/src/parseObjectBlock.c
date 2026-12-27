@@ -12,7 +12,7 @@ typedef struct {
 extern void readToken(void *, void *);
 extern s32 strCompare(void *, void *);
 extern void *readConfigValue(s32);
-extern s32 func_80041364(void *, s16, s16);
+extern s32 setMapPointPos(void *, s16, s16);
 extern s32 setRgbaColor(void *, u8, u8, u8, s32);
 extern s32 setObjVec2(void *, s32, s32);
 extern f64 parseTokenFloat(void *);
@@ -48,7 +48,7 @@ extern char gTokenBuf[];
         }
         if (strCompare(token, tbl[0]) == 0) {
             Pos *p = readConfigValue(2);
-            func_80041364(obj->pC, p->x, p->y);
+            setMapPointPos(obj->pC, p->x, p->y);
         } else if (strCompare(token, tbl[3]) == 0) {
             Color *c = readConfigValue(5);
             setRgbaColor(obj->pC, c->r, c->g, c->b, c->a);

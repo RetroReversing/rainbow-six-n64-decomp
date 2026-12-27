@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK drawTexEntryQuad(s32, s32, f32 *, s32, s32);   /* extern */
-extern s32 gSweepSeed;
-extern s32 D_800894B0;
+extern s32 gSwaySeed;
+extern s32 gSwayTexBase;
 
-void drawSwayEffect(s32 arg0) {
-    f32 sp18[3];
+/* Draws the sway effect quad at the effect's position and tint, alternating between two texture entries each call, with a fixed 0.12 scale. */ void drawSwayEffect(s32 effect) {
+    f32 scale[3];
 
-    sp18[0] = 0.12f;
-    sp18[1] = 0.12f;
-    sp18[2] = 0.12f;
-    drawTexEntryQuad(D_800894B0 + (gSweepSeed & 1), arg0 + 0x18, sp18, arg0 + 0x14, 0);
+    scale[0] = 0.12f;
+    scale[1] = 0.12f;
+    scale[2] = 0.12f;
+    drawTexEntryQuad(gSwayTexBase + (gSwaySeed & 1), effect + 0x18, scale, effect + 0x14, 0);
 }

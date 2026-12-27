@@ -41,7 +41,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK __scAppendList(void *, s32);                /* extern */
 M2C_UNK __scExec(void *, s32, s32);                 /* extern */
 s32 __scSchedule(void *, s32 *, s32 *, s32);        /* extern */
-M2C_UNK __scYield(void *);                          /* extern */
+M2C_UNK scYieldRspTask(void *);                          /* extern */
 s32 osRecvMesg(void *, s32 *, M2C_UNK);             /* extern */
 M2C_UNK osSendMesg(s32, void *, M2C_UNK);           /* extern */
 
@@ -63,7 +63,7 @@ typedef struct { unsigned char pad[636]; int value; } __repair_field_27C;
     }
     if (M2C_FIELD(sched, s32 *, 0x280) != 0) {
         if (M2C_FIELD(sched, s32 *, 0x274) != 0) {
-            __scYield(sched);
+            scYieldRspTask(sched);
         } else {
             goto block_7;
         }

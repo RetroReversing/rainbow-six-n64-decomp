@@ -8,14 +8,14 @@ Code that came with the console's SDK or another library, not written for this g
 
 | Library | Version | Functions | Code |
 | --- | --- | --- | --- |
-| libultra |  | 90: [osAfterPreNMI](../progress/src/osAfterPreNMI.c "[[osAfterPreNMI]]"), [guMtxCatL](../src/code_8005D740/guMtxCatL.c "[[guMtxCatL]]"), [guMtxXFML](../progress/src/guMtxXFML.c "[[guMtxXFML]]"), [guOrthoF](../progress/src/guOrthoF.c "[[guOrthoF]]"), [guOrtho](../src/util/guOrtho.c "[[guOrtho]]"), … | 18,656 bytes |
+| libultra |  | 90: [osAfterPreNMI](../progress/src/osAfterPreNMI.c "[[osAfterPreNMI]]"), [guMtxCatL](../src/util/guMtxCatL.c "[[guMtxCatL]]"), [guMtxXFML](../progress/src/guMtxXFML.c "[[guMtxXFML]]"), [guOrthoF](../progress/src/guOrthoF.c "[[guOrthoF]]"), [guOrtho](../src/util/guOrtho.c "[[guOrtho]]"), … | 18,656 bytes |
 | naudio |  | 33: [alEnvmixerNew](../progress/src/alEnvmixerNew.c "[[alEnvmixerNew]]"), [alLoadNew](../progress/src/alLoadNew.c "[[alLoadNew]]"), [alResampleNew](../progress/src/alResampleNew.c "[[alResampleNew]]"), [alAuxBusNew](../progress/src/alAuxBusNew.c "[[alAuxBusNew]]"), [alMainBusNew](../progress/src/alMainBusNew.c "[[alMainBusNew]]"), … | 10,816 bytes |
 | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 |  | 22: `osGetTime`, `osSetEventMesg`, `osStopThread`, `__osTimerServicesInit`, `alFxNew`, … | 10,324 bytes |
 | decompals/ultralib e24c836796df |  | 12: `__osPfsReleasePages`, `osPfsReadWriteFile`, `__osPfsRequestData`, `osPfsInitPak`, `osCartRomInit`, … | 8,852 bytes |
 | libultra C library | libultra 2.0J–2.0L | 10: `alAuxBusPull`, `_ldexpf`, `alMainBusPull`, `alLink`, `alUnlink`, … | 1,020 bytes |
 | libultra handwritten assembly | libultra 2.0I–2.0L | 8: `osGetCount`, `__osGetSR`, `__osRestoreInt`, `__osProbeTLB`, `__osSetCompare`, … | 368 bytes |
 | libultra C library | libultra 2.0J | 5: `guMtxF2L`, `guMtxL2F`, `guMtxIdentF`, `guMtxIdent`, `strlen` | 676 bytes |
-| libc |  | 5: [\_frexpf](../progress/src/_frexpf.c "[[_frexpf]]"), [strchr](../progress/src/strchr.c "[[strchr]]"), [sprintf](../src/code_8005D740/sprintf.c "[[sprintf]]"), [proutSprintf](../progress/src/proutSprintf.c "[[proutSprintf]]"), [strcpy](../src/util/strcpy.c "[[strcpy]]") | 620 bytes |
+| libc |  | 5: [\_frexpf](../progress/src/_frexpf.c "[[_frexpf]]"), [strchr](../progress/src/strchr.c "[[strchr]]"), [sprintf](../src/util/sprintf.c "[[sprintf]]"), [proutSprintf](../progress/src/proutSprintf.c "[[proutSprintf]]"), [strcpy](../src/util/strcpy.c "[[strcpy]]") | 620 bytes |
 | libultra 2.0D |  | 4: `func_8006AC30`, `__osViSwapContext`, `func_80075B44`, `osDpSetNextBuffer` | 1,324 bytes |
 | libultra C library | libultra 2.0H | 3: `__osContAddressCrc`, `__osContDataCrc`, `__osSumcalc` | 228 bytes |
 | KMC handwritten runtime | KMC libgcc 64-bit divide | 3: `func_8007ADD8`, `func_8007AED4`, `func_8007B110` | 476 bytes |
@@ -49,16 +49,16 @@ None recognised.
 | `0x80069F48` | `guMtxL2F` | `guMtxL2F` | libultra C library | Converts a fixed-point Mtx to a floating-point matrix. | Exact bytes |
 | `0x80069FF0` | `guMtxIdentF` | `guMtxIdentF` | libultra C library | Sets a floating-point matrix to the identity. | Exact bytes |
 | `0x8006A040` | `guMtxIdent` | `guMtxIdent` | libultra C library | Sets a fixed-point matrix to the identity. | Exact bytes |
-| `0x8006A130` | [guMtxCatL](../src/code_8005D740/guMtxCatL.c "[[guMtxCatL]]") | `guMtxCatL` | libultra | Multiplies two fixed-point 4x4 matrices. | Its name |
+| `0x8006A130` | [guMtxCatL](../src/util/guMtxCatL.c "[[guMtxCatL]]") | `guMtxCatL` | libultra | Multiplies two fixed-point 4x4 matrices. | Its name |
 | `0x8006A1A4` | [guMtxXFML](../progress/src/guMtxXFML.c "[[guMtxXFML]]") | `guMtxXFML` | libultra | Transforms a point by a fixed-point matrix. | Its name |
 | `0x8006A230` | [guOrthoF](../progress/src/guOrthoF.c "[[guOrthoF]]") | `guOrthoF` | libultra | Builds a floating-point orthographic projection matrix. | Its name |
 | `0x8006A360` | [guOrtho](../src/util/guOrtho.c "[[guOrtho]]") | `guOrtho` | libultra | Builds a fixed-point orthographic projection matrix. | Its name |
 | `0x8006A4B0` | [guRotateF](../progress/src/guRotateF.c "[[guRotateF]]") | `guRotateF` | libultra | Builds a floating-point rotation matrix about an arbitrary axis. | Its name |
 | `0x8006A60C` | [guRotate](../src/gfx/guRotate.c "[[guRotate]]") | `guRotate` | libultra | Builds a fixed-point rotation matrix about an arbitrary axis. | Its name |
 | `0x8006A790` | [guScaleF](../progress/src/guScaleF.c "[[guScaleF]]") | `guScaleF` | libultra | Builds a floating-point scale matrix. | Its name |
-| `0x8006A7F0` | [guScale](../src/code_8005D740/guScale.c "[[guScale]]") | `guScale` | libultra | Builds a fixed-point scale matrix. | Its name |
+| `0x8006A7F0` | [guScale](../src/gfx/draw/guScale.c "[[guScale]]") | `guScale` | libultra | Builds a fixed-point scale matrix. | Its name |
 | `0x8006AA10` | [guTranslateF](../progress/src/guTranslateF.c "[[guTranslateF]]") | `guTranslateF` | libultra | Builds a floating-point translation matrix. | Its name |
-| `0x8006AA64` | [guTranslate](../src/code_8005D740/guTranslate.c "[[guTranslate]]") | `guTranslate` | libultra | Builds a fixed-point translation matrix. | Its name |
+| `0x8006AA64` | [guTranslate](../src/util/guTranslate.c "[[guTranslate]]") | `guTranslate` | libultra | Builds a fixed-point translation matrix. | Its name |
 | `0x8006AAE0` | [guRandom](../src/code_8005D740/guRandom.c "[[guRandom]]") | `guRandom` | libultra | Returns a pseudo-random 32-bit number. | Its name |
 | `0x8006AB10` | `osGetCount` | `osGetCount` | libultra handwritten assembly |  | Exact bytes |
 | `0x8006AB20` | `osInvalDCache` | `osInvalDCache` | libultra handwritten assembly | Invalidates the data cache lines covering a memory range, discarding their contents, typically before reading DMA'd data. | Exact bytes |
@@ -80,7 +80,7 @@ None recognised.
 | `0x8006B7A0` | `__osTimerServicesInit` | `__osTimerServicesInit` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Initialises the timer list and counters at boot. | Exact bytes |
 | `0x8006B930` | [\_\_osSetTimerIntr](../progress/src/__osSetTimerIntr.c "[[__osSetTimerIntr]]") | `__osSetTimerIntr` | libultra | Programs the CPU compare register for the next timer interrupt. | Its name |
 | `0x8006B990` | [\_\_osInsertTimer](../progress/src/__osInsertTimer.c "[[__osInsertTimer]]") | `__osInsertTimer` | libultra | Inserts a timer into the timer list sorted by expiry and returns its time. | Its name |
-| `0x8006BAA0` | [osVirtualToPhysical](../src/code_8005D740/osVirtualToPhysical.c "[[osVirtualToPhysical]]") | `osVirtualToPhysical` | libultra | Converts a virtual address (KSEG0, KSEG1 or TLB-mapped) to a physical address. | Its name |
+| `0x8006BAA0` | [osVirtualToPhysical](../src/util/osVirtualToPhysical.c "[[osVirtualToPhysical]]") | `osVirtualToPhysical` | libultra | Converts a virtual address (KSEG0, KSEG1 or TLB-mapped) to a physical address. | Its name |
 | `0x8006BBB4` | `alFxNew` | `alFxNew` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Initialises an effects unit (reverb, chorus, flange, echo) from a configuration. | Exact bytes |
 | `0x8006C04C` | [alEnvmixerNew](../progress/src/alEnvmixerNew.c "[[alEnvmixerNew]]") | `alEnvmixerNew` | naudio | Initialises an envelope mixer, which applies volume envelopes and pan to a voice. | Its name |
 | `0x8006C104` | [alLoadNew](../progress/src/alLoadNew.c "[[alLoadNew]]") | `alLoadNew` | naudio | Initialises a sample loader for ADPCM or raw samples. | Its name |
@@ -120,7 +120,7 @@ None recognised.
 | `0x8006F22C` | [alAudioFrame](../progress/src/alAudioFrame.c "[[alAudioFrame]]") | `alAudioFrame` | naudio | Builds the audio command list for one frame of output samples; the game calls it every audio frame and passes the list to the RSP. | Its name |
 | `0x8006F3DC` | `__allocParam` | `__allocParam` | libultra | Takes a parameter-update record from the synthesizer's free list for scheduling voice changes. | Its name |
 | `0x8006F420` | `_collectPVoices` | `_collectPVoices` | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
-| `0x8006F474` | [\_freePVoice](../progress/src/_freePVoice.c "[[_freePVoice]]") | `_freePVoice` | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
+| `0x8006F474` | `_freePVoice` | `_freePVoice` | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
 | `0x8006F4B4` | `_timeToSamplesNoRound` | `_timeToSamplesNoRound` | naudio | Helper: converts microseconds to an output sample count without rounding. | Its name |
 | `0x8006F4FC` | `_timeToSamples` | `_timeToSamples` | naudio | Helper: converts microseconds to an output sample count, rounded to the frame granularity. | Its name |
 | `0x8006F548` | `__nextSampleTime` | `__nextSampleTime` | libultra | Computes the sample time of the synthesizer's next client callback. | Its name |
@@ -136,14 +136,14 @@ None recognised.
 | `0x8006FC80` | [osAiSetFrequency](../src/audio/osAiSetFrequency.c "[[osAiSetFrequency]]") | `osAiSetFrequency` | libultra | Sets the audio DAC output frequency, returning the rate actually used. | Its name |
 | `0x8006FE50` | [osSpTaskLoad](../src/util/osSpTaskLoad.c "[[osSpTaskLoad]]") | `osSpTaskLoad` | libultra | Loads an RSP task's microcode and task structure into the RSP, ready to run. | Its name |
 | `0x8007005C` | [osSpTaskStartGo](../src/code_8005D740/osSpTaskStartGo.c "[[osSpTaskStartGo]]") | `osSpTaskStartGo` | libultra | Starts the RSP running the loaded task. | Its name |
-| `0x800700B0` | [osSpTaskYielded](../src/code_8005D740/osSpTaskYielded.c "[[osSpTaskYielded]]") | `osSpTaskYielded` | libultra | Returns whether the RSP task yielded, marking the task so it can be resumed. | Its name |
+| `0x800700B0` | [osSpTaskYielded](../src/gfx/osSpTaskYielded.c "[[osSpTaskYielded]]") | `osSpTaskYielded` | libultra | Returns whether the RSP task yielded, marking the task so it can be resumed. | Its name |
 | `0x80070180` | [osCreateViManager](../src/gfx/vi/osCreateViManager.c "[[osCreateViManager]]") | `osCreateViManager` | libultra | Creates and starts the VI manager thread that handles retrace interrupts, framebuffer swaps and VI events. | Its name |
-| `0x800704B0` | [osViSetEvent](../src/code_8005D740/osViSetEvent.c "[[osViSetEvent]]") | `osViSetEvent` | libultra | Sets the message queue, message and retrace count the VI manager sends retrace notifications with. | Its name |
-| `0x80070510` | [osViSetMode](../src/code_8005D740/osViSetMode.c "[[osViSetMode]]") | `osViSetMode` | libultra | Sets the VI mode (resolution, colour depth, interlacing) applied at the next retrace. | Its name |
+| `0x800704B0` | [osViSetEvent](../src/gfx/vi/osViSetEvent.c "[[osViSetEvent]]") | `osViSetEvent` | libultra | Sets the message queue, message and retrace count the VI manager sends retrace notifications with. | Its name |
+| `0x80070510` | [osViSetMode](../src/gfx/vi/osViSetMode.c "[[osViSetMode]]") | `osViSetMode` | libultra | Sets the VI mode (resolution, colour depth, interlacing) applied at the next retrace. | Its name |
 | `0x80070560` | [osViSetSpecialFeatures](../src/gfx/vi/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]") | `osViSetSpecialFeatures` | libultra | Turns VI features on or off: gamma, gamma dither, divot filtering and dither filtering. | Its name |
-| `0x800706D0` | [osViSwapBuffer](../src/code_8005D740/osViSwapBuffer.c "[[osViSwapBuffer]]") | `osViSwapBuffer` | libultra | Requests that the VI display the given framebuffer from the next retrace. | Its name |
+| `0x800706D0` | [osViSwapBuffer](../src/gfx/vi/osViSwapBuffer.c "[[osViSwapBuffer]]") | `osViSwapBuffer` | libultra | Requests that the VI display the given framebuffer from the next retrace. | Its name |
 | `0x80070720` | `__osViSwapContext` | `__osViSwapContext` | libultra 2.0D | Programs the video interface's registers from the next context at retrace. | Exact bytes |
-| `0x80070A10` | [osViBlack](../src/code_8005D740/osViBlack.c "[[osViBlack]]") | `osViBlack` | libultra | Blanks the screen (or restores it) from the next retrace. | Its name |
+| `0x80070A10` | [osViBlack](../src/gfx/vi/osViBlack.c "[[osViBlack]]") | `osViBlack` | libultra | Blanks the screen (or restores it) from the next retrace. | Its name |
 | `0x80070B70` | [osContStartQuery](../src/disk/osContStartQuery.c "[[osContStartQuery]]") | `osContStartQuery` | libultra | Starts reading controller status over the serial interface. | Its name |
 | `0x80070BF0` | [osContGetQuery](../src/code_8005D740/osContGetQuery.c "[[osContGetQuery]]") | `osContGetQuery` | libultra | Reads the controller status results after osContStartQuery completes. | Its name |
 | `0x80070C10` | [osContStartReadData](../src/disk/osContStartReadData.c "[[osContStartReadData]]") | `osContStartReadData` | libultra | Starts reading controller button and stick data over the serial interface. | Its name |
@@ -181,7 +181,7 @@ None recognised.
 | `0x800745F0` | [strchr](../progress/src/strchr.c "[[strchr]]") | `strchr` | libc | Returns a pointer to the first occurrence of a character in a string, or NULL. | Its name |
 | `0x80074628` | `strlen` | `strlen` | libultra C library | Returns the length of a NUL-terminated string. | Exact bytes |
 | `0x8007464C` | `memcpy` | `memcpy` | libultra C library | Copies a given number of bytes from source to destination and returns the destination. | Exact bytes |
-| `0x80074680` | [sprintf](../src/code_8005D740/sprintf.c "[[sprintf]]") | `sprintf` | libc | Formats text into a string like the C library sprintf; returns the number of characters written. | Its name |
+| `0x80074680` | [sprintf](../src/util/sprintf.c "[[sprintf]]") | `sprintf` | libc | Formats text into a string like the C library sprintf; returns the number of characters written. | Its name |
 | `0x800746D8` | [proutSprintf](../progress/src/proutSprintf.c "[[proutSprintf]]") | `proutSprintf` | libc | Output callback for sprintf: copies formatted characters into the destination string. | Its name |
 | `0x80074740` | [osCreateScheduler](../progress/src/osCreateScheduler.c "[[osCreateScheduler]]") | `osCreateScheduler` | libultra | Creates the sample scheduler thread that coordinates graphics and audio RSP tasks with retrace interrupts. | Its name |
 | `0x80074888` | [osScAddClient](../progress/src/osScAddClient.c "[[osScAddClient]]") | `osScAddClient` | libultra | Registers a client with the scheduler to receive retrace and pre-NMI messages on its queue. | Its name |

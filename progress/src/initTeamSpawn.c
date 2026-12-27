@@ -36,7 +36,7 @@ void updateTeamZones(void);
 void func_80032FFC(void);
 void resetSceneStats(void);
 void resetTeamSpawnState(void);
-void func_8003BC30(void);
+void freeProxSlots(void);
 void allocLevelEntryTable(void);
 
 extern Table *gCurLevel;
@@ -91,7 +91,7 @@ extern Box gSpawnBoxMinX;
 
     resetTeamSpawnState();
     resetSceneStats();
-    func_8003BC30();
+    freeProxSlots();
     allocLevelEntryTable();
     func_80032FFC();
     loadLevelDefFile(actorClass, gStatDifficulty);

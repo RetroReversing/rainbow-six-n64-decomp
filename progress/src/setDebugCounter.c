@@ -1,12 +1,12 @@
 extern char gRenderState[];
 extern char gWorld[];
 
-void setDebugCounter(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_a0;
+/* Marks debug profile slot as active and stores its tag and time, and clears the slot's counter at gWorld+0x3028. */ void setDebugCounter(s32 slot, s32 tag, s32 timeUs) {
+    s32 offset;
 
-    *((u8 *)(gRenderState + 0x3D338 + arg0)) = 1;
-    temp_a0 = arg0 * 4;
-    *((s32 *)(gRenderState + 0x2E770 + temp_a0)) = arg1;
-    *((s32 *)(gRenderState + 0x352D8 + temp_a0)) = arg2;
-    *((s32 *)(gWorld + 0x3028 + temp_a0)) = 0;
+    *((u8 *)(gRenderState + 0x3D338 + slot)) = 1;
+    offset = slot * 4;
+    *((s32 *)(gRenderState + 0x2E770 + offset)) = tag;
+    *((s32 *)(gRenderState + 0x352D8 + offset)) = timeUs;
+    *((s32 *)(gWorld + 0x3028 + offset)) = 0;
 }

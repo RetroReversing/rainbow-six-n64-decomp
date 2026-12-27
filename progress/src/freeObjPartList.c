@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001A5D8(void *);                      /* extern */
+M2C_UNK freeNodeList(void *);                      /* extern */
 M2C_UNK heapFree(void *);                      /* extern */
 M2C_UNK releaseTexture(s32);                         /* extern */
 
@@ -34,7 +34,7 @@ M2C_UNK releaseTexture(s32);                         /* extern */
             if (texId > 0) {
                 releaseTexture(texId);
             }
-            func_8001A5D8(part + 0x44);
+            freeNodeList(part + 0x44);
             partBuf = M2C_FIELD(part, M2C_UNK **, 0x4C);
             if (partBuf != NULL) {
                 heapFree(partBuf);

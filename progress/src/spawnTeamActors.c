@@ -55,7 +55,7 @@ typedef struct {
 } GameData;
 
 extern void initTeamActorStats(Obj *, s32);
-extern s32 func_8002CF2C(s32);
+extern s32 mapRosterModelId(s32);
 extern Obj *spawnTeamMember(s32, s32, s32, void *);
 extern void setActorLoadout(Obj *, s32, s32, s32, s32);
 
@@ -77,7 +77,7 @@ extern GameData gWorld;
             gRenderState.teams[i].p50->f1C = 0;
             gRenderState.teams[i].p54 = gRenderState.teams[i].p50;
             gRenderState.teams[i].p58 = gRenderState.teams[i].p50;
-            do { obj = spawnTeamMember(gRenderState.entries[id].f0 + 2, func_8002CF2C(gRenderState.entries[id].fC), 0, (gRenderState.teams[0].name + nameOffset)); obj->f760 = id; initTeamActorStats(obj, id); } while (0);
+            do { obj = spawnTeamMember(gRenderState.entries[id].f0 + 2, mapRosterModelId(gRenderState.entries[id].fC), 0, (gRenderState.teams[0].name + nameOffset)); obj->f760 = id; initTeamActorStats(obj, id); } while (0);
             setActorLoadout(obj, gRenderState.entries[(s16)id].f4, gRenderState.entries[(s16)id].f6, gRenderState.entries[(s16)id].f8, gRenderState.entries[(s16)id].fA);
         }
     }
