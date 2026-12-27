@@ -65,4 +65,4 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8007537C` | `guMtxXFMF` | libultra handwritten assembly | Transforms a point by a floating-point matrix. | Exact bytes |
 | `0x80075430` | [guNormalize](../progress/src/guNormalize.c "[[guNormalize]]") | libultra | Normalises a 3D vector in place to unit length. | Its name |
 | `0x80076350` | `osDpSetNextBuffer` | libultra 2.0D | Points the RDP at a new command buffer by setting its start and end registers; returns -1 if the RDP is busy. | Exact bytes |
-| `0x80076560` | [\_\_osViInit](../progress/src/__osViInit.c "[[__osViInit]]") | libultra | Initialises the video interface's contexts and default mode. | Its name |
+| `0x80076560` | `__osViInit` | libultra | Initialises the video interface's contexts and default mode. | Its name |

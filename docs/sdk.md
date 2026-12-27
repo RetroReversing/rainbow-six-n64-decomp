@@ -186,7 +186,7 @@ None recognised.
 | `0x80074740` | [osCreateScheduler](../progress/src/osCreateScheduler.c "[[osCreateScheduler]]") | `osCreateScheduler` | libultra | Creates the sample scheduler thread that coordinates graphics and audio RSP tasks with retrace interrupts. | Its name |
 | `0x80074888` | [osScAddClient](../progress/src/osScAddClient.c "[[osScAddClient]]") | `osScAddClient` | libultra | Registers a client with the scheduler to receive retrace and pre-NMI messages on its queue. | Its name |
 | `0x800748E0` | [osScRemoveClient](../progress/src/osScRemoveClient.c "[[osScRemoveClient]]") | `osScRemoveClient` | libultra | Unregisters a client from the scheduler's retrace notifications. | Its name |
-| `0x80074978` | [\_\_scMain](../progress/src/__scMain.c "[[__scMain]]") | `__scMain` | libultra | Main loop of the scheduler thread (sched.c): waits for retrace, RSP and RDP events and dispatches them. | Its name |
+| `0x80074978` | `__scMain` | `__scMain` | libultra | Main loop of the scheduler thread (sched.c): waits for retrace, RSP and RDP events and dispatches them. | Its name |
 | `0x80074A7C` | [\_\_scHandleRetrace](../progress/src/__scHandleRetrace.c "[[__scHandleRetrace]]") | `__scHandleRetrace` | libultra | Scheduler handler for vertical retrace: pulls new tasks, starts work and notifies client threads of the retrace. | Its name |
 | `0x80074B7C` | [\_\_scHandleRSP](../progress/src/__scHandleRSP.c "[[__scHandleRSP]]") | `__scHandleRSP` | libultra | Scheduler handler for the RSP-done interrupt: completes or resumes yielded tasks and schedules the next. | Its name |
 | `0x80074C8C` | [\_\_scHandleRDP](../progress/src/__scHandleRDP.c "[[__scHandleRDP]]") | `__scHandleRDP` | libultra | Scheduler handler for the RDP-done interrupt: finishes the graphics task and schedules the next work. | Its name |
@@ -219,7 +219,7 @@ None recognised.
 | `0x80076350` | `osDpSetNextBuffer` | `osDpSetNextBuffer` | libultra 2.0D | Points the RDP at a new command buffer by setting its start and end registers; returns -1 if the RDP is busy. | Exact bytes |
 | `0x80076430` | [\_\_osSpSetPc](../progress/src/__osSpSetPc.c "[[__osSpSetPc]]") | `__osSpSetPc` | libultra | Sets the RSP's program counter when it is halted. | Its name |
 | `0x80076460` | [\_\_osSpRawStartDma](../progress/src/__osSpRawStartDma.c "[[__osSpRawStartDma]]") | `__osSpRawStartDma` | libultra | Starts a DMA between RDRAM and RSP memory. | Its name |
-| `0x80076560` | [\_\_osViInit](../progress/src/__osViInit.c "[[__osViInit]]") | `__osViInit` | libultra | Initialises the video interface's contexts and default mode. | Its name |
+| `0x80076560` | `__osViInit` | `__osViInit` | libultra | Initialises the video interface's contexts and default mode. | Its name |
 | `0x800766A0` | [\_\_osSiRawStartDma](../progress/src/__osSiRawStartDma.c "[[__osSiRawStartDma]]") | `__osSiRawStartDma` | libultra | Starts an SI DMA to or from PIF RAM without locking. | Its name |
 | `0x80076850` | `__osContAddressCrc` | `__osContAddressCrc` | libultra C library | Computes the 5-bit CRC of a Controller Pak address sent with a read or write. | Exact bytes |
 | `0x80076898` | `__osContDataCrc` | `__osContDataCrc` | libultra C library | Computes the 8-bit CRC of a 32-byte Controller Pak data block. | Exact bytes |
