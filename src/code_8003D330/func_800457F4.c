@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001BF94(void *, void *);              /* extern */
-void *func_800459C4(M2C_UNK, M2C_UNK *);            /* extern */
+M2C_UNK nodeListPush(void *, void *);              /* extern */
+void *slabAlloc(M2C_UNK, M2C_UNK *);            /* extern */
 extern M2C_UNK gRenderState;
 extern M2C_UNK func_8004588C;
 
 void *func_800457F4(s32 arg0, s32 arg1, s8 arg2, s8 arg3) {
     void *temp_v0;
 
-    temp_v0 = func_800459C4(0xC, &func_8004588C);
+    temp_v0 = slabAlloc(0xC, &func_8004588C);
     M2C_FIELD(temp_v0, s32 *, 0) = arg0;
     M2C_FIELD(temp_v0, s32 *, 4) = arg1;
     M2C_FIELD(temp_v0, s8 *, 8) = arg2;
     M2C_FIELD(temp_v0, s8 *, 9) = arg3;
     M2C_FIELD(temp_v0, s16 *, 0xA) = 0;
-    func_8001BF94((M2C_FIELD(temp_v0, s32 *, 0) * 4) + ((char *)&gRenderState + 0x24630), temp_v0);
+    nodeListPush((M2C_FIELD(temp_v0, s32 *, 0) * 4) + ((char *)&gRenderState + 0x24630), temp_v0);
     return temp_v0;
 }

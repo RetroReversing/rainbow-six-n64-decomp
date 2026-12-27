@@ -4,7 +4,7 @@
 extern s32 D_80084874;
 extern s32 D_80084878;
 
-void func_80040870(s32 arg0, s32 arg1) {
+void setSceneHandler(s32 arg0, s32 arg1) {
     D_80084874 = arg0;
     D_80084878 = arg1;
 }

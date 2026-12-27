@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80042350(void *);                      /* extern */
+M2C_UNK updateObjTree(void *);                      /* extern */
 M2C_UNK func_80043A50(void *, void *);              /* extern */
 M2C_UNK func_80043ACC(void *, void *);              /* extern */
 void *func_80043FE8(s32);                           /* extern */
@@ -42,6 +42,6 @@ void func_800437E4(void *arg0) {
             }
         }
     } else if (temp_v0 != NULL) {
-        func_80042350(M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x28));
+        updateObjTree(M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x28));
     }
 }

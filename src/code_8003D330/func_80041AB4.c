@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80041854(void *);                      /* extern */
-s32 func_800418D8(void *);                          /* extern */
+s32 updateAnimTween(void *);                          /* extern */
 M2C_UNK func_80041CA8(s32);                         /* extern */
 extern void *D_800848D0;
 
@@ -33,7 +33,7 @@ void func_80041AB4(void) {
         do {
             temp_s0 = M2C_FIELD(var_s1, M2C_UNK **, 0);
             var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 4);
-            if (!(func_800418D8(temp_s0) & 0xFF)) {
+            if (!(updateAnimTween(temp_s0) & 0xFF)) {
                 func_80041854(temp_s0);
                 temp_a0 = M2C_FIELD(temp_s0, s32 *, 0x30);
                 if (temp_a0 != 0) {

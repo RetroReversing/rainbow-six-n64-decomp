@@ -4,14 +4,14 @@
 extern int D_800B4A34;
 s32 func_80040C5C();
 s32 func_80043ACC();
-s32 func_800458F4();
+s32 setRenderFlag();
 extern char gRenderState[];
 
 void func_8004ED6C(void) {
-    func_800458F4(6, 0);
-    func_800458F4(7, 0);
-    func_800458F4(0xA, 0);
-    func_800458F4(0xB, 0);
+    setRenderFlag(6, 0);
+    setRenderFlag(7, 0);
+    setRenderFlag(0xA, 0);
+    setRenderFlag(0xB, 0);
     func_80043ACC(func_80040C5C(), D_800B4A34);
     D_800B4A34 = 0;
 }

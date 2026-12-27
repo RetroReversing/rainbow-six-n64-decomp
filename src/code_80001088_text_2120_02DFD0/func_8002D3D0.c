@@ -22,33 +22,33 @@ M2C_UNK func_800326FC();                            /* extern */
 M2C_UNK func_800392E8();                            /* extern */
 M2C_UNK func_8003BA08();                            /* extern */
 M2C_UNK func_8003D5A4();                            /* extern */
-extern s32 D_80083C10;
-extern s32 D_80083C14;
+extern s32 gActorAiEnabled;
+extern s32 gPaused;
 extern f32 D_80083C24;
 extern s32 D_80083C28;
-extern f32 D_80083CA0;
+extern f32 gTargetSightTimer;
 extern M2C_UNK D_800E2FB0;
 
 void func_8002D3D0(void) {
     f32 temp_fv0;
     f32 temp_fv0_2;
 
-    if (D_80083C10 == 0) {
+    if (gActorAiEnabled == 0) {
         temp_fv0 = D_80083C24 + M2C_FIELD(&D_800E2FB0, f32 *, 0x3248);
         D_80083C24 = temp_fv0;
         if (temp_fv0 > 60.0f) {
-            D_80083C10 = 1;
+            gActorAiEnabled = 1;
         }
     }
     func_800392E8();
-    if (D_80083CA0 > 0.0f) {
-        temp_fv0_2 = D_80083CA0 - M2C_FIELD(&D_800E2FB0, f32 *, 0x3248);
-        D_80083CA0 = temp_fv0_2;
+    if (gTargetSightTimer > 0.0f) {
+        temp_fv0_2 = gTargetSightTimer - M2C_FIELD(&D_800E2FB0, f32 *, 0x3248);
+        gTargetSightTimer = temp_fv0_2;
         if (temp_fv0_2 < 0.0f) {
-            D_80083CA0 = 0.0f;
+            gTargetSightTimer = 0.0f;
         }
     }
-    if (D_80083C14 == 0) {
+    if (gPaused == 0) {
         D_80083C28 = 1 - D_80083C28;
         func_8003BA08();
         func_8003D5A4();

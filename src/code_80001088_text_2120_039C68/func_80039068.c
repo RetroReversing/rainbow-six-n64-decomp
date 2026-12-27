@@ -3,7 +3,7 @@
 s32 strcasecmp(u8 *, u8 *);
 extern u8 D_80083CB0;
 extern s32 D_80083CD0;
-extern s32 D_80083ECC;
+extern s32 pendingActionFlags;
 
 void func_80039068(u8 *arg0) {
     s32 var_s0;
@@ -23,6 +23,6 @@ loop_1:
             var_s0 += 1;
             goto loop_1;
         }
-        D_80083ECC |= (&D_80083CD0)[t + var_s0];
+        pendingActionFlags |= (&D_80083CD0)[t + var_s0];
     }
 }

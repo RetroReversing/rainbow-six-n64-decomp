@@ -21,11 +21,11 @@ extern f32 m2c_fbits;
 void func_8002E2B8();
 void func_80030F90();
 s32 func_8002DC24();
-s32 func_8002DD18();
+s32 setActorAction();
 s32 func_8002DE9C();
 s32 func_8002DEEC();
 s32 func_8002DF40();
-s32 func_80030F14();
+s32 pushWaypoint();
 
 void func_8003E854(void *arg0) {
     struct {
@@ -45,7 +45,7 @@ void func_8003E854(void *arg0) {
         func_8002DF40(arg0, M2C_FIELD(M2C_FIELD(temp_s1, s32 **, 0x4C), s32 *, 0x10));
         func_8002DC24(arg0, M2C_FIELD(M2C_FIELD(temp_s1, s32 **, 0x4C), s32 *, 0x18));
         if (M2C_FIELD(arg0, s32 *, 0x2D0) != 0) {
-            func_8002DD18(arg0, 5, 0);
+            setActorAction(arg0, 5, 0);
         }
         func_80030F90(arg0);
         func_8002E2B8(arg0);
@@ -53,6 +53,6 @@ void func_8003E854(void *arg0) {
         __repair_frame.f14 = M2C_FIELD(temp_s2, f32 *, 4);
         __repair_frame.f18 = M2C_FIELD(temp_s2, f32 *, 8);
         __repair_frame.f1C = 1;
-        func_80030F14(arg0, &__repair_frame);
+        pushWaypoint(arg0, &__repair_frame);
     }
 }

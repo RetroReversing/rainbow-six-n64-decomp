@@ -19,17 +19,17 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800194E0(void *, M2C_UNK);             /* extern */
-void *func_8001DCD8();                              /* extern */
-M2C_UNK func_8001FCF0(void *, M2C_UNK, s32);        /* extern */
+void *heapAlloc();                              /* extern */
+M2C_UNK memSet(void *, M2C_UNK, s32);        /* extern */
 
-void *func_80019524(s32 arg0, M2C_UNK (*arg1)(void *, M2C_UNK)) {
+void *allocObject(s32 arg0, M2C_UNK (*arg1)(void *, M2C_UNK)) {
     void *temp_v0;
 
-    temp_v0 = func_8001DCD8();
+    temp_v0 = heapAlloc();
     if (temp_v0 == NULL) {
         return NULL;
     }
-    func_8001FCF0(temp_v0, 0, arg0);
+    memSet(temp_v0, 0, arg0);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, M2C_UNK), 0x7C) = arg1;
     func_800194E0(temp_v0, 0);
     if (arg1 != NULL) {

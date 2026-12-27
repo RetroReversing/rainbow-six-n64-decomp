@@ -17,31 +17,31 @@ typedef struct {
     s16 values[16];
 } GameState;
 
-s32 func_80021F50(s32);
-void func_80028624(s32, s16 *, s32);
+s32 getTexTable(s32);
+void scrollTexCoords(s32, s16 *, s32);
 void func_8002858C(s32, s16 *, s32);
 
-extern GameState *D_800E5FB0;
+extern GameState *gFixedObjs;
 
 void func_8002A98C(void) {
     s32 i;
     Entry *e;
     Desc *desc;
 
-    e = &D_800E5FB0->entries[0];
+    e = &gFixedObjs->entries[0];
     desc = e->desc;
     if (desc->flags & 1) {
-        func_80028624(func_80021F50(desc->offset + 0x200000), &D_800E5FB0->values[0], 2);
+        scrollTexCoords(getTexTable(desc->offset + 0x200000), &gFixedObjs->values[0], 2);
     } else {
-        D_800E5FB0->values[0] = 0;
+        gFixedObjs->values[0] = 0;
     }
     for (i = 0; i < 15; i++) {
-        e = &D_800E5FB0->entries[i + 1];
+        e = &gFixedObjs->entries[i + 1];
         desc = e->desc;
         if (desc->flags & 1) {
-            func_8002858C(func_80021F50(desc->offset + 0x200000), &D_800E5FB0->values[i + 1], 8);
+            func_8002858C(getTexTable(desc->offset + 0x200000), &gFixedObjs->values[i + 1], 8);
         } else {
-            *(D_800E5FB0->values + i + 1) = 0;
+            *(gFixedObjs->values + i + 1) = 0;
         }
     }
 }

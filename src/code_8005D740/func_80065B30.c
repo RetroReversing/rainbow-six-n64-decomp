@@ -29,8 +29,8 @@ typedef struct E8D72C {
     s16 f9E;
     u8 padA0[0x13C - 0xA0];
 } E8D72C;
-extern s32 D_800BB264;
-extern E8D72C *D_800BB26C;
+extern s32 audioVoiceCount;
+extern E8D72C *audioVoices;
 
 /* Sets the parameter on every voice channel owned by owner and returns how many channels matched; owner 0 matches nothing. */ s32 func_80065B30(s32 owner, s16 value) {
     E8D72C *channel;
@@ -42,8 +42,8 @@ extern E8D72C *D_800BB26C;
     }
     index = 0;
     matchCount = 0;
-    channel = D_800BB26C;
-    for (; index < D_800BB264; index++, channel++) {
+    channel = audioVoices;
+    for (; index < audioVoiceCount; index++, channel++) {
         if (channel->f44 == owner) {
             channel->f9E = value;
             matchCount++;

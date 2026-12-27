@@ -19,7 +19,7 @@ typedef struct {
     Vec3f *out;
 } Obj;
 
-void func_8000F1CC(Vec3f *, Vec3f *);
+void vec3fCopy(Vec3f *, Vec3f *);
 void func_8000F288(Vec3f *, Vec3f *, Vec3f *, f32);
 void func_8000F2E0(Vec3f *, Vec3f *, Vec3f *, f32);
 f32 func_8001A958(Obj *, f32, s32);
@@ -30,9 +30,9 @@ void func_8001AD8C(Obj *arg0) {
     Vec3f *out = arg0->out;
 
     if (t > arg0->times[i + 1]) {
-        func_8000F1CC(out, &arg0->vecs[i + 1]);
+        vec3fCopy(out, &arg0->vecs[i + 1]);
     } else if (t <= arg0->times[i]) {
-        func_8000F1CC(out, &arg0->vecs[i]);
+        vec3fCopy(out, &arg0->vecs[i]);
     } else {
         f32 u = func_8001A958(arg0, t, i);
         Vec3f *v0 = &arg0->vecs[i];

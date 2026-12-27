@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000CC60();
+s32 playSound();
 void *func_80043FE8();
 extern char D_80084AB0[];
 
@@ -34,5 +34,5 @@ void func_80048378(void *arg0) {
     temp_a2_2 = temp_a2 & -(temp_a2 != 0x21);
     M2C_FIELD(temp_a3, s32 **, 0x24) = (void *) ((temp_a2_2 * 4) + D_80084AB0);
     M2C_FIELD(temp_v0, s32 *, 0x28) = temp_a2_2;
-    func_8000CC60(0x81, D_80084AB0, temp_a2_2, temp_a3);
+    playSound(0x81, D_80084AB0, temp_a2_2, temp_a3);
 }

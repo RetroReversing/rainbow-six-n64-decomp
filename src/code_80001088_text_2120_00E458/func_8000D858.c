@@ -1,8 +1,8 @@
 #include "common.h"
 
-void func_8001C6C8(f32, f32);
-s32 func_8000CB5C(s32, s32);
-s32 func_8001C884(char *);
+void setTextPos(f32, f32);
+s32 playSoundClip(s32, s32);
+s32 drawText(char *);
 s32 sprintf(char *, char *, s32);
 extern s32 D_8007C664;
 extern char D_8008757C[];
@@ -27,9 +27,9 @@ void func_8000D858(void) {
         D_8007C664 = 0x17;
     }
     if (((u16 *) (*(char **) (D_800E2FB0 + 0x3100)))[4] & 0x8000) {
-        func_8000CB5C(D_800895A4 + ((D_8007C664 & 0x1FFF) << 8), 0x80);
+        playSoundClip(D_800895A4 + ((D_8007C664 & 0x1FFF) << 8), 0x80);
     }
-    func_8001C6C8(48.0f, 32.0f);
+    setTextPos(48.0f, 32.0f);
     sprintf(sp10, D_8008757C, D_8007C664);
-    func_8001C884(sp10);
+    drawText(sp10);
 }

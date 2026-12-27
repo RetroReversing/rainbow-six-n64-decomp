@@ -19,16 +19,16 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8001BEA8();                            /* extern */
-s32 func_8001DCD8(s32);                             /* extern */
-M2C_UNK func_8001E030(s32);                         /* extern */
+s32 heapAlloc(s32);                             /* extern */
+M2C_UNK heapFree(s32);                         /* extern */
 extern s32 D_8007E450;
 extern M2C_UNK D_800E2FB0;
 
 void func_8001BE50(s32 arg0) {
     if (D_8007E450 != 0) {
-        func_8001E030(D_8007E450);
+        heapFree(D_8007E450);
     }
-    D_8007E450 = func_8001DCD8(arg0 * 8);
+    D_8007E450 = heapAlloc(arg0 * 8);
     M2C_FIELD(&D_800E2FB0, s32 *, 0x6920) = arg0;
     func_8001BEA8();
 }

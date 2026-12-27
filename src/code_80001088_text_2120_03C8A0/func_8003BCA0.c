@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80031D58();
-s32 func_80058C04();
+s32 isActorAction();
+s32 initHudBar();
 extern s32 D_8008A154;
 
 void func_8003BCA0(void *arg0) {
-    if ((func_80031D58(arg0, (void *)0x1B) != 0) || (func_80031D58(arg0, 0x37) != 0)) {
+    if ((isActorAction(arg0, (void *)0x1B) != 0) || (isActorAction(arg0, 0x37) != 0)) {
         M2C_FIELD(arg0, s32 *, 0x2C4) = 2;
         M2C_FIELD(arg0, s32 *, 0x10C) = 0;
         return;
     }
-    if (func_80031D58(arg0, 0x29) != 0) {
+    if (isActorAction(arg0, 0x29) != 0) {
         M2C_FIELD(arg0, s32 *, 0x2C4) = 1;
         if (M2C_FIELD(arg0, s32 *, 0x2C0) >= 3) {
-            func_80058C04(M2C_FIELD(arg0, s32 *, 0x764) - 1, D_8008A154);
+            initHudBar(M2C_FIELD(arg0, s32 *, 0x764) - 1, D_8008A154);
             M2C_FIELD(arg0, s32 *, 0x778) = 1;
         }
     }

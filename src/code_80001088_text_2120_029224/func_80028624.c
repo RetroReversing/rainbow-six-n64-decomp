@@ -13,7 +13,7 @@ typedef struct {
     Vtx vtx[1];
 } Mesh;
 
-void func_80028624(Mesh *arg0, s16 *arg1, s16 arg2) {
+void scrollTexCoords(Mesh *arg0, s16 *arg1, s16 arg2) {
     Vtx *vtx = arg0->vtx;
     s32 i;
     s32 v = *arg1;

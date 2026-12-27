@@ -1,7 +1,7 @@
 #include "common_local_source_940597838041.h"
 
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_80012B0C(f32, f32 *, f32 *); /* matched callee */
+void sinCosDeg(f32, f32 *, f32 *); /* matched callee */
 typedef struct {
     f32 m0;
     f32 m4;
@@ -21,11 +21,11 @@ typedef struct {
     f32 m3C;
 } Rec_func_800108E8_arg0;
 
-void func_800108E8(void *arg0, f32 arg1) {
+void setRotationZ(void *arg0, f32 arg1) {
     f32 sp10;
     f32 sp14;
 
-    func_80012B0C(arg1, &sp10, &sp14);
+    sinCosDeg(arg1, &sp10, &sp14);
     (((Rec_func_800108E8_arg0 *) arg0)->m20) = 0;
     (((Rec_func_800108E8_arg0 *) arg0)->m30) = 0;
     (((Rec_func_800108E8_arg0 *) arg0)->m24) = 0;

@@ -2,7 +2,7 @@
 
 extern s32 gRenderState;
 
-s32 func_8001BF18(void **arg0, s32 arg1) {
+s32 nodeListRemove(void **arg0, s32 arg1) {
     void **var_a2;
     void **var_a3;
     void *temp_v1;

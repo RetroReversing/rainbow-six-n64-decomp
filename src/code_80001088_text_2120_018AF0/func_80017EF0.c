@@ -13,10 +13,10 @@ typedef struct {
     f32 d;
 } Plane;
 
-f32 func_8000ED74(void *);
-f32 func_8000EF88(void *, void *);
+f32 vec3fLength(void *);
+f32 vec3Dot(void *, void *);
 void func_8000F100(void *, void *, void *);
-void func_8000EFB8(void *);
+void vec3fNormalize(void *);
 s32 func_80017EF0(Plane *arg0, Vec3f *arg1, Vec3f *arg2, Vec3f *arg3) {
     Vec3f sp10;
     Vec3f sp20;
@@ -28,9 +28,9 @@ s32 func_80017EF0(Plane *arg0, Vec3f *arg1, Vec3f *arg2, Vec3f *arg3) {
     sp20.y = arg2->y - arg1->y;
     sp20.z = arg2->z - arg1->z;
     func_8000F100(arg0, &sp10, &sp20);
-    if ((f64)func_8000ED74(arg0) != 0.0) {
-        func_8000EFB8(arg0);
-        arg0->d = -func_8000EF88(arg0, arg1);
+    if ((f64)vec3fLength(arg0) != 0.0) {
+        vec3fNormalize(arg0);
+        arg0->d = -vec3Dot(arg0, arg1);
         return 1;
     }
     return 0;

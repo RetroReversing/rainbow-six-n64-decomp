@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800459C4(M2C_UNK, M2C_UNK);              /* extern */
+void *slabAlloc(M2C_UNK, M2C_UNK);              /* extern */
 
 void func_80041214(void) {
     void *temp_v0;
 
-    temp_v0 = func_800459C4(0xC, 0);
+    temp_v0 = slabAlloc(0xC, 0);
     M2C_FIELD(temp_v0, s32 *, 0) = 0;
     M2C_FIELD(temp_v0, s32 *, 4) = 0;
     M2C_FIELD(temp_v0, s32 *, 8) = 0;

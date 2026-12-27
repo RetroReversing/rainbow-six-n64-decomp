@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001EC70();                            /* extern */
+M2C_UNK waitForPakReady();                            /* extern */
 M2C_UNK signalRumbleThread();                            /* extern */
 s32 osPfsRepairId(void *);                          /* extern */
 extern M2C_UNK D_800BA146;
@@ -23,7 +23,7 @@ extern M2C_UNK D_800BA146;
 s32 func_8001FAAC(s32 arg0) {
     s32 temp_s0;
 
-    func_8001EC70();
+    waitForPakReady();
     temp_s0 = osPfsRepairId((arg0 * 0x90) + ((char *)&D_800BA146 + 0x39C6));
     signalRumbleThread();
     return temp_s0;

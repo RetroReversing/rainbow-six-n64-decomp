@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
 typedef struct { u32 w0; u32 w1; } __repair_cmd;
-extern __repair_cmd *D_800EACAC;
+extern __repair_cmd *gGfxPtr;
 extern u32 m2c_bits;
 #define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
 extern f32 m2c_fbits;
@@ -20,12 +20,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8001453C(void); /* matched callee */
+void * allocMatrix(void); /* matched callee */
 M2C_UNK func_80005448();                            /* extern */
-M2C_UNK func_80010A68(M2C_UNK *, s32, s32, s32);    /* extern */
-M2C_UNK func_80010D3C(M2C_UNK *, s32, s32, s32);    /* extern */
-M2C_UNK func_80010D78(M2C_UNK *, void *);           /* extern */
-M2C_UNK func_8002528C(M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK buildEulerMatrix(M2C_UNK *, s32, s32, s32);    /* extern */
+M2C_UNK setMatrixTranslation(M2C_UNK *, s32, s32, s32);    /* extern */
+M2C_UNK floatMtxToFixed(M2C_UNK *, void *);           /* extern */
+M2C_UNK drawObjIfVisible(M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_800808D0;
 extern M2C_UNK D_800E2FB0;
 
@@ -34,11 +34,11 @@ void func_8000A42C(void *arg0) {
     void *temp_v0;
 
     func_80005448();
-    func_80010A68(sp10, M2C_FIELD(arg0, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x30), M2C_FIELD(arg0, s32 *, 0x34));
-    func_80010D3C(sp10, M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg0, s32 *, 0x28));
-    temp_v0 = func_8001453C();
-    func_80010D78(sp10, temp_v0);
-    { __repair_cmd *_g = D_800EACAC++; _g->w0 = 0xDA380003; _g->w1 = (u32) ((s32) (temp_v0 - 0x80000000)); }
-    func_8002528C(&D_800808D0, 0);
+    buildEulerMatrix(sp10, M2C_FIELD(arg0, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x30), M2C_FIELD(arg0, s32 *, 0x34));
+    setMatrixTranslation(sp10, M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg0, s32 *, 0x28));
+    temp_v0 = allocMatrix();
+    floatMtxToFixed(sp10, temp_v0);
+    { __repair_cmd *_g = gGfxPtr++; _g->w0 = 0xDA380003; _g->w1 = (u32) ((s32) (temp_v0 - 0x80000000)); }
+    drawObjIfVisible(&D_800808D0, 0);
     return;
 }

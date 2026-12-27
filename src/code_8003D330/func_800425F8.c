@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800412AC(s32);                         /* extern */
+M2C_UNK tblCopy(s32);                         /* extern */
 
 void func_800425F8(void *arg0) {
-    func_800412AC(M2C_FIELD(arg0, s32 *, 12));
+    tblCopy(M2C_FIELD(arg0, s32 *, 12));
 }

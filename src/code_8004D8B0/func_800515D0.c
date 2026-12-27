@@ -6,7 +6,7 @@ extern char *D_80084C14;
 extern char D_8008E800[];
 extern u8 gRenderState[];
 
-void func_800515D0(void) {
+void updateSelectionLabel(void) {
     s32 s0 = 1;
     s32 s1 = 1;
     while (s0 != func_80048D30(*(void **)(gRenderState + 0x25640))) {

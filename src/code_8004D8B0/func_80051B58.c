@@ -1,6 +1,6 @@
 #include "common_local_source_940597839187.h"
 
-s32 func_80051810(s32);
+s32 setHudPanelSelection(s32);
 extern u8 gRenderState[];
 
 void func_80051B58(void) {
@@ -21,6 +21,6 @@ loop:
     }
 done:
     if (idx != *(s32 *)(gRenderState + 0x25490)) {
-        func_80051810(idx);
+        setHudPanelSelection(idx);
     }
 }

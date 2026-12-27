@@ -17,9 +17,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001BF94(M2C_UNK *, s32);              /* extern */
+M2C_UNK nodeListPush(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK D_8008488C;
 
-void func_80040B9C(s32 arg0) {
-    func_8001BF94(&D_8008488C, arg0);
+void pushSceneLoadNode(s32 arg0) {
+    nodeListPush(&D_8008488C, arg0);
 }

@@ -21,3 +21,14 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* Settings record filled in by the config keyword handler (applyConfigKeyword). */
+typedef struct {
+    u8 pad0[0x30];
+    s8 mutexRender;
+    s8 circularFocus;
+    s8 circularSort;
+    u8 pad33[0x38 - 0x33];
+    s16 spacing;
+    s16 maxLength;
+} ConfigRecord;

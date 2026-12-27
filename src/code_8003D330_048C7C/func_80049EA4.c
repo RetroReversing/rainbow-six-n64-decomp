@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80049EF0(void *); /* matched callee */
-M2C_UNK func_8000CC60(M2C_UNK);                     /* extern */
+M2C_UNK playSound(M2C_UNK);                     /* extern */
 
 void func_80049EA4(void *arg0) {
     M2C_UNK var_a0;
@@ -36,5 +36,5 @@ void func_80049EA4(void *arg0) {
         func_80049EF0(arg0);
         var_a0 = 0x80;
     }
-    func_8000CC60(var_a0);
+    playSound(var_a0);
 }

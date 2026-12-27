@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001DCD8(M2C_UNK);                         /* extern */
-M2C_UNK func_8001FCF0(s32, M2C_UNK, M2C_UNK);       /* extern */
+s32 heapAlloc(M2C_UNK);                         /* extern */
+M2C_UNK memSet(s32, M2C_UNK, M2C_UNK);       /* extern */
 extern M2C_UNK gRenderState;
 
 void func_8002AD40(void) {
     s32 temp_v0;
 
-    temp_v0 = func_8001DCD8(0x84);
+    temp_v0 = heapAlloc(0x84);
     M2C_FIELD(&gRenderState, s32 *, 0x2E740) = temp_v0;
-    func_8001FCF0(temp_v0, 0, 0x84);
+    memSet(temp_v0, 0, 0x84);
 }

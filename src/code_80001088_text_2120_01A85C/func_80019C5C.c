@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void *func_80019980();
+void *getObjPart();
 s32 func_80019B90();
 
 s32 func_80019C5C(s32 arg0, s16 arg1, s32 arg2) {
     s32 ret;
     void *temp_v0;
 
-    temp_v0 = func_80019980(arg0, arg1);
+    temp_v0 = getObjPart(arg0, arg1);
     if (temp_v0 == NULL) {
         ret = 0;
     } else {

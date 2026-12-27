@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8001A5D8(void *);                      /* extern */
-M2C_UNK func_8001E030(void *);                      /* extern */
+M2C_UNK heapFree(void *);                      /* extern */
 M2C_UNK func_800220E0(s32);                         /* extern */
 
 void func_800199B4(void *arg0) {
@@ -39,9 +39,9 @@ void func_800199B4(void *arg0) {
             func_8001A5D8(var_s0 + 0x44);
             temp_a0_2 = M2C_FIELD(var_s0, M2C_UNK **, 0x4C);
             if (temp_a0_2 != NULL) {
-                func_8001E030(temp_a0_2);
+                heapFree(temp_a0_2);
             }
-            func_8001E030(var_s0);
+            heapFree(var_s0);
             var_s0 = temp_s1;
         } while (var_s0 != NULL);
     }

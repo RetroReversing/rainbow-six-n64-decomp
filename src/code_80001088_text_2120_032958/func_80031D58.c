@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80031CE8(s32);                             /* extern */
-M2C_UNK func_80031E9C();                            /* extern */
+M2C_UNK nullActorHook();                            /* extern */
 
-s32 func_80031D58(s32 arg0, s32 arg1) {
-    func_80031E9C();
+s32 isActorAction(s32 arg0, s32 arg1) {
+    nullActorHook();
     return func_80031CE8(arg0) == arg1;
 }

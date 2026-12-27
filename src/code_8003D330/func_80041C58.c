@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001BF18(void *, s32);                 /* extern */
+M2C_UNK nodeListRemove(void *, s32);                 /* extern */
 M2C_UNK func_80041CE4();                            /* extern */
 
 void func_80041C58(void *arg0) {
     func_80041CE4();
     if (M2C_FIELD(arg0, s32 **, 4) != NULL) {
         do {
-            func_8001BF18(arg0 + 4, *M2C_FIELD(arg0, s32 **, 4));
+            nodeListRemove(arg0 + 4, *M2C_FIELD(arg0, s32 **, 4));
         } while (M2C_FIELD(arg0, s32 **, 4) != NULL);
     }
 }

@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80021EF4(s32);                             /* extern */
+s32 acquireTexture(s32);                             /* extern */
 M2C_UNK func_800220E0(s32);                         /* extern */
 M2C_UNK func_80042C34(void *, M2C_UNK);             /* extern */
 
-void func_80042B90(void *arg0, void *arg1, s32 arg2) {
+void updateKitSlot(void *arg0, void *arg1, s32 arg2) {
     s32 temp_s0;
 
     if (arg2 != M2C_FIELD(arg0, s32 *, 0x24)) {
-        temp_s0 = func_80021EF4(arg2);
+        temp_s0 = acquireTexture(arg2);
         func_800220E0(M2C_FIELD(arg0, s32 *, 0x24));
         M2C_FIELD(arg0, s32 *, 0x24) = arg2;
         M2C_FIELD(arg0, s32 *, 0x28) = temp_s0;

@@ -10,10 +10,10 @@ typedef struct {
 
 void func_8002DE9C(Obj *, s32, s32);
 s32 func_80032B10(s32);
-Obj *func_80032BF4(Obj *);
+Obj *getActorGroupHead(Obj *);
 
 void func_800339A8(Obj *arg0) {
-    Obj *s0 = func_80032BF4(arg0);
+    Obj *s0 = getActorGroupHead(arg0);
     s32 val = func_80032B10(arg0->m748) - 1;
     s32 v1;
 

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80043BEC(s32, M2C_UNK);                /* extern */
+M2C_UNK sendObjEvent(s32, M2C_UNK);                /* extern */
 s32 func_80043CE4(void *);                          /* extern */
 M2C_UNK func_80043D4C(void *);                      /* extern */
 
@@ -29,8 +29,8 @@ s32 func_800440C8(void *arg0) {
     temp_s1 = M2C_FIELD(arg0, s32 *, 0x2C);
     if (temp_s1 != 0) {
         if (func_80043CE4(arg0) & 0xFF) {
-            func_80043BEC(temp_s1, 0);
-            func_80043BEC(M2C_FIELD(arg0, s32 *, 0x2C), 1);
+            sendObjEvent(temp_s1, 0);
+            sendObjEvent(M2C_FIELD(arg0, s32 *, 0x2C), 1);
             func_80043D4C(arg0);
             return 1;
         }

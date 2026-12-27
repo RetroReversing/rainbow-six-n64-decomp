@@ -13,7 +13,7 @@ typedef struct {
 extern Rec D_80083FE0[];
 void func_80039EF8(Rec *);
 
-void func_80039F7C(Obj *obj, s32 a, s32 b) {
+void loadWeaponRecords(Obj *obj, s32 a, s32 b) {
     s32 lb = b;
     Obj *lo = obj;
     if (a != 0xE) {

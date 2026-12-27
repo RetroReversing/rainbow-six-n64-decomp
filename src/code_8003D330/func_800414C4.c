@@ -18,30 +18,30 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001BF94(M2C_UNK *, void *);           /* extern */
-M2C_UNK func_80041070();                            /* extern */
-extern s32 D_800848A0;
-extern M2C_UNK D_800848A4;
-extern void *D_800848B8;
-extern void *D_800848C0;
+M2C_UNK nodeListPush(M2C_UNK *, void *);           /* extern */
+M2C_UNK averageColorSamples();                            /* extern */
+extern s32 gColorSampleCount;
+extern M2C_UNK gColorSampleList;
+extern void *gColorSizeTotal;
+extern void *gColorScaleTotal;
 
-void func_800414C4(void *arg0) {
+void colorSamplePush(void *arg0) {
     void *temp_v1;
     void *temp_v1_2;
 
-    func_8001BF94(&D_800848A4, arg0);
+    nodeListPush(&gColorSampleList, arg0);
     temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
     if (temp_v1 != NULL) {
-        M2C_FIELD(D_800848B8, u16 *, 0) = (u16) (M2C_FIELD(D_800848B8, u16 *, 0) + M2C_FIELD(temp_v1, u16 *, 0));
-        M2C_FIELD(D_800848B8, u16 *, 2) = (u16) (M2C_FIELD(D_800848B8, u16 *, 2) + M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u16 *, 2));
+        M2C_FIELD(gColorSizeTotal, u16 *, 0) = (u16) (M2C_FIELD(gColorSizeTotal, u16 *, 0) + M2C_FIELD(temp_v1, u16 *, 0));
+        M2C_FIELD(gColorSizeTotal, u16 *, 2) = (u16) (M2C_FIELD(gColorSizeTotal, u16 *, 2) + M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u16 *, 2));
     }
     if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        func_80041070();
+        averageColorSamples();
     }
     temp_v1_2 = M2C_FIELD(arg0, M2C_UNK **, 8);
     if (temp_v1_2 != NULL) {
-        M2C_FIELD(D_800848C0, f32 *, 0) = (f32) (M2C_FIELD(D_800848C0, f32 *, 0) * M2C_FIELD(temp_v1_2, f32 *, 0));
-        M2C_FIELD(D_800848C0, f32 *, 4) = (f32) (M2C_FIELD(D_800848C0, f32 *, 4) * M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), f32 *, 4));
+        M2C_FIELD(gColorScaleTotal, f32 *, 0) = (f32) (M2C_FIELD(gColorScaleTotal, f32 *, 0) * M2C_FIELD(temp_v1_2, f32 *, 0));
+        M2C_FIELD(gColorScaleTotal, f32 *, 4) = (f32) (M2C_FIELD(gColorScaleTotal, f32 *, 4) * M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), f32 *, 4));
     }
-    D_800848A0 += 1;
+    gColorSampleCount += 1;
 }

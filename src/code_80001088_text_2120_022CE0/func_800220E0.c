@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_800BF6BC;
-extern int D_800C1BE8;
-s32 func_8001E030();
+extern int gTexCache;
+extern int gFilesOpen;
+s32 heapFree();
 extern char gRenderState[];
 
 typedef struct { unsigned char pad_0[16]; int field_10; unsigned char pad_14[14]; unsigned short field_22; } __repair_record_temp_v1;
@@ -31,14 +31,14 @@ void func_800220E0(s32 arg0) {
     void *temp_v1;
 
     temp_s0 = ((arg0 >> 8) & 0x1FFF) * 0x18;
-    temp_v1 = D_800BF6BC + temp_s0;
+    temp_v1 = gTexCache + temp_s0;
     if (((__repair_record_temp_v1*)temp_v1)->field_10 != 0) {
         temp_v0 = ((__repair_record_temp_v1*)temp_v1)->field_22 - 1;
         ((__repair_record_temp_v1*)temp_v1)->field_22 = temp_v0;
         if ((temp_v0 << 0x10) <= 0) {
-            D_800C1BE8 = (s32) (D_800C1BE8 - 1);
-            func_8001E030(((__repair_record_temp_v1*)temp_v1)->field_10);
-            temp_v0_2 = D_800BF6BC + temp_s0;
+            gFilesOpen = (s32) (gFilesOpen - 1);
+            heapFree(((__repair_record_temp_v1*)temp_v1)->field_10);
+            temp_v0_2 = gTexCache + temp_s0;
             M2C_FIELD(temp_v0_2, s32 *, 0x10) = 0;
             M2C_FIELD(temp_v0_2, s16 *, 0x22) = 0;
             M2C_FIELD(temp_v0_2, s32 *, 0x24) = 0;

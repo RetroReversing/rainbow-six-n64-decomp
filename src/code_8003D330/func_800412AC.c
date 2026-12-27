@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800412AC(void *arg0, void *arg1) {
+void tblCopy(void *arg0, void *arg1) {
     void *temp_v0;
     void *temp_v0_2;
     void *temp_v0_3;

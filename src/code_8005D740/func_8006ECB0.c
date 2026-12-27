@@ -7486,7 +7486,7 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 
-extern void func_8006BB00(const char *, const char *, int);
+extern void osAssertFail(const char *, const char *, int);
 
 
 
@@ -7503,7 +7503,7 @@ Acmd *alSavePull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
 
 
 
-    (( f->filter.source )?((void)0):func_8006BB00("EX", "save.c", 34)) ;
+    (( f->filter.source )?((void)0):osAssertFail("EX", "save.c", 34)) ;
 
 
     ptr = (*source->handler)(source, outp, outCount, sampleOffset, ptr);

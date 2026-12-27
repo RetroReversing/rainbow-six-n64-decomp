@@ -16,13 +16,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80033414(void *);
 M2C_UNK func_80038C20();
 M2C_UNK func_800391E4(M2C_UNK);
-M2C_UNK func_8003DC98();
+M2C_UNK updateSquadLeaderScan();
 
 void func_8003DE04(void *arg0) {
     u32 temp_v1;
     s32 var_v0;
 
-    func_8003DC98();
+    updateSquadLeaderScan();
     temp_v1 = M2C_FIELD(arg0, u32 *, 0x2C0);
     switch (temp_v1) {
     case 1:

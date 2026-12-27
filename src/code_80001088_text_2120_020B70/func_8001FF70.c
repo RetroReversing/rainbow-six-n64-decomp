@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_80072FC0(s32 *); /* matched callee */
-M2C_UNK func_8001EC70();                            /* extern */
-extern s32 D_8007E5A0;
+u32 readPakEntryAlt(s32 *); /* matched callee */
+M2C_UNK waitForPakReady();                            /* extern */
+extern s32 rumbleThreadPending;
 extern M2C_UNK gRenderState;
 
-void func_8001FF70(s32 arg0) {
+void requestChannelUpdate(s32 arg0) {
     s32 temp_s0;
 
-    if (D_8007E5A0 == 0) {
-        func_8001EC70();
-        D_8007E5A0 = 1;
+    if (rumbleThreadPending == 0) {
+        waitForPakReady();
+        rumbleThreadPending = 1;
     }
     temp_s0 = arg0 * 8;
-    if (func_80072FC0((arg0 * 0x90) + ((char *)&gRenderState + 0x2E4DC)) == 0) {
+    if (readPakEntryAlt((arg0 * 0x90) + ((char *)&gRenderState + 0x2E4DC)) == 0) {
         *((M2C_UNK *)((s8 *)&gRenderState + 0x518F0 + temp_s0)) = *((M2C_UNK *)((s8 *)&gRenderState + 0x518F0 + temp_s0)) | 0x20000000;
     }
 }

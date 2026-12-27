@@ -3,7 +3,7 @@
 /* identical to func_800471C4 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPackReadData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_800BE4B0[];
-extern u8 D_800C46F4;
+extern u8 gContChannelCount;
 
 typedef struct {
     u8 b[6];
@@ -30,7 +30,7 @@ void __osPackReadData(void)
         slot -= 1;
     } while (i >= 0);
 
-    count = D_800C46F4;
+    count = gContChannelCount;
     n = 0;
     *(s32 *)(D_800BE4B0 + 0x128C) = 1;
 
@@ -42,7 +42,7 @@ void __osPackReadData(void)
     pat.tail[0] = -1;
     pat.tail[1] = -1;
 
-    for (i = 0; i < D_800C46F4; i++) {
+    for (i = 0; i < gContChannelCount; i++) {
         *(Buf8 *)dst = pat;
         dst += 8;
     }

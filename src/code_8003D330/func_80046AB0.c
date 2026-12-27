@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80042C80(s32 *, s32);                  /* extern */
-s32 *func_80047610(M2C_UNK);                        /* extern */
+s32 *readParsedValue(M2C_UNK);                        /* extern */
 
 void func_80046AB0(void) {
     s32 *temp_s0;
 
-    temp_s0 = func_80047610(3);
-    func_80042C80(temp_s0, *func_80047610(1));
+    temp_s0 = readParsedValue(3);
+    func_80042C80(temp_s0, *readParsedValue(1));
 }

@@ -20,20 +20,20 @@ extern f32 m2c_fbits;
 
 s32 func_80040C5C();                                /* extern */
 M2C_UNK func_80043A50(s32, s32);                    /* extern */
-M2C_UNK func_800458F4(M2C_UNK, M2C_UNK);            /* extern */
-s32 func_8004803C(M2C_UNK *, M2C_UNK);              /* extern */
+M2C_UNK setRenderFlag(M2C_UNK, M2C_UNK);            /* extern */
+s32 findNamedObj(M2C_UNK *, M2C_UNK);              /* extern */
 extern M2C_UNK D_8008DA50;
 extern M2C_UNK gRenderState;
 
-void func_8004D8B0(void) {
+void showDeleteDialog(void) {
     s32 temp_s0;
 
     M2C_FIELD(&gRenderState, s8 *, 0x253CC) = 1;
     temp_s0 = func_80040C5C();
-    func_80043A50(temp_s0, func_8004803C(&D_8008DA50, 0xF));
-    func_800458F4(6, 1);
-    func_800458F4(7, 1);
-    func_800458F4(0xA, 1);
-    func_800458F4(0xB, 1);
-    func_800458F4(0, 1);
+    func_80043A50(temp_s0, findNamedObj(&D_8008DA50, 0xF));
+    setRenderFlag(6, 1);
+    setRenderFlag(7, 1);
+    setRenderFlag(0xA, 1);
+    setRenderFlag(0xB, 1);
+    setRenderFlag(0, 1);
 }

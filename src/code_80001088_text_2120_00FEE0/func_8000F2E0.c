@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80012B70(f32);                             /* extern */
+f32 sinDeg(f32);                             /* extern */
 extern f64 D_800875D0;
 
 void func_8000F2E0(void *arg0, void *arg1, void *arg2, f32 arg3) {
     f32 temp_fv0;
 
-    temp_fv0 = func_80012B70((f32) ((f64) arg3 * D_800875D0));
+    temp_fv0 = sinDeg((f32) ((f64) arg3 * D_800875D0));
     do { M2C_FIELD(arg0, f32 *, 0) = (f32) ((M2C_FIELD(arg1, f32 *, 0)) + ((M2C_FIELD(arg2, f32 *, 0) - (M2C_FIELD(arg1, f32 *, 0))) * temp_fv0)); } while (0);
     M2C_FIELD(arg0, f32 *, 4) = (f32) ((M2C_FIELD(arg1, f32 *, 4)) + ((M2C_FIELD(arg2, f32 *, 4) - (M2C_FIELD(arg1, f32 *, 4))) * temp_fv0));
     M2C_FIELD(arg0, f32 *, 8) = (f32) ((M2C_FIELD(arg1, f32 *, 8)) + ((M2C_FIELD(arg2, f32 *, 8) - (M2C_FIELD(arg1, f32 *, 8))) * temp_fv0));

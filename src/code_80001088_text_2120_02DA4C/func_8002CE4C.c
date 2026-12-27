@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern char D_8008ECF0[];
+extern char rosterSkillLevels[];
 extern char D_8008ED18[];
 extern char D_8008ED40[];
 extern char D_8008ED68[];
@@ -29,7 +29,7 @@ void func_8002CE4C(void *arg0, s32 arg1) {
 
     idx = *(s32 *)((u8 *)arg0 + 0x760);
     temp_a1 = arg1 * 2;
-    v0 = *(s16 *)(D_8008ECF0 + temp_a1);
+    v0 = *(s16 *)(rosterSkillLevels + temp_a1);
     v1 = *(s16 *)(D_8008ED18 + temp_a1);
     v2 = *(s16 *)(D_8008ED40 + temp_a1);
     v3 = *(s16 *)(D_8008ED68 + temp_a1);

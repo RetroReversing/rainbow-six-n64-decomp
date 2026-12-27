@@ -21,10 +21,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004FDF8();                            /* extern */
-extern s32 D_800B4A5C;
+M2C_UNK updateRosterDisplay();                            /* extern */
+extern s32 rosterIndex;
 
 /* Stores a parameter for the graphics thread and requests a pump. */ void func_80050084(s32 param) {
-    D_800B4A5C = param;
-    func_8004FDF8();
+    rosterIndex = param;
+    updateRosterDisplay();
 }

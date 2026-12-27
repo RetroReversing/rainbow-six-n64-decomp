@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800BF740;
+extern void *gTaskList;
 
 void func_800193A8(void) {
-    M2C_FIELD(D_800BF740, M2C_UNK **, 0x7C) = (void *) (D_800BF740 + 0x9C);
-    M2C_FIELD(D_800BF740, s32 *, 0x9C) = 0x93458276;
+    M2C_FIELD(gTaskList, M2C_UNK **, 0x7C) = (void *) (gTaskList + 0x9C);
+    M2C_FIELD(gTaskList, s32 *, 0x9C) = 0x93458276;
 }

@@ -24,11 +24,11 @@ typedef struct {
 } World;
 
 Obj *func_80043FE8(void *);
-void func_8004413C(void *, void *);
-void func_800441F8(void *, void *);
-void *func_800443A4(void *, s32);
-void func_80061438(s32, s32);
-void func_800614C4(s32, s32);
+void objAppendChild(void *, void *);
+void objRemoveChild(void *, void *);
+void *findChildById(void *, s32);
+void assignSlotToGroup(s32, s32);
+void removeSlotFromTeam(s32, s32);
 
 extern World gRenderState;
 
@@ -50,14 +50,14 @@ void func_80051268(void *arg0, s32 arg1) {
     } while (new_team != old_team && gRenderState.groups[new_team].count >= 2);
 
     if (new_team != old_team) {
-        obj = func_800443A4(gRenderState.lists[old_team], obj->id);
-        func_800441F8(gRenderState.lists[old_team], obj);
-        func_8004413C(gRenderState.lists[new_team], obj);
+        obj = findChildById(gRenderState.lists[old_team], obj->id);
+        objRemoveChild(gRenderState.lists[old_team], obj);
+        objAppendChild(gRenderState.lists[new_team], obj);
         if (old_team != -1) {
-            func_800614C4(old_team, id);
+            removeSlotFromTeam(old_team, id);
         }
         if (new_team != -1) {
-            func_80061438(new_team, id);
+            assignSlotToGroup(new_team, id);
         }
     }
 }

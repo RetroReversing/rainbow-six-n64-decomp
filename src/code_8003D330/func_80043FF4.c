@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80043D4C();                            /* extern */
 
-void func_80043FF4(void *arg0, s32 arg1) {
+void objSetActiveChild(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
     func_80043D4C();
 }

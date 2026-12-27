@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80042350(s32);                         /* extern */
+M2C_UNK updateObjTree(s32);                         /* extern */
 
 void func_800439EC(void *arg0) {
     void *var_s0;
@@ -26,7 +26,7 @@ void func_800439EC(void *arg0) {
     var_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x24);
     if (var_s0 != NULL) {
         do {
-            func_80042350(M2C_FIELD(var_s0, s32 *, 0));
+            updateObjTree(M2C_FIELD(var_s0, s32 *, 0));
             var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 4);
         } while (var_s0 != NULL);
     }

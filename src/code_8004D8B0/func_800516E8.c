@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80043FF4(void *, s32); /* matched callee */
-s32 func_800443A4(void *, s32);                     /* extern */
+void objSetActiveChild(void *, s32); /* matched callee */
+s32 findChildById(void *, s32);                     /* extern */
 
 typedef struct {
     char pad0[0x25490];
@@ -40,12 +40,12 @@ void func_800516E8(void) {
     void *temp_s0;
 
     temp_s0 = M2C_FIELD(M2C_FIELD(*(s32 *)((char *)&gRenderState + 0x25648 + (gRenderState.m25490 * 4)), M2C_UNK **, 0x24), M2C_UNK **, 4);
-    temp_v0 = func_800443A4(gRenderState.m25670, M2C_FIELD((((Rec_func_800516E8_temp_s0 *) temp_s0)->m4C), s32 *, 0x18));
+    temp_v0 = findChildById(gRenderState.m25670, M2C_FIELD((((Rec_func_800516E8_temp_s0 *) temp_s0)->m4C), s32 *, 0x18));
     if (temp_v0 != 0) {
-        func_80043FF4(gRenderState.m25670, temp_v0);
+        objSetActiveChild(gRenderState.m25670, temp_v0);
     }
-    temp_v0_2 = func_800443A4(gRenderState.m25674, M2C_FIELD((((Rec_func_800516E8_temp_s0 *) temp_s0)->m4C), s32 *, 0xC));
+    temp_v0_2 = findChildById(gRenderState.m25674, M2C_FIELD((((Rec_func_800516E8_temp_s0 *) temp_s0)->m4C), s32 *, 0xC));
     if (temp_v0_2 != 0) {
-        func_80043FF4(gRenderState.m25674, temp_v0_2);
+        objSetActiveChild(gRenderState.m25674, temp_v0_2);
     }
 }

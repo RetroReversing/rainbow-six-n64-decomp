@@ -2,7 +2,7 @@
 
 extern u8 gRenderState[];
 
-s32 func_8003A7A0(void) {
+s32 renderSlotsSettled1(void) {
     s32 i;
     s32 ok;
     u8 *p;

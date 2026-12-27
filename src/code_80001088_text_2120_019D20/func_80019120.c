@@ -7,32 +7,32 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-extern Node *D_800BF740;
-extern s32 D_800E0F10;
+extern Node *gTaskList;
+extern s32 gTaskCount;
 extern Node *func_80018DC4(void);
-extern void func_8001E030(Node *);
+extern void heapFree(Node *);
 
 s32 func_80019120(Node *arg0) {
     Node *prev;
     Node *cur;
     s32 i;
 
-    prev = D_800BF740;
+    prev = gTaskList;
     cur = prev->next;
-    for (i = 0; i < D_800E0F10; i++) {
+    for (i = 0; i < gTaskCount; i++) {
         if (cur == arg0) {
             if (cur->fn != NULL) {
                 cur->fn();
             }
-            D_800E0F10--;
+            gTaskCount--;
             prev->next = cur->next;
-            func_8001E030(cur);
+            heapFree(cur);
             if (prev == cur) {
-                D_800BF740 = NULL;
+                gTaskList = NULL;
                 return 1;
             }
-            if (cur == D_800BF740) {
-                D_800BF740 = func_80018DC4();
+            if (cur == gTaskList) {
+                gTaskList = func_80018DC4();
             }
             return 1;
         }

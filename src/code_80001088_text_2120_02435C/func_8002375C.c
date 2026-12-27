@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8007E6A0;
+extern void *gCurLevel;
 
 void func_8002375C(s32 arg0) {
     s32 *temp_v1;
 
-    temp_v1 = M2C_FIELD(D_8007E6A0, s32 *, 0x44) + (arg0 * 0x28);
+    temp_v1 = M2C_FIELD(gCurLevel, s32 *, 0x44) + (arg0 * 0x28);
     *temp_v1 |= 0x8000;
 }

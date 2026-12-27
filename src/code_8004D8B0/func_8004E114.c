@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80040B8C(M2C_UNK *, M2C_UNK);          /* extern */
-s32 func_800443A4(void *, M2C_UNK);                 /* extern */
-void *func_8004803C(M2C_UNK *, M2C_UNK);            /* extern */
-s32 func_80060CA8(M2C_UNK);                         /* extern */
-extern M2C_UNK D_80089610;
+M2C_UNK setSceneLoadState(M2C_UNK *, M2C_UNK);          /* extern */
+s32 findChildById(void *, M2C_UNK);                 /* extern */
+void *findNamedObj(M2C_UNK *, M2C_UNK);            /* extern */
+s32 checkSaveFileSpace(M2C_UNK);                         /* extern */
+extern M2C_UNK gScreenIdPak;
 extern M2C_UNK D_80089614;
 extern M2C_UNK D_8008DB0C;
 extern M2C_UNK D_8008DB18;
@@ -35,18 +35,18 @@ void func_8004E114(void *arg0) {
     void *temp_s0;
     void *temp_s1;
 
-    temp_v0 = func_80060CA8(0);
+    temp_v0 = checkSaveFileSpace(0);
     if (temp_v0 != 5) {
-        var_a0 = &D_80089610;
+        var_a0 = &gScreenIdPak;
         if (temp_v0 == 2) {
             var_a0 = &D_80089614;
         }
-        func_80040B8C(var_a0, 0);
+        setSceneLoadState(var_a0, 0);
         return;
     }
-    temp_s1 = func_8004803C(&D_8008DB0C, 0xC);
-    temp_s0 = func_8004803C(&D_8008DB18, 0xC);
-    M2C_FIELD(arg0, s32 *, 0x2C) = func_800443A4(arg0, 1);
-    M2C_FIELD(temp_s1, M2C_UNK **, 0x24) = func_8004803C(&D_8008DB24, 6);
-    M2C_FIELD(temp_s0, M2C_UNK **, 0x24) = func_8004803C(&D_8008DB34, 6);
+    temp_s1 = findNamedObj(&D_8008DB0C, 0xC);
+    temp_s0 = findNamedObj(&D_8008DB18, 0xC);
+    M2C_FIELD(arg0, s32 *, 0x2C) = findChildById(arg0, 1);
+    M2C_FIELD(temp_s1, M2C_UNK **, 0x24) = findNamedObj(&D_8008DB24, 6);
+    M2C_FIELD(temp_s0, M2C_UNK **, 0x24) = findNamedObj(&D_8008DB34, 6);
 }

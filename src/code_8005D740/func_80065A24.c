@@ -18,8 +18,8 @@ typedef struct E8D618 {
     s32 f44;
     u8 pad48[0x13C - 0x48];
 } E8D618;
-extern s32 D_800BB264;
-extern E8D618 *D_800BB26C;
+extern s32 audioVoiceCount;
+extern E8D618 *audioVoices;
 
 /* Walks the voice channels. For each one owned by owner (f44) that is idle
  * (f10 == -1): if it has the flag bit 1 set it is stopped and cleared, else it
@@ -40,8 +40,8 @@ s32 func_80065A24(s32 owner, s32 arg1) {
     }
     i = 0;
     count = 0;
-    channel = D_800BB26C;
-    for (; i < D_800BB264; i++, channel++) {
+    channel = audioVoices;
+    for (; i < audioVoiceCount; i++, channel++) {
         if (channel->f44 == owner && channel->f10 == -1) {
             if (channel->flags & 1) {
                 channel->f1C = 1;

@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000F1CC();
-void *func_80005230();
-s16 func_8001983C();
-extern s32 func_80009B04;
+void vec3fCopy();
+void *allocEffect();
+s16 randomUpTo();
+extern s32 swayObjUpdate;
 extern s32 func_80009F00;
 
 void func_80009A10(void *arg0) {
@@ -30,29 +30,29 @@ void func_80009A10(void *arg0) {
     s16 temp_v0_4;
     void *temp_v0;
 
-    temp_v0 = func_80005230(3);
+    temp_v0 = allocEffect(3);
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 **, 4) = &func_80009B04;
+        M2C_FIELD(temp_v0, s32 **, 4) = &swayObjUpdate;
         M2C_FIELD(temp_v0, s32 **, 8) = &func_80009F00;
         M2C_FIELD(temp_v0, s16 *, 0) = -1;
         M2C_FIELD(temp_v0, u8 *, 0x14) = 0xFF;
         M2C_FIELD(temp_v0, u8 *, 0x15) = 0xFF;
         M2C_FIELD(temp_v0, u8 *, 0x16) = 0xFF;
         M2C_FIELD(temp_v0, u8 *, 0x17) = 0xFF;
-        func_8000F1CC(temp_v0 + 0x18, arg0);
-        func_8000F1CC(temp_v0 + 0x30, arg0);
-        func_8000F1CC(temp_v0 + 0x3C, arg0);
-        temp_v0_2 = func_8001983C(0x168);
+        vec3fCopy(temp_v0 + 0x18, arg0);
+        vec3fCopy(temp_v0 + 0x30, arg0);
+        vec3fCopy(temp_v0 + 0x3C, arg0);
+        temp_v0_2 = randomUpTo(0x168);
         M2C_FIELD(temp_v0, s16 *, 0x4E) = temp_v0_2;
-        M2C_FIELD(temp_v0, s16 *, 0x48) = func_8001983C(temp_v0_2);
+        M2C_FIELD(temp_v0, s16 *, 0x48) = randomUpTo(temp_v0_2);
         M2C_FIELD(temp_v0, s32 *, 0x24) = 0;
-        temp_v0_3 = func_8001983C(0x168);
+        temp_v0_3 = randomUpTo(0x168);
         M2C_FIELD(temp_v0, s16 *, 0x50) = temp_v0_3;
-        M2C_FIELD(temp_v0, s16 *, 0x4A) = func_8001983C(temp_v0_3);
+        M2C_FIELD(temp_v0, s16 *, 0x4A) = randomUpTo(temp_v0_3);
         M2C_FIELD(temp_v0, s32 *, 0x28) = 0;
-        temp_v0_4 = func_8001983C(0x168);
+        temp_v0_4 = randomUpTo(0x168);
         M2C_FIELD(temp_v0, s16 *, 0x52) = temp_v0_4;
-        M2C_FIELD(temp_v0, s16 *, 0x4C) = func_8001983C(temp_v0_4);
+        M2C_FIELD(temp_v0, s16 *, 0x4C) = randomUpTo(temp_v0_4);
         M2C_FIELD(temp_v0, s32 *, 0x2C) = 0;
     }
 }

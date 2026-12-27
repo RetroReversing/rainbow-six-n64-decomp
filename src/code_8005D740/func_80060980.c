@@ -1,6 +1,6 @@
 #include "common_local_source_940597839342.h"
 
-s32 func_800609E8();
+s32 initSlotTeams();
 extern s32 D_80087DF0;
 extern char gRenderState[];
 
@@ -16,5 +16,5 @@ void func_80060980(void) {
         *(u16 *)(gRenderState + 0x3262A + var_a0) = 0;
         var_a0 -= 0xE;
     } while (var_a0 >= 0);
-    func_800609E8(var_a0);
+    initSlotTeams(var_a0);
 }

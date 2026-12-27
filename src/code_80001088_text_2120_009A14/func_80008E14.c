@@ -17,7 +17,7 @@ typedef struct {
     Vec3f pos;
 } Obj;
 
-Obj *func_80005230(s32);
+Obj *allocEffect(s32);
 void func_80008EA8(void *);
 void func_80008EE4(void *);
 extern s32 D_80083F2C;
@@ -26,7 +26,7 @@ void func_80008E14(Vec3f *arg0) {
     Obj *t;
 
     if (D_80083F2C != 0) {
-        t = func_80005230(1);
+        t = allocEffect(1);
         if (t != NULL) {
             t->pos.x = arg0->x;
             t->pos.y = arg0->y;

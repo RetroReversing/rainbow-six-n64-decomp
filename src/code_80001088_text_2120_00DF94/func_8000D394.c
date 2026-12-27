@@ -12,7 +12,7 @@ typedef struct {
 
 s32 func_80065AD8(s32);
 void func_8000CC20(s32, s32);
-s32 func_8000CEB8(s32, s32, s32, s32);
+s32 playBankSound(s32, s32, s32, s32);
 void func_8000D054(s32, s32);
 void func_8000D0C4(s32, s32);
 extern SndSlot D_800E9930[0x18];
@@ -26,7 +26,7 @@ void func_8000D394(void) {
         if (s->id != 0) {
             if (s->handle == 0) {
                 if (s->vol != 0) {
-                    s->handle = func_8000CEB8(s->id, s->vol, s->pan, s->f8);
+                    s->handle = playBankSound(s->id, s->vol, s->pan, s->f8);
                 } else {
                     s->id = 0;
                     s->handle = 0;

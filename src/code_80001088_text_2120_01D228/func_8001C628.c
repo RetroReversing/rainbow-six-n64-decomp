@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800220E0(s32);                         /* extern */
-extern s32 D_8007E470;
+extern s32 gTextFont;
 
 void func_8001C628(s32 *arg0) {
     s32 temp_a0;
@@ -30,7 +30,7 @@ void func_8001C628(s32 *arg0) {
         func_800220E0(temp_a0);
         *arg0 = 0;
     }
-    if (D_8007E470 == arg0) {
-        D_8007E470 = 0;
+    if (gTextFont == arg0) {
+        gTextFont = 0;
     }
 }

@@ -17,7 +17,7 @@ typedef struct List {
     Node *tail;
 } List;
 
-f32 func_80010F04(s32, Node *);
+f32 angleFromToXY(s32, Node *);
 
 f32 func_800581B8(List *arg0, Node *arg1, s32 arg2) {
     f32 ret = 0.0f;
@@ -30,7 +30,7 @@ f32 func_800581B8(List *arg0, Node *arg1, s32 arg2) {
             info = arg1->info;
         }
         if (info->kind == 2) {
-            return func_80010F04(arg2, arg1);
+            return angleFromToXY(arg2, arg1);
         }
     } else if (arg1 != arg0->head) {
         arg1 = arg1->prev;
@@ -40,7 +40,7 @@ f32 func_800581B8(List *arg0, Node *arg1, s32 arg2) {
             info = arg1->info;
         }
         if (info->kind == 2) {
-            ret = func_80010F04(arg2, arg1) + 180.0f;
+            ret = angleFromToXY(arg2, arg1) + 180.0f;
         }
     }
     return ret;

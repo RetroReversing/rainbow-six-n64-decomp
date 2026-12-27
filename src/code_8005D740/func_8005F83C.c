@@ -21,8 +21,8 @@ typedef struct Seg16 {
     s16 y1;
 } Seg16;
 
-s32 func_8001BF94(void **arg0, Seg16 *arg1);
-u8 func_8005F4A8(Seg16 *arg0, Seg16 *arg1);
+s32 nodeListPush(void **arg0, Seg16 *arg1);
+u8 segmentsMayIntersect(Seg16 *arg0, Seg16 *arg1);
 
 void func_8005F83C(void **arg0, Vec2f *arg1, Vec2f *arg2, Arg3 *arg3, Map *arg4) {
     Seg16 seg;
@@ -46,8 +46,8 @@ void func_8005F83C(void **arg0, Vec2f *arg1, Vec2f *arg2, Arg3 *arg3, Map *arg4)
     count = *(s16 *)p;
     p += 2;
     for (i = 0; i < count; i++, p += 8) {
-        if (func_8005F4A8(&seg, (Seg16 *)p)) {
-            func_8001BF94(arg0, (Seg16 *)p);
+        if (segmentsMayIntersect(&seg, (Seg16 *)p)) {
+            nodeListPush(arg0, (Seg16 *)p);
         }
     }
 }

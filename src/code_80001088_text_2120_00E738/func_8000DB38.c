@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D9E8(s32, M2C_UNK);                /* extern */
-s32 func_8001983C(M2C_UNK);                         /* extern */
+M2C_UNK queueEvent(s32, M2C_UNK);                /* extern */
+s32 randomUpTo(M2C_UNK);                         /* extern */
 
 void func_8000DB38(void) {
-    func_8000D9E8(func_8001983C(2) + 0x2043, 0xA);
+    queueEvent(randomUpTo(2) + 0x2043, 0xA);
 }

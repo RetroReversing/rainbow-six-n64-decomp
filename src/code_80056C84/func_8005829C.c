@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001DCD8(M2C_UNK);                         /* extern */
+s32 heapAlloc(M2C_UNK);                         /* extern */
 
 void func_8005829C(void *arg0, s32 arg1, s8 arg2, s8 arg3) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = func_8001DCD8(0x2000);
+    M2C_FIELD(arg0, s32 *, 0x1C) = heapAlloc(0x2000);
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s8 *, 8) = arg2;
     M2C_FIELD(arg0, s8 *, 9) = arg3;

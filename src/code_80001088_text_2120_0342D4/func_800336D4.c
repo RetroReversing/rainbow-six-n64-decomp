@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8002DE9C(s32, M2C_UNK, M2C_UNK);       /* extern */
-void *func_80032BF4();                              /* extern */
+void *getActorGroupHead();                              /* extern */
 
 void func_800336D4(s32 arg0) {
-    if (M2C_FIELD(func_80032BF4(), s32 *, 0x758) & 0x1000) {
+    if (M2C_FIELD(getActorGroupHead(), s32 *, 0x758) & 0x1000) {
         func_8002DE9C(arg0, 4, 0);
     }
 }

@@ -15,7 +15,7 @@ typedef struct {
 } State8F;
 
 extern State8F gRenderState;
-void func_80045B70(void);
+void initSceneDefaults(void);
 
 void func_80045960(void) {
     s32 i;
@@ -26,5 +26,5 @@ void func_80045960(void) {
         gRenderState.entries[i].f8 = 0;
         gRenderState.entries[i].fC = 0;
     }
-    func_80045B70();
+    initSceneDefaults();
 }

@@ -19,24 +19,24 @@ extern f32 m2c_fbits;
 #endif
 
 void Vec3f_Sub(void *, void *, void *); /* matched callee */
-f32 func_8000ED74(f32 *);                           /* extern */
-f32 func_80012B70(f32);                             /* extern */
-f32 func_80012BA0(f32);                             /* extern */
-f32 func_80012BFC(f32, f32);                        /* extern */
+f32 vec3fLength(f32 *);                           /* extern */
+f32 sinDeg(f32);                             /* extern */
+f32 cosDeg(f32);                             /* extern */
+f32 atan2Deg(f32, f32);                        /* extern */
 
-void func_8002D4D0(void *arg0, void *arg1, f32 arg2) {
+void rotatePointAboutActor(void *arg0, void *arg1, f32 arg2) {
     f32 sp10[3];
     f32 temp_fs1;
     f32 var_fs0;
 
     Vec3f_Sub(sp10, arg0, arg1);
-    temp_fs1 = func_8000ED74(sp10);
-    var_fs0 = func_80012BFC(sp10[1], sp10[0]) + arg2;
+    temp_fs1 = vec3fLength(sp10);
+    var_fs0 = atan2Deg(sp10[1], sp10[0]) + arg2;
     if (var_fs0 > 359.0f) {
         do {
             var_fs0 -= 360.0f;
         } while (var_fs0 > 359.0f);
     }
-    M2C_FIELD(arg0, f32 *, 0) = (f32) ((temp_fs1 * func_80012BA0(var_fs0)) + M2C_FIELD(arg1, f32 *, 0));
-    M2C_FIELD(arg0, f32 *, 4) = (f32) ((temp_fs1 * func_80012B70(var_fs0)) + M2C_FIELD(arg1, f32 *, 4));
+    M2C_FIELD(arg0, f32 *, 0) = (f32) ((temp_fs1 * cosDeg(var_fs0)) + M2C_FIELD(arg1, f32 *, 0));
+    M2C_FIELD(arg0, f32 *, 4) = (f32) ((temp_fs1 * sinDeg(var_fs0)) + M2C_FIELD(arg1, f32 *, 4));
 }

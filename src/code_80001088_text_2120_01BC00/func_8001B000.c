@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80018A50(s32, void *, s32, s32);       /* extern */
-M2C_UNK func_80018C14(s32, void *, s32, s32);       /* extern */
+M2C_UNK slerpQuat(s32, void *, s32, s32);       /* extern */
+M2C_UNK lerpQuat(s32, void *, s32, s32);       /* extern */
 M2C_UNK func_8001AF04();                            /* extern */
 
 void func_8001B000(void *arg0) {
@@ -33,9 +33,9 @@ void func_8001B000(void *arg0) {
         temp_a0 = M2C_FIELD(arg0, s32 *, 0x34);
         temp_a1 = arg0 + 0x1C;
         if (temp_v1 & 8) {
-            func_80018C14(temp_a0, temp_a1, temp_a0, M2C_FIELD(arg0, s32 *, 0x2C));
+            lerpQuat(temp_a0, temp_a1, temp_a0, M2C_FIELD(arg0, s32 *, 0x2C));
             return;
         }
-        func_80018A50(temp_a0, temp_a1, temp_a0, M2C_FIELD(arg0, s32 *, 0x2C));
+        slerpQuat(temp_a0, temp_a1, temp_a0, M2C_FIELD(arg0, s32 *, 0x2C));
     }
 }

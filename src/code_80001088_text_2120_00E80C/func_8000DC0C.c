@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D9E8(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK queueEvent(M2C_UNK, M2C_UNK);            /* extern */
 extern s32 D_8007C670;
-extern s32 D_8007E5B0;
+extern s32 gSweepSeed;
 
 void func_8000DC0C(void) {
-    if ((D_8007E5B0 - D_8007C670) >= 0x3D) {
-        D_8007C670 = D_8007E5B0;
-        func_8000D9E8(0x2048, 0x1E);
+    if ((gSweepSeed - D_8007C670) >= 0x3D) {
+        D_8007C670 = gSweepSeed;
+        queueEvent(0x2048, 0x1E);
     }
 }

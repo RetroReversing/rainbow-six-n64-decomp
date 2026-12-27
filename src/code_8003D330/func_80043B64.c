@@ -1,6 +1,6 @@
 #include "common.h"
 
-/* adapted from similar verified C in func_80043BEC (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in sendObjEvent (matched), with its names changed by decompdecomp */
 void func_80043B64(void *arg0, s8 arg1) {
     char *s0;
     char *v1;

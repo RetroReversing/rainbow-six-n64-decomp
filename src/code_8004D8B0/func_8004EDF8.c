@@ -7,18 +7,18 @@ typedef s32 M2C_UNK;
 #endif
 
 void func_8004EDD4(void);
-M2C_UNK func_8000CC60(M2C_UNK);
-M2C_UNK func_8001F100(u16, s32, s32, M2C_UNK *);
+M2C_UNK playSound(M2C_UNK);
+M2C_UNK preparePakSlots(u16, s32, s32, M2C_UNK *);
 M2C_UNK func_8001FAAC(s32);
-s32 func_8001FAFC(s32 *, M2C_UNK);
-M2C_UNK func_80040B8C(M2C_UNK *, M2C_UNK);
+s32 findFreePakSlot(s32 *, M2C_UNK);
+M2C_UNK setSceneLoadState(M2C_UNK *, M2C_UNK);
 void *func_80043FE8();
 M2C_UNK func_8004ECE0(s32);
 M2C_UNK func_8004ED6C();
-s32 func_80060CA8(M2C_UNK);
+s32 checkSaveFileSpace(M2C_UNK);
 extern s32 D_8007E5C0;
-extern u16 D_80087D90;
-extern s32 D_80087D94;
+extern u16 saveCompanyCode;
+extern s32 saveGameCode;
 extern M2C_UNK D_80089638;
 extern M2C_UNK gRenderState;
 
@@ -53,14 +53,14 @@ case_0:
     func_8004EDD4();
     return;
 block_13:
-    func_80040B8C(&D_80089638, 0);
+    setSceneLoadState(&D_80089638, 0);
     return;
 case_2:
-    func_8001F100(D_80087D90, D_80087D94, D_8007E5C0, &sp10);
-    if ((func_8001FAFC(&sp14, 1) == 0) && (sp14 != -1)) {
+    preparePakSlots(saveCompanyCode, saveGameCode, D_8007E5C0, &sp10);
+    if ((findFreePakSlot(&sp14, 1) == 0) && (sp14 != -1)) {
         func_8001FAAC(sp14);
     }
-    var_a0 = func_80060CA8(-1);
+    var_a0 = checkSaveFileSpace(-1);
     func_8004ECE0((var_a0 != 5) & (var_a0 != 2));
-    func_8000CC60(0x80);
+    playSound(0x80);
 }

@@ -20,6 +20,6 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK gRenderState;
 
-f32 func_80053C84(void) {
+f32 getAnimClock(void) {
     return M2C_FIELD(&gRenderState, f32 *, 0x256B0);
 }

@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800413C8(s32, u8, u8, u8, s32);        /* extern */
+M2C_UNK setRgbaColor(s32, u8, u8, u8, s32);        /* extern */
 M2C_UNK func_8004340C(s32, void *);                 /* extern */
-void *func_8004803C();    /* extern */
+void *findNamedObj();    /* extern */
 extern M2C_UNK D_8008CB6C;
 extern M2C_UNK D_8008CB78;
 extern M2C_UNK D_8008CB84;
@@ -39,9 +39,9 @@ void func_8004BB38(void *arg0) {
     temp_s1 = M2C_FIELD(temp_v1, M2C_UNK **, 0);
     temp_s3 = M2C_FIELD(temp_a2, s32 *, 0);
     temp_s2 = *M2C_FIELD(temp_a2, void ***, 4);
-    temp_s0 = func_8004803C(&D_8008CB78, 5, temp_a2);
-    temp_s0_2 = func_8004803C(&D_8008CB84, 5);
-    func_800413C8(M2C_FIELD(temp_s1, s32 *, 0xC), M2C_FIELD(temp_s0, u8 *, 0), M2C_FIELD(temp_s0, u8 *, 1), M2C_FIELD(temp_s0, u8 *, 2), (s32) M2C_FIELD(temp_s0, u8 *, 3));
-    func_800413C8(M2C_FIELD(temp_s2, s32 *, 0xC), M2C_FIELD(temp_s0_2, u8 *, 0), M2C_FIELD(temp_s0_2, u8 *, 1), M2C_FIELD(temp_s0_2, u8 *, 2), (s32) M2C_FIELD(temp_s0_2, u8 *, 3));
-    func_8004340C(temp_s3, func_8004803C(&D_8008CB6C, 7));
+    temp_s0 = findNamedObj(&D_8008CB78, 5, temp_a2);
+    temp_s0_2 = findNamedObj(&D_8008CB84, 5);
+    setRgbaColor(M2C_FIELD(temp_s1, s32 *, 0xC), M2C_FIELD(temp_s0, u8 *, 0), M2C_FIELD(temp_s0, u8 *, 1), M2C_FIELD(temp_s0, u8 *, 2), (s32) M2C_FIELD(temp_s0, u8 *, 3));
+    setRgbaColor(M2C_FIELD(temp_s2, s32 *, 0xC), M2C_FIELD(temp_s0_2, u8 *, 0), M2C_FIELD(temp_s0_2, u8 *, 1), M2C_FIELD(temp_s0_2, u8 *, 2), (s32) M2C_FIELD(temp_s0_2, u8 *, 3));
+    func_8004340C(temp_s3, findNamedObj(&D_8008CB6C, 7));
 }

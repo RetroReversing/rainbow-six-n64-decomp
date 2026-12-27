@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80065AD8(s32); /* matched callee */
-M2C_UNK func_8000CB5C(s32, s32);                    /* extern */
-s32 func_8001983C(M2C_UNK);                         /* extern */
-s32 func_8001989C(M2C_UNK, M2C_UNK);                /* extern */
+M2C_UNK playSoundClip(s32, s32);                    /* extern */
+s32 randomUpTo(M2C_UNK);                         /* extern */
+s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
 extern s32 D_8007C640;
 extern s32 D_8007E6A8;
 extern M2C_UNK gRenderState;
@@ -31,8 +31,8 @@ void func_80024E9C(void) {
 
     if (D_8007E6A8 < 0) {
         if (func_80065AD8(D_8007C640) == 0) {
-            func_8000CB5C(((func_8001983C(9) & 0x1FFF) << 8) + 0x25A400, M2C_FIELD(&gRenderState, s32 *, 0x32A50));
-            var_v0 = func_8001989C(0x12C, 0x384);
+            playSoundClip(((randomUpTo(9) & 0x1FFF) << 8) + 0x25A400, M2C_FIELD(&gRenderState, s32 *, 0x32A50));
+            var_v0 = randomRange(0x12C, 0x384);
             goto block_4;
         }
     } else {

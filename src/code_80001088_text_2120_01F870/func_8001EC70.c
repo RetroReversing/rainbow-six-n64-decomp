@@ -24,7 +24,7 @@ M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern s32 D_8007E520;
 extern M2C_UNK D_800B39F8;
 
-void func_8001EC70(void) {
+void waitForPakReady(void) {
     M2C_UNK sp10;
 
     if (D_8007E520 == 0) {

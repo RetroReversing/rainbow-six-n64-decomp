@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80016D40(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
+void boundsAddPoint(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
     if (arg1 < M2C_FIELD(arg0, f32 *, 0)) {
         M2C_FIELD(arg0, f32 *, 0) = arg1;
     }

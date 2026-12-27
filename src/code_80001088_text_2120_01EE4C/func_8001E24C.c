@@ -2,7 +2,7 @@
 
 extern char gRenderState[];
 
-void func_8001E24C(s32 arg0) {
+void heapScan(s32 arg0) {
     char *p;
     s32 a1;
     s32 a2;

@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80030F98(void *);                      /* extern */
-M2C_UNK func_80031E9C();                            /* extern */
+M2C_UNK nullActorHook();                            /* extern */
 M2C_UNK func_8003BCA0(void *);                      /* extern */
 
 void func_80031D9C(void *arg0, s32 arg1) {
-    func_80031E9C();
+    nullActorHook();
     M2C_FIELD(arg0, s32 *, 0x764) = arg1;
     M2C_FIELD(arg0, s32 *, 0x80) = (s32) (M2C_FIELD(arg0, s32 *, 0x80) | 4);
     func_80030F98(arg0);

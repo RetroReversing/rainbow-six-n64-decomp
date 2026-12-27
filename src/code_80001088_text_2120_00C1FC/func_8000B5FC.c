@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D4F8(s32, M2C_UNK, M2C_UNK, s32);  /* extern */
+M2C_UNK queueEffect(s32, M2C_UNK, M2C_UNK, s32);  /* extern */
 
 void func_8000B5FC(void *arg0) {
-    func_8000D4F8(arg0 + 0x20, 0x80, 0, M2C_FIELD(arg0, s32 *, 0x48));
+    queueEffect(arg0 + 0x20, 0x80, 0, M2C_FIELD(arg0, s32 *, 0x48));
 }

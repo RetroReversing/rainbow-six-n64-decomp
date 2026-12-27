@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 *D_8007E6A0;
+extern u8 *gCurLevel;
 
 void func_8003D5A4(void) {
     s32 pad[2];
@@ -9,7 +9,7 @@ void func_8003D5A4(void) {
     s32 i;
     s32 c;
 
-    n = *(s32 *)(D_8007E6A0 + 0x48);
+    n = *(s32 *)(gCurLevel + 0x48);
     i = 0;
     if (n > 0) {
         bound = n;

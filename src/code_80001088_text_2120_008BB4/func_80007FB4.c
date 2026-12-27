@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80006D8C(f32 *, M2C_UNK *, s32, M2C_UNK); /* extern */
-s32 func_80026508(f32 *, M2C_UNK *, M2C_UNK *);     /* extern */
+s32 raycastLevelTri(f32 *, M2C_UNK *, M2C_UNK *);     /* extern */
 s32 *func_80026A44(f32 *, M2C_UNK *, M2C_UNK);      /* extern */
 
 typedef struct { f32 unk0; f32 unk4; f32 unk8; } Sp20Record;
@@ -36,7 +36,7 @@ void func_80007FB4(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x20) = (f32) (M2C_FIELD(arg0, f32 *, 0x20) + M2C_FIELD(arg0, f32 *, 0x38));
     M2C_FIELD(arg0, f32 *, 0x24) = (f32) (M2C_FIELD(arg0, f32 *, 0x24) + M2C_FIELD(arg0, f32 *, 0x3C));
     M2C_FIELD(arg0, f32 *, 0x28) = (f32) (M2C_FIELD(arg0, f32 *, 0x28) + M2C_FIELD(arg0, f32 *, 0x40));
-    temp_v0 = func_80026508(&sp20.unk0, temp_s3, sp10);
+    temp_v0 = raycastLevelTri(&sp20.unk0, temp_s3, sp10);
     if (temp_v0 != 0) {
         if (*func_80026A44(&sp20.unk0, sp10, 0) == 0) {
             M2C_FIELD(arg0, s16 *, 0) = 0;

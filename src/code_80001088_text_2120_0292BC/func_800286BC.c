@@ -18,14 +18,14 @@ typedef struct {
     Vtx vtx[1];
 } Model;
 
-Model *func_80021F50(s32);
+Model *getTexTable(s32);
 
 void func_800286BC(Obj *obj, s32 dr, s32 dg, s32 db) {
     Model *m;
     Vtx *v;
     s32 i;
     if (obj->flags & 1) {
-        m = func_80021F50(obj->id + 0x200000);
+        m = getTexTable(obj->id + 0x200000);
         v = m->vtx;
         for (i = 0; i < m->count; i++, v++) {
             s32 r = v->r + dr;

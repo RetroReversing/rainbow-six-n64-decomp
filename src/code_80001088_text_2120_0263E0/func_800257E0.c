@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern f64 D_8008A380;
-s32 func_800257E0(void *arg0, void *arg1, void *arg2, void *arg3)
+s32 rayPlaneIntersect(void *arg0, void *arg1, void *arg2, void *arg3)
 {
   f32 unset_f3;
   f32 temp_f6_2;

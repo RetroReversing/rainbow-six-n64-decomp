@@ -13,7 +13,7 @@ struct TimerNode {
 extern s8 gRenderState[];
 void func_80005218(TimerNode *node);
 
-void func_800052BC(void) {
+void updateTimers(void) {
     s32 count;
     s32 off;
     s32 row;

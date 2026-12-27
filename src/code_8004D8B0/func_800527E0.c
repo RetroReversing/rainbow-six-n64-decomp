@@ -43,8 +43,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80051BD8();                            /* extern */
+M2C_UNK sendSelectedPanelToCursor();                            /* extern */
 
 void func_800527E0(void) {
-    func_80051BD8();
+    sendSelectedPanelToCursor();
 }

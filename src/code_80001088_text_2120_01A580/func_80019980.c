@@ -1,6 +1,6 @@
 #include "common.h"
 
-void *func_80019980(void *arg0, s16 arg1) {
+void *getObjPart(void *arg0, s16 arg1) {
     void *var_v0;
     void *var_v1;
     s16 key;

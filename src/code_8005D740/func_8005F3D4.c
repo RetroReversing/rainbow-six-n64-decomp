@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80053C84();                                /* extern */
+f32 getAnimClock();                                /* extern */
 
-void func_8005F3D4(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x24) = func_80053C84();
+void initMenu(void *arg0) {
+    M2C_FIELD(arg0, f32 *, 0x24) = getAnimClock();
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
     M2C_FIELD(arg0, s8 *, 0x2C) = 1;
     M2C_FIELD(arg0, s8 *, 0x2D) = 0;

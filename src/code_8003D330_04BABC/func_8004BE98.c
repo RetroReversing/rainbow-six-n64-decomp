@@ -28,9 +28,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80060980();                            /* extern */
-M2C_UNK func_8006203C();                            /* extern */
+M2C_UNK clearRenderSlotTable();                            /* extern */
 
 void func_8004BE98(void) {
     func_80060980();
-    func_8006203C();
+    clearRenderSlotTable();
 }

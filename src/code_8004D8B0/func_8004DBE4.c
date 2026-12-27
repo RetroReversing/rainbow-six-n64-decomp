@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000CC60(M2C_UNK);                     /* extern */
-M2C_UNK func_8004D940();                            /* extern */
+M2C_UNK playSound(M2C_UNK);                     /* extern */
+M2C_UNK hideDeleteDialog();                            /* extern */
 
-void func_8004DBE4(void) {
-    func_8004D940();
-    func_8000CC60(0x85);
+void cancelDeleteDialog(void) {
+    hideDeleteDialog();
+    playSound(0x85);
 }

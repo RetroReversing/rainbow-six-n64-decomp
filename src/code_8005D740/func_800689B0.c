@@ -19,16 +19,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80068A08(s32, M2C_UNK);                /* extern */
+M2C_UNK alSynNew(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80069194(M2C_UNK);                     /* extern */
 extern s32 D_800860B0;
-extern s32 D_800E85A8;
+extern s32 gAlSynth;
 
-void func_800689B0(s32 arg0, M2C_UNK arg1) {
+void initAudioSynthPools(s32 arg0, M2C_UNK arg1) {
     if (D_800860B0 == 0) {
         D_800860B0 = arg0;
         func_80069194(arg1);
-        D_800E85A8 = D_800860B0;
-        func_80068A08(D_800860B0, arg1);
+        gAlSynth = D_800860B0;
+        alSynNew(D_800860B0, arg1);
     }
 }

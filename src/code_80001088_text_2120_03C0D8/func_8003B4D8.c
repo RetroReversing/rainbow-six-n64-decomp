@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002DD18(s32, M2C_UNK, M2C_UNK);       /* extern */
-s32 func_8003B004(s32, M2C_UNK);                    /* extern */
+M2C_UNK setActorAction(s32, M2C_UNK, M2C_UNK);       /* extern */
+s32 updateTaskObjective(s32, M2C_UNK);                    /* extern */
 s32 func_8003B6C0(s32);                             /* extern */
-s32 func_8003B8A4();                                /* extern */
+s32 findNearbyEntity();                                /* extern */
 
 s32 func_8003B4D8(s32 arg0) {
     s32 ret;
-    if (func_8003B8A4() != -1) {
-        return func_8003B004(arg0, 1);
+    if (findNearbyEntity() != -1) {
+        return updateTaskObjective(arg0, 1);
     }
     if (func_8003B6C0(arg0) == 0) {
         ret = 1;
     } else {
-        func_8002DD18(arg0, 0x2A, 0);
+        setActorAction(arg0, 0x2A, 0);
         ret = 0;
     }
     return ret;

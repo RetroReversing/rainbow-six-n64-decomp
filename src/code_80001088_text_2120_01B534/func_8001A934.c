@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8001A934(void *arg0) {
+f32 animGetTime(void *arg0) {
     if (arg0 != NULL) {
         return M2C_FIELD(arg0, f32 *, 8);
     }

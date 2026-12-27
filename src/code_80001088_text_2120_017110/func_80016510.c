@@ -20,11 +20,11 @@ extern f32 m2c_fbits;
 
 s32 func_80016F08();
 s32 func_800170A8();
-extern void *D_8007E304;
+extern void *gCurViewport;
 
-void func_80016510(s32 arg0, s32 arg1) {
+void isBoxInView(s32 arg0, s32 arg1) {
     char sp10[0x18];
 
-    func_800170A8(arg0, sp10, M2C_FIELD(D_8007E304, s32 *, 0xA0));
+    func_800170A8(arg0, sp10, M2C_FIELD(gCurViewport, s32 *, 0xA0));
     func_80016F08(sp10, arg1);
 }

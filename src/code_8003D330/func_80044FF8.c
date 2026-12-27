@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800848F0;
+extern void *gMenuScroll;
 
 void func_80044FF8(s32 *arg0, s32 *arg1) {
     void *temp_v0;
 
-    if (D_800848F0 != NULL) {
-        temp_v0 = M2C_FIELD(D_800848F0, M2C_UNK **, 0x14);
+    if (gMenuScroll != NULL) {
+        temp_v0 = M2C_FIELD(gMenuScroll, M2C_UNK **, 0x14);
         if (temp_v0 != NULL) {
             *arg0 = (s32) **M2C_FIELD(temp_v0, s16 ***, 0xC);
-            *arg1 = (s32) M2C_FIELD(*M2C_FIELD(M2C_FIELD(D_800848F0, M2C_UNK **, 0x14), void ***, 0xC), s16 *, 2);
+            *arg1 = (s32) M2C_FIELD(*M2C_FIELD(M2C_FIELD(gMenuScroll, M2C_UNK **, 0x14), void ***, 0xC), s16 *, 2);
         }
     }
 }

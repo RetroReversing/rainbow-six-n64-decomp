@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001A90C(void *arg0, M2C_UNK arg1) {
+void animPostEvent(void *arg0, M2C_UNK arg1) {
     M2C_FIELD(arg0, u16 *, 2) = (u16) (M2C_FIELD(arg0, u16 *, 2) & ~arg1);
 }

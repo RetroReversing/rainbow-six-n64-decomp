@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001BF18(void *, void *);              /* extern */
+M2C_UNK nodeListRemove(void *, void *);              /* extern */
 extern M2C_UNK gRenderState;
 
 void func_8004588C(void *arg0) {
     if (M2C_FIELD(arg0, void ***, 4) != NULL) {
         do {
-            func_8001BF18(arg0 + 4, *M2C_FIELD(arg0, void ***, 4));
+            nodeListRemove(arg0 + 4, *M2C_FIELD(arg0, void ***, 4));
         } while (M2C_FIELD(arg0, void ***, 4) != NULL);
     }
-    func_8001BF18((M2C_FIELD(arg0, s32 *, 0) * 4) + ((char *)&gRenderState + 0x24630), arg0);
+    nodeListRemove((M2C_FIELD(arg0, s32 *, 0) * 4) + ((char *)&gRenderState + 0x24630), arg0);
 }

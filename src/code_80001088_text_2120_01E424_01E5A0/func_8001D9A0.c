@@ -4,11 +4,11 @@ typedef struct Node { s32 a; s32 b; struct Node *next; } Node;
 extern Node D_800E2FB0[0x401];
 extern Node *D_800E61F4;
 extern s32 D_800E83E4;
-extern s32 D_800E8570;
-extern void *D_800C46B0;
-extern s32 D_800BFB68;
-extern s32 D_800BFB60;
-extern s32 D_800CC9D0;
+extern s32 heapOutOfMemoryHook;
+extern void *heapFreeList;
+extern s32 heapAllocList;
+extern s32 heapBytesUsed;
+extern s32 heapBytesFree;
 extern s32 D_800C4900;
 void func_8001E1F4(s32);
 s32 func_8001E324(void);
@@ -21,12 +21,12 @@ void func_8001D9A0(s32 arg0) {
     }
     D_800E61F4 = &D_800E2FB0[0];
     D_800E2FB0[0x400].next = NULL;
-    D_800C46B0 = NULL;
-    D_800BFB68 = 0;
-    D_800BFB60 = 0;
-    D_800CC9D0 = 0;
+    heapFreeList = NULL;
+    heapAllocList = 0;
+    heapBytesUsed = 0;
+    heapBytesFree = 0;
     D_800C4900 = 0x400;
-    D_800E8570 = arg0;
+    heapOutOfMemoryHook = arg0;
     if (func_8001E324()) {
         D_800E83E4 = 0x800000;
     } else {

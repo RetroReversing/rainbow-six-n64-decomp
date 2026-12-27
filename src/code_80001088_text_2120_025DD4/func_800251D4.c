@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80021EF4(s32);                             /* extern */
+s32 acquireTexture(s32);                             /* extern */
 M2C_UNK func_80025160();                            /* extern */
-extern s32 D_8007E110;
+extern s32 gCurOwnerId;
 extern s32 D_80081550;
 
 typedef struct {
@@ -39,12 +39,12 @@ void func_800251D4(void *arg0) {
     if (temp_v1 & 2) {
         func_80025160();
     } else if (!(temp_v1 & 1)) {
-        temp_s0 = func_80021EF4((((Rec_func_800251D4_arg0 *) arg0)->mC));
-        func_80021EF4((((Rec_func_800251D4_arg0 *) arg0)->m10));
+        temp_s0 = acquireTexture((((Rec_func_800251D4_arg0 *) arg0)->mC));
+        acquireTexture((((Rec_func_800251D4_arg0 *) arg0)->m10));
         if (temp_s0 != 0) {
             (((Rec_func_800251D4_arg0 *) arg0)->m4) = (s32) ((((Rec_func_800251D4_arg0 *) arg0)->m4) | 1);
             D_80081550 += 1;
         }
     }
-    (((Rec_func_800251D4_arg0 *) arg0)->m0) = (s32) D_8007E110;
+    (((Rec_func_800251D4_arg0 *) arg0)->m0) = (s32) gCurOwnerId;
 }

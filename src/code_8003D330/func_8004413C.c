@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80043D4C(void *);                      /* extern */
-s32 func_800459C4(M2C_UNK, M2C_UNK);                /* extern */
+s32 slabAlloc(M2C_UNK, M2C_UNK);                /* extern */
 
-void func_8004413C(void *arg0, void *arg1) {
+void objAppendChild(void *arg0, void *arg1) {
     void *temp_v0;
 
     if (*M2C_FIELD(arg1, s32 **, 0xC) == 0) {
-        *M2C_FIELD(arg1, s32 **, 0xC) = func_800459C4(4, 0);
+        *M2C_FIELD(arg1, s32 **, 0xC) = slabAlloc(4, 0);
     }
     temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x24);
     if (temp_v0 == NULL) {

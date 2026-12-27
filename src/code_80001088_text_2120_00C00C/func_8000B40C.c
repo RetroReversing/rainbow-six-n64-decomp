@@ -22,38 +22,38 @@ typedef struct {
     s32 id;
 } Ctx;
 
-void func_8000F8D8(void *, void *);
-void *func_8001453C(void);
-void func_8000F5A8(void *, f32, f32, f32);
-void func_80010D3C(void *, s32, s32, s32);
-void func_80010D78(void *, void *);
-void func_8002528C(void *, s32);
-extern s32 D_8007E2F0;
-extern Ctx *D_8007E300;
+void mtxCopy(void *, void *);
+void *allocMatrix(void);
+void mtxScale(void *, f32, f32, f32);
+void setMatrixTranslation(void *, s32, s32, s32);
+void floatMtxToFixed(void *, void *);
+void drawObjIfVisible(void *, s32);
+extern s32 gFrameCount;
+extern Ctx *gCurObj;
 extern s32 D_800814A0;
-extern Gfx *D_800EACAC;
+extern Gfx *gGfxPtr;
 
 void func_8000B40C(Obj *arg0) {
     u8 sp10[0x40];
     f32 scale;
     void *mtx;
 
-    if (D_8007E300->id != arg0->id) {
-        mtx = func_8001453C();
-        if (D_8007E2F0 & 1) {
+    if (gCurObj->id != arg0->id) {
+        mtx = allocMatrix();
+        if (gFrameCount & 1) {
             scale = arg0->scale * 1.5;
         } else {
             scale = arg0->scale;
         }
-        func_8000F8D8(sp10, arg0->mat);
-        func_8000F5A8(sp10, scale, scale, scale);
-        func_80010D3C(sp10, arg0->x, arg0->y, arg0->z);
-        func_80010D78(sp10, mtx);
+        mtxCopy(sp10, arg0->mat);
+        mtxScale(sp10, scale, scale, scale);
+        setMatrixTranslation(sp10, arg0->x, arg0->y, arg0->z);
+        floatMtxToFixed(sp10, mtx);
         {
-            Gfx *g = D_800EACAC++;
+            Gfx *g = gGfxPtr++;
             g->w0 = 0xDA380003;
             g->w1 = (u32)((s32)mtx - 0x80000000);
         }
-        func_8002528C(&D_800814A0, 0);
+        drawObjIfVisible(&D_800814A0, 0);
     }
 }

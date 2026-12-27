@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001E030(void *);                      /* extern */
+M2C_UNK heapFree(void *);                      /* extern */
 
 void func_8003EC74(void *arg0) {
     void *temp_a0;
@@ -31,9 +31,9 @@ void func_8003EC74(void *arg0) {
             temp_a0 = M2C_FIELD(var_s0, M2C_UNK **, 0x28);
             temp_s1 = M2C_FIELD(var_s0, M2C_UNK **, 0x20);
             if (temp_a0 != NULL) {
-                func_8001E030(temp_a0);
+                heapFree(temp_a0);
             }
-            func_8001E030(var_s0);
+            heapFree(var_s0);
             var_s0 = temp_s1;
         } while (var_s0 != NULL);
     }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8007E6A0;
+extern void *gCurLevel;
 
 typedef struct {
     f32 m0;
@@ -34,8 +34,8 @@ typedef struct {
     s32 m68;
 } Rec_func_80025BB0_D_8007E6A0;
 
-void func_80025BB0(void *arg0, void *arg1) {
-    (((Rec_func_80025BB0_arg1 *) arg1)->m0) = *(f32 *)(s32 *)(((((Rec_func_80025BB0_arg0 *) arg0)->mC) * 0xC) + (((Rec_func_80025BB0_D_8007E6A0 *) D_8007E6A0)->m68));
-    (((Rec_func_80025BB0_arg1 *) arg1)->m4) = (f32) M2C_FIELD((((((Rec_func_80025BB0_arg0 *) arg0)->mC) * 0xC) + (((Rec_func_80025BB0_D_8007E6A0 *) D_8007E6A0)->m68)), f32 *, 4);
-    (((Rec_func_80025BB0_arg1 *) arg1)->m8) = (f32) M2C_FIELD((((((Rec_func_80025BB0_arg0 *) arg0)->mC) * 0xC) + (((Rec_func_80025BB0_D_8007E6A0 *) D_8007E6A0)->m68)), f32 *, 8);
+void getSurfaceNormal(void *arg0, void *arg1) {
+    (((Rec_func_80025BB0_arg1 *) arg1)->m0) = *(f32 *)(s32 *)(((((Rec_func_80025BB0_arg0 *) arg0)->mC) * 0xC) + (((Rec_func_80025BB0_D_8007E6A0 *) gCurLevel)->m68));
+    (((Rec_func_80025BB0_arg1 *) arg1)->m4) = (f32) M2C_FIELD((((((Rec_func_80025BB0_arg0 *) arg0)->mC) * 0xC) + (((Rec_func_80025BB0_D_8007E6A0 *) gCurLevel)->m68)), f32 *, 4);
+    (((Rec_func_80025BB0_arg1 *) arg1)->m8) = (f32) M2C_FIELD((((((Rec_func_80025BB0_arg0 *) arg0)->mC) * 0xC) + (((Rec_func_80025BB0_D_8007E6A0 *) gCurLevel)->m68)), f32 *, 8);
 }

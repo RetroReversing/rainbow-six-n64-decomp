@@ -27,28 +27,28 @@
 /* identical to func_80014CA0 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001A7C0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000EFC0 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006BB10 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
+/* identical to lowPassCalcCoefs in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000AB50 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80071290 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009CD90 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003C170 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80065DD0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009B850 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006BB10 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to lowPassCalcCoefs in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800701C0 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009DC60 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80060F50 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80037F50 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006BB10 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to lowPassCalcCoefs in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800452A0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8018C8F0 in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006BB10 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to lowPassCalcCoefs in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800C5270 in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006A4A0 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800890D0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800346C0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091D80 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006BB10 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to lowPassCalcCoefs in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -4116,7 +4116,7 @@ typedef struct {
 void    alFxNew(ALFx *r, ALSynConfig *c, ALHeap *hp);
 Acmd    *alFxPull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
 s32     alFxParam(void *filter, s32 paramID, void *param);
-s32     alFxParamHdl(void *filter, s32 paramID, void *param);
+s32     setFxParam(void *filter, s32 paramID, void *param);
 
 
 typedef struct ALMainBus_s {
@@ -4233,7 +4233,7 @@ ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
 
 
-void            func_8006BB10 (ALLowPass *lp);
+void            lowPassCalcCoefs (ALLowPass *lp);
 
 
 
@@ -7541,7 +7541,7 @@ void alAuxBusNew(ALAuxBus *m, void *sources, s32 maxSources);
 void alMainBusNew(ALMainBus *m, void *sources, s32 maxSources);
 void alSaveNew(ALSave *f);
 
-void func_8006BB10 (ALLowPass *lp)
+void lowPassCalcCoefs (ALLowPass *lp)
 {
     s32		i, temp;
     s16		fc;

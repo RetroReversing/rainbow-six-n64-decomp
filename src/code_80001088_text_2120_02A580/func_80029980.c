@@ -13,7 +13,7 @@ typedef struct {
 } Entry;
 
 extern s16 D_800C40D0[];
-extern Pad *D_800E60B0[];
+extern Pad *gPadState[];
 extern Entry D_80081740[][13];
 
 s16 func_80029980(s32 arg0, s32 arg1, s32 arg2) {
@@ -28,16 +28,16 @@ ret1:
         return 1;
     }
     if (arg1 == 0) {
-        v = D_800E60B0[arg0]->pressed & m;
+        v = gPadState[arg0]->pressed & m;
     } else {
-        v = D_800E60B0[arg0]->held & m;
+        v = gPadState[arg0]->held & m;
     }
     if (v != 0) {
         t = D_80081740[a][arg2].mod;
         if (t == 0) {
             goto ret1;
         }
-        r = D_800E60B0[arg0]->held & t;
+        r = gPadState[arg0]->held & t;
         if (D_80081740[a][arg2].mode == 2) {
             return r != 0;
         }

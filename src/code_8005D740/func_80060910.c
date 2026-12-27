@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001DCD8(M2C_UNK);                         /* extern */
+s32 heapAlloc(M2C_UNK);                         /* extern */
 M2C_UNK func_80060980();                            /* extern */
 extern M2C_UNK gRenderState;
 
@@ -29,8 +29,8 @@ void func_80060910(void) {
     var_s1 = 0;
     var_s0 = 0;
     do {
-        *((M2C_UNK *)((s8 *)&gRenderState + 0x327A0 + var_s0)) = func_8001DCD8(0x1A00);
-        *((M2C_UNK *)((s8 *)&gRenderState + 0x327A4 + var_s0)) = func_8001DCD8(0x600);
+        *((M2C_UNK *)((s8 *)&gRenderState + 0x327A0 + var_s0)) = heapAlloc(0x1A00);
+        *((M2C_UNK *)((s8 *)&gRenderState + 0x327A4 + var_s0)) = heapAlloc(0x600);
         var_s0 += 0x68;
         var_s1 += 1;
     } while (var_s1 < 4);

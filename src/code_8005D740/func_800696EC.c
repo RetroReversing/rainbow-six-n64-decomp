@@ -18,7 +18,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80069B9C(M2C_UNK);                         /* extern */
+s32 audioHeapAlloc(M2C_UNK);                         /* extern */
 M2C_UNK osScAddClient(s32, s32, s32);               /* extern */
 M2C_UNK osCreateMesgQueue(s32, s32, M2C_UNK);       /* extern */
 extern s32 D_800BB300;
@@ -27,7 +27,7 @@ extern s32 D_800BB304;
 void func_800696EC(void) {
     s32 temp_v0;
 
-    temp_v0 = func_80069B9C(0x58);
+    temp_v0 = audioHeapAlloc(0x58);
     D_800BB304 = temp_v0;
     osCreateMesgQueue(temp_v0 + 8, temp_v0 + 0x20, 4);
     osCreateMesgQueue(D_800BB304 + 0x30, D_800BB304 + 0x48, 4);

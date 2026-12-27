@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_800B4A64;
-extern int D_800B4A60;
+extern int gRosterListOut;
+extern int gRosterListIn;
 void *func_80043FE8();
-s32 func_8004413C();
-s32 func_800441F8();
-s32 func_800443A4();
-s32 func_80061310();
+s32 objAppendChild();
+s32 objRemoveChild();
+s32 findChildById();
+s32 queueLoadSlot();
 s32 func_80061354();
 extern char gRenderState[];
 
@@ -35,20 +35,20 @@ void func_800500D0(s32 arg0, s32 arg1) {
 
     temp_s1 = M2C_FIELD(func_80043FE8(), s32 *, 0x28);
     if (arg1 & 0xFF) {
-        var_s0 = func_800443A4(D_800B4A64, temp_s1);
-        if ((var_s0 != 0) && (func_80061310(temp_s1) & 0xFF)) {
-            func_800441F8(D_800B4A64, var_s0);
-            var_a0 = D_800B4A60;
+        var_s0 = findChildById(gRosterListOut, temp_s1);
+        if ((var_s0 != 0) && (queueLoadSlot(temp_s1) & 0xFF)) {
+            objRemoveChild(gRosterListOut, var_s0);
+            var_a0 = gRosterListIn;
             goto block_6;
         }
     } else {
-        var_s0 = func_800443A4(D_800B4A60, temp_s1);
+        var_s0 = findChildById(gRosterListIn, temp_s1);
         if (var_s0 != 0) {
             func_80061354(temp_s1);
-            func_800441F8(D_800B4A60, var_s0);
-            var_a0 = D_800B4A64;
+            objRemoveChild(gRosterListIn, var_s0);
+            var_a0 = gRosterListOut;
 block_6:
-            func_8004413C(var_a0, var_s0);
+            objAppendChild(var_a0, var_s0);
         }
     }
 }

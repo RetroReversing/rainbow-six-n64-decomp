@@ -1,6 +1,6 @@
 #include "common_local_source_940597838042.h"
 
-void func_80012B0C(f32, f32 *, f32 *);
+void sinCosDeg(f32, f32 *, f32 *);
 typedef struct {
     f32 m0;
     f32 m4;
@@ -14,7 +14,7 @@ typedef struct {
 void func_80010978(Mtx *arg0, f32 arg1) {
     f32 s, c;
     f32 a, b, d, e, f, g;
-    func_80012B0C(arg1, &s, &c);
+    sinCosDeg(arg1, &s, &c);
     a = c * arg0->m0 + s * arg0->m10;
     b = c * arg0->m4 + s * arg0->m14;
     d = c * arg0->m8 + s * arg0->m18;

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800199B4(void *, s32);                 /* extern */
-M2C_UNK func_8001E030(void *);                      /* extern */
+M2C_UNK heapFree(void *);                      /* extern */
 
 void func_800194E0(void *arg0, s32 arg1) {
     s32 temp_a1;
@@ -30,5 +30,5 @@ void func_800194E0(void *arg0, s32 arg1) {
         return;
     }
     func_800199B4(arg0, temp_a1);
-    func_8001E030(arg0);
+    heapFree(arg0);
 }

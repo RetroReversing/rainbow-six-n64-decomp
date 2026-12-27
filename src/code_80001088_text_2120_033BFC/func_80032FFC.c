@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001FCF0(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK memSet(void *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK D_800E2FB0;
 
 void func_80032FFC(void) {
-    func_8001FCF0((char *)&D_800E2FB0 + 0x6440, 0, 0x4E0);
+    memSet((char *)&D_800E2FB0 + 0x6440, 0, 0x4E0);
 }

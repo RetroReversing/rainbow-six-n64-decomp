@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800441F8(s32, s32);                    /* extern */
-s32 func_800443A4(s32, s32);                        /* extern */
-s32 func_8004803C(M2C_UNK *, M2C_UNK);              /* extern */
+M2C_UNK objRemoveChild(s32, s32);                    /* extern */
+s32 findChildById(s32, s32);                        /* extern */
+s32 findNamedObj(M2C_UNK *, M2C_UNK);              /* extern */
 extern M2C_UNK D_8008DF40;
 extern M2C_UNK D_8008DF4C;
 extern M2C_UNK D_8008DF58;
@@ -30,13 +30,13 @@ void func_8004F570(void) {
     s32 temp_v0_2;
     s32 var_s1;
 
-    var_s1 = func_8004803C(&D_8008DF40, 0);
+    var_s1 = findNamedObj(&D_8008DF40, 0);
     if (var_s1 < 5) {
         do {
-            temp_v0 = func_8004803C(&D_8008DF4C, 0x10);
-            func_800441F8(temp_v0, func_800443A4(temp_v0, var_s1));
-            temp_v0_2 = func_8004803C(&D_8008DF58, 0x10);
-            func_800441F8(temp_v0_2, func_800443A4(temp_v0_2, var_s1));
+            temp_v0 = findNamedObj(&D_8008DF4C, 0x10);
+            objRemoveChild(temp_v0, findChildById(temp_v0, var_s1));
+            temp_v0_2 = findNamedObj(&D_8008DF58, 0x10);
+            objRemoveChild(temp_v0_2, findChildById(temp_v0_2, var_s1));
             var_s1 += 1;
         } while (var_s1 < 5);
     }

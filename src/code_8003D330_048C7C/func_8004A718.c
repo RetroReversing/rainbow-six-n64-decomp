@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80058398(void *, void *); /* matched callee */
+void hudPanelSetColor(void *, void *); /* matched callee */
 void func_8004A718(void *arg0, void *arg1) {
-    func_80058398(M2C_FIELD(arg0, M2C_UNK **, 0x24), arg1);
+    hudPanelSetColor(M2C_FIELD(arg0, M2C_UNK **, 0x24), arg1);
 }

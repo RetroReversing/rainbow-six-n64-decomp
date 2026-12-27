@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800391C8(M2C_UNK);                     /* extern */
+M2C_UNK setDoneActionFlags(M2C_UNK);                     /* extern */
 extern s32 D_80083ED8;
-extern s32 D_80083EDC;
+extern s32 sequenceTimer;
 
 void func_80039034(void) {
     D_80083ED8 = 1;
-    D_80083EDC = 0;
-    func_800391C8(0x800000);
+    sequenceTimer = 0;
+    setDoneActionFlags(0x800000);
 }

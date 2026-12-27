@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 func_8002DAB8(void *); /* matched callee */
 M2C_UNK func_8000DD08(void *);                      /* extern */
-M2C_UNK func_8002DD18(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK setActorAction(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK func_80039730(void *);                      /* extern */
 s32 func_80039DB0(M2C_UNK);                         /* extern */
 M2C_UNK func_80039E54(M2C_UNK, void *);             /* extern */
@@ -33,7 +33,7 @@ void func_80039808(void *arg0, M2C_UNK arg1, s32 arg2) {
             return;
         }
         if (func_8002DAB8(arg0) != 0) {
-            func_8002DD18(arg0, 0x17, 0);
+            setActorAction(arg0, 0x17, 0);
             return;
         }
         if (func_80039EB0(arg1) != 0) {

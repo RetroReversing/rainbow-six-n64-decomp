@@ -6,20 +6,20 @@ typedef struct {
 } Sub;
 
 s32 func_8001FAAC(s32);
-void func_80040B8C(void *, s32);
+void setSceneLoadState(void *, s32);
 Sub *func_80043FE8(void *);
 void func_8004E240(s32);
 void func_8004E2D8(void);
 void func_8004E34C(void);
-s32 func_8000CC60(s32);
-s32 func_8001F100(u16, s32, s32, s32 *);
-s32 func_8001FAFC(s32 *, s32);
+s32 playSound(s32);
+s32 preparePakSlots(u16, s32, s32, s32 *);
+s32 findFreePakSlot(s32 *, s32);
 s32 func_800483DC(s32);
 s32 func_80060C5C(s32);
-s32 func_80060CA8(s32);
+s32 checkSaveFileSpace(s32);
 extern s32 D_8007E5C0;
-extern u16 D_80087D90;
-extern s32 D_80087D94;
+extern u16 saveCompanyCode;
+extern s32 saveGameCode;
 extern s32 D_80089630;
 extern s32 D_800B4A10;
 extern s32 D_800B4A14;
@@ -33,27 +33,27 @@ void func_8004E460(void *arg0) {
             func_8004E34C();
             return;
         }
-        func_8000CC60(0x85);
+        playSound(0x85);
         return;
     }
     if (D_800B4A14 != 0) {
         func_8004E2D8();
-        func_80040B8C(&D_80089630, 0);
+        setSceneLoadState(&D_80089630, 0);
         return;
     }
     switch (func_80043FE8(arg0)->m28) {
     case 0:
-        func_80040B8C(&D_80089630, 0);
+        setSceneLoadState(&D_80089630, 0);
         break;
     case 1:
-        func_8001F100(D_80087D90, D_80087D94, D_8007E5C0, &sp10);
-        temp_v0 = func_8001FAFC(&sp14, 1);
+        preparePakSlots(saveCompanyCode, saveGameCode, D_8007E5C0, &sp10);
+        temp_v0 = findFreePakSlot(&sp14, 1);
         if ((temp_v0 == 0) && (sp14 != -1)) {
             func_8001FAAC(sp14);
         }
-        temp_v0 = func_80060CA8(-1);
+        temp_v0 = checkSaveFileSpace(-1);
         func_8004E240((temp_v0 != 5) & (temp_v0 != 2));
-        func_8000CC60(0x80);
+        playSound(0x80);
         break;
     }
 }

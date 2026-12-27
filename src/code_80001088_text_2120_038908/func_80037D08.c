@@ -21,7 +21,7 @@ typedef struct {
     f32 dt;
 } GfxCtx;
 
-s32 func_800305C4(Obj *, f32, f32);
+s32 turnActorToYaw(Obj *, f32, f32);
 void func_80033290(Obj *);
 
 extern GfxCtx D_800E2FB0;
@@ -34,7 +34,7 @@ s32 func_80037D08(Obj *arg0) {
         arg0->f924 = 0.0f;
         arg0->state = 1;
     case 1:
-        if (!func_800305C4(arg0, arg0->f928, 8.0f)) {
+        if (!turnActorToYaw(arg0, arg0->f928, 8.0f)) {
             return 0;
         }
         arg0->state = 2;

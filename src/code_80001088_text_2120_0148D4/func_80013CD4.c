@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800EACAC;
+extern void *gGfxPtr;
 
 void func_80013CD4(void) {
     void *temp_v0;
 
-    temp_v0 = D_800EACAC;
-    D_800EACAC = temp_v0 + 8;
+    temp_v0 = gGfxPtr;
+    gGfxPtr = temp_v0 + 8;
     M2C_FIELD(temp_v0, s32 *, 0) = 0xE7000000;
     M2C_FIELD(temp_v0, s32 *, 0x4) = 0;
 }

@@ -13,22 +13,22 @@ typedef struct {
     s32 m38;
 } Rec;
 
-extern Rec *D_8007E470;
+extern Rec *gTextFont;
 extern s32 D_8007E4A0;
 extern s32 D_8007E4A4;
-extern Gfx *D_800EACAC;
+extern Gfx *gGfxPtr;
 void func_80014F64(s32 *, s32);
 
-void func_8001C334(void) {
+void setTextClipRect(void) {
     char *dst;
     Rec *rec;
     Gfx *g;
     dst = (char *)&D_8007E4A0;
-    *(s32 *)dst = D_8007E470->m34;
-    D_8007E4A4 = D_8007E470->m38;
+    *(s32 *)dst = gTextFont->m34;
+    D_8007E4A4 = gTextFont->m38;
     func_80014F64((s32 *)(dst - 0x2C), 1);
-    rec = D_8007E470;
-    g = D_800EACAC++;
+    rec = gTextFont;
+    g = gGfxPtr++;
     g->w0 = 0xED000000 | ((((s32)(rec->x0 * 4.0f)) & 0xFFF) << 12) | (((s32)(rec->y0 * 4.0f)) & 0xFFF);
     g->w1 = ((((s32)(rec->x1 * 4.0f)) & 0xFFF) << 12) | (((s32)(rec->y1 * 4.0f)) & 0xFFF);
 }

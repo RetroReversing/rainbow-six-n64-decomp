@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8004340C(void *, s32);                 /* extern */
-s32 func_8004803C(M2C_UNK *, M2C_UNK);              /* extern */
+s32 findNamedObj(M2C_UNK *, M2C_UNK);              /* extern */
 extern M2C_UNK D_8008CB30;
 extern M2C_UNK D_8008CB3C;
 extern M2C_UNK D_8008CB48;
@@ -32,17 +32,17 @@ void func_8004B6B8(void *arg0) {
     void *temp_s0;
 
     temp_s0 = *M2C_FIELD(arg0, void ***, 0x24);
-    if (M2C_FIELD(temp_s0, s32 *, 0x28) == func_8004803C(&D_8008CB3C, 7)) {
+    if (M2C_FIELD(temp_s0, s32 *, 0x28) == findNamedObj(&D_8008CB3C, 7)) {
         var_a0 = &D_8008CB30;
         goto block_6;
     }
-    if (M2C_FIELD(temp_s0, s32 *, 0x28) == func_8004803C(&D_8008CB54, 7)) {
+    if (M2C_FIELD(temp_s0, s32 *, 0x28) == findNamedObj(&D_8008CB54, 7)) {
         var_a0 = &D_8008CB48;
         goto block_6;
     }
-    if (M2C_FIELD(temp_s0, s32 *, 0x28) == func_8004803C(&D_8008CB6C, 7)) {
+    if (M2C_FIELD(temp_s0, s32 *, 0x28) == findNamedObj(&D_8008CB6C, 7)) {
         var_a0 = &D_8008CB60;
 block_6:
-        func_8004340C(temp_s0, func_8004803C(var_a0, 7));
+        func_8004340C(temp_s0, findNamedObj(var_a0, 7));
     }
 }

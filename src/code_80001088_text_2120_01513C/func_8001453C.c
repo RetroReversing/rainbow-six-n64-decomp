@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 extern s32 D_8007E308;
 extern M2C_UNK gRenderState;
 
-void *func_8001453C(void) {
+void *allocMatrix(void) {
     s32 temp_v0;
     s32 temp_v1;
     void *temp_a0;

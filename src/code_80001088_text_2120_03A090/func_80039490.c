@@ -22,10 +22,10 @@ typedef struct {
 
 s32 func_80039E24(void *);
 void func_80039F38(void *, s32);
-extern Weapon D_8007E6B0[];
+extern Weapon gObjEntries[];
 extern Slot D_80083FD4;
 
-void func_80039490(Player *arg0) {
+void refreshActorWeapon(Player *arg0) {
     s32 i;
     Slot *s;
 
@@ -45,6 +45,6 @@ void func_80039490(Player *arg0) {
     arg0->weapon = NULL;
     s = &arg0->slots[arg0->curSlot];
     if (s->ptr != NULL) {
-        arg0->weapon = &D_8007E6B0[func_80039E24(s->ptr)];
+        arg0->weapon = &gObjEntries[func_80039E24(s->ptr)];
     }
 }

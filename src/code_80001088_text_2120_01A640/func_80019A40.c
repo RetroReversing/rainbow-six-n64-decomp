@@ -18,26 +18,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80019980();
+void *getObjPart();
 s32 func_8001B064();
-void *func_8001DCD8();
-s32 func_8001FCF0();
-s32 func_80021EF4();
+void *heapAlloc();
+s32 memSet();
+s32 acquireTexture();
 
 void func_80019A40(void *arg0, s16 arg1, s32 arg2) {
     void *var_s0;
 
-    var_s0 = func_80019980(arg0, arg1);
+    var_s0 = getObjPart(arg0, arg1);
     if (var_s0 == NULL) {
-        var_s0 = func_8001DCD8(0x6C);
-        func_8001FCF0(var_s0, 0, 0x6C);
+        var_s0 = heapAlloc(0x6C);
+        memSet(var_s0, 0, 0x6C);
         M2C_FIELD(var_s0, s16 *, 0x2E) = arg1;
         M2C_FIELD(var_s0, s32 **, 0x68) = (void *) M2C_FIELD(arg0, s32 **, 0x78);
         M2C_FIELD(arg0, s32 **, 0x78) = var_s0;
     }
     M2C_FIELD(var_s0, s32 *, 0) = arg2;
     if (arg2 > 0) {
-        M2C_FIELD(var_s0, s32 *, 8) = func_80021EF4(arg2);
+        M2C_FIELD(var_s0, s32 *, 8) = acquireTexture(arg2);
     } else {
         M2C_FIELD(var_s0, s32 *, 8) = arg2;
     }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_80083C30;
+extern s32 gActorCount;
 extern char gRenderState[];
 
 s32 func_8003C0B4(void *arg0, f32 *arg1) {
@@ -8,7 +8,7 @@ s32 func_8003C0B4(void *arg0, f32 *arg1) {
     void **p;
     f32 *e;
 
-    for (i = 0; i < D_80083C30; i++) {
+    for (i = 0; i < gActorCount; i++) {
         p = (void **)(gRenderState + 0x351D0);
         e = (f32 *)p[i];
         if (e == arg0) {

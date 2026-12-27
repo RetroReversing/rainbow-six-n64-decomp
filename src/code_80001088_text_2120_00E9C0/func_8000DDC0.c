@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D4F8(void *, s32, M2C_UNK, s32);   /* extern */
-s32 func_80019798();                                /* extern */
+M2C_UNK queueEffect(void *, s32, M2C_UNK, s32);   /* extern */
+s32 advanceRandom();                                /* extern */
 extern M2C_UNK gRenderState;
 
 void func_8000DDC0(void *arg0) {
     s32 var_a3;
 
     if (M2C_FIELD(arg0, s32 *, 0x7B8) == 0) {
-        var_a3 = (func_80019798() & 3) + 0x204E;
+        var_a3 = (advanceRandom() & 3) + 0x204E;
     } else {
-        var_a3 = (func_80019798() & 3) + 0x2009;
+        var_a3 = (advanceRandom() & 3) + 0x2009;
     }
-    func_8000D4F8(arg0, M2C_FIELD(&gRenderState, s32 *, 0x3294C), 0, var_a3);
+    queueEffect(arg0, M2C_FIELD(&gRenderState, s32 *, 0x3294C), 0, var_a3);
 }

@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80031D58(s32, s32); /* matched callee */
+s32 isActorAction(s32, s32); /* matched callee */
 extern M2C_UNK gRenderState;
 
 s32 func_8002DB1C(void) {
     s32 var_v0;
 
-    if ((M2C_FIELD(&gRenderState, s32 *, 0x351D0) == 0) || (var_v0 = 1, (func_80031D58(M2C_FIELD(&gRenderState, s32 *, 0x351D0), 0x2C) == 0))) {
+    if ((M2C_FIELD(&gRenderState, s32 *, 0x351D0) == 0) || (var_v0 = 1, (isActorAction(M2C_FIELD(&gRenderState, s32 *, 0x351D0), 0x2C) == 0))) {
         return 0;
     }
     return var_v0;

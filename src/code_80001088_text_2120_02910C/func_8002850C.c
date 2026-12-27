@@ -15,11 +15,11 @@ typedef struct {
 } Obj;
 
 void func_80028414(Rec *);
-extern Glob *D_8007E6A0;
+extern Glob *gCurLevel;
 
 void func_8002850C(Obj *arg0) {
     s16 *p;
     for (p = arg0->list; *p != -1; p++) {
-        func_80028414(&D_8007E6A0->arr[(*p) & 0xFF]);
+        func_80028414(&gCurLevel->arr[(*p) & 0xFF]);
     }
 }

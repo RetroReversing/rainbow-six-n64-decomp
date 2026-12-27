@@ -6,11 +6,11 @@ typedef struct Block {
     struct Block *next;
 } Block;
 
-extern Block *D_800C46B0;
+extern Block *heapFreeList;
 void func_8001DA90(Block *block);
 
 void func_8001E0EC(Block *node) {
-    Block *cur = D_800C46B0;
+    Block *cur = heapFreeList;
     Block *prev = NULL;
 
     while (cur != NULL) {
@@ -20,26 +20,26 @@ void func_8001E0EC(Block *node) {
             if (prev != NULL) {
                 prev->next = cur->next;
             } else {
-                D_800C46B0 = cur->next;
+                heapFreeList = cur->next;
             }
             func_8001DA90(cur);
             if (prev != NULL) {
                 cur = prev->next;
             } else {
-                cur = D_800C46B0;
+                cur = heapFreeList;
             }
         } else if (cur->addr == node->addr + node->size) {
             node->size += cur->size;
             if (prev != NULL) {
                 prev->next = cur->next;
             } else {
-                D_800C46B0 = cur->next;
+                heapFreeList = cur->next;
             }
             func_8001DA90(cur);
             if (prev != NULL) {
                 cur = prev->next;
             } else {
-                cur = D_800C46B0;
+                cur = heapFreeList;
             }
         } else {
             prev = cur;

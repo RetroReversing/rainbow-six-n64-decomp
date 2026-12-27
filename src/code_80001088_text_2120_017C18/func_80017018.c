@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80017018(void *arg0, f32 arg1, f32 arg2) {
+s32 pointInBoxXY(void *arg0, f32 arg1, f32 arg2) {
     s32 var_v0;
 
     var_v0 = 0;

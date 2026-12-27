@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800451D8();                            /* extern */
-M2C_UNK func_80048840(void *, s32);                 /* extern */
+M2C_UNK clampMenuScrollItem();                            /* extern */
+M2C_UNK updateObjBounds(void *, s32);                 /* extern */
 M2C_UNK func_80048F98(void *);                      /* extern */
-M2C_UNK func_800515D0();                            /* extern */
+M2C_UNK updateSelectionLabel();                            /* extern */
 M2C_UNK func_80052054();                            /* extern */
 extern M2C_UNK gRenderState;
 
@@ -30,8 +30,8 @@ void func_8005247C(void) {
     if (M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), s32 *, 0x28) != M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), s32 *, 0x30)) {
         func_80048F98(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640));
     } else {
-        func_80048840(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), s32 *, 0x2C));
+        updateObjBounds(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), s32 *, 0x2C));
     }
-    func_800451D8();
-    func_800515D0();
+    clampMenuScrollItem();
+    updateSelectionLabel();
 }

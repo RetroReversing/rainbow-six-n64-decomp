@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_80043BEC(void *arg0, s8 arg1) {
+void sendObjEvent(void *arg0, s8 arg1) {
     char *s0;
     char *v1;
     char *a0;

@@ -23,7 +23,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006BB00(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK osAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 
 s32 __nextSampleTime(void *arg0, void **arg1) {
     s32 var_s1;
@@ -31,7 +31,7 @@ s32 __nextSampleTime(void *arg0, void **arg1) {
 
     var_s1 = 0x7FFFFFFF;
     if (M2C_FIELD(arg0, void **, 0) == NULL) {
-        func_8006BB00("EX", "synthesizer.c", 0x133);
+        osAssertFail("EX", "synthesizer.c", 0x133);
     }
     *arg1 = NULL;
     var_a0 = M2C_FIELD(arg0, void **, 0);

@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001DCD8(s32);                             /* extern */
-M2C_UNK func_8001FCF0(s32, M2C_UNK, s32);           /* extern */
+s32 heapAlloc(s32);                             /* extern */
+M2C_UNK memSet(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK func_8003D658();                            /* extern */
-extern void *D_8007E6A0;
+extern void *gCurLevel;
 extern s32 D_80084800;
 
 typedef struct {
@@ -32,12 +32,12 @@ typedef struct {
 void func_8003D5DC(void) {
     s32 temp_v0;
 
-    if ((((Rec_func_8003D5DC_D_8007E6A0 *) D_8007E6A0)->m48) != 0) {
+    if ((((Rec_func_8003D5DC_D_8007E6A0 *) gCurLevel)->m48) != 0) {
         if (D_80084800 != 0) {
             func_8003D658();
         }
-        temp_v0 = func_8001DCD8((((Rec_func_8003D5DC_D_8007E6A0 *) D_8007E6A0)->m48) << 5);
+        temp_v0 = heapAlloc((((Rec_func_8003D5DC_D_8007E6A0 *) gCurLevel)->m48) << 5);
         D_80084800 = temp_v0;
-        func_8001FCF0(temp_v0, 0, (((Rec_func_8003D5DC_D_8007E6A0 *) D_8007E6A0)->m48) << 5);
+        memSet(temp_v0, 0, (((Rec_func_8003D5DC_D_8007E6A0 *) gCurLevel)->m48) << 5);
     }
 }

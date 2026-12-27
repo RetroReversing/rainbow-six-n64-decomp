@@ -20,6 +20,6 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK D_800E2FB0;
 
-s32 func_80032BF4(void *arg0) {
+s32 getActorGroupHead(void *arg0) {
     return *((M2C_UNK *)((s8 *)&D_800E2FB0 + 0x6440 + (M2C_FIELD(arg0, s32 *, 0x748) * 0xD0)));
 }

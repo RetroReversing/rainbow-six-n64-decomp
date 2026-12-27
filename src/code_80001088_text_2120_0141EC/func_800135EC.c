@@ -22,14 +22,14 @@ typedef struct {
     s32 curBuf; s32 zbuf; s32 fbuf; s32 width; s32 pad3D82C; s32 height;
     u8 pad3D834[0x10]; s32 stride;
 } Global8F;
-extern s32 D_8007E110;
+extern s32 gCurOwnerId;
 extern s32 D_8007E2EC;
 extern Global8F gRenderState;
-extern Gfx *D_800EACAC;
+extern Gfx *gGfxPtr;
 extern s32 osVirtualToPhysical(s32 vaddr);
 #define GPACK_RGBA5551(r, g, b, a) ((((r) << 8) & 0xF800) | (((g) << 3) & 0x7C0) | (((b) >> 2) & 0x3E) | ((a) & 1))
-#define PKT(a, b) { Gfx *_g = D_800EACAC++; _g->w0 = (a); _g->w1 = (b); }
-#define PKT_R(a, b) { Gfx *_g = D_800EACAC++; _g->w1 = (b); _g->w0 = (a); }
+#define PKT(a, b) { Gfx *_g = gGfxPtr++; _g->w0 = (a); _g->w1 = (b); }
+#define PKT_R(a, b) { Gfx *_g = gGfxPtr++; _g->w1 = (b); _g->w0 = (a); }
 #define gSPPerspNormalize(s) PKT(0xDB0E0000U, (u32)(s))
 #define gSPViewport(v) PKT(0xDC080008U, (u32)(v))
 #define gDPSetScissor(mode, ulx, uly, lrx, lry) PKT(0xED000000U | (((mode) & 3) << 24) | (((s32)((f32)(ulx) * 4.0f) & 0xFFF) << 12) | ((s32)((f32)(uly) * 4.0f) & 0xFFF), (((s32)((f32)(lrx) * 4.0f) & 0xFFF) << 12) | ((s32)((f32)(lry) * 4.0f) & 0xFFF))
@@ -45,7 +45,7 @@ void func_800135EC(Viewport *arg0) {
     s32 zbuf;
     cimg = gRenderState.fbuf + (gRenderState.curBuf * gRenderState.stride);
     zbuf = gRenderState.zbuf;
-    D_8007E110++;
+    gCurOwnerId++;
     gSPPerspNormalize(arg0->perspNorm);
     gSPViewport(&arg0->vp);
     gDPSetScissor(0, 0, 0, gRenderState.width - 1, gRenderState.height - 1);

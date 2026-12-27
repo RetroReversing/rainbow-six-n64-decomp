@@ -40,7 +40,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80067A70(s32 *arg0, s32 arg1, s32 arg2) {
+void relocateOffsets(s32 *arg0, s32 arg1, s32 arg2) {
     u8 __repair_frame[8];
     char *var_a0;
     s32 temp_v0;

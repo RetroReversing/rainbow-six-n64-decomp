@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern void **D_800BB2C0;
-extern void **D_800BB2C4;
-extern s32 D_800BB2D8;
-extern M2C_UNK D_800BB2E0;
+extern void **gDmaCacheHead;
+extern void **gDmaCacheFree;
+extern s32 gDmaMsgIndex;
+extern M2C_UNK gDmaQueue;
 
 void func_80069404(void) {
     M2C_UNK sp10;
@@ -30,14 +30,14 @@ void func_80069404(void) {
     void **var_v1;
     void *temp_a0;
 
-    if (D_800BB2D8 != 0) {
+    if (gDmaMsgIndex != 0) {
         do {
-            osRecvMesg(&D_800BB2E0, &sp10, 0);
-            temp_v0 = D_800BB2D8 - 1;
-            D_800BB2D8 = temp_v0;
+            osRecvMesg(&gDmaQueue, &sp10, 0);
+            temp_v0 = gDmaMsgIndex - 1;
+            gDmaMsgIndex = temp_v0;
         } while (temp_v0 != 0);
     }
-    var_v1 = D_800BB2C0;
+    var_v1 = gDmaCacheHead;
     if (var_v1 != NULL) {
         do {
             temp_v0_2 = M2C_FIELD(var_v1, s32 *, 8) - 1;
@@ -51,11 +51,11 @@ void func_80069404(void) {
                 if (temp_a0 != NULL) {
                     M2C_FIELD(temp_a0, void ***, 4) = (void **) M2C_FIELD(var_v1, void ***, 4);
                 } else {
-                    D_800BB2C0 = M2C_FIELD(var_v1, void ***, 4);
+                    gDmaCacheHead = M2C_FIELD(var_v1, void ***, 4);
                 }
-                temp_v0_3 = D_800BB2C4;
+                temp_v0_3 = gDmaCacheFree;
                 M2C_FIELD(var_v1, void **, 0) = NULL;
-                D_800BB2C4 = var_v1;
+                gDmaCacheFree = var_v1;
                 M2C_FIELD(var_v1, void ***, 4) = temp_v0_3;
                 var_v1 = temp_a1;
             } else {

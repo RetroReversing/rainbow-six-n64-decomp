@@ -23,12 +23,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80065E98(s32);                         /* extern */
-s32 func_80067D00();                                /* extern */
+s32 startSeqBank();                                /* extern */
 
 s32 func_800654C0(void) {
     s32 temp_v0;
 
-    temp_v0 = func_80067D00();
+    temp_v0 = startSeqBank();
     func_80065E98(temp_v0);
     return temp_v0;
 }

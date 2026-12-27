@@ -4,7 +4,7 @@ s32 func_80041214(void);
 void func_800425E8(void *, s16);
 void func_80043A50(void *, void *);
 void *func_80043FE8(s32);
-void *func_800459C4(s32, void *);
+void *slabAlloc(s32, void *);
 extern void func_8004232C(void);
 extern void func_800437DC(void);
 extern void func_800437E4(void);
@@ -12,7 +12,7 @@ extern void func_800437E4(void);
 void *func_80043700(s32 arg0, void *arg1, u8 arg2) {
     void *temp_v0;
 
-    temp_v0 = func_800459C4(0x34, &func_8004232C);
+    temp_v0 = slabAlloc(0x34, &func_8004232C);
     *(void **)temp_v0 = &func_800437DC;
     *(void **)((u8 *)temp_v0 + 4) = &func_800437E4;
     *(s32 *)((u8 *)temp_v0 + 0xC) = func_80041214();

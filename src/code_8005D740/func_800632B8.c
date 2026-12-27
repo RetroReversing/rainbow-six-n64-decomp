@@ -1,29 +1,30 @@
 #include "common_local_source_940597839378.h"
 
 typedef struct {
-    u32 a : 5;
-    u32 b : 5;
-    u32 c : 5;
-    u32 d : 5;
-    u32 e : 5;
-    u32 f : 5;
-    u32 g : 2;
-} Bits;
+    u32 v0 : 5;
+    u32 v1 : 5;
+    u32 v2 : 5;
+    u32 v3 : 5;
+    u32 v4 : 5;
+    u32 v5 : 5;
+    u32 extra : 2;
+} PasswordBlock;
 
-s32 func_80062E54(u8);
+s32 passwordCharToValue(u8 ch);
 
-void func_800632B8(Bits *arg0, u8 *arg1) {
-    arg0[0].a = func_80062E54(*arg1);
-    arg1++;
-    arg0[0].b = func_80062E54(*arg1++);
-    arg0[0].c = func_80062E54(*arg1++);
-    arg0[0].d = func_80062E54(*arg1++);
-    arg0[0].e = func_80062E54(*arg1++);
-    arg0[0].f = func_80062E54(*arg1++);
-    arg0[1].a = func_80062E54(*arg1++);
-    arg0[1].b = func_80062E54(*arg1++);
-    arg0[1].c = func_80062E54(*arg1++);
-    arg0[1].d = func_80062E54(*arg1++);
-    arg0[1].e = func_80062E54(arg1[0]);
-    arg0[1].f = func_80062E54(arg1[1]);
+/* Decodes a 12-character password into two PasswordBlock words, six 5-bit values each. */
+void decodePasswordChars(PasswordBlock *out, u8 *chars) {
+    out[0].v0 = passwordCharToValue(*chars);
+    chars++;
+    out[0].v1 = passwordCharToValue(*chars++);
+    out[0].v2 = passwordCharToValue(*chars++);
+    out[0].v3 = passwordCharToValue(*chars++);
+    out[0].v4 = passwordCharToValue(*chars++);
+    out[0].v5 = passwordCharToValue(*chars++);
+    out[1].v0 = passwordCharToValue(*chars++);
+    out[1].v1 = passwordCharToValue(*chars++);
+    out[1].v2 = passwordCharToValue(*chars++);
+    out[1].v3 = passwordCharToValue(*chars++);
+    out[1].v4 = passwordCharToValue(chars[0]);
+    out[1].v5 = passwordCharToValue(chars[1]);
 }

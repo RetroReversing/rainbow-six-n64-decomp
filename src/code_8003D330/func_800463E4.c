@@ -17,9 +17,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001BF18(M2C_UNK *, s32);              /* extern */
+M2C_UNK nodeListRemove(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK D_8008495C;
 
 void func_800463E4(s32 arg0) {
-    func_8001BF18(&D_8008495C, arg0);
+    nodeListRemove(&D_8008495C, arg0);
 }

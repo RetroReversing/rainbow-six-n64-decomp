@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80056D8C(s32);                         /* extern */
+M2C_UNK mapObjGetFloorId(s32);                         /* extern */
 
 void func_80048D30(void *arg0) {
-    func_80056D8C(M2C_FIELD(arg0, s32 *, 0x24));
+    mapObjGetFloorId(M2C_FIELD(arg0, s32 *, 0x24));
 }

@@ -1,6 +1,6 @@
 #include "common_local_source_940597838037.h"
 
-void func_80012B0C(f32, f32 *, f32 *);
+void sinCosDeg(f32, f32 *, f32 *);
 
 typedef struct {
     f32 m0;
@@ -21,13 +21,13 @@ typedef struct {
     f32 m3C;
 } Rec;
 
-void func_800105E8(void *arg0, f32 arg1) {
+void setRotationX(void *arg0, f32 arg1) {
     f32 sp10;
     f32 sp14;
     f32 a;
     f32 b;
 
-    func_80012B0C(arg1, &sp10, &sp14);
+    sinCosDeg(arg1, &sp10, &sp14);
     ((Rec *) arg0)->m0 = 1.0f;
     b = sp14;
     a = sp10;

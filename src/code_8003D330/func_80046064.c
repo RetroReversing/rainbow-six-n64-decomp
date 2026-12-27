@@ -12,13 +12,13 @@ typedef struct {
     s32 f54;
 } Parser;
 
-s32 func_80021EF4(s32);
+s32 acquireTexture(s32);
 
 void func_80046064(Parser *arg0, s32 arg1) {
     s32 temp_v0;
 
     arg0->f48 = arg1;
-    temp_v0 = func_80021EF4(arg1);
+    temp_v0 = acquireTexture(arg1);
     arg0->f4C = temp_v0;
     arg0->f50 = temp_v0;
     arg0->f54 = 1;

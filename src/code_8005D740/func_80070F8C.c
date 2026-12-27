@@ -47,19 +47,19 @@ typedef struct {
     u8  errno;
 } OSContStatus;
 
-extern u8 D_800BF700[];
-extern u8 D_800C46F4;
+extern u8 gContPif[];
+extern u8 gContChannelCount;
 
-void func_80070F8C(u8 *pattern, OSContStatus *data)
+void contParseStatus(u8 *pattern, OSContStatus *data)
 {
     u8 *ptr;
     __OSContRequesFormat requestformat;
     int i;
     u8 bits = 0;
 
-    ptr = D_800BF700;
+    ptr = gContPif;
 
-    for (i = 0; i < D_800C46F4; i++, ptr += sizeof(requestformat), data++) {
+    for (i = 0; i < gContChannelCount; i++, ptr += sizeof(requestformat), data++) {
         requestformat = *((__OSContRequesFormat *)ptr);
         data->errno = ((requestformat.rxsize & 0xC0) >> 4);
 

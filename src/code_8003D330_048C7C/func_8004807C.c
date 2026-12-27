@@ -29,7 +29,7 @@ extern M2C_UNK D_8008C91C;
 extern M2C_UNK D_8008C924;
 extern M2C_UNK gRenderState;
 
-void func_8004807C(s32 arg0, M2C_UNK arg1) {
+void loadDataFile(s32 arg0, M2C_UNK arg1) {
     s8 *temp_s0;
 
     temp_s0 = (char *)&gRenderState + 0x24AD0;

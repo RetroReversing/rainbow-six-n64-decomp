@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80005230(M2C_UNK);                       /* extern */
-extern M2C_UNK func_8000A1B4;
+void *allocEffect(M2C_UNK);                       /* extern */
+extern M2C_UNK updateBounceMotion;
 extern M2C_UNK func_8000A42C;
-extern M2C_UNK func_8000A4D0;
+extern M2C_UNK detonateGrenade;
 
-void *func_8000A150(void) {
+void *spawnGrenade(void) {
     void *temp_v0;
 
-    temp_v0 = func_80005230(0);
+    temp_v0 = allocEffect(0);
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_8000A1B4;
+        M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateBounceMotion;
         M2C_FIELD(temp_v0, M2C_UNK **, 8) = &func_8000A42C;
-        M2C_FIELD(temp_v0, M2C_UNK **, 0xC) = &func_8000A4D0;
+        M2C_FIELD(temp_v0, M2C_UNK **, 0xC) = &detonateGrenade;
         M2C_FIELD(temp_v0, s16 *, 0) = 0x3C;
         M2C_FIELD(temp_v0, s32 *, 0x2C) = 0;
         M2C_FIELD(temp_v0, s32 *, 0x30) = 0;

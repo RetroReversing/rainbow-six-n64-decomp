@@ -20,8 +20,8 @@ extern f32 m2c_fbits;
 
 void Vec3f_Add(void *, void *, void *); /* matched callee */
 M2C_UNK func_8000F7B8(void *, void *);              /* extern */
-M2C_UNK func_8000FBC4(void *, void *, void *);      /* extern */
-M2C_UNK func_80010F50(void *, M2C_UNK *, M2C_UNK *, void *); /* extern */
+M2C_UNK mtxMultiply(void *, void *, void *);      /* extern */
+M2C_UNK mtxLookAt(void *, M2C_UNK *, M2C_UNK *, void *); /* extern */
 
 void func_8000B87C(void *arg0) {
     u8 sp10[0x10];
@@ -49,8 +49,8 @@ void func_8000B87C(void *arg0) {
         Vec3f_Add(sp10, arg0 + 0x15C, arg0 + 0x168);
         Vec3f_Add(sp20, arg0, arg0 + 0x180);
         temp_s0 = arg0 + 0x9C;
-        func_80010F50(temp_s0, sp20, sp10, arg0 + 0x174);
-        func_8000FBC4(temp_s0, temp_s0, arg0 + 0x11C);
+        mtxLookAt(temp_s0, sp20, sp10, arg0 + 0x174);
+        mtxMultiply(temp_s0, temp_s0, arg0 + 0x11C);
         func_8000F7B8(arg0 + 0xDC, temp_s0);
     }
 }

@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001C6C8(f32, f32); /* matched callee */
-M2C_UNK func_8001C1CC(s32);                         /* extern */
-M2C_UNK func_8001C884(M2C_UNK *);                   /* extern */
+void setTextPos(f32, f32); /* matched callee */
+M2C_UNK setFont(s32);                         /* extern */
+M2C_UNK drawText(M2C_UNK *);                   /* extern */
 M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, s16, s16, f64, f64, f64, f64); /* extern */
 extern s32 D_80084870;
 extern void *D_80084B90;
@@ -34,10 +34,10 @@ extern M2C_UNK D_800E2FB0;
 void func_8004A040(void) {
     u8 sp30[0x100];
 
-    func_8001C1CC(D_80084870);
-    func_8001C6C8((f32) ((f64) M2C_FIELD(&gRenderState, s32 *, 0x518EC) / D_8008CB08), (f32) ((f64) M2C_FIELD(&D_800E2FB0, s32 *, 0x306C) / D_8008CB10));
+    setFont(D_80084870);
+    setTextPos((f32) ((f64) M2C_FIELD(&gRenderState, s32 *, 0x518EC) / D_8008CB08), (f32) ((f64) M2C_FIELD(&D_800E2FB0, s32 *, 0x306C) / D_8008CB10));
     if ((D_80084B90 != NULL) && (D_80084B94 != NULL)) {
         sprintf(sp30, &D_8008CAD0, M2C_FIELD(D_80084B90, s16 *, 2), M2C_FIELD(D_80084B94, s16 *, 2), (f64) M2C_FIELD(&gRenderState, f32 *, 0x24F30), (f64) M2C_FIELD(&gRenderState, f32 *, 0x24F34), (f64) M2C_FIELD(&gRenderState, f32 *, 0x24F3C), (f64) M2C_FIELD(&gRenderState, f32 *, 0x24F40));
-        func_8001C884(sp30);
+        drawText(sp30);
     }
 }

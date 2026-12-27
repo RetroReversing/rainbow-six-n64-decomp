@@ -1,15 +1,15 @@
 #include "common.h"
 
-s32 func_80031D58(void *, s32);
-void *func_80032C20();
+s32 isActorAction(void *, s32);
+void *getNextGroupActor();
 
 void func_8003C1B0(void *arg0) {
     void *var_s0;
 
-    var_s0 = func_80032C20();
+    var_s0 = getNextGroupActor();
     if (var_s0 != NULL) {
         do {
-            if ((var_s0 != arg0) && (func_80031D58(var_s0, 0x1B) != 0)) {
+            if ((var_s0 != arg0) && (isActorAction(var_s0, 0x1B) != 0)) {
                 switch (*(u32 *)((u8 *)var_s0 + 0x2C0)) {
                 case 0:
                 case 1:
@@ -44,7 +44,7 @@ void func_8003C1B0(void *arg0) {
                     break;
                 }
             }
-            var_s0 = func_80032C20(var_s0);
+            var_s0 = getNextGroupActor(var_s0);
         } while (var_s0 != NULL);
     }
 }

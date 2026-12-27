@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8000EF88(void *, void *); /* matched callee */
+f32 vec3Dot(void *, void *); /* matched callee */
 void func_8001800C(void *arg0, void *arg1, void *arg2) {
     f32 temp_fs0;
     f32 temp_ft0;
 
-    temp_fs0 = func_8000EF88(arg0, arg0);
-    temp_ft0 = (M2C_FIELD(arg0, f32 *, 0xC) + func_8000EF88(arg0, arg1)) / temp_fs0;
+    temp_fs0 = vec3Dot(arg0, arg0);
+    temp_ft0 = (M2C_FIELD(arg0, f32 *, 0xC) + vec3Dot(arg0, arg1)) / temp_fs0;
     M2C_FIELD(arg2, f32 *, 0) = (f32) (M2C_FIELD(arg1, f32 *, 0) - (temp_ft0 * M2C_FIELD(arg0, f32 *, 0)));
     M2C_FIELD(arg2, f32 *, 4) = (f32) (M2C_FIELD(arg1, f32 *, 4) - (temp_ft0 * M2C_FIELD(arg0, f32 *, 4)));
     M2C_FIELD(arg2, f32 *, 8) = (f32) (M2C_FIELD(arg1, f32 *, 8) - (temp_ft0 * M2C_FIELD(arg0, f32 *, 8)));

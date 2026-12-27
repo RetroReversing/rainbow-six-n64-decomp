@@ -1,7 +1,7 @@
 #include "common.h"
 
 void func_8004AEF0(void *);
-int func_8000CC60(int);
+int playSound(int);
 
 void func_8004AD68(void *arg0) {
     int var_a0;
@@ -28,5 +28,5 @@ void func_8004AD68(void *arg0) {
         func_8004AEF0(arg0);
         var_a0 = 0x80;
     }
-    func_8000CC60(var_a0);
+    playSound(var_a0);
 }

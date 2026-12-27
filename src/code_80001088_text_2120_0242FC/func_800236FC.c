@@ -6,15 +6,15 @@ typedef struct OctNode {
     struct OctNode *children[8];
 } OctNode;
 
-extern s32 D_8007E6A0;
+extern s32 gCurLevel;
 
-void func_800236FC(OctNode *node) {
+void relocOctNode(OctNode *node) {
     s32 i;
 
     if (node->hasChildren != 0) {
         for (i = 0; i < 8; i++) {
-            node->children[i] = (OctNode *)((u8 *)node->children[i] + D_8007E6A0);
-            func_800236FC(node->children[i]);
+            node->children[i] = (OctNode *)((u8 *)node->children[i] + gCurLevel);
+            relocOctNode(node->children[i]);
         }
     }
 }

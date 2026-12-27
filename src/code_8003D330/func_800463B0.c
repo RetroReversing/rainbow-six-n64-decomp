@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001BF18();
+s32 nodeListRemove();
 extern char D_80084910[];
 
 void func_800463B0(void *arg0) {
-    func_8001BF18((M2C_FIELD(arg0, s32 *, 0x20) * 4) + D_80084910, arg0);
+    nodeListRemove((M2C_FIELD(arg0, s32 *, 0x20) * 4) + D_80084910, arg0);
 }

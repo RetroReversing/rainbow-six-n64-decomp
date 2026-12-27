@@ -10,15 +10,15 @@ typedef struct { u8 pad0[0x7D28]; Node *head; } B2;
 extern Node *D_8007E460;
 extern B1 gRenderState;
 extern B2 D_800E2FB0;
-Node *func_8001DCD8(s32);
-void func_8001E030(void *);
+Node *heapAlloc(s32);
+void heapFree(void *);
 void func_8001BFD0(s32 arg0) {
     s32 i;
     if (D_8007E460 != NULL) {
-        func_8001E030(D_8007E460);
+        heapFree(D_8007E460);
     }
     if (arg0 != 0) {
-        D_8007E460 = func_8001DCD8(arg0 * sizeof(Node));
+        D_8007E460 = heapAlloc(arg0 * sizeof(Node));
     } else {
         D_8007E460 = NULL;
     }

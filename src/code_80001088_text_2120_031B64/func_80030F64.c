@@ -1,6 +1,6 @@
 #include "common.h"
 
-void *func_80030F64(void *arg0)
+void *popWaypoint(void *arg0)
 {
   s32 temp_v0;
   s32 temp_v0_2;

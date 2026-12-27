@@ -10,16 +10,16 @@ typedef struct {
     Node *head;
 } Obj;
 
-void func_8001BF94(Node **);
+void nodeListPush(Node **);
 
 void func_80043A50(Obj *arg0) {
     if (arg0->head == NULL) {
-        func_8001BF94(&arg0->head);
+        nodeListPush(&arg0->head);
     } else {
         Node *old_head = arg0->head;
         Node *new_node;
         Node *tail;
-        func_8001BF94(&arg0->head);
+        nodeListPush(&arg0->head);
         new_node = arg0->head;
         tail = new_node;
         while (tail->next != NULL) {

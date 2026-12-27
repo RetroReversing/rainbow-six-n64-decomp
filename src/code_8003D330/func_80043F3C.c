@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_80042350(void *);
+extern void updateObjTree(void *);
 void func_80043F3C(void *arg0)
 {
   unsigned int temp_s3;
@@ -20,7 +20,7 @@ void func_80043F3C(void *arg0)
       {
         if (var_s0 != (*((void **) (((s8 *) arg0) + 0x2C))))
         {
-          func_80042350(var_s0);
+          updateObjTree(var_s0);
         }
         var_s0 = *((void **) (((s8 *) var_s0) + 0x3C));
         var_s2 += 1;
@@ -30,7 +30,7 @@ void func_80043F3C(void *arg0)
     temp_a0 = *((void **) (((s8 *) arg0) + 0x2C));
     if (temp_a0 != NULL)
     {
-      func_80042350(temp_a0);
+      updateObjTree(temp_a0);
     }
   }
 }

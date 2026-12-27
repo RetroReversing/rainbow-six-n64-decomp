@@ -25,8 +25,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80029190(M2C_UNK);                     /* extern */
+M2C_UNK sweepStaleAssets(M2C_UNK);                     /* extern */
 
 void func_80029170(void) {
-    func_80029190(1);
+    sweepStaleAssets(1);
 }

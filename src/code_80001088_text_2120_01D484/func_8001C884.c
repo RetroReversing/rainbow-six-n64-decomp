@@ -65,11 +65,11 @@ typedef struct {
 Glyph *func_8001C828(s32);
 f32 func_8001D348(u8 *);
 
-extern Font *D_8007E470;
+extern Font *gTextFont;
 extern Color D_8007E4B4[];
-extern Gfx *D_800EACAC;
+extern Gfx *gGfxPtr;
 
-void func_8001C884(u8 *arg0) {
+void drawText(u8 *arg0) {
     u8 *data;
     Glyph *g;
     f32 ox;
@@ -83,16 +83,16 @@ void func_8001C884(u8 *arg0) {
     s32 n;
 
     colorChanged = 0;
-    if (D_8007E470 != NULL) {
-        if (D_8007E470->offset != NULL) {
-            ox = D_8007E470->offset->x;
-            oy = D_8007E470->offset->y;
+    if (gTextFont != NULL) {
+        if (gTextFont->offset != NULL) {
+            ox = gTextFont->offset->x;
+            oy = gTextFont->offset->y;
         } else {
             ox = 0.0f;
             oy = 0.0f;
         }
 
-        data = D_8007E470->data;
+        data = gTextFont->data;
         tab = 0;
         idx = 0;
         fmt = (*data * 0xF0) ? 4 : 0;
@@ -104,17 +104,17 @@ void func_8001C884(u8 *arg0) {
                     switch (arg0[idx]) {
                         case 'n':
                             tab = 0;
-                            D_8007E470->x = D_8007E470->margin;
-                            D_8007E470->y += D_8007E470->lineH * D_8007E470->scaleY;
+                            gTextFont->x = gTextFont->margin;
+                            gTextFont->y += gTextFont->lineH * gTextFont->scaleY;
                             break;
                         case 'x':
-                            D_8007E470->x = (D_8007E470->x0 + (D_8007E470->x1 - D_8007E470->x0) / 2.0) - (func_8001D348(&arg0[idx + 1]) / 2.0);
+                            gTextFont->x = (gTextFont->x0 + (gTextFont->x1 - gTextFont->x0) / 2.0) - (func_8001D348(&arg0[idx + 1]) / 2.0);
                             break;
                         case 'r':
-                            D_8007E470->x -= func_8001D348(&arg0[idx + 1]);
+                            gTextFont->x -= func_8001D348(&arg0[idx + 1]);
                             break;
                         case 'y':
-                            D_8007E470->y = D_8007E470->y0 + (D_8007E470->y1 - D_8007E470->y0) / 2.0;
+                            gTextFont->y = gTextFont->y0 + (gTextFont->y1 - gTextFont->y0) / 2.0;
                             break;
                         case '0':
                         case '1':
@@ -126,7 +126,7 @@ void func_8001C884(u8 *arg0) {
                         case '7':
                         case '8':
                         case '9':
-                            { u32 _r = D_8007E4B4[arg0[idx] - '0'].r; u32 _gg = D_8007E4B4[arg0[idx] - '0'].g; u32 _b = D_8007E4B4[arg0[idx] - '0'].b; u32 _a = D_8007E4B4[arg0[idx] - '0'].a; colorChanged++; { Gfx *_g = D_800EACAC++; _g->w0 = 0xFA000000; _g->w1 = _a | ((_r << 24) | (_gg << 16) | (_b << 8)); } }
+                            { u32 _r = D_8007E4B4[arg0[idx] - '0'].r; u32 _gg = D_8007E4B4[arg0[idx] - '0'].g; u32 _b = D_8007E4B4[arg0[idx] - '0'].b; u32 _a = D_8007E4B4[arg0[idx] - '0'].a; colorChanged++; { Gfx *_g = gGfxPtr++; _g->w0 = 0xFA000000; _g->w1 = _a | ((_r << 24) | (_gg << 16) | (_b << 8)); } }
                             break;
                         case 't':
                                     idx++;
@@ -136,38 +136,38 @@ void func_8001C884(u8 *arg0) {
                                 n = n * 10 + arg0[idx] - '0';
                             }
                             tab += n;
-                            D_8007E470->x = D_8007E470->x0 + (tab * D_8007E470->tabW) * D_8007E470->scaleX;
+                            gTextFont->x = gTextFont->x0 + (tab * gTextFont->tabW) * gTextFont->scaleX;
                             break;
                         default:
                                     goto next_char;
                     }
                 } else {
                     if (arg0[idx] == ' ') {
-                        D_8007E470->x += D_8007E470->spaceW * D_8007E470->scaleX;
+                        gTextFont->x += gTextFont->spaceW * gTextFont->scaleX;
                     } else {
                         g = func_8001C828(arg0[idx]);
                         if (g != NULL) {
-                            x = (s32)((D_8007E470->x - ox) + g->ox * D_8007E470->scaleX);
-                            y = (s32)((D_8007E470->y - oy) + g->oy * D_8007E470->scaleY);
-                            if (x > D_8007E470->x0 - 20.0f && x < D_8007E470->x1 + 20.0f &&
-                                y > D_8007E470->y0 - 20.0f && y < D_8007E470->y1 + 20.0f) {
+                            x = (s32)((gTextFont->x - ox) + g->ox * gTextFont->scaleX);
+                            y = (s32)((gTextFont->y - oy) + g->oy * gTextFont->scaleY);
+                            if (x > gTextFont->x0 - 20.0f && x < gTextFont->x1 + 20.0f &&
+                                y > gTextFont->y0 - 20.0f && y < gTextFont->y1 + 20.0f) {
                                 if (*data == 4) {
                                     {
-                                        Gfx *_g = (D_800EACAC)++;
+                                        Gfx *_g = (gGfxPtr)++;
                                         _g->w0 = 0xFD100000 | ((fmt) << 21);
                                         _g->w1 = (u32)(data + g->texOff);
                                         {
-                                            Gfx *_g = (D_800EACAC)++;
+                                            Gfx *_g = (gGfxPtr)++;
                                             _g->w0 = 0xF5100000 | ((fmt) << 21);
                                             _g->w1 = 0x07080200;
                                         }
                                         {
-                                            Gfx *_g = (D_800EACAC)++;
+                                            Gfx *_g = (gGfxPtr)++;
                                             _g->w0 = 0xE6000000;
                                             _g->w1 = 0;
                                         }
                                         {
-                                            Gfx *_g = (D_800EACAC)++;
+                                            Gfx *_g = (gGfxPtr)++;
                                             u32 _l, _t, _r;
                                             s32 _d;
                                             s32 _s;
@@ -181,17 +181,17 @@ void func_8001C884(u8 *arg0) {
                                             _g->w1 = _r;
                                         }
                                         {
-                                            Gfx *_g = (D_800EACAC)++;
+                                            Gfx *_g = (gGfxPtr)++;
                                             _g->w0 = 0xE7000000;
                                             _g->w1 = 0;
                                         }
                                         {
-                                            Gfx *_g = (D_800EACAC)++;
+                                            Gfx *_g = (gGfxPtr)++;
                                             _g->w0 = 0xF5000000 | ((fmt) << 21) | (((((u32)(g->w) >> 1) + 7) >> 3) << 9);
                                             _g->w1 = 0x00080200;
                                         }
                                         {
-                                            Gfx *_g = (D_800EACAC)++;
+                                            Gfx *_g = (gGfxPtr)++;
                                             _g->w0 = 0xF2000000;
                                             _g->w1 = (((((g->w) - 1) << 2) & 0xFFF) << 12) | ((((g->h) - 1) << 2) & 0xFFF);
                                         }
@@ -199,21 +199,21 @@ void func_8001C884(u8 *arg0) {
                                     ;
                                 } else if (*data == 8) {
                                     {
-                                        Gfx *_g = (D_800EACAC)++;
+                                        Gfx *_g = (gGfxPtr)++;
                                         _g->w0 = 0xFD100000 | ((fmt) << 21);
                                         _g->w1 = (u32)(data + g->texOff);
                                         {
-                                            Gfx *_g = (D_800EACAC)++;
+                                            Gfx *_g = (gGfxPtr)++;
                                             _g->w0 = 0xF5100000 | ((fmt) << 21);
                                             _g->w1 = 0x07080200;
                                         }
                                         {
-                                            Gfx *_g = (D_800EACAC)++;
+                                            Gfx *_g = (gGfxPtr)++;
                                             _g->w0 = 0xE6000000;
                                             _g->w1 = 0;
                                         }
                                         {
-                                            Gfx *_g = (D_800EACAC)++;
+                                            Gfx *_g = (gGfxPtr)++;
                                             u32 _l, _t, _r;
                                             s32 _d;
                                             s32 _s;
@@ -227,17 +227,17 @@ void func_8001C884(u8 *arg0) {
                                             _g->w1 = _r;
                                         }
                                         {
-                                            Gfx *_g = (D_800EACAC)++;
+                                            Gfx *_g = (gGfxPtr)++;
                                             _g->w0 = 0xE7000000;
                                             _g->w1 = 0;
                                         }
                                         {
-                                            Gfx *_g = (D_800EACAC)++;
+                                            Gfx *_g = (gGfxPtr)++;
                                             _g->w0 = 0xF5080000 | ((fmt) << 21) | (((((u32)(g->w)) + 7) >> 3) << 9);
                                             _g->w1 = 0x00080200;
                                         }
                                         {
-                                            Gfx *_g = (D_800EACAC)++;
+                                            Gfx *_g = (gGfxPtr)++;
                                             _g->w0 = 0xF2000000;
                                             _g->w1 = (((((g->w) - 1) << 2) & 0xFFF) << 12) | ((((g->h) - 1) << 2) & 0xFFF);
                                         }
@@ -245,23 +245,23 @@ void func_8001C884(u8 *arg0) {
                                     ;
                                 }
                                 {
-                                    Gfx *_g = (D_800EACAC)++;
-                                    _g->w0 = 0xE4000000 | ((((s32)(x + g->w * D_8007E470->scaleX + (D_8007E470->scaleX < 1.0 ? 1.0f : 0.0f)) * 4) & 0xFFC) << 12) | (((s32)(y + g->h * D_8007E470->scaleY + (D_8007E470->scaleY < 1.0 ? 1.0f : 0.0f)) * 4) & 0xFFC);
+                                    Gfx *_g = (gGfxPtr)++;
+                                    _g->w0 = 0xE4000000 | ((((s32)(x + g->w * gTextFont->scaleX + (gTextFont->scaleX < 1.0 ? 1.0f : 0.0f)) * 4) & 0xFFC) << 12) | (((s32)(y + g->h * gTextFont->scaleY + (gTextFont->scaleY < 1.0 ? 1.0f : 0.0f)) * 4) & 0xFFC);
                                     _g->w1 = (((x * 4) & 0xFFC) << 12) | ((y * 4) & 0xFFC);
                                     {
-                                        Gfx *_g = (D_800EACAC)++;
+                                        Gfx *_g = (gGfxPtr)++;
                                         _g->w0 = 0xE1000000;
                                         _g->w1 = 0;
                                     }
                                     {
-                                        Gfx *_g = (D_800EACAC)++;
+                                        Gfx *_g = (gGfxPtr)++;
                                         _g->w0 = 0xF1000000;
-                                        _g->w1 = (((u32)((u32)(1024.0f / D_8007E470->scaleX))) << 16) | (((u32)((u32)(1024.0f / D_8007E470->scaleY))) & 0xFFFF);
+                                        _g->w1 = (((u32)((u32)(1024.0f / gTextFont->scaleX))) << 16) | (((u32)((u32)(1024.0f / gTextFont->scaleY))) & 0xFFFF);
                                     }
                                 }
                                 ;
                             }
-                            D_8007E470->x += (g->adv + D_8007E470->kerning) * D_8007E470->scaleX;
+                            gTextFont->x += (g->adv + gTextFont->kerning) * gTextFont->scaleX;
                         }
                     }
                 }
@@ -272,9 +272,9 @@ next_char:
 
         if (colorChanged != 0) {
             {
-                Gfx *_g = (D_800EACAC)++;
+                Gfx *_g = (gGfxPtr)++;
                 _g->w0 = 0xFA000000;
-                _g->w1 = ((D_8007E470->r) << 24) | ((D_8007E470->g) << 16) | ((D_8007E470->b) << 8) | (D_8007E470->a);
+                _g->w1 = ((gTextFont->r) << 24) | ((gTextFont->g) << 16) | ((gTextFont->b) << 8) | (gTextFont->a);
             }
             ;
         }

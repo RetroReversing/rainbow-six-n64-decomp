@@ -12,7 +12,7 @@ typedef struct { u8 pad0[0x3248]; f32 dt; } B1;
 typedef struct { u8 pad0[0x30114]; f32 grav; } B2;
 extern B1 D_800E2FB0;
 extern B2 gRenderState;
-void func_8000895C(Obj *arg0) {
+void updateGlassShard(Obj *arg0) {
     f32 t = arg0->f14 * D_800E2FB0.dt;
     arg0->f14 -= gRenderState.grav;
     arg0->f18 += arg0->f1C;

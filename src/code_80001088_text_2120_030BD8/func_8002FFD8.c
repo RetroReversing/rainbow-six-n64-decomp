@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80030D7C(void *, void *); /* matched callee */
-s32 func_8002D5C0(void *, f32 *);                   /* extern */
-M2C_UNK func_8002D808(void *, f32 *);               /* extern */
-s32 func_8003B750(void *, f32 *);                   /* extern */
+s32 findActorInBox(void *, f32 *);                   /* extern */
+M2C_UNK findCrushedActor(void *, f32 *);               /* extern */
+s32 findNearbyActiveSlot(void *, f32 *);                   /* extern */
 
 s32 func_8002FFD8(void *arg0) {
     f32 sp10[12];
@@ -31,16 +31,16 @@ s32 func_8002FFD8(void *arg0) {
 
     func_80030D7C(arg0, sp10);
     if (M2C_FIELD(arg0, s32 *, 0x74C) == 0) {
-        if (func_8002D5C0(arg0, sp10) != 0) {
+        if (findActorInBox(arg0, sp10) != 0) {
             sp10[0] = M2C_FIELD(arg0, f32 *, 0) + (M2C_FIELD(arg0, f32 *, 0x1C) * M2C_FIELD(arg0, f32 *, 0x28));
             sp10[1] = M2C_FIELD(arg0, f32 *, 4);
             sp10[2] = M2C_FIELD(arg0, f32 *, 8);
-            temp_v0 = func_8002D5C0(arg0, sp10);
+            temp_v0 = findActorInBox(arg0, sp10);
             sp10[0] = M2C_FIELD(arg0, f32 *, 0);
             sp10[1] = M2C_FIELD(arg0, f32 *, 4) + (M2C_FIELD(arg0, f32 *, 0x20) * M2C_FIELD(arg0, f32 *, 0x28));
             temp_s1 = temp_v0 == 0;
             sp10[2] = M2C_FIELD(arg0, f32 *, 8);
-            temp_v0_2 = func_8002D5C0(arg0, sp10) == 0;
+            temp_v0_2 = findActorInBox(arg0, sp10) == 0;
             if ((temp_s1 | temp_v0_2) != 0) {
                 if (temp_s1 == 0) {
                     M2C_FIELD(arg0, f32 *, 0x1C) = 0.0f;
@@ -54,7 +54,7 @@ s32 func_8002FFD8(void *arg0) {
             goto block_13;
         }
         if (M2C_FIELD(arg0, s32 *, 0x764) != 0) {
-            if (func_8003B750(arg0, sp10) != 0) {
+            if (findNearbyActiveSlot(arg0, sp10) != 0) {
                 return 1;
             }
             goto block_13;
@@ -62,7 +62,7 @@ s32 func_8002FFD8(void *arg0) {
         /* Duplicate return node #14. Try simplifying control flow for better match */
         return 0;
     }
-    func_8002D808(arg0, sp10);
+    findCrushedActor(arg0, sp10);
 block_13:
     return 0;
 }

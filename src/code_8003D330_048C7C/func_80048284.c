@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80042350(s32);                         /* extern */
+M2C_UNK updateObjTree(s32);                         /* extern */
 
 void func_80048284(void *arg0) {
-    func_80042350(M2C_FIELD(arg0, s32 *, 0x28));
+    updateObjTree(M2C_FIELD(arg0, s32 *, 0x28));
 }

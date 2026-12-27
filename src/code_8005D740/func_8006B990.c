@@ -16,11 +16,11 @@ typedef u64 OSTime;
 typedef void *OSMesg;
 typedef struct OSMesgQueue_s { void *mtqueue; void *fullqueue; s32 validCount; s32 first; s32 msgCount; OSMesg *msg; } OSMesgQueue;
 typedef struct OSTimer_s { struct OSTimer_s *next; struct OSTimer_s *prev; OSTime interval; OSTime value; OSMesgQueue *mq; OSMesg msg; } OSTimer;
-extern OSTimer *D_80085DF0;
+extern OSTimer *gTimerList;
 extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
 
-/* Inserts timer t into the sorted timer list D_80085DF0 (a circular list with a sentinel
+/* Inserts timer t into the sorted timer list gTimerList (a circular list with a sentinel
  * head). Each entry's value is the delay after the previous one, so t->value is made
  * relative to the entries before it. Returns the relative delay stored in t. Interrupts
  * are masked around the list update. */
@@ -29,15 +29,15 @@ OSTime __osInsertTimer(OSTimer* t) {
     OSTime tim;
     u32 savedMask = __osDisableInt();
 
-    timep = D_80085DF0->next;
+    timep = gTimerList->next;
     tim = t->value;
-    for (; timep != D_80085DF0 && tim > timep->value; timep = timep->next) {
+    for (; timep != gTimerList && tim > timep->value; timep = timep->next) {
         tim -= timep->value;
     }
 
     t->value = tim;
 
-    if (timep != D_80085DF0) {
+    if (timep != gTimerList) {
         timep->value -= tim;
     }
 

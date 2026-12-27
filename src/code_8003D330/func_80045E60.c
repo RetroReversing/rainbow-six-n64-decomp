@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80045C6C();                            /* extern */
+M2C_UNK restorePoolSnapshot();                            /* extern */
 extern M2C_UNK gRenderState;
 
 void func_80045E60(void) {
     if (M2C_FIELD(&gRenderState, s32 *, 0x24AC0) != 0) {
         do {
-            func_80045C6C();
+            restorePoolSnapshot();
         } while (M2C_FIELD(&gRenderState, s32 *, 0x24AC0) != 0);
     }
 }

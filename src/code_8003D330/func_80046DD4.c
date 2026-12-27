@@ -1,16 +1,16 @@
 #include "common_local_source_940597839012.h"
 
 extern s32 gRenderState;
-extern s32 D_800849F8;
-extern s32 D_800849FC;
+extern s32 kTokenOpenBrace;
+extern s32 kTokenCloseBrace;
 
 s32 func_80043890(s32);
 void func_80043A30(s32, s32);
 void func_80043AEC(s32);
-void func_800461FC(void *, void *);
+void readToken(void *, void *);
 s32 func_80046468(void *, s32 *);
-s32 func_80047610(s32);
-s32 func_8007A820(void *, s32);
+s32 readParsedValue(s32);
+s32 strCompare(void *, s32);
 
 s32 func_80046DD4(void) {
     s32 sp10;
@@ -18,16 +18,16 @@ s32 func_80046DD4(void) {
     char *s0;
     char *a0;
 
-    temp_s1 = func_80043890(func_80047610(3));
+    temp_s1 = func_80043890(readParsedValue(3));
     a0 = (char *)&gRenderState;
     a0 += 0x24AD0;
     s0 = (char *)&gRenderState;
     s0 += 0x24B30;
-    func_800461FC(a0, s0);
-    func_8007A820(s0, D_800849F8);
+    readToken(a0, s0);
+    strCompare(s0, kTokenOpenBrace);
     while (1) {
-        func_800461FC((char *)&gRenderState + 0x24AD0, s0);
-        if (func_8007A820(s0, D_800849FC) == 0) {
+        readToken((char *)&gRenderState + 0x24AD0, s0);
+        if (strCompare(s0, kTokenCloseBrace) == 0) {
             break;
         }
         func_80043A30(temp_s1, func_80046468(s0, &sp10));

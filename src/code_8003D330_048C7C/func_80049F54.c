@@ -19,10 +19,10 @@ typedef struct {
     s32 count;
 } Obj;
 
-f32 func_8000EEF0(Vec3f *, Vec3f *);
+f32 vec3DistanceBetween(Vec3f *, Vec3f *);
 s32 func_80048D30(void *);
 
-Elem *func_80049F54(Obj *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
+Elem *findElemNearPoint(Obj *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
     Vec3f v;
     s32 i;
     Elem *e;
@@ -34,7 +34,7 @@ Elem *func_80049F54(Obj *arg0, f32 arg1, f32 arg2, s32 arg3, f32 arg4) {
         if (e->type == arg3 &&
             (e->mask & func_80048D30(arg0->f24))) {
             v.z = e->pos.z;
-            if (func_8000EEF0(&e->pos, &v) < arg4) {
+            if (vec3DistanceBetween(&e->pos, &v) < arg4) {
                 return e;
             }
         }

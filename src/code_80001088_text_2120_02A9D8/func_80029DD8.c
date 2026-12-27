@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80021F50(s32);                             /* extern */
+s32 getTexTable(s32);                             /* extern */
 M2C_UNK func_80029AC0();                            /* extern */
 extern M2C_UNK gRenderState;
 
 void func_80029DD8(s32 arg0) {
     func_80029AC0();
     M2C_FIELD(&gRenderState, s32 *, 0x3D89C) = arg0;
-    M2C_FIELD(&gRenderState, s32 *, 0x3D8A0) = func_80021F50(arg0);
+    M2C_FIELD(&gRenderState, s32 *, 0x3D8A0) = getTexTable(arg0);
 }

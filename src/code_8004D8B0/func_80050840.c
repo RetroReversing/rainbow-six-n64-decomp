@@ -21,10 +21,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80050574();                            /* extern */
-extern s32 D_800B4A98;
+M2C_UNK updateKitLoadout();                            /* extern */
+extern s32 menuItemIndex;
 
 /* Stores a parameter for the graphics thread and requests a pump. */ void func_80050840(s32 param) {
-    D_800B4A98 = param;
-    func_80050574();
+    menuItemIndex = param;
+    updateKitLoadout();
 }

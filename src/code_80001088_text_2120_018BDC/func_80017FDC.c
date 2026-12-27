@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8000EF88(void *, void *); /* matched callee */
+f32 vec3Dot(void *, void *); /* matched callee */
 f32 func_80017FDC(void *arg0, void *arg1) {
-    return func_8000EF88(arg0, arg1) + M2C_FIELD(arg0, f32 *, 0xC);
+    return vec3Dot(arg0, arg1) + M2C_FIELD(arg0, f32 *, 0xC);
 }

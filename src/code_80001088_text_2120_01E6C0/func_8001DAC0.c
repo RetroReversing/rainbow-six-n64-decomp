@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_800CC9D0;
-void *func_8001DA58();
+extern int heapBytesFree;
+void *blockPoolAlloc();
 s32 func_8001E0EC();
 extern char gRenderState[];
 
@@ -37,14 +37,14 @@ void func_8001DAC0(s32 arg0, s32 arg1) {
     void *temp_v0;
     void *temp_v1;
 
-    temp_v0 = func_8001DA58();
+    temp_v0 = blockPoolAlloc();
     if (temp_v0 != NULL) {
         temp_v1 = (((Rec_func_8001DAC0_D_8008F630 *) gRenderState)->m35080);
         (((Rec_func_8001DAC0_temp_v0 *) temp_v0)->m0) = arg0;
         (((Rec_func_8001DAC0_temp_v0 *) temp_v0)->m4) = arg1;
         (((Rec_func_8001DAC0_D_8008F630 *) gRenderState)->m35080) = temp_v0;
         (((Rec_func_8001DAC0_temp_v0 *) temp_v0)->m8) = temp_v1;
-        D_800CC9D0 = (s32) (D_800CC9D0 + arg1);
+        heapBytesFree = (s32) (heapBytesFree + arg1);
         func_8001E0EC(temp_v0);
     }
 }

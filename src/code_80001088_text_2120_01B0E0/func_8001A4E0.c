@@ -5,24 +5,24 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-extern s32 D_8007E444;
+extern s32 gMainAnimChain;
 extern Node *D_8007E448;
 extern Node *D_800E93E0;
 
-Node *func_8001DCD8(s32);
-void func_8001E030(void *);
+Node *heapAlloc(s32);
+void heapFree(void *);
 
 void func_8001A4E0(s32 arg0) {
     s32 i;
     s32 size = arg0 * sizeof(Node);
     if (D_8007E448 != NULL) {
-        func_8001E030(D_8007E448);
+        heapFree(D_8007E448);
     }
-    D_8007E448 = func_8001DCD8(size);
+    D_8007E448 = heapAlloc(size);
     for (i = 0; i < arg0; i++) {
         D_8007E448[i].next = &D_8007E448[i + 1];
     }
-    D_8007E444 = 0;
+    gMainAnimChain = 0;
     D_8007E448[arg0 - 1].next = NULL;
     D_800E93E0 = D_8007E448;
 }

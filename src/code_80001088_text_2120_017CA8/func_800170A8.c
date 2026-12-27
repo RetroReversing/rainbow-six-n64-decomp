@@ -22,7 +22,7 @@ typedef struct {
 void func_80016CD0(void *);
 void func_80016DF0(void *, f32, f32);
 
-extern Cam *D_8007E304;
+extern Cam *gCurViewport;
 extern State8F gRenderState;
 
 #define PROJECT_CORNER(i, j, k)                                               \
@@ -59,10 +59,10 @@ s32 func_800170A8(AABB *arg0, void *arg1, f32 arg2) {
     s32 outCount;
 
     func_80016CD0(arg1);
-    halfW = (D_8007E304->x1 - D_8007E304->x0) / 2.0;
-    midX = D_8007E304->x0 + halfW;
-    halfH = (D_8007E304->y1 - D_8007E304->y0) / 2.0;
-    midY = D_8007E304->y0 + halfH;
+    halfW = (gCurViewport->x1 - gCurViewport->x0) / 2.0;
+    midX = gCurViewport->x0 + halfW;
+    halfH = (gCurViewport->y1 - gCurViewport->y0) / 2.0;
+    midY = gCurViewport->y0 + halfH;
 
     cx[0][0] = arg0->min[0] * gRenderState.m[0][0];
     cx[0][1] = arg0->min[1] * gRenderState.m[1][0];

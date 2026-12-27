@@ -1,7 +1,7 @@
 #include "common_local_source_940597838409.h"
 
-f32 func_8000EF40(void *, void *);
-extern void *D_8007E6A0;
+f32 vec3fDistSq(void *, void *);
+extern void *gCurLevel;
 
 void *func_8002486C(void *arg0, f32 arg1) {
     volatile u64 scratch;
@@ -17,7 +17,7 @@ void *func_8002486C(void *arg0, f32 arg1) {
     void *p;
     s8 *base;
 
-    base = D_8007E6A0;
+    base = gCurLevel;
     best = 1e20f;
     sq = arg1;
     sq *= arg1;
@@ -29,7 +29,7 @@ void *func_8002486C(void *arg0, f32 arg1) {
         do {
             p = *(s8 **)(base + 0x24) + off;
             if (*(u8 *)(p + 0x70) != sent) {
-                d = func_8000EF40(p + 0x30, arg0);
+                d = vec3fDistSq(p + 0x30, arg0);
                 ok1 = 1;
                 if (!(d < sq)) {
                     ok1 = 0;
@@ -45,7 +45,7 @@ void *func_8002486C(void *arg0, f32 arg1) {
             }
             i++;
             off += 0x78;
-            base = D_8007E6A0;
+            base = gCurLevel;
         } while (i < *(s32 *)(base + 0x20));
     }
     return found;

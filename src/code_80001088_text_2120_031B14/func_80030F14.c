@@ -11,7 +11,7 @@ typedef struct {
     s32 count;
 } Obj;
 
-void func_80030F14(Obj *arg0, Vec4 *arg1) {
+void pushWaypoint(Obj *arg0, Vec4 *arg1) {
     if (arg0->count < 0x18) {
         arg0->entries[arg0->count] = *arg1;
         arg0->count++;

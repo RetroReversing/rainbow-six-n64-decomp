@@ -1,6 +1,6 @@
 #include "common_local_source_940597839056.h"
 
-s32 func_80021EF4();
+s32 acquireTexture();
 s32 func_800220E0();
 s32 func_8002C3A0();
 s32 func_80048FF0();
@@ -21,7 +21,7 @@ void func_80049864(s32 arg0, s32 arg1, s32 arg2) {
     key = *(Tag4 *)D_8008CA68;
     sprintf(buf, D_8008CA6C, arg1, key.b[arg2]);
     p = func_8002C3A0(buf);
-    h = func_80021EF4(p);
+    h = acquireTexture(p);
     if (h != 0) {
         func_80048FF0(arg0, h);
         func_800220E0(p);

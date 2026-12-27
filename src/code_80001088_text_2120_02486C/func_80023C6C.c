@@ -78,23 +78,23 @@ typedef struct {
 
 void func_8000F288(Vec3f *, Vec3f *, Vec3f *, f32);
 void func_8000F2E0(Vec3f *, Vec3f *, Vec3f *, f32);
-void func_80010A68(void *, f32, f32, f32);
-void func_80010D3C(void *, f32, f32, f32);
-void func_80016D0C(Box *, Box *);
-void func_80016D40(Box *, f32, f32, s32);
+void buildEulerMatrix(void *, f32, f32, f32);
+void setMatrixTranslation(void *, f32, f32, f32);
+void rectCopy(Box *, Box *);
+void boundsAddPoint(Box *, f32, f32, s32);
 s32 func_80016F08(Box *, Box *);
 s32 func_800170A8(void *, Box *, s32);
 f32 func_80017FDC(void *, s32);
 void func_80023B9C();
 
-extern s32 D_8007E110;
-extern s32 D_8007E2F0;
-extern s32 D_8007E300;
-extern View *D_8007E304;
-extern s32 D_8007E5B0;
-extern Level *D_8007E6A0;
+extern s32 gCurOwnerId;
+extern s32 gFrameCount;
+extern s32 gCurObj;
+extern View *gCurViewport;
+extern s32 gSweepSeed;
+extern Level *gCurLevel;
 extern u16 D_8007E6A4;
-extern s16 D_800CCDD8[];
+extern s16 pathRoomIds[];
 
 void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
     Box clipped;
@@ -115,25 +115,25 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
     void *plane;
     u8 unused[0x40];
 
-    D_800CCDD8[(s16)D_8007E6A4++] = arg0->id;
+    pathRoomIds[(s16)D_8007E6A4++] = arg0->id;
 
-    if (arg0->frame == D_8007E110) {
-        func_80016D40(&arg0->box, arg2->minX, arg2->minY, arg2->minZ);
-        func_80016D40(&arg0->box, arg2->maxX, arg2->maxY, arg2->maxZ);
+    if (arg0->frame == gCurOwnerId) {
+        boundsAddPoint(&arg0->box, arg2->minX, arg2->minY, arg2->minZ);
+        boundsAddPoint(&arg0->box, arg2->maxX, arg2->maxY, arg2->maxZ);
     } else {
-        arg0->frame = D_8007E110;
-        arg0->stamp = D_8007E2F0;
-        func_80016D0C(&arg0->box, arg2);
+        arg0->frame = gCurOwnerId;
+        arg0->stamp = gFrameCount;
+        rectCopy(&arg0->box, arg2);
 
         objPtr = arg0->objects;
         while (*objPtr != -1) {
             val = *objPtr;
             if (val & 0x4000) {
-                objId = objPtr[(D_8007E5B0 >> (((u16)val & 0xF00) >> 8)) & 7];
+                objId = objPtr[(gSweepSeed >> (((u16)val & 0xF00) >> 8)) & 7];
                 objPtr += 7;
                 func_80023B9C(objId, &arg0->box);
             } else if (val & 0x8000) {
-                obj = &D_8007E6A0->objs[val & 0xFF];
+                obj = &gCurLevel->objs[val & 0xFF];
                 if (obj->flags & 0x8000) {
                     func_80023B9C(val + 1, &arg0->box);
                 } else {
@@ -148,19 +148,19 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
 
         portalPtr = arg0->portals;
         while (*portalPtr != -1) {
-            portal = &D_8007E6A0->portals[*portalPtr++];
+            portal = &gCurLevel->portals[*portalPtr++];
             for (i = 0; i < 8; i++) {
                 u8 d = portal->doors[i];
                 if (d == 0xFF) {
                     break;
                 }
-                door = &D_8007E6A0->doors[d];
-                obj = &D_8007E6A0->objs[door->objId];
-                if (obj->frame != D_8007E110) {
+                door = &gCurLevel->doors[d];
+                obj = &gCurLevel->objs[door->objId];
+                if (obj->frame != gCurOwnerId) {
                     func_8000F288(&tmp, &door->min1, &door->min0, portal->openAmt);
-                    func_80010A68(obj->bbox, tmp.x, tmp.y, tmp.z);
+                    buildEulerMatrix(obj->bbox, tmp.x, tmp.y, tmp.z);
                     func_8000F2E0(&tmp, &door->max1, &door->max0, portal->openAmt);
-                    func_80010D3C(obj->bbox, tmp.x + obj->pos.x, tmp.y + obj->pos.y, tmp.z + obj->pos.z);
+                    setMatrixTranslation(obj->bbox, tmp.x + obj->pos.x, tmp.y + obj->pos.y, tmp.z + obj->pos.z);
                     func_80023B9C(door->objId, &arg0->box);
                 }
             }
@@ -169,7 +169,7 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
 
     portalPtr = arg0->portals;
     while (*portalPtr != -1) {
-        portal = &D_8007E6A0->portals[*portalPtr];
+        portal = &gCurLevel->portals[*portalPtr];
         res = 0;
         portalPtr++;
         if (portal->flags & 0x20) {
@@ -180,7 +180,7 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
             }
             found = 0;
             for (i = 0; i < (s16)D_8007E6A4; i++) {
-                if (D_800CCDD8[i] == nextRoom) {
+                if (pathRoomIds[i] == nextRoom) {
                     found = 1;
                     break;
                 }
@@ -188,7 +188,7 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
             if (found) {
                 continue;
             }
-            func_80016D0C(&clipped, arg2);
+            rectCopy(&clipped, arg2);
         } else {
             if (arg0->id == portal->roomA) {
                 nextRoom = portal->roomB;
@@ -199,7 +199,7 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
             }
             found = 0;
             for (i = 0; i < (s16)D_8007E6A4; i++) {
-                if (D_800CCDD8[i] == nextRoom) {
+                if (pathRoomIds[i] == nextRoom) {
                     found = 1;
                     break;
                 }
@@ -208,12 +208,12 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
                 continue;
             }
             if (portal->openAmt != 0.0) {
-                D_8007E6A0->sectors[nextRoom].stamp = D_8007E2F0;
+                gCurLevel->sectors[nextRoom].stamp = gFrameCount;
             }
-            if (func_80017FDC(plane, D_8007E300) > 0.0) {
+            if (func_80017FDC(plane, gCurObj) > 0.0) {
                 continue;
             }
-            res = func_800170A8(portal->poly, &clipped, D_8007E304->fA0);
+            res = func_800170A8(portal->poly, &clipped, gCurViewport->fA0);
             if (!func_80016F08(&clipped, arg2)) {
                 continue;
             }
@@ -235,9 +235,9 @@ void func_80023C6C(Sector *arg0, Box *arg1, Box *arg2) {
             c1 = (c1 == 0);
             c2 = -(res < 3);
             if (c1 & c2) {
-                func_80023C6C(&D_8007E6A0->sectors[nextRoom], arg2, &clipped);
+                func_80023C6C(&gCurLevel->sectors[nextRoom], arg2, &clipped);
             } else {
-                func_80023C6C(&D_8007E6A0->sectors[nextRoom], arg2, arg2);
+                func_80023C6C(&gCurLevel->sectors[nextRoom], arg2, arg2);
             }
         }
     }

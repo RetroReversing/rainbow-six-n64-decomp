@@ -21,10 +21,10 @@ typedef struct {
     Entry *entry;
 } Obj;
 
-extern Table *D_8007E6A0;
+extern Table *gCurLevel;
 
-void func_800233A8(Obj *arg0, s32 arg1) {
-    Entry *e = &D_8007E6A0->entries[arg1];
+void bindObjEntry(Obj *arg0, s32 arg1) {
+    Entry *e = &gCurLevel->entries[arg1];
     arg0->entry = e;
     arg0->vec = e->vec;
 }

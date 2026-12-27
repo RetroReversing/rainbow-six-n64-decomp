@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 *func_800459C4(M2C_UNK, M2C_UNK);               /* extern */
+f32 *slabAlloc(M2C_UNK, M2C_UNK);               /* extern */
 
 void func_80041454(void *arg0, f32 arg1, f32 arg2) {
     if (M2C_FIELD(arg0, f32 **, 8) == NULL) {
-        M2C_FIELD(arg0, f32 **, 8) = func_800459C4(8, 0);
+        M2C_FIELD(arg0, f32 **, 8) = slabAlloc(8, 0);
     }
     M2C_FIELD(M2C_FIELD(arg0, f32 **, 8), f32 *, 0) = arg1;
     M2C_FIELD(M2C_FIELD(arg0, f32 **, 8), f32 *, 4) = arg2;

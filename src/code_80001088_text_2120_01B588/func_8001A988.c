@@ -13,7 +13,7 @@ typedef struct {
 void func_8001ABF0(Track *);
 void func_8001AC20(Track *);
 
-void func_8001A988(Track *arg0) {
+void animSyncKeyframe(Track *arg0) {
     f32 val = arg0->val;
     while (arg0->table[arg0->idx + 1] < val && arg0->idx < arg0->count - 2) {
         func_8001ABF0(arg0);

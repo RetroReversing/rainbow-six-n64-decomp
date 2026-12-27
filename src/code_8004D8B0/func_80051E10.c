@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80051E80();                            /* extern */
+M2C_UNK finishRenderStage();                            /* extern */
 extern M2C_UNK gRenderState;
 
 void func_80051E10(void) {
     if (M2C_FIELD(&gRenderState, u8 *, 0x25494) == 0) {
         M2C_FIELD(&gRenderState, s8 *, 0x25495) = 1;
-        func_80051E80();
+        finishRenderStage();
     }
 }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8001DCD8(s32);                           /* extern */
+void *heapAlloc(s32);                           /* extern */
 
 s32 func_80014644(s32 arg0) {
     s32 var_a1;
@@ -28,7 +28,7 @@ s32 func_80014644(s32 arg0) {
     void *var_a0;
 
   int late_zero;
-    temp_v0 = func_8001DCD8((arg0 * 0x10) | 8);
+    temp_v0 = heapAlloc((arg0 * 0x10) | 8);
     var_v1 = 0;
     temp_a2 = temp_v0 + 8;
     late_zero = 0;

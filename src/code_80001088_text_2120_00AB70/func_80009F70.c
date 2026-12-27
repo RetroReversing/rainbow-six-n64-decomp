@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000F1CC();
-void *func_80005230();
-f32 func_80012BFC(f32, f32);                        /* extern */
+void vec3fCopy();
+void *allocEffect();
+f32 atan2Deg(f32, f32);                        /* extern */
 extern s32 func_8000A044;
 extern s32 func_8000A0E8;
 
-void func_80009F70(void *arg0, void *arg1) {
+void spawnScanLine(void *arg0, void *arg1) {
     void *temp_v0;
 
-    temp_v0 = func_80005230(3);
+    temp_v0 = allocEffect(3);
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, s32 **, 4) = &func_8000A044;
         M2C_FIELD(temp_v0, s32 **, 8) = &func_8000A0E8;
@@ -39,9 +39,9 @@ void func_80009F70(void *arg0, void *arg1) {
         M2C_FIELD(temp_v0, s32 *, 0x48) = 0;
         M2C_FIELD(temp_v0, s32 *, 0x3C) = 0;
         M2C_FIELD(temp_v0, s32 *, 0x40) = 0;
-        M2C_FIELD(temp_v0, f32 *, 0x44) = func_80012BFC(M2C_FIELD(arg1, f32 *, 4) - M2C_FIELD(arg0, f32 *, 4), M2C_FIELD(arg1, f32 *, 0) - M2C_FIELD(arg0, f32 *, 0));
-        func_8000F1CC(temp_v0 + 0x18, arg0);
-        func_8000F1CC(temp_v0 + 0x24, arg0);
-        func_8000F1CC(temp_v0 + 0x30, arg1);
+        M2C_FIELD(temp_v0, f32 *, 0x44) = atan2Deg(M2C_FIELD(arg1, f32 *, 4) - M2C_FIELD(arg0, f32 *, 4), M2C_FIELD(arg1, f32 *, 0) - M2C_FIELD(arg0, f32 *, 0));
+        vec3fCopy(temp_v0 + 0x18, arg0);
+        vec3fCopy(temp_v0 + 0x24, arg0);
+        vec3fCopy(temp_v0 + 0x30, arg1);
     }
 }

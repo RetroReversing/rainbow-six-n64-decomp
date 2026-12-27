@@ -22,9 +22,9 @@ extern u8 D_80084D7C[];
 extern u8 D_80084D7D;
 extern u8 D_80084D7E;
 extern u8 D_80084D7F;
-extern Gfx *D_800EACAC;
+extern Gfx *gGfxPtr;
 
-#define PKT(a, b) { Gfx *_g = D_800EACAC++; _g->w0 = (a); _g->w1 = (b); }
+#define PKT(a, b) { Gfx *_g = gGfxPtr++; _g->w0 = (a); _g->w1 = (b); }
 #define POS16(x) ((x) & (~(s32)(s16)(x) >> 31))
 #define MAX0(x) ((x) & (~(s32)(x) >> 31))
 #define MIN0(x) ((x) & -((s32)(x) < 1))
@@ -181,10 +181,10 @@ void func_80054A28(Tex *tex, s32 x, s32 y, s32 w, s32 h, s32 r, s32 g, s32 b, s3
             {
                 Gfx *_g1;
                 Gfx *_g2;
-                _g1 = D_800EACAC++;
+                _g1 = gGfxPtr++;
                 _g1->w0 = 0xE4000000 | ((POS16(x + w - 1) & 0xFFF) << 12) | (POS16(y + h - 1) & 0xFFF);
                 _g1->w1 = ((POS16(x) & 0xFFF) << 12) | (POS16(y) & 0xFFF);
-                _g2 = D_800EACAC++;
+                _g2 = gGfxPtr++;
                 _g2->w0 = 0xE1000000;
                 if ((s16)x < 0) {
                     s = (-(dx16 < 0 ? MAX0(((s16)x * dx16) >> 7) : MIN0(((s16)x * dx16) >> 7))) << 16;

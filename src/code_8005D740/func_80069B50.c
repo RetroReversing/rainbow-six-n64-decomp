@@ -26,7 +26,7 @@ void alHeapInit(void *, s32, s32); /* matched callee */
 void func_80069BF0(s8 *, s8, s32); /* matched callee */
 extern M2C_UNK D_800BB4D0;
 
-void func_80069B50(s8 *arg0, s32 arg1) {
+void audioHeapInit(s8 *arg0, s32 arg1) {
     func_80069BF0(arg0, 0, arg1);
     alHeapInit(&D_800BB4D0, (s32) arg0, arg1);
 }

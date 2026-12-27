@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80044054(s32);                         /* extern */
-s32 func_8004803C(M2C_UNK *, M2C_UNK);              /* extern */
+s32 findNamedObj(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK func_80048318(s32);                         /* extern */
 extern M2C_UNK D_8008DB80;
 extern M2C_UNK gRenderState;
@@ -29,5 +29,5 @@ void func_8004E370(void) {
         func_80048318(M2C_FIELD(&gRenderState, s32 *, 0x253E0));
         return;
     }
-    func_80044054(func_8004803C(&D_8008DB80, 0x10));
+    func_80044054(findNamedObj(&D_8008DB80, 0x10));
 }

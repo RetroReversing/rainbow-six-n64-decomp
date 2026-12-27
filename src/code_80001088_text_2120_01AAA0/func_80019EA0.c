@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80019980();
+void *getObjPart();
 
 void func_80019EA0(s32 arg0, s16 arg1, s32 arg2) {
     void *temp_v0;
 
-    temp_v0 = func_80019980(arg0, arg1);
+    temp_v0 = getObjPart(arg0, arg1);
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, s32 *, 0x3C) = arg2;
     }

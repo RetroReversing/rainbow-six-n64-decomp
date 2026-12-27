@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80048840();
+s32 updateObjBounds();
 
 void func_80048F98(void *arg0) {
-    func_80048840(arg0, M2C_FIELD(arg0, s32 *, 0x28) * 2);
+    updateObjBounds(arg0, M2C_FIELD(arg0, s32 *, 0x28) * 2);
 }

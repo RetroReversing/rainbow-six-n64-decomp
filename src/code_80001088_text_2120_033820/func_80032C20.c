@@ -2,7 +2,7 @@
 
 extern s32 D_800E2FB0;
 
-s32 func_80032C20(s8 *arg0) {
+s32 getNextGroupActor(s8 *arg0) {
     s32 idx;
     s32 rec;
     s8 *base;

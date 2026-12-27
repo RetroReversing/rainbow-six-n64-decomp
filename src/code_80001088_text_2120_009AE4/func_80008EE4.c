@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80006270(s32, void *, f32 *, void *);  /* extern */
+M2C_UNK drawTexEntry3D(s32, void *, f32 *, void *);  /* extern */
 extern s32 D_800894C0;
 
 void func_80008EE4(void *arg0) {
@@ -27,5 +27,5 @@ void func_80008EE4(void *arg0) {
     sp10[0] = M2C_FIELD(arg0, f32 *, 0x18);
     sp10[1] = M2C_FIELD(arg0, f32 *, 0x18);
     sp10[2] = M2C_FIELD(arg0, f32 *, 0x18);
-    func_80006270(D_800894C0, arg0 + 0x20, sp10, arg0 + 0x2C);
+    drawTexEntry3D(D_800894C0, arg0 + 0x20, sp10, arg0 + 0x2C);
 }

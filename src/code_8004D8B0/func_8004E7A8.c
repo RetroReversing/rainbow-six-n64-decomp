@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80047F94(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK addMenuButton(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
 extern M2C_UNK D_8008DC54;
 extern M2C_UNK D_8008DC5C;
 extern M2C_UNK D_8008DC64;
@@ -31,15 +31,15 @@ extern M2C_UNK func_8004E3BC;
 extern M2C_UNK func_8004E408;
 extern M2C_UNK func_8004E434;
 extern M2C_UNK func_8004E460;
-extern M2C_UNK func_8004E588;
+extern M2C_UNK handlePakSaveResult;
 
 void func_8004E7A8(void) {
     M2C_FIELD(&gRenderState, s32 *, 0x253E0) = 0;
     M2C_FIELD(&gRenderState, s32 *, 0x253E4) = 0;
-    func_80047F94(&D_8008DC54, 0, &func_8004E588);
-    func_80047F94(&D_8008DC5C, 0, &func_8004E460);
-    func_80047F94(&D_8008DC64, 0, &func_8004E370);
-    func_80047F94(&D_8008DC6C, 0, &func_8004E3BC);
-    func_80047F94(&D_8008DC78, 0, &func_8004E408);
-    func_80047F94(&D_8008DC84, 0, &func_8004E434);
+    addMenuButton(&D_8008DC54, 0, &handlePakSaveResult);
+    addMenuButton(&D_8008DC5C, 0, &func_8004E460);
+    addMenuButton(&D_8008DC64, 0, &func_8004E370);
+    addMenuButton(&D_8008DC6C, 0, &func_8004E3BC);
+    addMenuButton(&D_8008DC78, 0, &func_8004E408);
+    addMenuButton(&D_8008DC84, 0, &func_8004E434);
 }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002DA9C(void *arg0) {
+s32 isPlayerTeamActor(void *arg0) {
     s32 var_v0;
 
     var_v0 = 0;

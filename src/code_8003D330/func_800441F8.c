@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80043D4C();                            /* extern */
 
-void func_800441F8(void *arg0, void *arg1) {
+void objRemoveChild(void *arg0, void *arg1) {
     void *temp_v0;
     void *temp_v1;
     void *var_v0;

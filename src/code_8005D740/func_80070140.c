@@ -21,14 +21,14 @@
 /* identical to func_80039AD0 in PENNY RACERS (matched), with its names changed by decompdecomp */
 s32 __osDisableInt(void);
 void __osRestoreInt(s32);
-extern s32 *D_80086F04;
+extern s32 *gViContext;
 
 /* Reads word 1 of the VI context with interrupts disabled, so the value is read consistently, and returns it. */ s32 func_80070140(void) {
     s32 counter;
     s32 savedInterrupts;
 
     savedInterrupts = __osDisableInt();
-    counter = D_80086F04[1];
+    counter = gViContext[1];
     __osRestoreInt(savedInterrupts);
     return counter;
 }

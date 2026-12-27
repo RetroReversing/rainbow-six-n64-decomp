@@ -27,9 +27,9 @@ typedef struct {
     s16 hB0;
 } Obj;
 
-s32 func_80067B58(s32, s32, s32, s32, s32);
-extern s32 D_800BB264;
-extern Rec *D_800BB26C;
+s32 startSeqOnVoice(s32, s32, s32, s32, s32);
+extern s32 audioVoiceCount;
+extern Rec *audioVoices;
 
 /* Reads a variable-length value from the sequence script, evaluates it, and copies the sequence's i44/i7C fields into any voice channel whose id matches the result. Returns the advanced script pointer. */ u8 *func_800687C8(Obj *seq, u8 *script) {
     s32 value;
@@ -43,11 +43,11 @@ extern Rec *D_800BB26C;
         value = ((value & 0x7F) << 8) + *script++;
     }
     seq->depth48++;
-    channelId = func_80067B58(seq->i78, value, seq->h9E, seq->hB0, seq->depth48);
+    channelId = startSeqOnVoice(seq->i78, value, seq->h9E, seq->hB0, seq->depth48);
     seq->depth48--;
     if (channelId != 0) {
-        channel = D_800BB26C;
-        for (voiceIdx = 0; voiceIdx < D_800BB264; voiceIdx++, channel++) {
+        channel = audioVoices;
+        for (voiceIdx = 0; voiceIdx < audioVoiceCount; voiceIdx++, channel++) {
             if (channel->i44 == channelId) {
                 channel->i44 = seq->i44;
                 channel->i7C = seq->i7C;

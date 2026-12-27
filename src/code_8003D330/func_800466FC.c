@@ -25,8 +25,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80047610(M2C_UNK);                     /* extern */
+M2C_UNK readParsedValue(M2C_UNK);                     /* extern */
 
 void func_800466FC(void) {
-    func_80047610(1);
+    readParsedValue(1);
 }

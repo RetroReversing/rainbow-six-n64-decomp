@@ -1,9 +1,9 @@
 #include "common_local_source_940597838242.h"
 
-void func_8000F1CC(void *, void *);
+void vec3fCopy(void *, void *);
 void func_80018650(void *, void *);
 void func_8001A8FC(void *, s32);
-s32 func_8001A90C(void *, s32);
+s32 animPostEvent(void *, s32);
 extern f64 D_80087D20;
 
 void func_8001AB34(void *arg0, f32 arg1) {
@@ -21,9 +21,9 @@ void func_8001AB34(void *arg0, f32 arg1) {
     case 0:
     case 2:
     case 3:
-        func_8000F1CC((char *)arg0 + 0x1C, *(void **)((char *)arg0 + 0x34));
+        vec3fCopy((char *)arg0 + 0x1C, *(void **)((char *)arg0 + 0x34));
         break;
     }
     func_8001A8FC(arg0, 2);
-    func_8001A90C(arg0, 4);
+    animPostEvent(arg0, 4);
 }

@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8004340C(s32, s32);                    /* extern */
-s32 func_8004803C(M2C_UNK *, M2C_UNK);              /* extern */
+s32 findNamedObj(M2C_UNK *, M2C_UNK);              /* extern */
 extern M2C_UNK D_8008CB60;
 
 void func_8004B84C(void *arg0) {
     s32 temp_s0;
 
     temp_s0 = *M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x24), M2C_UNK **, 4), s32 **, 4);
-    func_8004340C(temp_s0, func_8004803C(&D_8008CB60, 7));
+    func_8004340C(temp_s0, findNamedObj(&D_8008CB60, 7));
 }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800391C8(M2C_UNK);                     /* extern */
+M2C_UNK setDoneActionFlags(M2C_UNK);                     /* extern */
 extern M2C_UNK gRenderState;
 extern M2C_UNK D_800E2FB0;
 
@@ -36,7 +36,7 @@ void func_8003BA08(void) {
                 M2C_FIELD(temp_v1, f32 *, 0x14) = (f32) (M2C_FIELD(temp_v1, f32 *, 0x14) - M2C_FIELD(&D_800E2FB0, f32 *, 0x3248));
             }
             if (M2C_FIELD(var_s0[var_s1], f32 *, 0x14) < 0.0f) {
-                func_800391C8(0x80000);
+                setDoneActionFlags(0x80000);
             }
         }
         var_s1 += 1;

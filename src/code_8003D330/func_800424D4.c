@@ -12,7 +12,7 @@ typedef struct {
 extern f32 func_80040860(void);
 extern f64 D_8008C510;
 
-s32 func_800424D4(Obj *obj) {
+s32 advanceAnimTimer(Obj *obj) {
     f32 now;
     f32 elapsed;
     s32 ret = 1;

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000CC60(M2C_UNK);                     /* extern */
+M2C_UNK playSound(M2C_UNK);                     /* extern */
 M2C_UNK func_80049EF0();                            /* extern */
 
 void func_80049E5C(void *arg0) {
@@ -36,5 +36,5 @@ void func_80049E5C(void *arg0) {
         func_80049EF0();
         var_a0 = 0x80;
     }
-    func_8000CC60(var_a0);
+    playSound(var_a0);
 }

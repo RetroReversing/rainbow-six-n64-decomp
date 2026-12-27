@@ -6,30 +6,30 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-extern Node *D_800BFB68;
-extern Node *D_800C46B0;
-extern s32 D_800BFB60;
-extern s32 D_800CC9D0;
+extern Node *heapAllocList;
+extern Node *heapFreeList;
+extern s32 heapBytesUsed;
+extern s32 heapBytesFree;
 void func_8001E0EC(Node *);
 
-s32 func_8001E030(s32 arg0) {
+s32 heapFree(s32 arg0) {
     Node *prev;
     Node *cur;
 
     if (arg0 != 0) {
         prev = NULL;
-        cur = D_800BFB68;
+        cur = heapAllocList;
         while (cur != NULL) {
             if (cur->ptr == arg0) {
                 if (prev != NULL) {
                     prev->next = cur->next;
                 } else {
-                    D_800BFB68 = cur->next;
+                    heapAllocList = cur->next;
                 }
-                cur->next = D_800C46B0;
-                D_800C46B0 = cur;
-                D_800BFB60 -= cur->size;
-                D_800CC9D0 += cur->size;
+                cur->next = heapFreeList;
+                heapFreeList = cur;
+                heapBytesUsed -= cur->size;
+                heapBytesFree += cur->size;
                 func_8001E0EC(cur);
                 return 0;
             }

@@ -21,45 +21,45 @@ extern f32 m2c_fbits;
 void func_800255D8(void); /* matched callee */
 M2C_UNK func_800053DC(M2C_UNK);                     /* extern */
 M2C_UNK func_80005448();                            /* extern */
-M2C_UNK func_8000779C();                            /* extern */
-M2C_UNK func_80011D44(M2C_UNK, M2C_UNK *, s16);     /* extern */
+M2C_UNK drawItemSprites();                            /* extern */
+M2C_UNK setDebugCounter(M2C_UNK, M2C_UNK *, s16);     /* extern */
 M2C_UNK func_80013C30(s32);                         /* extern */
 M2C_UNK func_80023C6C(s16 *, M2C_UNK, s32);         /* extern */
 M2C_UNK func_800242B0();                            /* extern */
 M2C_UNK func_80024D7C();                            /* extern */
-M2C_UNK func_800255FC(M2C_UNK);                     /* extern */
-M2C_UNK func_80028B54();                            /* extern */
-extern void *D_8007E300;
-extern s32 D_8007E304;
-extern s32 *D_8007E6A0;
+M2C_UNK drawObjGroup(M2C_UNK);                     /* extern */
+M2C_UNK drawLensFlare();                            /* extern */
+extern void *gCurObj;
+extern s32 gCurViewport;
+extern s32 *gCurLevel;
 extern M2C_UNK D_8008A2E8;
 
 void func_80024374(void) {
     s16 *temp_s0;
 
-    if ((D_8007E6A0 != NULL) && !(*D_8007E6A0 & 1)) {
+    if ((gCurLevel != NULL) && !(*gCurLevel & 1)) {
         func_800255D8();
-        temp_s0 = M2C_FIELD(D_8007E300, s16 **, 0x18);
+        temp_s0 = M2C_FIELD(gCurObj, s16 **, 0x18);
         if (temp_s0 != NULL) {
             func_80024D7C();
-            func_80023C6C(temp_s0, 0, D_8007E304 + 0x38);
-            func_80011D44(0xA, &D_8008A2E8, *temp_s0);
+            func_80023C6C(temp_s0, 0, gCurViewport + 0x38);
+            setDebugCounter(0xA, &D_8008A2E8, *temp_s0);
         }
-        func_800255FC(0);
-        func_80013C30(D_8007E304);
+        drawObjGroup(0);
+        func_80013C30(gCurViewport);
         func_800242B0();
         func_80005448();
         func_800053DC(0);
         func_800053DC(1);
         func_800053DC(2);
-        func_800255FC(1);
+        drawObjGroup(1);
         func_80005448();
-        func_80013C30(D_8007E304);
-        func_8000779C();
+        func_80013C30(gCurViewport);
+        drawItemSprites();
         func_800053DC(3);
         func_800053DC(4);
         func_800053DC(5);
         func_800053DC(6);
-        func_80028B54();
+        drawLensFlare();
     }
 }

@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8007E470;
+extern void *gTextFont;
 
-void func_8001C808(f32 arg0, f32 arg1) {
-    if (D_8007E470 != NULL) {
-        M2C_FIELD(D_8007E470, f32 *, 0x2C) = arg0;
-        M2C_FIELD(D_8007E470, f32 *, 0x30) = arg1;
+void spriteSetScale(f32 arg0, f32 arg1) {
+    if (gTextFont != NULL) {
+        M2C_FIELD(gTextFont, f32 *, 0x2C) = arg0;
+        M2C_FIELD(gTextFont, f32 *, 0x30) = arg1;
     }
 }

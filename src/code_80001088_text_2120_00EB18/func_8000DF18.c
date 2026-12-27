@@ -1,6 +1,6 @@
 #include "common_local_source_940597837986.h"
 
-s32 func_8000D4F8(void *, s32, f32, s32);
+s32 queueEffect(void *, s32, f32, s32);
 extern u8 gRenderState[];
 
 void func_8000DF18(void) {
@@ -33,7 +33,7 @@ void func_8000DF18(void) {
                 break;
         }
         if (var_a3 != 0) {
-            func_8000D4F8(base, *(s32 *)(gRenderState + 0x3294C), 0.0f, var_a3);
+            queueEffect(base, *(s32 *)(gRenderState + 0x3294C), 0.0f, var_a3);
         }
     }
 }

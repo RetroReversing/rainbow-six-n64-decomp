@@ -20,10 +20,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8001D850(M2C_UNK);                     /* extern */
-extern s32 D_800BF740;
+extern s32 gTaskList;
 
 void func_80018EEC(void *arg0) {
-    if (arg0 == D_800BF740) {
+    if (arg0 == gTaskList) {
         func_8001D850(-1);
         return;
     }

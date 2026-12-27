@@ -2,7 +2,7 @@
 
 extern u8 D_800E2FB0[];
 
-s32 func_80032C80(void *arg0) {
+s32 getPlayer(void *arg0) {
     s32 temp_a1;
     s32 var_v0;
     s8 *temp_a0;

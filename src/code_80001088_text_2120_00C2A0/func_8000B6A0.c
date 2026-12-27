@@ -23,30 +23,30 @@ typedef struct {
     s32 m1B4;
 } Obj;
 
-void func_8000F210(Vec3f *, f32, f32, f32);
+void vec3fSet(Vec3f *, f32, f32, f32);
 void func_8000B7C8(Obj *, Vec3f *);
 void setIdentityMtx(void *);
-Obj *func_80019524(s32, void *);
+Obj *allocObject(s32, void *);
 extern s32 func_8000B7B8;
-extern s32 D_800E0F1C;
-extern s32 D_800E601C;
+extern s32 gScreenWidth;
+extern s32 gScreenHeight;
 
 Obj * func_8000B6A0(s32 arg0, s32 arg1) {
     Vec3f sp10;
     Obj *obj;
 
-    obj = func_80019524(arg1, &func_8000B7B8);
+    obj = allocObject(arg1, &func_8000B7B8);
     obj->m98 = arg0;
     obj->m80 = 1;
     obj->m88 = 0;
     setIdentityMtx(obj->m9C);
     setIdentityMtx(obj->mDC);
-    func_8000F210(&sp10, 0.0f, 0.0f, 1.0f);
+    vec3fSet(&sp10, 0.0f, 0.0f, 1.0f);
     func_8000B7C8(obj, &sp10);
-    func_8000F210(&obj->m168, 0.0f, 0.0f, 0.0f);
-    func_8000F210(&obj->m180, 0.0f, 0.0f, 152.4f);
+    vec3fSet(&obj->m168, 0.0f, 0.0f, 0.0f);
+    vec3fSet(&obj->m180, 0.0f, 0.0f, 152.4f);
     obj->m1B4 = 0;
-    obj->m190 = D_800E0F1C / 2.0;
-    obj->m194 = D_800E601C / 2.0;
+    obj->m190 = gScreenWidth / 2.0;
+    obj->m194 = gScreenHeight / 2.0;
     return obj;
 }

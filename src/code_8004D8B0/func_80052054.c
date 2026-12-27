@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80045060(void); /* matched callee */
-M2C_UNK func_8000CC60(M2C_UNK);                     /* extern */
-M2C_UNK func_800413C8(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK playSound(M2C_UNK);                     /* extern */
+M2C_UNK setRgbaColor(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_80043ACC(s32, s32);                    /* extern */
-M2C_UNK func_800458F4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setRenderFlag(M2C_UNK, M2C_UNK);            /* extern */
 extern M2C_UNK gRenderState;
 
 void func_80052054(void) {
@@ -34,13 +34,13 @@ void func_80052054(void) {
             func_80043ACC(M2C_FIELD(&gRenderState, s32 *, 0x25688), M2C_FIELD(&gRenderState, s32 *, 0x25684));
             M2C_FIELD(&gRenderState, u8 *, 0x25496) = 0U;
         }
-        func_800413C8(M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25694), s32 *, 0xC), 0xFF, 0xFF, 0xFF, 0xFF);
+        setRgbaColor(M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25694), s32 *, 0xC), 0xFF, 0xFF, 0xFF, 0xFF);
         func_80045060();
-        func_800458F4(0xE, 1);
-        func_800458F4(0xF, 1);
-        func_800458F4(0x10, 1);
-        func_800458F4(0x11, 1);
-        func_8000CC60(0x83);
+        setRenderFlag(0xE, 1);
+        setRenderFlag(0xF, 1);
+        setRenderFlag(0x10, 1);
+        setRenderFlag(0x11, 1);
+        playSound(0x83);
         M2C_FIELD(&gRenderState, u8 *, 0x25494) = 0U;
     }
 }

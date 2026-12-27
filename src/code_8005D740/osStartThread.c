@@ -48,7 +48,7 @@ typedef struct OSThread_s {
     u8                    context[0x1A0];
 } OSThread;
 
-extern OSThread *D_80085DE0;
+extern OSThread *gRunningThread;
 extern OSThread *D_80085DD8;
 u32 __osDisableInt(void);
 void __osRestoreInt(u32);
@@ -81,10 +81,10 @@ void osStartThread(OSThread *thread) {
             break;
     }
 
-    if (D_80085DE0 == 0) {
+    if (gRunningThread == 0) {
         func_80075CA4();
-    } else if (D_80085DE0->priority < D_80085DD8->priority) {
-        D_80085DE0->state = (1 << 1);
+    } else if (gRunningThread->priority < D_80085DD8->priority) {
+        gRunningThread->state = (1 << 1);
         func_80075B44(&D_80085DD8);
     }
 

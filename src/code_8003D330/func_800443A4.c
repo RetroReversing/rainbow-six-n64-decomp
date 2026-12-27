@@ -1,6 +1,6 @@
 #include "common.h"
 
-void *func_800443A4(void *arg0, s32 arg1) {
+void *findChildById(void *arg0, s32 arg1) {
     void *var_v1;
 
     var_v1 = *(void **)((u8 *)arg0 + 0x24);

@@ -20,11 +20,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800118A0(M2C_UNK *);                   /* extern */
-M2C_UNK func_80013EC4();                            /* extern */
+M2C_UNK updateOptionsMenu(M2C_UNK *);                   /* extern */
+M2C_UNK updateLightColour();                            /* extern */
 extern M2C_UNK D_8007C7B8;
 
 void func_80012890(void) {
-    func_800118A0(&D_8007C7B8);
-    func_80013EC4();
+    updateOptionsMenu(&D_8007C7B8);
+    updateLightColour();
 }

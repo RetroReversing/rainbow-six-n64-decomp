@@ -5,8 +5,8 @@ typedef struct {
     s32 items[1];
 } GameState;
 
-f32 func_8000EEA0(s32, s32);
-extern s32 D_80083C30;
+f32 vec3fDistance(s32, s32);
+extern s32 gActorCount;
 extern GameState gRenderState;
 
 s32 func_800335D0(s32 arg0, s32 arg1, f32 arg2) {
@@ -14,9 +14,9 @@ s32 func_800335D0(s32 arg0, s32 arg1, f32 arg2) {
     s32 i;
     s32 found = 0;
 
-    for (i = 0; i < D_80083C30; i++) {
+    for (i = 0; i < gActorCount; i++) {
         s32 cur = gRenderState.items[i];
-        f32 dist = func_8000EEA0(arg1, cur);
+        f32 dist = vec3fDistance(arg1, cur);
         if (dist < arg2) {
             if ((dist < best) & (cur != arg0)) {
                 found = cur;

@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000CC60(M2C_UNK);                     /* extern */
-M2C_UNK func_800451D8();                            /* extern */
+M2C_UNK playSound(M2C_UNK);                     /* extern */
+M2C_UNK clampMenuScrollItem();                            /* extern */
 M2C_UNK func_80048FBC(void *);                      /* extern */
-M2C_UNK func_800515D0();                            /* extern */
+M2C_UNK updateSelectionLabel();                            /* extern */
 extern M2C_UNK gRenderState;
 
 void func_800523CC(void) {
     if (M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), s32 *, 0x28) != M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), s32 *, 0x2C)) {
         func_80048FBC(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640));
-        func_800451D8();
-        func_800515D0();
+        clampMenuScrollItem();
+        updateSelectionLabel();
         return;
     }
-    func_8000CC60(0x85);
+    playSound(0x85);
 }

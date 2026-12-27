@@ -41,7 +41,7 @@
 /* identical to func_8003F210 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s32 unk0; s32 unk4; } R8;
 typedef struct { s16 unk0; s16 pad2; s32 pad4; R8 *unk8; s32 unkC; } V;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern u8 D_80086EA0[];
 extern s16 D_80086EA2;
 extern s32 D_80086EA4;
@@ -49,7 +49,7 @@ extern s16 D_80086ED2;
 extern s32 D_80086ED4;
 extern V *D_80086ED8;
 extern u8 *D_80086F00;
-extern V *D_80086F04;
+extern V *gViContext;
 extern u8 D_80086F70[];
 extern u8 D_80086FC0[];
 extern u8 D_80086F20[];
@@ -59,20 +59,20 @@ extern void bzero(void *, s32);
 /* Zeroes the VI context buffer, picks the per-TV-type context table, and resets the VI controller. */ void __osViInit(void) {
     bzero(D_80086EA0, 0x60);
     D_80086F00 = D_80086EA0;
-    D_80086F04 = (V *)(D_80086EA0 + 0x30);
+    gViContext = (V *)(D_80086EA0 + 0x30);
     D_80086ED2 = 1;
     D_80086EA2 = 1;
     D_80086ED4 = 0x80000000;
     D_80086EA4 = 0x80000000;
-    if (D_80000300 == 0) {
+    if (osTvType == 0) {
         D_80086ED8 = (V *)D_80086F70;
-    } else if (D_80000300 == 2) {
+    } else if (osTvType == 2) {
         D_80086ED8 = (V *)D_80086FC0;
     } else {
         D_80086ED8 = (V *)D_80086F20;
     }
-    D_80086F04->unk0 = 0x20;
-    D_80086F04->unkC = D_80086F04->unk8->unk4;
+    gViContext->unk0 = 0x20;
+    gViContext->unkC = gViContext->unk8->unk4;
     while (*(volatile u32 *)0xA4400010 >= 0xB) {}
     *(volatile u32 *)0xA4400000 = 0;
     __osViSwapContext();

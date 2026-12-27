@@ -64,13 +64,13 @@ typedef struct {
 } Arg0;
 
 void func_80005448(void);
-void func_80006270(s32, Vec3f *, Vec3f *, Vec3f *);
+void drawTexEntry3D(s32, Vec3f *, Vec3f *, Vec3f *);
 void func_80013C30(s32);
 void func_80014F64(void *, s32);
-void func_80056D98(void);
+void applyViewTransform(void);
 
-extern s32 D_8007E304;
-extern s32 D_80083C30;
+extern s32 gCurViewport;
+extern s32 gActorCount;
 extern u8 D_80084DD0[];
 extern u8 D_80084DE0[];
 extern u8 D_80084DF0[];
@@ -81,7 +81,7 @@ extern Vec3f D_8008EB30;
 extern Vec3f D_8008EB3C;
 extern s32 D_800B4EA0;
 extern State8F gRenderState;
-extern Gfx *D_800EACAC;
+extern Gfx *gGfxPtr;
 
 #define gDPSetPrimColor(pkt, m, l, r, g, b, a) \
 { \
@@ -112,7 +112,7 @@ void func_80056FE4(Arg0 *arg0, f32 arg1) {
     if (arg1 == 0.0f) {
         return;
     }
-    func_80056D98();
+    applyViewTransform();
     vtx = arg0->vtx;
     switch (D_800B4EA0) {
     case 2:
@@ -127,45 +127,45 @@ void func_80056FE4(Arg0 *arg0, f32 arg1) {
     }
     func_80014F64(D_80084E94, 1);
 
-    gDPSetPrimColor(D_800EACAC++, 0, 0, arg0->r0, arg0->g0, arg0->b0, (u32)((f32)arg0->a0 * arg1));
+    gDPSetPrimColor(gGfxPtr++, 0, 0, arg0->r0, arg0->g0, arg0->b0, (u32)((f32)arg0->a0 * arg1));
     for (i = 0; i < arg0->c0; i += D_800B4EA0) {
-        gSPVertex(D_800EACAC++, vtx, D_800B4EA0, 0);
-        gSPDisplayList(D_800EACAC++, dl);
+        gSPVertex(gGfxPtr++, vtx, D_800B4EA0, 0);
+        gSPDisplayList(gGfxPtr++, dl);
         vtx += D_800B4EA0 * 0x10;
     }
 
-    gDPSetPrimColor(D_800EACAC++, 0, 0, arg0->r1, arg0->g1, arg0->b1, (u32)((f32)arg0->a1 * arg1));
+    gDPSetPrimColor(gGfxPtr++, 0, 0, arg0->r1, arg0->g1, arg0->b1, (u32)((f32)arg0->a1 * arg1));
     for (i = arg0->c0; i < arg0->c1; i += D_800B4EA0) {
-        gSPVertex(D_800EACAC++, vtx, D_800B4EA0, 0);
-        gSPDisplayList(D_800EACAC++, dl);
+        gSPVertex(gGfxPtr++, vtx, D_800B4EA0, 0);
+        gSPDisplayList(gGfxPtr++, dl);
         vtx += D_800B4EA0 * 0x10;
     }
 
-    gDPSetPrimColor(D_800EACAC++, 0, 0, arg0->r2, arg0->g2, arg0->b2, (u32)((f32)arg0->a2 * arg1));
+    gDPSetPrimColor(gGfxPtr++, 0, 0, arg0->r2, arg0->g2, arg0->b2, (u32)((f32)arg0->a2 * arg1));
     for (i = arg0->c1; i < arg0->c2; i += D_800B4EA0) {
-        gSPVertex(D_800EACAC++, vtx, D_800B4EA0, 0);
-        gSPDisplayList(D_800EACAC++, dl);
+        gSPVertex(gGfxPtr++, vtx, D_800B4EA0, 0);
+        gSPDisplayList(gGfxPtr++, dl);
         vtx += D_800B4EA0 * 0x10;
     }
 
-    gDPSetPrimColor(D_800EACAC++, 0, 0, arg0->r3, arg0->g3, arg0->b3, (u32)((f32)arg0->a3 * arg1));
+    gDPSetPrimColor(gGfxPtr++, 0, 0, arg0->r3, arg0->g3, arg0->b3, (u32)((f32)arg0->a3 * arg1));
     for (i = arg0->c2; i < arg0->c3; i += D_800B4EA0) {
-        gSPVertex(D_800EACAC++, vtx, D_800B4EA0, 0);
-        gSPDisplayList(D_800EACAC++, dl);
+        gSPVertex(gGfxPtr++, vtx, D_800B4EA0, 0);
+        gSPDisplayList(gGfxPtr++, dl);
         vtx += D_800B4EA0 * 0x10;
     }
 
-    gDPSetPrimColor(D_800EACAC++, 0, 0, arg0->r4, arg0->g4, arg0->b4, (u32)((f32)arg0->a4 * arg1));
+    gDPSetPrimColor(gGfxPtr++, 0, 0, arg0->r4, arg0->g4, arg0->b4, (u32)((f32)arg0->a4 * arg1));
     for (i = arg0->c3; i < arg0->c4; i += D_800B4EA0) {
-        gSPVertex(D_800EACAC++, vtx, D_800B4EA0, 0);
-        gSPDisplayList(D_800EACAC++, dl);
+        gSPVertex(gGfxPtr++, vtx, D_800B4EA0, 0);
+        gSPDisplayList(gGfxPtr++, dl);
         vtx += D_800B4EA0 * 0x10;
     }
 
-    gDPSetPrimColor(D_800EACAC++, 0, 0, arg0->r5, arg0->g5, arg0->b5, (u32)((f32)arg0->a5 * arg1));
+    gDPSetPrimColor(gGfxPtr++, 0, 0, arg0->r5, arg0->g5, arg0->b5, (u32)((f32)arg0->a5 * arg1));
     for (i = arg0->c4; i < arg0->c5; i += D_800B4EA0) {
-        gSPVertex(D_800EACAC++, vtx, D_800B4EA0, 0);
-        gSPDisplayList(D_800EACAC++, dl);
+        gSPVertex(gGfxPtr++, vtx, D_800B4EA0, 0);
+        gSPDisplayList(gGfxPtr++, dl);
         vtx += D_800B4EA0 * 0x10;
     }
 
@@ -181,7 +181,7 @@ void func_80056FE4(Arg0 *arg0, f32 arg1) {
         idx = D_8008993C + 2;
         func_80005448();
         func_80014F64(D_80084ED4, 1);
-        for (i = 0; i < D_80083C30; i++) {
+        for (i = 0; i < gActorCount; i++) {
             Obj *obj = gRenderState.objs[i];
             if (obj->sub != NULL && (obj->sub->mask & arg0->mask) && ((obj->f74C == 0) & (((obj->f758 >> 2) ^ 1) & 1))) {
                 s32 alpha = 0x80;
@@ -190,24 +190,24 @@ void func_80056FE4(Arg0 *arg0, f32 arg1) {
                     if (arg0->flag71 == 0) {
                         continue;
                     }
-                    gDPSetPrimColor(D_800EACAC++, 0, 0, 0xFF, 0, 0, (u32)(arg1 * 128.0f));
+                    gDPSetPrimColor(gGfxPtr++, 0, 0, 0xFF, 0, 0, (u32)(arg1 * 128.0f));
                     break;
                 case 1:
                     if (arg0->flag71 == 0) {
                         continue;
                     }
-                    gDPSetPrimColor(D_800EACAC++, 0, 0, 0, 0, 0xFF, (u32)(arg1 * 128.0f));
+                    gDPSetPrimColor(gGfxPtr++, 0, 0, 0, 0, 0xFF, (u32)(arg1 * 128.0f));
                     break;
                 default:
-                    gDPSetPrimColor(D_800EACAC++, 0, 0, 0xFF, 0xFF, 0xFF, (u32)((f32)alpha * arg1));
+                    gDPSetPrimColor(gGfxPtr++, 0, 0, 0xFF, 0xFF, 0xFF, (u32)((f32)alpha * arg1));
                     break;
                 }
                 a.x = gRenderState.objs[i]->x;
                 a.y = gRenderState.objs[i]->y;
                 c.z = gRenderState.objs[i]->z + 90.0f;
-                func_80006270(idx, &a, &b, &c);
+                drawTexEntry3D(idx, &a, &b, &c);
             }
         }
     }
-    func_80013C30(D_8007E304);
+    func_80013C30(gCurViewport);
 }

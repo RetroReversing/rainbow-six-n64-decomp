@@ -22,7 +22,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006BB00(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK osAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_8008F378;
 extern M2C_UNK D_8008F37C;
 
@@ -33,7 +33,7 @@ void __scAppendList(void *arg0, M2C_UNK *arg1) {
 
     temp_s2 = M2C_FIELD(arg1, s32 *, 0x10);
     if ((u32) (temp_s2 - 1) >= 2U) {
-        func_8006BB00(&D_8008F378, &D_8008F37C, 0x19C);
+        osAssertFail(&D_8008F378, &D_8008F37C, 0x19C);
     }
     if (temp_s2 == 2) {
         temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x26C);

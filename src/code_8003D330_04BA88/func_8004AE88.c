@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000CC60(s32); /* matched callee */
+s32 playSound(s32); /* matched callee */
 void func_8004AEF0(void *); /* matched callee */
 void func_8004AE88(void *arg0) {
     void *temp_v0;
@@ -25,5 +25,5 @@ void func_8004AE88(void *arg0) {
     temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x24), M2C_UNK **, 4);
     M2C_FIELD(temp_v0, s32 *, 0x4C) = (s32) M2C_FIELD(temp_v0, s32 *, 0x48);
     func_8004AEF0(arg0);
-    func_8000CC60(0x80);
+    playSound(0x80);
 }

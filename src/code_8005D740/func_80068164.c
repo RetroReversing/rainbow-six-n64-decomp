@@ -16,9 +16,9 @@ typedef struct Voice {
     s16 base;      /* 0xA8 */
     u8 padAA[0x13C - 0xAA];
 } Voice;
-extern s32 D_800BB274;
-extern Voice *D_800BB26C;
-extern s32 D_800BB264;
+extern s32 audioUpdateRate;
+extern Voice *audioVoices;
+extern s32 audioVoiceCount;
 
 /* Sequence command: scales the volume byte at seq and applies it to the track when its direct flag is set, otherwise to every voice on the track's channel. Returns the advanced sequence pointer. */ u8 *func_80068164(u8 *track, u8 *seq) {
     s32 trackVol;
@@ -26,14 +26,14 @@ extern s32 D_800BB264;
     s32 i;
     Voice *voice;
 
-    trackVol = (*seq * 0x6000 / 120) / D_800BB274;
+    trackVol = (*seq * 0x6000 / 120) / audioUpdateRate;
     voiceVol = (trackVol * *(s16 *) (track + 0x98)) >> 7;
     seq++;
     if (*(s32 *) (track + 0x78) != 0) {
         *(s16 *) (track + 0x9C) = trackVol;
     } else {
-        voice = D_800BB26C;
-        for (i = 0; i < D_800BB264; i++, voice++) {
+        voice = audioVoices;
+        for (i = 0; i < audioVoiceCount; i++, voice++) {
             if (voice->channel == *(s32 *) (track + 0x74)) {
                 voice->base = trackVol;
                 voice->vol = voiceVol;

@@ -11,7 +11,7 @@ extern s32 osRecvMesg(s32, s32, s32);
 extern s32 func_800767B4();
 extern s32 func_80076820();
 extern s32 __osSiRawStartDma(s32, void *);
-extern u8 D_800BF700[];
+extern u8 gContPif[];
 extern u8 D_800CCF08;
 
 /* Starts a controller status query on the message queue mq. If D_800CCF08 is set, it first
@@ -24,10 +24,10 @@ s32 osContStartQuery(s32 mq)
     func_800767B4();
     if (D_800CCF08 != 0) {
         __osPackRequestData(0);
-        __osSiRawStartDma(1, D_800BF700);
+        __osSiRawStartDma(1, gContPif);
         osRecvMesg(mq, 0, 1);
     }
-    result = __osSiRawStartDma(0, D_800BF700);
+    result = __osSiRawStartDma(0, gContPif);
     D_800CCF08 = 0;
     func_80076820();
     return result;

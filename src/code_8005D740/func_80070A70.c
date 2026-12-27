@@ -32,7 +32,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006BB00(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK osAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 s32 func_80076680();                                /* extern */
 extern M2C_UNK D_8008F320;
 extern M2C_UNK D_8008F324;
@@ -42,10 +42,10 @@ s32 func_80070A70(s32 arg0, s32 *arg1) {
     
 
     if (arg0 & 3) {
-        func_8006BB00(&D_8008F320, &D_8008F324, 0x33);
+        osAssertFail(&D_8008F320, &D_8008F324, 0x33);
     }
     if (arg1 == NULL) {
-        func_8006BB00(&D_8008F320, &D_8008F324, 0x34);
+        osAssertFail(&D_8008F320, &D_8008F324, 0x34);
     }
     if (func_80076680() != 0) {
         return -1;

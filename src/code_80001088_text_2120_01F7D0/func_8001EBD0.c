@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void osCreateMesgQueue(void *, s32, s32); /* matched callee */
-M2C_UNK func_80070DF0(void *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK contReadStatus(void *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK osSendMesg(void *, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, void *, M2C_UNK);   /* extern */
 extern s32 D_8007E520;
@@ -41,6 +41,6 @@ void func_8001EBD0(void) {
         temp_s0_2 = (char *)&gRenderState + 0x30540;
         osCreateMesgQueue(temp_s0_2, (s32) ((char *)&D_800E2FB0 + 0x8D64), 1);
         osSetEventMesg(5, temp_s0_2, 0);
-        func_80070DF0(temp_s0_2, sp20, sp10);
+        contReadStatus(temp_s0_2, sp20, sp10);
     }
 }

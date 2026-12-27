@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001DCD8(s32);                             /* extern */
-s32 *func_800459C4(M2C_UNK, M2C_UNK *);             /* extern */
+s32 heapAlloc(s32);                             /* extern */
+s32 *slabAlloc(M2C_UNK, M2C_UNK *);             /* extern */
 M2C_UNK strcpy(s32, s32);                    /* extern */
 s32 strlen(s32);                                    /* extern */
 extern M2C_UNK func_80041EB4;
@@ -28,8 +28,8 @@ s32 *func_80041E50(s32 arg0) {
     s32 *temp_s0;
     s32 temp_v0;
 
-    temp_s0 = func_800459C4(4, &func_80041EB4);
-    temp_v0 = func_8001DCD8(strlen(arg0) + 1);
+    temp_s0 = slabAlloc(4, &func_80041EB4);
+    temp_v0 = heapAlloc(strlen(arg0) + 1);
     *temp_s0 = temp_v0;
     strcpy(temp_v0, arg0);
     return temp_s0;

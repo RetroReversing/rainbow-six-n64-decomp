@@ -1,6 +1,6 @@
 #include "common_local_source_940597838211.h"
 
-void *func_80019980(void *arg0, s16 arg1);
+void *getObjPart(void *arg0, s16 arg1);
 
 typedef struct {
     char pad0[0x4];
@@ -27,7 +27,7 @@ s32 func_80019B90(void *arg0, s16 arg1, s32 arg2) {
     Ent *e;
     s32 masked;
     if (arg0 != NULL) {
-        rec = func_80019980(arg0, arg1);
+        rec = getObjPart(arg0, arg1);
         if (rec != NULL) {
             masked = arg2 & 0xF000;
             if (rec->m20 != arg2) {

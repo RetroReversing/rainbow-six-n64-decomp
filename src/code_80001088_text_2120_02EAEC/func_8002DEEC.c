@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80032C20(void *);                        /* extern */
+void *getNextGroupActor(void *);                        /* extern */
 
 void func_8002DEEC(void *arg0, s32 arg1) {
     void *var_a0;
@@ -31,7 +31,7 @@ void func_8002DEEC(void *arg0, s32 arg1) {
     if (var_a0 != NULL) {
         do {
             M2C_FIELD(var_a0, s32 *, 0x770) = arg1;
-            var_a0 = func_80032C20(var_a0);
+            var_a0 = getNextGroupActor(var_a0);
         } while (var_a0 != NULL);
     }
 }

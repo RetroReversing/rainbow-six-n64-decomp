@@ -22,7 +22,7 @@ struct Bits {
     s32 c;
 };
 
-void func_8006277C(struct Out *arg0, struct In *arg1, struct Bits *arg2) {
+void unpackEntry(struct Out *arg0, struct In *arg1, struct Bits *arg2) {
     s32 var_v0;
 
     arg0->fx = (f32) arg1->x;

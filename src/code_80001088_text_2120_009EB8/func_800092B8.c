@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000F1CC();
-void *func_80005230();
-extern s32 func_80009408;
+void vec3fCopy();
+void *allocEffect();
+extern s32 emitTriangleGfx;
 
 void *func_800092B8(void *arg0, void *arg1) {
     void *temp_v0;
 
-    temp_v0 = func_80005230(4);
+    temp_v0 = allocEffect(4);
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 **, 8) = &func_80009408;
+        M2C_FIELD(temp_v0, s32 **, 8) = &emitTriangleGfx;
         M2C_FIELD(temp_v0, s16 *, 0) = 3;
-        func_8000F1CC(temp_v0 + 0x2C, arg0);
-        func_8000F1CC(temp_v0 + 0x20, arg1);
+        vec3fCopy(temp_v0 + 0x2C, arg0);
+        vec3fCopy(temp_v0 + 0x20, arg1);
         M2C_FIELD(temp_v0, u8 *, 0x38) = 0xFF;
         M2C_FIELD(temp_v0, u8 *, 0x39) = 0xFF;
         M2C_FIELD(temp_v0, u8 *, 0x3A) = 0xFF;

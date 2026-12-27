@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8003EB28(void *, void *, f32, f32, f32, s32, s32, s32, s32); /* matched callee */
-void *func_8001DCD8(M2C_UNK);                       /* extern */
+void *heapAlloc(M2C_UNK);                       /* extern */
 
 void func_8003EA6C(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    func_8003EB28(arg0, func_8001DCD8(0x34), arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    func_8003EB28(arg0, heapAlloc(0x34), arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }

@@ -11,11 +11,11 @@
 /* identical to func_8018EDE0 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80034600 in WWF No Mercy (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osContGetQuery in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-s32 func_80070F8C(s32 *, s32);
+s32 contParseStatus(s32 *, s32);
 
 /* Hands queryBuf to the pad driver's init-data routine, which fills a local scratch word. */
 void osContGetQuery(void *queryBuf) {
     s32 initData;
 
-    func_80070F8C(&initData, (s32)queryBuf);
+    contParseStatus(&initData, (s32)queryBuf);
 }

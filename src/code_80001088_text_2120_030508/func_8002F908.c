@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001BF18(void ***, void *);            /* extern */
-M2C_UNK func_80030F14(s32, f32 *);                  /* extern */
+M2C_UNK nodeListRemove(void ***, void *);            /* extern */
+M2C_UNK pushWaypoint(s32, f32 *);                  /* extern */
 
 void func_8002F908(s32 arg0, void ***arg1) {
     f32 sp10[4];
@@ -29,14 +29,14 @@ void func_8002F908(s32 arg0, void ***arg1) {
     if (*arg1 != NULL) {
         do {
             temp_s0 = **arg1;
-            func_8001BF18(arg1, temp_s0);
+            nodeListRemove(arg1, temp_s0);
             sp10[0] = M2C_FIELD(temp_s0, f32 *, 0);
             {
               __typeof__((M2C_FIELD(temp_s0, f32 *, 4)) + 0) callArg = M2C_FIELD(temp_s0, f32 *, 4);
               sp10[2] = 0;
               sp10[1] = callArg;
             }
-            func_80030F14(arg0, sp10);
+            pushWaypoint(arg0, sp10);
         } while (*arg1 != NULL);
     }
 }

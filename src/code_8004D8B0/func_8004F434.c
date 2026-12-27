@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80043BEC(s32, M2C_UNK);                /* extern */
-M2C_UNK func_80043FF4(s32, s32);                    /* extern */
-M2C_UNK func_800441F8(s32, s32);                    /* extern */
-s32 func_800443A4(s32, s16);                        /* extern */
-s32 func_8004803C(M2C_UNK *, M2C_UNK);              /* extern */
+M2C_UNK sendObjEvent(s32, M2C_UNK);                /* extern */
+M2C_UNK objSetActiveChild(s32, s32);                    /* extern */
+M2C_UNK objRemoveChild(s32, s32);                    /* extern */
+s32 findChildById(s32, s16);                        /* extern */
+s32 findNamedObj(M2C_UNK *, M2C_UNK);              /* extern */
 extern s32 D_8007E500;
 extern M2C_UNK D_8008DF14;
 extern M2C_UNK D_8008DF20;
@@ -34,20 +34,20 @@ void func_8004F434(void) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    temp_s1 = func_8004803C(&D_8008DF14, 0x10);
-    temp_s2 = func_8004803C(&D_8008DF20, 0x10);
+    temp_s1 = findNamedObj(&D_8008DF14, 0x10);
+    temp_s2 = findNamedObj(&D_8008DF20, 0x10);
     M2C_FIELD(&gRenderState, s16 *, 0x328E4) = 1;
     if (D_8007E500 < 2) {
-        func_800441F8(temp_s1, func_800443A4(temp_s1, 2));
+        objRemoveChild(temp_s1, findChildById(temp_s1, 2));
     }
-    temp_v0 = func_800443A4(temp_s1, M2C_FIELD(&gRenderState, s16 *, 0x328E4));
+    temp_v0 = findChildById(temp_s1, M2C_FIELD(&gRenderState, s16 *, 0x328E4));
     if (temp_v0 != 0) {
-        func_80043FF4(temp_s1, temp_v0);
-        func_80043BEC(temp_v0, 1);
+        objSetActiveChild(temp_s1, temp_v0);
+        sendObjEvent(temp_v0, 1);
     }
-    temp_v0_2 = func_800443A4(temp_s2, M2C_FIELD(&gRenderState, s16 *, 0x328E2));
+    temp_v0_2 = findChildById(temp_s2, M2C_FIELD(&gRenderState, s16 *, 0x328E2));
     if (temp_v0_2 != 0) {
-        func_80043FF4(temp_s2, temp_v0_2);
-        func_80043BEC(temp_v0_2, 1);
+        objSetActiveChild(temp_s2, temp_v0_2);
+        sendObjEvent(temp_v0_2, 1);
     }
 }

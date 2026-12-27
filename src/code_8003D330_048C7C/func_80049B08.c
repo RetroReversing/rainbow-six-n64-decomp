@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001E030(s32);                         /* extern */
+M2C_UNK heapFree(s32);                         /* extern */
 
 void func_80049B08(void *arg0) {
-    func_8001E030(M2C_FIELD(arg0, s32 *, 0x28));
+    heapFree(M2C_FIELD(arg0, s32 *, 0x28));
 }

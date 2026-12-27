@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800220E0(s32);                         /* extern */
-extern void *D_8007E6A0;
+extern void *gCurLevel;
 
 void func_800236C4(void) {
-    if (D_8007E6A0 != NULL) {
-        func_800220E0(M2C_FIELD(D_8007E6A0, s32 *, 0xC));
-        D_8007E6A0 = NULL;
+    if (gCurLevel != NULL) {
+        func_800220E0(M2C_FIELD(gCurLevel, s32 *, 0xC));
+        gCurLevel = NULL;
     }
 }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007A820(void *, s32);                     /* extern */
+s32 strCompare(void *, s32);                     /* extern */
 M2C_UNK strlen();                                   /* extern */
 extern void *D_80084910;
 extern void *D_8008495C;
@@ -33,7 +33,7 @@ s32 func_800465F8(s32 arg0, s32 arg1) {
     if (var_s0 != NULL) {
 loop_1:
         var_s1 = M2C_FIELD(var_s0, M2C_UNK **, 0);
-        if (func_8007A820(var_s1, arg0) != 0) {
+        if (strCompare(var_s1, arg0) != 0) {
             var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 4);
             if (var_s0 == NULL) {
                 goto block_3;
@@ -47,7 +47,7 @@ block_3:
     if (var_s0_2 != NULL) {
 loop_4:
         var_s1 = M2C_FIELD(var_s0_2, M2C_UNK **, 0);
-        if ((func_8007A820(var_s1, arg0) == 0) && (M2C_FIELD(var_s1, s32 *, 0x20) == arg1)) {
+        if ((strCompare(var_s1, arg0) == 0) && (M2C_FIELD(var_s1, s32 *, 0x20) == arg1)) {
 block_6:
             return M2C_FIELD(var_s1, s32 *, 0x24);
         }

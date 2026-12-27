@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80047F94(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK addMenuButton(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
 extern M2C_UNK D_8008DB44;
 extern M2C_UNK D_8008DB50;
 extern M2C_UNK gRenderState;
@@ -27,6 +27,6 @@ extern M2C_UNK func_8004E114;
 
 void func_8004E1E8(void) {
     M2C_FIELD(&gRenderState, s32 *, 0x253D0) = 0;
-    func_80047F94(&D_8008DB44, 0, &func_8004E114);
-    func_80047F94(&D_8008DB50, 0, &func_8004E004);
+    addMenuButton(&D_8008DB44, 0, &func_8004E114);
+    addMenuButton(&D_8008DB50, 0, &func_8004E004);
 }

@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80021EF4();                                /* extern */
+s32 acquireTexture();                                /* extern */
 M2C_UNK func_800220E0(s32);                         /* extern */
-M2C_UNK func_80062C70(s32, void *);                 /* extern */
+M2C_UNK copySaveIfValid(s32, void *);                 /* extern */
 extern M2C_UNK gRenderState;
 
 void func_800612D0(s32 arg0) {
-    func_80062C70(func_80021EF4(), (char *)&gRenderState + 0x32628);
+    copySaveIfValid(acquireTexture(), (char *)&gRenderState + 0x32628);
     func_800220E0(arg0);
 }

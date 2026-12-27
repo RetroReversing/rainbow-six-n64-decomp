@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 extern f64 D_800875B0;
 extern f64 D_800875B8;
 
-f32 func_8000EDC8(void *arg0) {
+f32 vec3ApproxLen(void *arg0) {
     f32 temp_fv0;
     f32 temp_fv0_2;
     f32 temp_fv0_3;

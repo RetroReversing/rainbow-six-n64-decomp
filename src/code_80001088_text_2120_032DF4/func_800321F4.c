@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern float D_800CCE28;
+extern float gSpawnBox;
 extern float D_800CCE34;
 extern float D_800CCE2C;
 extern float D_800CCE38;
@@ -23,7 +23,7 @@ s32 func_800321F4(void *arg0, s32 arg1) {
         local = *(Vec2Z *)arg0;
     }
     var_v0 = 0;
-    if ((local.x >= D_800CCE28) && (local.x <= D_800CCE34) && (local.y >= D_800CCE2C) && (local.y <= D_800CCE38)) {
+    if ((local.x >= gSpawnBox) && (local.x <= D_800CCE34) && (local.y >= D_800CCE2C) && (local.y <= D_800CCE38)) {
         var_v0 = 1;
     }
     return var_v0;

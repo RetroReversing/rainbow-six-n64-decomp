@@ -21,13 +21,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_80083ED0;
-extern s32 D_80083ECC;
+extern s32 pendingActionFlags;
 extern s32 D_80083ED8;
-extern s32 D_80083ED4;
+extern s32 doneActionFlags;
 
 void resetSceneStats(void) {
-    D_80083ECC = 0;
+    pendingActionFlags = 0;
     D_80083ED0 = 0;
-    D_80083ED4 = 0;
+    doneActionFlags = 0;
     D_80083ED8 = 0;
 }

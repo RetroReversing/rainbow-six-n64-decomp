@@ -22,10 +22,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800BB28C;
+extern void *gSeqFallbackBank;
 
 void func_80065DE8(void *arg0) {
     if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0x10) < 0)) {
-        D_800BB28C = arg0;
+        gSeqFallbackBank = arg0;
     }
 }

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8004AEF0(void *); /* matched callee */
-M2C_UNK func_8000CC60(M2C_UNK);                     /* extern */
+M2C_UNK playSound(M2C_UNK);                     /* extern */
 
 void func_8004AEBC(void *arg0) {
     void *temp_v0;
@@ -27,5 +27,5 @@ void func_8004AEBC(void *arg0) {
     temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x24), M2C_UNK **, 4);
     M2C_FIELD(temp_v0, s32 *, 0x4C) = (s32) M2C_FIELD(temp_v0, s32 *, 0x54);
     func_8004AEF0(arg0);
-    func_8000CC60(0x80);
+    playSound(0x80);
 }

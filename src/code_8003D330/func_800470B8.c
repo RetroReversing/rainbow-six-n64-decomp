@@ -6,23 +6,23 @@ typedef struct {
     s16 s26;
 } Obj;
 
-s32 func_800461FC(void *, void *);
-s16 func_8007A58C(void *);
-s32 func_8007A820(void *, void *);
+s32 readToken(void *, void *);
+s16 parseDecimal(void *);
+s32 strCompare(void *, void *);
 
 extern char D_8008C7F4[];
 extern char D_8008C7FC[];
-extern u8 D_800B4100[];
-extern u8 D_800B4160[];
+extern u8 gConfigParser[];
+extern u8 gTokenBuf[];
 
-void func_800470B8(Obj *arg0) {
+void parseSideConfig(Obj *arg0) {
     Obj *p = arg0;
     u8 *s;
 
-    if (func_8007A820(D_800B4160, D_8008C7F4) == 0) {
-        func_800461FC(D_800B4100, D_800B4160);
+    if (strCompare(gTokenBuf, D_8008C7F4) == 0) {
+        readToken(gConfigParser, gTokenBuf);
         arg0->flags = 0;
-        for (s = D_800B4160; *s != '\0'; s++) {
+        for (s = gTokenBuf; *s != '\0'; s++) {
             if (*s == 'L') {
                 p->flags |= 1;
             } else if (*s == 'R') {
@@ -33,8 +33,8 @@ void func_800470B8(Obj *arg0) {
                 p->flags |= 8;
             }
         }
-    } else if (func_8007A820(D_800B4160, D_8008C7FC) == 0) {
-        func_800461FC(D_800B4100, D_800B4160);
-        p->s26 = func_8007A58C(D_800B4160);
+    } else if (strCompare(gTokenBuf, D_8008C7FC) == 0) {
+        readToken(gConfigParser, gTokenBuf);
+        p->s26 = parseDecimal(gTokenBuf);
     }
 }

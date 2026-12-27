@@ -21,3 +21,14 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* Sway state for a swinging part: position, spring amplitude, rest value, target and wobble phase per axis. */
+typedef struct SwayObj {
+    u8 pad00[0x18];
+    f32 posX, posY, posZ;
+    f32 swingX, swingY, swingZ;
+    f32 restX, restY, restZ;
+    f32 targetX, targetY, targetZ;
+    s16 phaseX, phaseY, phaseZ;
+    s16 periodX, periodY, periodZ;
+} SwayObj;

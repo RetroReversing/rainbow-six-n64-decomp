@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000CC60(M2C_UNK);                     /* extern */
-M2C_UNK func_80040B8C(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK playSound(M2C_UNK);                     /* extern */
+M2C_UNK setSceneLoadState(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_800612D0(s32);                         /* extern */
 extern M2C_UNK D_8008963C;
 extern s32 D_80089980;
@@ -27,9 +27,9 @@ extern M2C_UNK gRenderState;
 
 void func_8004F1B0(void) {
     if (M2C_FIELD(&gRenderState, s16 *, 0x328E0) == 0xC) {
-        func_8000CC60(0x85);
+        playSound(0x85);
         return;
     }
     func_800612D0(D_80089980 + ((M2C_FIELD(&gRenderState, s16 *, 0x328E0) & 0x1FF) << 0x15));
-    func_80040B8C(&D_8008963C, 0);
+    setSceneLoadState(&D_8008963C, 0);
 }

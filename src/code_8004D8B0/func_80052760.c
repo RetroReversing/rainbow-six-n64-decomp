@@ -19,15 +19,15 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800236C4();                            /* extern */
-M2C_UNK func_80040B8C(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_800458F4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setSceneLoadState(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK setRenderFlag(M2C_UNK, M2C_UNK);            /* extern */
 extern M2C_UNK D_8008963C;
 
 void func_80052760(void) {
-    func_800458F4(0xE, 0);
-    func_800458F4(0xF, 0);
-    func_800458F4(0x10, 0);
-    func_800458F4(0x11, 0);
+    setRenderFlag(0xE, 0);
+    setRenderFlag(0xF, 0);
+    setRenderFlag(0x10, 0);
+    setRenderFlag(0x11, 0);
     func_800236C4();
-    func_80040B8C(&D_8008963C, 0);
+    setSceneLoadState(&D_8008963C, 0);
 }

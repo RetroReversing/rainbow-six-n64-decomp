@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007E470;
+extern s32 gTextFont;
 extern M2C_UNK gRenderState;
 
 void func_8001C1A0(void) {
@@ -29,5 +29,5 @@ void func_8001C1A0(void) {
         *((M2C_UNK *)((s8 *)&gRenderState + 0x34B40 + var_v0)) = 0;
         var_v0 -= 0x48;
     } while (var_v0 >= 0);
-    D_8007E470 = 0;
+    gTextFont = 0;
 }

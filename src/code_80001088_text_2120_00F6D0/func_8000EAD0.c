@@ -24,7 +24,7 @@ s32 func_80070100();                                /* extern */
 s32 func_80070140(void);                             /* extern */
 s32 osRecvMesg(s32, s32 *, s32);            /* extern */
 
-/* Waits on the scheduler message queue, re-registering as a client each round, until neither scheduler slot still holds the given task type. */ /* Registers a scheduler client and waits on its message queue until the scheduler reports the task type as done; returns once it is. */ void func_8000EAD0(s32 sched, void *task) {
+/* Waits on the scheduler message queue, re-registering as a client each round, until neither scheduler slot still holds the given task type. */ /* Registers a scheduler client and waits on its message queue until the scheduler reports the task type as done; returns once it is. */ void schedWaitForTaskDone(s32 sched, void *task) {
     s32 client[2];
     s32 msg;
     s32 msgQueue;

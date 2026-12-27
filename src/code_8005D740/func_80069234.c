@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80068EB4();
+s32 loadSynFxParams();
 s32 func_8006E480();
 extern s32 D_80085D50;
 extern char D_80085D54[];
-extern void *D_800E85A8;
+extern void *gAlSynth;
 
 s32 func_80069234(s32 arg0) {
     s32 temp_a2;
@@ -29,8 +29,8 @@ s32 func_80069234(s32 arg0) {
     if (arg0 >= D_80085D50) {
         return 1;
     }
-    func_80068EB4(*(u32 *)(D_80085D54 + (arg0 * 4)));
-    temp_a2 = M2C_FIELD(D_800E85A8, s32 *, 0x34);
+    loadSynFxParams(*(u32 *)(D_80085D54 + (arg0 * 4)));
+    temp_a2 = M2C_FIELD(gAlSynth, s32 *, 0x34);
     func_8006E480(temp_a2 + 0x20, 1, temp_a2);
     return 0;
     return 1;

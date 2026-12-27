@@ -22,12 +22,12 @@ void func_8000CB10(s32); /* matched callee */
 void func_8000D0C4(s32, s32); /* matched callee */
 s32 func_800654C0(s32); /* matched callee */
 void * func_80065DC0(void *); /* matched callee */
-s32 func_80021EF4(s32);                             /* extern */
+s32 acquireTexture(s32);                             /* extern */
 extern s32 D_8007C640;
 extern s32 D_8007C644;
 extern M2C_UNK gRenderState;
 
-void func_8000CB5C(s32 arg0, s32 arg1) {
+void playSoundClip(s32 arg0, s32 arg1) {
     s32 temp_s2;
     s32 temp_v0;
     s32 var_s0;
@@ -38,7 +38,7 @@ void func_8000CB5C(s32 arg0, s32 arg1) {
         return;
     }
     if (arg0 != D_8007C644) {
-        temp_s2 = func_80021EF4(arg0);
+        temp_s2 = acquireTexture(arg0);
         if (D_8007C644 != 0) {
             func_8000CB10(0);
         }

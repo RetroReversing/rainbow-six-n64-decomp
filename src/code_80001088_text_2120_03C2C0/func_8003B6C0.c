@@ -6,10 +6,10 @@ typedef struct {
     f32 val;
 } Obj;
 
-Obj *func_8002498C(void);
+Obj *findObjectiveTarget(void);
 
 s32 func_8003B6C0(void) {
-    Obj *p = func_8002498C();
+    Obj *p = findObjectiveTarget();
 
     if (p != NULL && !(p->flags & 4)) {
         if (!(p->flags & 0x40)) {

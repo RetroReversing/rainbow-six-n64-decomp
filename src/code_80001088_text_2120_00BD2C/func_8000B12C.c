@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800069E4(s32, void *, f32 *, void *, s32); /* extern */
-f32 func_8000EEF0(void *, s32);                     /* extern */
-extern s32 D_8007E300;
-extern void *D_8007E304;
+M2C_UNK drawTexEntryQuad(s32, void *, f32 *, void *, s32); /* extern */
+f32 vec3DistanceBetween(void *, s32);                     /* extern */
+extern s32 gCurObj;
+extern void *gCurViewport;
 extern f64 D_80087468;
 extern s32 D_800894D0;
 
@@ -33,17 +33,17 @@ void func_8000B12C(void *arg0) {
         sp18[0] = M2C_FIELD(arg0, f32 *, 0x18);
         sp18[1] = M2C_FIELD(arg0, f32 *, 0x18);
         sp18[2] = M2C_FIELD(arg0, f32 *, 0x18);
-        func_800069E4(D_800894D0, arg0 + 0x20, sp18, arg0 + 0x1C, 0);
+        drawTexEntryQuad(D_800894D0, arg0 + 0x20, sp18, arg0 + 0x1C, 0);
     }
-    if ((f64) func_8000EEF0(arg0 + 0x20, D_8007E300) < D_80087468) {
+    if ((f64) vec3DistanceBetween(arg0 + 0x20, gCurObj) < D_80087468) {
         temp_v1 = M2C_FIELD(arg0, s16 *, 0) * 4;
-        M2C_FIELD(D_8007E304, s8 *, 0x50) = temp_v1;
-        M2C_FIELD(D_8007E304, s8 *, 0x51) = temp_v1;
-        M2C_FIELD(D_8007E304, s8 *, 0x52) = temp_v1;
+        M2C_FIELD(gCurViewport, s8 *, 0x50) = temp_v1;
+        M2C_FIELD(gCurViewport, s8 *, 0x51) = temp_v1;
+        M2C_FIELD(gCurViewport, s8 *, 0x52) = temp_v1;
     }
     if (M2C_FIELD(arg0, s16 *, 0) == 1) {
-        M2C_FIELD(D_8007E304, s8 *, 0x50) = 0;
-        M2C_FIELD(D_8007E304, s8 *, 0x51) = 0;
-        M2C_FIELD(D_8007E304, s8 *, 0x52) = 0;
+        M2C_FIELD(gCurViewport, s8 *, 0x50) = 0;
+        M2C_FIELD(gCurViewport, s8 *, 0x51) = 0;
+        M2C_FIELD(gCurViewport, s8 *, 0x52) = 0;
     }
 }

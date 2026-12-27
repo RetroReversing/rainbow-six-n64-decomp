@@ -19,16 +19,16 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80019204(s32);                         /* extern */
-M2C_UNK func_8006BB00(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern s32 D_800848F0;
-extern s32 D_800848F4;
+M2C_UNK osAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+extern s32 gMenuScroll;
+extern s32 gMenuScrollTask;
 extern M2C_UNK D_8008C598;
 extern M2C_UNK D_8008C59C;
 
 void func_80044E44(s32 arg0) {
-    if (D_800848F0 != arg0) {
-        func_8006BB00(&D_8008C598, &D_8008C59C, 0xC0);
+    if (gMenuScroll != arg0) {
+        osAssertFail(&D_8008C598, &D_8008C59C, 0xC0);
     }
-    func_80019204(D_800848F4);
-    D_800848F0 = 0;
+    func_80019204(gMenuScrollTask);
+    gMenuScroll = 0;
 }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80021EF4(s32);                             /* extern */
+s32 acquireTexture(s32);                             /* extern */
 M2C_UNK func_800220E0(s32);                         /* extern */
 
 void func_800460D4(void *arg0, s32 arg1) {
@@ -26,7 +26,7 @@ void func_800460D4(void *arg0, s32 arg1) {
 
     func_800220E0(M2C_FIELD(arg0, s32 *, 0x48));
     M2C_FIELD(arg0, s32 *, 0x48) = arg1;
-    temp_v0 = func_80021EF4(arg1);
+    temp_v0 = acquireTexture(arg1);
     M2C_FIELD(arg0, s32 *, 0x4C) = temp_v0;
     M2C_FIELD(arg0, s32 *, 0x50) = temp_v0;
     M2C_FIELD(arg0, s32 *, 0x54) = 1;

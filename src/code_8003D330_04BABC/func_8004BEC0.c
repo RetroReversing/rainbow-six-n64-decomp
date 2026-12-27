@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80040B8C(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80040B9C(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK setSceneLoadState(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK pushSceneLoadNode(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_80089628;
 extern M2C_UNK D_80089638;
 extern M2C_UNK D_800E2FB0;
@@ -28,10 +28,10 @@ void func_8004BEC0(void) {
     M2C_UNK *var_a0;
 
     if ((u32) (M2C_FIELD(&D_800E2FB0, s32 *, 0x6960) - 2) < 2U) {
-        func_80040B9C(&D_80089628, 0);
+        pushSceneLoadNode(&D_80089628, 0);
         var_a0 = &D_80089638;
     } else {
         var_a0 = &D_80089628;
     }
-    func_80040B8C(var_a0, 0);
+    setSceneLoadState(var_a0, 0);
 }

@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001BF94(s32);                         /* extern */
+M2C_UNK nodeListPush(s32);                         /* extern */
 
 void func_80043A30(s32 arg0) {
-    func_8001BF94(arg0 + 0x24);
+    nodeListPush(arg0 + 0x24);
 }

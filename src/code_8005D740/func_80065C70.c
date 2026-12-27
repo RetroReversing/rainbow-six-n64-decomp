@@ -19,8 +19,8 @@ typedef struct {
     u8 padAA[0x13C - 0xAA];
 } Rec;
 
-extern s32 D_800BB264;
-extern Rec *D_800BB26C;
+extern s32 audioVoiceCount;
+extern Rec *audioVoices;
 
 /* Sets the volume of every voice channel playing soundId, scaling its base volume, and returns how many channels matched. */ s32 func_80065C70(s32 soundId, s32 volume) {
     s32 ch;
@@ -36,8 +36,8 @@ extern Rec *D_800BB26C;
         volume = 0x100;
     }
     count = 0;
-    channel = D_800BB26C;
-    for (ch = 0; ch < D_800BB264; ch++, channel++) {
+    channel = audioVoices;
+    for (ch = 0; ch < audioVoiceCount; ch++, channel++) {
         if (channel->i44 == soundId) {
             count++;
             channel->h98 = volume;

@@ -43,8 +43,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D5C4();                            /* extern */
+M2C_UNK updateSoundTestMenu();                            /* extern */
 
 void func_800127B8(void) {
-    func_8000D5C4();
+    updateSoundTestMenu();
 }

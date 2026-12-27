@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800064C4(s32, s32, f32 *, s32, s32);   /* extern */
-extern s32 D_8007E5B0;
+M2C_UNK drawTexQuad(s32, s32, f32 *, s32, s32);   /* extern */
+extern s32 gSweepSeed;
 extern s32 D_800894B4;
 
 void func_8000A0E8(s32 arg0) {
@@ -28,5 +28,5 @@ void func_8000A0E8(s32 arg0) {
     sp18[0] = 0.2f;
     sp18[1] = 0.2f;
     sp18[2] = 0.2f;
-    func_800064C4(D_800894B4 + (D_8007E5B0 & 1), arg0 + 0x18, sp18, arg0 + 0x14, arg0 + 0x3C);
+    drawTexQuad(D_800894B4 + (gSweepSeed & 1), arg0 + 0x18, sp18, arg0 + 0x14, arg0 + 0x3C);
 }

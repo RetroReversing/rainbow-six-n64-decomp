@@ -20,13 +20,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_800CCE6C;
-extern s32 D_800CCE64;
-extern s32 D_800CCE5C;
+extern s32 gVideoHeight;
+extern s32 gVideoWidth;
 extern s32 D_800CCE70;
 
 void func_800140E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_800CCE6C = arg0;
-    D_800CCE5C = arg1;
-    D_800CCE64 = arg2;
+    gVideoWidth = arg1;
+    gVideoHeight = arg2;
     D_800CCE70 = arg3;
 }

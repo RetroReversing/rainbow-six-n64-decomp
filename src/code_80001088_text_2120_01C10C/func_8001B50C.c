@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001B18C(void *, s32, s32);            /* extern */
+M2C_UNK loadModelParts(void *, s32, s32);            /* extern */
 
 void func_8001B50C(void *arg0, s32 arg1) {
     if (arg1 != M2C_FIELD(arg0, s32 *, 0)) {
         M2C_FIELD(arg0, s32 *, 0) = arg1;
-        func_8001B18C(arg0 + 4, M2C_FIELD(arg0, s32 *, 0xC), arg1);
+        loadModelParts(arg0 + 4, M2C_FIELD(arg0, s32 *, 0xC), arg1);
     }
 }

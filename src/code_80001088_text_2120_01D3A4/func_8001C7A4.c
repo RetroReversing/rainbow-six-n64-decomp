@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8007E470;
+extern void *gTextFont;
 
 void func_8001C7A4(s32 arg0) {
-    if (D_8007E470 != NULL) {
-        M2C_FIELD(D_8007E470, s32 *, 0x44) = arg0;
+    if (gTextFont != NULL) {
+        M2C_FIELD(gTextFont, s32 *, 0x44) = arg0;
     }
 }

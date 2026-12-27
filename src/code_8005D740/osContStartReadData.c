@@ -9,7 +9,7 @@
 /* identical to func_8001A9D0 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80072C90 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osContStartReadData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-extern char D_800BF700[];
+extern char gContPif[];
 extern u8 D_800CCF08;
 s32 osRecvMesg(s32, s32, s32);
 void func_800767B4(void);
@@ -27,10 +27,10 @@ s32 osContStartReadData(s32 mq)
     func_800767B4();
     if (D_800CCF08 != 1) {
         __osPackReadData();
-        __osSiRawStartDma(1, D_800BF700);
+        __osSiRawStartDma(1, gContPif);
         osRecvMesg(mq, 0, 1);
     }
-    ret = __osSiRawStartDma(0, D_800BF700);
+    ret = __osSiRawStartDma(0, gContPif);
     D_800CCF08 = 1;
     func_80076820();
     return ret;

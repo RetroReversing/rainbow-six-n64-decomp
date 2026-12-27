@@ -19,15 +19,15 @@ extern f32 m2c_fbits;
 #endif
 
 f32 func_8001D348();
-extern void *D_8007E470;
+extern void *gTextFont;
 
 void func_8001D44C(s32 arg0, f32 *arg1, f32 *arg2) {
     f32 temp_fs0;
     f32 temp_fs1;
 
-    if (D_8007E470 != NULL) {
-        temp_fs0 = M2C_FIELD(D_8007E470, f32 *, 0x20);
-        temp_fs1 = M2C_FIELD(D_8007E470, f32 *, 0x24);
+    if (gTextFont != NULL) {
+        temp_fs0 = M2C_FIELD(gTextFont, f32 *, 0x20);
+        temp_fs1 = M2C_FIELD(gTextFont, f32 *, 0x24);
         *arg1 = temp_fs0 + func_8001D348();
         *arg2 = temp_fs1;
     }

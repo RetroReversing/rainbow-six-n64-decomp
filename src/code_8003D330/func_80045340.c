@@ -6,21 +6,21 @@ typedef struct {
     s32 val;
 } Entry;
 
-extern s32 D_800B3C60[0x13];
-extern u8 D_800B3CB0[0x13];
-extern u8 D_800B3CC3;
-extern Entry D_800B3CC8[2];
+extern s32 gButtonListeners[0x13];
+extern u8 gButtonSuppressed[0x13];
+extern u8 gIdleActive;
+extern Entry gCheats[2];
 
 void func_80045340(void) {
     s32 i;
 
-    D_800B3CC3 = 0;
+    gIdleActive = 0;
     for (i = 0; i < 0x13; i++) {
-        D_800B3C60[i] = 0;
-        D_800B3CB0[i] = 0;
+        gButtonListeners[i] = 0;
+        gButtonSuppressed[i] = 0;
     }
     for (i = 0; i < 2; i++) {
-        D_800B3CC8[i].flag = 0;
-        D_800B3CC8[i].val = 0;
+        gCheats[i].flag = 0;
+        gCheats[i].val = 0;
     }
 }

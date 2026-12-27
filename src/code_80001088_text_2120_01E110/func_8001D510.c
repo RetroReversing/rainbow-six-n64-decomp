@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK D_800E2FB0;
 
-void func_8001D510(s8 arg0) {
+void writeU8(s8 arg0) {
     s8 *temp_v1;
 
     temp_v1 = M2C_FIELD(&D_800E2FB0, s32 *, 0x7C84) + M2C_FIELD(&D_800E2FB0, s32 *, 0x5270);

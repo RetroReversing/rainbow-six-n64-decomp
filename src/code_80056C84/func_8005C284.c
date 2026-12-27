@@ -19,7 +19,7 @@ typedef struct {
     u8 b2D;
 } Menu;
 
-s16 func_8005C284(Menu *menu, f32 arg1) {
+s16 drawMenuItems(Menu *menu, f32 arg1) {
     s32 i;
     u16 y = menu->y;
     s16 x = menu->x;

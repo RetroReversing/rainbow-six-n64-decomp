@@ -7,12 +7,12 @@ typedef struct {
     u8 err;
 } OSContPad;
 
-extern OSContPad *D_800E60B0[];
+extern OSContPad *gPadState[];
 
 s16 func_8002974C(s32 arg0) {
     s16 val;
 
-    val = D_800E60B0[arg0]->stick_x;
+    val = gPadState[arg0]->stick_x;
     if (val >= 0 ? val > 4.0 : -val > 4.0) {
         if (val < 0.0) {
             val += 4.0;

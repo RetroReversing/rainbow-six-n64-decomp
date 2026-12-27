@@ -12,8 +12,8 @@ typedef struct {
     Inner65D4C *b;
     u8 pad7C[0x13C - 0x7C];
 } Ent65D4C;
-extern s32 D_800BB264;
-extern Ent65D4C *D_800BB26C;
+extern s32 audioVoiceCount;
+extern Ent65D4C *audioVoices;
 
 s32 func_8006607C(s32 id) {
     s32 index;
@@ -22,8 +22,8 @@ s32 func_8006607C(s32 id) {
     if (id == 0) {
         return 0;
     }
-    channel = D_800BB26C;
-    for (index = 0; index < D_800BB264; index++, channel++) {
+    channel = audioVoices;
+    for (index = 0; index < audioVoiceCount; index++, channel++) {
         if (channel->id == id) {
             if (channel->a != 0) {
                 return channel->a->alt;

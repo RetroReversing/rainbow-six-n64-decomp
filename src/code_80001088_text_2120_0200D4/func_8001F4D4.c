@@ -22,15 +22,15 @@ typedef struct {
     Slot slots[4];
 } GfxCtx;
 
-s32 func_8001EC70(void);
-void func_8001EF80(s32);
+s32 waitForPakReady(void);
+void initPakSlot(s32);
 s32 osPfsFindFile(void *, u16, s32, u8 *, u8 *, s32 *);
 void signalRumbleThread(void);
 
 extern Ext D_80087D80;
 extern GfxCtx gRenderState;
 
-s32 func_8001F4D4(s32 arg0, s32 arg1, s32 *arg2) {
+s32 findSaveFile(s32 arg0, s32 arg1, s32 *arg2) {
     Ext ext = D_80087D80;
     s32 file_no;
     s32 res;
@@ -39,12 +39,12 @@ s32 func_8001F4D4(s32 arg0, s32 arg1, s32 *arg2) {
         return 0x12D;
     }
     if (gRenderState.slots[arg0].ready == 0) {
-        func_8001EF80(arg0);
+        initPakSlot(arg0);
         if (gRenderState.slots[arg0].ready == 0) {
             return gRenderState.slots[arg0].err;
         }
     }
-    func_8001EC70();
+    waitForPakReady();
     res = osPfsFindFile(
         gRenderState.slots[arg0].pfs,
         gRenderState.company,

@@ -16,7 +16,7 @@
 extern u32 D_80000308;
 extern char D_8008F344[];
 extern char D_8008F348[];
-s32 func_8006BB00(void *, void *, s32);
+s32 osAssertFail(void *, void *, s32);
 
 /* Reads one 32-bit word from cartridge ROM at romOffset (relative to D_80000308) through the
  * uncached window into *dst, after waiting for PI to go idle. Asserts when dst is NULL.
@@ -29,7 +29,7 @@ s32 osPiRawReadIo(s32 romOffset, s32 *dst)
   dstWord = dst;
   if (dstWord == NULL)
   {
-    func_8006BB00(D_8008F344, D_8008F348, 0x3D);
+    osAssertFail(D_8008F344, D_8008F348, 0x3D);
   }
   while ((*((vu32 *) 0xA4600010)) & 3)
   {

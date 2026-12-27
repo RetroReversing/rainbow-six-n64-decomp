@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern int D_800BF6BC;
+extern int gTexCache;
 extern char gRenderState[];
 extern char D_90238[];
 inline static int inline_fn(int arg0, int arg1)
@@ -14,7 +14,7 @@ void *func_8002217C(int arg0)
   void *var_a0;
   do
   {
-    temp_v1 = inline_fn(D_800BF6BC, (arg0 >> 8) & 0x1FFF);
+    temp_v1 = inline_fn(gTexCache, (arg0 >> 8) & 0x1FFF);
   }
   while (0);
   var_a0 = NULL;

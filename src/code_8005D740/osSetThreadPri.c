@@ -16,7 +16,7 @@ s32 __osDisableInt();
 s32 __osRestoreInt();
 s32 __osDequeueThread();
 extern void *D_80085DD8;
-extern void *D_80085DE0;
+extern void *gRunningThread;
 
 /* Thread control block fields used here: next at 0x00, priority at 0x04, queue at 0x08, state at 0x10. */
 typedef struct OSThreadRec {
@@ -38,20 +38,20 @@ void osSetThreadPri(void *t, s32 pri)
     saved_mask = __osDisableInt();
     if (t == NULL)
     {
-        t = D_80085DE0;
+        t = gRunningThread;
     }
     if (((OSThreadRec *)t)->priority != pri)
     {
-        new_var = t != D_80085DE0;
+        new_var = t != gRunningThread;
         ((OSThreadRec *)t)->priority = pri;
         if (new_var && (((OSThreadRec *)t)->state != 1))
         {
             __osDequeueThread(((OSThreadRec *)t)->queue, t);
             __osEnqueueThread(((OSThreadRec *)t)->queue, t);
         }
-        if (((OSThreadRec *)D_80085DE0)->priority < ((OSThreadRec *)D_80085DD8)->priority)
+        if (((OSThreadRec *)gRunningThread)->priority < ((OSThreadRec *)D_80085DD8)->priority)
         {
-            ((OSThreadRec *)D_80085DE0)->state = 2;
+            ((OSThreadRec *)gRunningThread)->state = 2;
             func_80075B44(&D_80085DD8);
         }
     }

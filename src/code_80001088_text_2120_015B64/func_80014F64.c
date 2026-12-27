@@ -38,16 +38,16 @@ extern s32 D_8007C70C;
 extern s32 D_8007C710;
 extern s32 D_8007C714;
 extern s32 D_8007C718;
-extern Light *D_8007E304;
+extern Light *gCurViewport;
 extern s32 D_800BDAF0;
 extern Mat D_800BEFF8;
 extern union { u32 w; u8 b[4]; } D_800C4164;
 extern u32 D_800CCE20;
-extern Gfx *D_800EACAC;
-extern u32 D_800EACB4;
+extern Gfx *gGfxPtr;
+extern u32 gEnvColor;
 extern Color D_800EACBC;
 
-#define PKT(a, b) { Gfx *_g = D_800EACAC++; _g->w0 = (a); _g->w1 = (b); }
+#define PKT(a, b) { Gfx *_g = gGfxPtr++; _g->w0 = (a); _g->w1 = (b); }
 
 void func_80014F64(Mat *arg0, s32 arg1) {
     s32 force;
@@ -95,7 +95,7 @@ void func_80014F64(Mat *arg0, s32 arg1) {
     }
     if (force != 0 || arg0->geoMode != D_800BEFF8.geoMode) {
         PKT(0xD9000000, 0);
-        { Gfx *_g = D_800EACAC++; _g->w1 = arg0->geoMode; _g->w0 = 0xD9FFFFFF; }
+        { Gfx *_g = gGfxPtr++; _g->w1 = arg0->geoMode; _g->w0 = 0xD9FFFFFF; }
     }
     if (force != 0 || arg0->comb[0] != D_800BEFF8.comb[0] || arg0->comb[1] != D_800BEFF8.comb[1] || arg0->comb[2] != D_800BEFF8.comb[2] || arg0->comb[3] != D_800BEFF8.comb[3]) {
         u8 *c = (u8 *)arg0->comb;
@@ -116,11 +116,11 @@ void func_80014F64(Mat *arg0, s32 arg1) {
         PKT(0xE200001C, rm1 | rm2);
     }
     if (arg0->flags & 2) {
-        if (D_8007E304 != NULL) {
-            s32 r = arg0->env.r + D_8007E304->envAdd.r;
-            s32 g = arg0->env.g + D_8007E304->envAdd.g;
-            s32 b = arg0->env.b + D_8007E304->envAdd.b;
-            s32 a = arg0->env.a + D_8007E304->envAdd.a;
+        if (gCurViewport != NULL) {
+            s32 r = arg0->env.r + gCurViewport->envAdd.r;
+            s32 g = arg0->env.g + gCurViewport->envAdd.g;
+            s32 b = arg0->env.b + gCurViewport->envAdd.b;
+            s32 a = arg0->env.a + gCurViewport->envAdd.a;
             if (r >= 0x100) r = 0xFF;
             if (g >= 0x100) g = 0xFF;
             if (b >= 0x100) b = 0xFF;
@@ -135,11 +135,11 @@ void func_80014F64(Mat *arg0, s32 arg1) {
             env.b = arg0->env.b;
             env.a = arg0->env.a;
         }
-    } else if (D_8007E304 != NULL) {
-        s32 r = D_800EACBC.r + D_8007E304->envAdd.r;
-        s32 g = D_800EACBC.g + D_8007E304->envAdd.g;
-        s32 b = D_800EACBC.b + D_8007E304->envAdd.b;
-        s32 a = D_800EACBC.a + D_8007E304->envAdd.a;
+    } else if (gCurViewport != NULL) {
+        s32 r = D_800EACBC.r + gCurViewport->envAdd.r;
+        s32 g = D_800EACBC.g + gCurViewport->envAdd.g;
+        s32 b = D_800EACBC.b + gCurViewport->envAdd.b;
+        s32 a = D_800EACBC.a + gCurViewport->envAdd.a;
         if (r >= 0x100) r = 0xFF;
         if (g >= 0x100) g = 0xFF;
         if (b >= 0x100) b = 0xFF;
@@ -154,9 +154,9 @@ void func_80014F64(Mat *arg0, s32 arg1) {
         env.b = D_800EACBC.b;
         env.a = D_800EACBC.a;
     }
-    if (force != 0 || *(u32 *)&env != D_800EACB4) {
+    if (force != 0 || *(u32 *)&env != gEnvColor) {
         PKT(0xFB000000, (env.r << 24) | (env.g << 16) | (env.b << 8) | env.a);
-        D_800EACB4 = *(u32 *)&env;
+        gEnvColor = *(u32 *)&env;
     }
     if (arg0->flags & 1) {
         if (force != 0 || arg0->blend.w != D_800CCE20) {

@@ -8,11 +8,11 @@ typedef struct Actor {
 s32 func_80030E9C(Actor *, void *, f32);
 void func_80030F90(Actor *);
 s32 func_8002DE9C(Actor *, s32, s32);
-s32 func_800308D0(Actor *);
-s32 func_80030F14(Actor *, void *);
+s32 steerActorToWaypoint(Actor *);
+s32 pushWaypoint(Actor *, void *);
 s32 func_80031D20(Actor *);
 s32 func_800321F4(Actor *, s32);
-Actor *func_80032D18(Actor *, s32);
+Actor *findTeamTargetActor(Actor *, s32);
 s32 func_800331C8(Actor *);
 void func_80033290(Actor *);
 void *func_800340B8(Actor *);
@@ -22,7 +22,7 @@ void func_800342B4(Actor *arg0) {
     void *pos;
     u8 unused[0x20];
 
-    target = func_80032D18(arg0, func_80031D20(arg0));
+    target = findTeamTargetActor(arg0, func_80031D20(arg0));
     if (target == NULL) {
         func_8002DE9C(arg0, 0x33, 0);
         return;
@@ -33,12 +33,12 @@ void func_800342B4(Actor *arg0) {
         return;
     }
     func_80030F90(arg0);
-    func_80030F14(arg0, pos);
+    pushWaypoint(arg0, pos);
     func_800331C8(arg0);
     if (func_800321F4(arg0, 0) != 0) {
         func_8002DE9C(arg0, 0x38, 0);
         return;
     }
     arg0->speed = (target->speed != 0.0f) ? target->speed : 14.0f;
-    func_800308D0(arg0);
+    steerActorToWaypoint(arg0);
 }

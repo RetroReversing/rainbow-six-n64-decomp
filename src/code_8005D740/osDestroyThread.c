@@ -24,7 +24,7 @@ s32 __osDisableInt();
 s32 __osRestoreInt();
 s32 __osDequeueThread();
 extern void *D_80085DDC;
-extern void *D_80085DE0;
+extern void *gRunningThread;
 
 typedef struct OSThread
 {
@@ -49,7 +49,7 @@ void osDestroyThread(void *thread)
   savedIntLevel = __osDisableInt();
   if (thread == NULL)
   {
-    cur = D_80085DE0;
+    cur = gRunningThread;
   }
   else if (((OSThread *)cur)->state != 1)
   {
@@ -82,7 +82,7 @@ walk:
     while (walk != NULL);
   }
 done:
-  if (cur == D_80085DE0)
+  if (cur == gRunningThread)
   {
     func_80075CA4();
   }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80012B0C(f32, f32 *, f32 *);           /* extern */
+M2C_UNK sinCosDeg(f32, f32 *, f32 *);           /* extern */
 extern f64 D_80087B08;
 
 typedef struct {
@@ -47,9 +47,9 @@ void func_80018538(void *arg0, void *arg1) {
     f64 temp_fs0;
 
     temp_fs0 = D_80087B08;
-    func_80012B0C((f32) ((f64) (((Rec_func_80018538_arg0 *) arg0)->m0) / temp_fs0), &sp10, &sp14);
-    func_80012B0C((f32) ((f64) (((Rec_func_80018538_arg0 *) arg0)->m4) / temp_fs0), &sp18, &sp1C);
-    func_80012B0C((f32) ((f64) (((Rec_func_80018538_arg0 *) arg0)->m8) / temp_fs0), &sp20, &sp24);
+    sinCosDeg((f32) ((f64) (((Rec_func_80018538_arg0 *) arg0)->m0) / temp_fs0), &sp10, &sp14);
+    sinCosDeg((f32) ((f64) (((Rec_func_80018538_arg0 *) arg0)->m4) / temp_fs0), &sp18, &sp1C);
+    sinCosDeg((f32) ((f64) (((Rec_func_80018538_arg0 *) arg0)->m8) / temp_fs0), &sp20, &sp24);
     temp_ft5 = sp14 * sp24;
     temp_ft1 = sp14 * sp20;
     temp_ft0 = sp10 * sp24;

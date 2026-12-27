@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000CC60();
+s32 playSound();
 
-void func_8005A490(void *arg0) {
+void menuSelectNext(void *arg0) {
     u16 temp_a1;
     u16 temp_v0;
 
@@ -31,5 +31,5 @@ void func_8005A490(void *arg0) {
         M2C_FIELD(arg0, u16 *, 0x1C) = temp_a1;
         return;
     }
-    func_8000CC60(0x80, temp_a1);
+    playSound(0x80, temp_a1);
 }

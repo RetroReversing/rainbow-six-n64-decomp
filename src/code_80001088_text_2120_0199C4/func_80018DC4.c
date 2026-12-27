@@ -9,15 +9,15 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-extern Node *D_800BF740;
+extern Node *gTaskList;
 
 Node *func_80018DC4(void) {
-    if (D_800BF740 == NULL) {
+    if (gTaskList == NULL) {
         return NULL;
     }
     while (1) {
-        Node *n = D_800BF740->next;
-        D_800BF740 = n;
+        Node *n = gTaskList->next;
+        gTaskList = n;
         if (n->count == -1) {
             continue;
         }
@@ -27,8 +27,8 @@ Node *func_80018DC4(void) {
             }
             n->flag = NULL;
         }
-        if (--D_800BF740->count == 0) {
-            return D_800BF740;
+        if (--gTaskList->count == 0) {
+            return gTaskList;
         }
     }
 }

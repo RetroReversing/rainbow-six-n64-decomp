@@ -1,6 +1,6 @@
 #include "common_local_source_940597839304.h"
 
-s32 func_8000CC60(s32);
+s32 playSound(s32);
 
 typedef struct {
     u8 pad0[8];
@@ -14,7 +14,7 @@ typedef struct {
     u8 wrap;
 } Slider;
 
-void func_8005A5C4(Slider *arg0, u8 arg1) {
+void sliderDecrement(Slider *arg0, u8 arg1) {
     if (*arg0->val != arg0->min || arg0->wrap) {
         *arg0->val -= arg0->step;
         if (*arg0->val < arg0->min) {
@@ -25,7 +25,7 @@ void func_8005A5C4(Slider *arg0, u8 arg1) {
             }
         }
         if (arg1 && arg0->sound) {
-            func_8000CC60(0x81);
+            playSound(0x81);
         }
     }
 }

@@ -12,12 +12,12 @@ typedef struct {
     s32 idx;
 } Obj;
 void func_8002E2B8(Obj *);
-void func_8002DD18(Obj *, s32, s32);
+void setActorAction(Obj *, s32, s32);
 
 void func_8002DDBC(Obj *);
 void func_8002DE24(Obj *arg0, s32 arg1, s32 arg2) {
     arg0->cur = arg0->items[arg0->idx];
     func_8002DDBC(arg0);
-    func_8002DD18(arg0, arg1, arg2);
+    setActorAction(arg0, arg1, arg2);
     func_8002E2B8(arg0);
 }

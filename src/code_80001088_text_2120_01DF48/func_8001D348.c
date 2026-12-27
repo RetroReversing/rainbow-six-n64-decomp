@@ -15,7 +15,7 @@ typedef struct {
 } Font;
 
 Entry *func_8001C828(s32);
-extern Font *D_8007E470;
+extern Font *gTextFont;
 
 f32 func_8001D348(u8 *arg0) {
     f32 width = 0.0f;
@@ -28,9 +28,9 @@ f32 func_8001D348(u8 *arg0) {
                 break;
             }
         } else if (*arg0 != ' ' && (e = func_8001C828(*arg0)) != NULL) {
-            width += (e->width + D_8007E470->spacing) * D_8007E470->scale;
+            width += (e->width + gTextFont->spacing) * gTextFont->scale;
         } else {
-            width += D_8007E470->spaceWidth * D_8007E470->scale;
+            width += gTextFont->spaceWidth * gTextFont->scale;
         }
         arg0++;
     }

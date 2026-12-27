@@ -24,23 +24,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800BB264;
-extern void *D_800BB26C;
+extern s32 audioVoiceCount;
+extern void *audioVoices;
 
 typedef struct { int field_0; unsigned char pad_4[64]; int field_44; } __repair_record_var_v1;
 void func_80067F6C(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_a3;
     void *var_v1;
 
-    var_v1 = D_800BB26C;
+    var_v1 = audioVoices;
     var_a3 = 0;
-    if (var_a3 < D_800BB264) {
+    if (var_a3 < audioVoiceCount) {
         do {
             var_a3 += 1;
             if (((__repair_record_var_v1*)var_v1)->field_44 == arg0) {
                 ((__repair_record_var_v1*)var_v1)->field_0 = (s32) ((((__repair_record_var_v1*)var_v1)->field_0 & arg1) | arg2);
             }
             var_v1 += 316;
-        } while (var_a3 < D_800BB264);
+        } while (var_a3 < audioVoiceCount);
     }
 }

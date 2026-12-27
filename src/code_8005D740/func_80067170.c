@@ -28,7 +28,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8006A870(f32);                             /* extern */
+f32 sinRad(f32);                             /* extern */
 
 f32 func_80067170(void *arg0) {
     f32 ret;
@@ -38,7 +38,7 @@ f32 func_80067170(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u16 *, 0xAA) - M2C_FIELD(arg0, u8 *, 0xB6);
     if (temp_v1 <= 0) {
         ret = 0.0f; } else {
-        temp_fv0 = func_8006A870((f32) temp_v1 * M2C_FIELD(arg0, f32 *, 0xDC)) * M2C_FIELD(arg0, f32 *, 0x20);
+        temp_fv0 = sinRad((f32) temp_v1 * M2C_FIELD(arg0, f32 *, 0xDC)) * M2C_FIELD(arg0, f32 *, 0x20);
         M2C_FIELD(arg0, f32 *, 0x68) = temp_fv0;
         ret = temp_fv0;
     }

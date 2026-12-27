@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80039DDC(void *);                          /* extern */
-extern s32 D_80083EFC;
+extern s32 gUnlimitedAmmo;
 extern f64 D_8008B358;
 
 void func_8003A14C(void *arg0) {
@@ -31,7 +31,7 @@ void func_8003A14C(void *arg0) {
 
     temp_a0 = arg0 + M2C_FIELD(arg0, u8 *, 0x52);
     temp_v1 = M2C_FIELD(temp_a0, u8 *, 0x41);
-    if ((temp_v1 != 0) && (D_80083EFC == 0)) {
+    if ((temp_v1 != 0) && (gUnlimitedAmmo == 0)) {
         M2C_FIELD(temp_a0, u8 *, 0x41) = (u8) (temp_v1 - 1);
     }
     temp_v0 = func_80039DDC(arg0);

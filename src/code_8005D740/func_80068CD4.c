@@ -22,7 +22,7 @@
 /* adapted from similar verified C in func_80068CD4 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Allocates the effect at `index` in the synth's FX table (records of 0x4C bytes, effect at +0x20),
  * initialises it, and returns it. */
-s32 func_80068D68(s32, s32, s32);
+s32 allocFxBuffers(s32, s32, s32);
 s32 func_8006DDF0(s32, s32, s32);
 s32 func_8006E480(s32, s32, s32);
 
@@ -31,7 +31,7 @@ s32 func_80068CD4(u8 *synth, s16 index, s32 arg2, s32 arg3) {
     s32 rec_off;
 
     rec_off = index * 0x4C;
-    func_80068D68(*(s32 *)(synth + 0x34) + rec_off + 0x20, arg2, arg3);
+    allocFxBuffers(*(s32 *)(synth + 0x34) + rec_off + 0x20, arg2, arg3);
     fx_rec = *(s32 *)(synth + 0x34) + rec_off;
     func_8006E480(fx_rec + 0x20, 1, fx_rec);
     func_8006DDF0(*(s32 *)(synth + 0x30), 2, *(s32 *)(synth + 0x34) + rec_off + 0x20);

@@ -16,8 +16,8 @@ typedef struct {
     Inner *b;           /* 0x78 */
     u8 pad7C[0x13C - 0x7C];
 } Ent;
-extern s32 D_800BB264;
-extern Ent *D_800BB26C;
+extern s32 audioVoiceCount;
+extern Ent *audioVoices;
 
 /* Returns the value of the voice channel with the given id (primary source, or fallback if primary is NULL), or 0 if none matches. */ s32 func_80066018(s32 id) {
     s32 index;
@@ -25,8 +25,8 @@ extern Ent *D_800BB26C;
     Inner *q;
 
     if (id != 0) {
-        channel = D_800BB26C;
-        for (index = 0; index < D_800BB264; index++, channel++) {
+        channel = audioVoices;
+        for (index = 0; index < audioVoiceCount; index++, channel++) {
             if (channel->id == id) {
                 if (channel->a == NULL) {
                     return channel->b->val;

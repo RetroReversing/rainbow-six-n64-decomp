@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8002E2B8(void *); /* matched callee */
-void func_80034590(void *arg0) {
+void startActorAlert(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x2C4) == 0) {
         func_8002E2B8(arg0);
         M2C_FIELD(arg0, s32 *, 0x2C4) = 8;

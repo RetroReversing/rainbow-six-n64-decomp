@@ -4,6 +4,6 @@
 s32 guRandom(void); /* matched callee */
 extern f64 D_80087B30;
 
-f32 func_800197B8(void) {
+f32 randomFloat(void) {
     return (f32) ((f64) (f32) guRandom() / D_80087B30);
 }

@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80005230(M2C_UNK);                       /* extern */
+void *allocEffect(M2C_UNK);                       /* extern */
 extern M2C_UNK func_8000AEC4;
 extern M2C_UNK func_8000AEE4;
 extern M2C_UNK func_8000AF88;
 
-void *func_8000AE60(void) {
+void *spawnAimLaser(void) {
     void *temp_v0;
 
-    temp_v0 = func_80005230(0);
+    temp_v0 = allocEffect(0);
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_8000AEC4;
         M2C_FIELD(temp_v0, M2C_UNK **, 8) = &func_8000AEE4;

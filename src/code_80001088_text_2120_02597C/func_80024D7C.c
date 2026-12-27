@@ -25,11 +25,11 @@ typedef struct {
 } Holder;
 
 void func_8000CC20(s32, s32);
-s32 func_8000CD60(s32, s32, s32);
+s32 startSound(s32, s32, s32);
 void func_8000D0C4(s32, s32);
 
 extern SndInfo *D_800BDD4C;
-extern Holder *D_800C20B0[];
+extern Holder *gDebugObj[];
 extern s32 D_800C4660;
 extern s32 D_800E6018;
 extern s32 D_800E93E4;
@@ -42,7 +42,7 @@ void func_80024D7C(void) {
     s32 vol;
 
     for (i = 0; i < D_800E6018; i++) {
-        obj = D_800C20B0[i]->obj;
+        obj = gDebugObj[i]->obj;
         if (obj != NULL && (obj->flags & 1)) {
             break;
         }
@@ -56,7 +56,7 @@ void func_80024D7C(void) {
                 if (D_800C4660 != 0) {
                     func_8000CC20(D_800C4660, 0x78);
                 }
-                D_800C4660 = func_8000CD60(info->id, vol, 0x80);
+                D_800C4660 = startSound(info->id, vol, 0x80);
             } else if (info->vol != D_800BDD4C->vol) {
                 func_8000D0C4(D_800C4660, vol);
             }

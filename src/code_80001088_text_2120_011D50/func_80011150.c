@@ -10,9 +10,9 @@ typedef struct {
     f32 m[4][4];
 } Mtx;
 
-void func_8000EFB8(Vec3f *);
+void vec3fNormalize(Vec3f *);
 void func_8000F100(Vec3f *, Vec3f *, Vec3f *);
-void func_8000F1CC(Vec3f *, Vec3f *);
+void vec3fCopy(Vec3f *, Vec3f *);
 
 #define ABS(x) ((x) < 0.0f ? -(x) : (x))
 #define VDIST(a, b) (ABS(ABS((a).x) - ABS((b).x)) + ABS(ABS((a).y) - ABS((b).y)) + ABS(ABS((a).z) - ABS((b).z)))
@@ -24,7 +24,7 @@ void func_80011150(Mtx *arg0, Vec3f *arg1) {
     f32 d1;
     f32 d2;
 
-    func_8000F1CC(&v3, arg1);
+    vec3fCopy(&v3, arg1);
     v1.x = 1.0f;
     v1.y = 0.0f;
     v1.z = 0.0f;
@@ -35,11 +35,11 @@ void func_80011150(Mtx *arg0, Vec3f *arg1) {
     d2 = VDIST(v2, v3);
     if (d1 < d2) {
         func_8000F100(&v1, &v2, &v3);
-        func_8000EFB8(&v1);
+        vec3fNormalize(&v1);
         func_8000F100(&v2, &v3, &v1);
     } else {
         func_8000F100(&v2, &v3, &v1);
-        func_8000EFB8(&v2);
+        vec3fNormalize(&v2);
         func_8000F100(&v1, &v2, &v3);
     }
     arg0->m[0][0] = v1.x;

@@ -17,10 +17,10 @@ typedef struct {
     Table *table;
 } Root;
 
-extern Root *D_8007E470;
+extern Root *gTextFont;
 
 Entry *func_8001C828(s32 arg0) {
-    Table *t = D_8007E470->table;
+    Table *t = gTextFont->table;
     s32 n = t->count;
     Entry *p = t->entries;
     s32 i = 0;

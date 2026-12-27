@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8001C428(s32);                           /* extern */
-void **func_800459C4(M2C_UNK, M2C_UNK *);           /* extern */
+void *spriteCreate(s32);                           /* extern */
+void **slabAlloc(M2C_UNK, M2C_UNK *);           /* extern */
 extern M2C_UNK func_80041F70;
 
 void **func_80041EF0(s32 arg0, void *arg1) {
     void **temp_s0;
     void *temp_v0;
 
-    temp_s0 = func_800459C4(4, &func_80041F70);
-    temp_v0 = func_8001C428(arg0);
+    temp_s0 = slabAlloc(4, &func_80041F70);
+    temp_v0 = spriteCreate(arg0);
     *temp_s0 = temp_v0;
     M2C_FIELD(temp_v0, u8 *, 0x34) = (u8) M2C_FIELD(arg1, u8 *, 0);
     M2C_FIELD(*temp_s0, u8 *, 0x35) = (u8) M2C_FIELD(arg1, u8 *, 1);

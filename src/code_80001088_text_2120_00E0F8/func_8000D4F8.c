@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK D_800E2FB0;
 
-s32 func_8000D4F8(void *arg0, s16 arg1, f32 arg2, s32 arg3) {
+s32 queueEffect(void *arg0, s16 arg1, f32 arg2, s32 arg3) {
     s32 var_a2;
     void *var_v1;
 

@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK gRenderState;
 
-s32 func_8001E2E0(void) {
+s32 heapCheckCanaries(void) {
     s32 temp_v0;
     s32 var_a1;
     void *var_a0;

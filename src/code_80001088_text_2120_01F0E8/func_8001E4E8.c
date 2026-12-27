@@ -10,7 +10,7 @@ typedef struct {
     u8 data[0xE];
 } Cont;
 
-void func_8001EC70(void);
+void waitForPakReady(void);
 void osContGetQuery(ContStatus *);
 s32 osContStartQuery(void *);
 s32 osRecvMesg(void *, void *, s32);
@@ -29,7 +29,7 @@ void func_8001E4E8(s32 arg0) {
     void *msg = NULL;
     s32 i;
 
-    func_8001EC70();
+    waitForPakReady();
     osContStartQuery(sMq);
     osRecvMesg(sMq, &msg, 1);
     osContGetQuery(status);

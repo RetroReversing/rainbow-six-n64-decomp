@@ -33,7 +33,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006BB00(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK osAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 s32 func_80076680();                                /* extern */
 extern M2C_UNK D_8008F330;
 extern M2C_UNK D_8008F334;
@@ -41,7 +41,7 @@ extern M2C_UNK D_A0000000;
 
 s32 siWriteWordChecked(s32 arg0, s32 arg1) {
     if (arg0 & 3) {
-        func_8006BB00(&D_8008F330, &D_8008F334, 0x34);
+        osAssertFail(&D_8008F330, &D_8008F334, 0x34);
     }
     if (func_80076680() != 0) {
         return -1;

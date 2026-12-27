@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80053F90(M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawRectRgba(M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 extern M2C_UNK gRenderState;
 extern M2C_UNK D_800E2FB0;
 
 void func_800543DC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_80053F90(0, 0, M2C_FIELD(&gRenderState, s32 *, 0x518EC), M2C_FIELD(&D_800E2FB0, s32 *, 0x306C), arg0, arg1, arg2, arg3);
+    drawRectRgba(0, 0, M2C_FIELD(&gRenderState, s32 *, 0x518EC), M2C_FIELD(&D_800E2FB0, s32 *, 0x306C), arg0, arg1, arg2, arg3);
 }

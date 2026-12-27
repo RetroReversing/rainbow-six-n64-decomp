@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001BF18(void **, s32); /* matched callee */
-void func_800412AC(void *, void *); /* matched callee */
-void func_80042674(void *arg0, s32 arg1) {
-    func_8001BF18(arg0 + 0x10, arg1);
+s32 nodeListRemove(void **, s32); /* matched callee */
+void tblCopy(void *, void *); /* matched callee */
+void objDetachChild(void *arg0, s32 arg1) {
+    nodeListRemove(arg0 + 0x10, arg1);
     if ((M2C_FIELD(arg1, s32 *, 0x28) & 0xA) == 8) {
-        func_800412AC(M2C_FIELD(arg0, M2C_UNK **, 0xC), M2C_FIELD(arg1, M2C_UNK **, 0xC));
+        tblCopy(M2C_FIELD(arg0, M2C_UNK **, 0xC), M2C_FIELD(arg1, M2C_UNK **, 0xC));
     }
 }

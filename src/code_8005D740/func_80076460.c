@@ -23,20 +23,20 @@
 /* adapted from similar verified C in func_8009B4F0 in V-RALLY (matched), with its names changed by decompdecomp */
 /* identical to func_80095990 in V-RALLY (matched), with its names changed by decompdecomp */
 s32 osVirtualToPhysical();
-s32 func_8006BB00();
+s32 osAssertFail();
 s32 func_800763F0();
 extern char D_8008F410[];
 extern char D_8008F414[];
 
 s32 __osSpRawStartDma(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 & 7) {
-        func_8006BB00(D_8008F410, D_8008F414, 0x3A);
+        osAssertFail(D_8008F410, D_8008F414, 0x3A);
     }
     if (arg2 & 7) {
-        func_8006BB00(D_8008F410, D_8008F414, 0x3B);
+        osAssertFail(D_8008F410, D_8008F414, 0x3B);
     }
     if (arg3 & 7) {
-        func_8006BB00(D_8008F410, D_8008F414, 0x3C);
+        osAssertFail(D_8008F410, D_8008F414, 0x3C);
     }
     if (func_800763F0() != 0) {
         return -1;

@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80067B58(void *, s32, M2C_UNK, M2C_UNK, s32); /* extern */
-extern s32 D_800BB288;
+s32 startSeqOnVoice(void *, s32, M2C_UNK, M2C_UNK, s32); /* extern */
+extern s32 gSeqDefaultBank;
 extern void *D_800BB298;
 extern void *D_800BB29C;
 
@@ -28,17 +28,17 @@ s32 func_80065740(s32 arg0) {
     if (var_a0 == NULL) {
         var_a0 = D_800BB298;
         if (var_a0 == NULL) {
-            D_800BB288 = 0;
+            gSeqDefaultBank = 0;
             return 0;
         }
         goto block_4;
     }
     D_800BB29C = NULL;
 block_4:
-    if (D_800BB288 == 0) {
-        D_800BB288 = M2C_FIELD(var_a0, s32 *, 0x10);
+    if (gSeqDefaultBank == 0) {
+        gSeqDefaultBank = M2C_FIELD(var_a0, s32 *, 0x10);
     }
-    temp_v0 = func_80067B58(var_a0, arg0, 0x80, 0x80, -1);
-    D_800BB288 = 0;
+    temp_v0 = startSeqOnVoice(var_a0, arg0, 0x80, 0x80, -1);
+    gSeqDefaultBank = 0;
     return temp_v0;
 }

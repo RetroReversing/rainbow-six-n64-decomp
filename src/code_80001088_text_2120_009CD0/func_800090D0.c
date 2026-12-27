@@ -1,6 +1,6 @@
 #include "common.h"
 
-void *func_80005230(s32);
+void *allocEffect(s32);
 extern s32 D_800894CC;
 extern s32 func_8000914C;
 extern s32 func_80009190;
@@ -23,7 +23,7 @@ void *func_800090D0(void) {
     void *temp_v0;
     s32 temp_val;
 
-    temp_v0 = func_80005230(3);
+    temp_v0 = allocEffect(3);
     if (temp_v0 != NULL) {
         temp_val = D_800894CC;
         (((Rec_func_800090D0_temp_v0 *) temp_v0)->m4) = &func_8000914C;

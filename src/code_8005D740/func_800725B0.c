@@ -48,7 +48,7 @@ typedef struct {
 } OSContStatus;
 
 extern u8 D_800E93A0[];
-extern u8 D_800C46F4;
+extern u8 gContChannelCount;
 
 void func_800725B0(u8 *pattern, OSContStatus *data)
 {
@@ -59,7 +59,7 @@ void func_800725B0(u8 *pattern, OSContStatus *data)
 
     ptr = D_800E93A0;
 
-    for (i = 0; i < D_800C46F4; i++, ptr += sizeof(requestformat), data++) {
+    for (i = 0; i < gContChannelCount; i++, ptr += sizeof(requestformat), data++) {
         requestformat = *((__OSContRequesFormat *)ptr);
         data->errno = ((requestformat.rxsize & 0xC0) >> 4);
 

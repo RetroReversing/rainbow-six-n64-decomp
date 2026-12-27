@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80018964(void *, void *); /* matched callee */
+f32 quatDot(void *, void *); /* matched callee */
 void func_800188E0(void *arg0) {
     f32 temp_fv0;
 
-    temp_fv0 = func_80018964(arg0, arg0);
+    temp_fv0 = quatDot(arg0, arg0);
     if (temp_fv0 != 0.0f) {
         M2C_FIELD(arg0, f32 *, 0) = (f32) (-M2C_FIELD(arg0, f32 *, 0) / temp_fv0);
         M2C_FIELD(arg0, f32 *, 4) = (f32) (-M2C_FIELD(arg0, f32 *, 4) / temp_fv0);

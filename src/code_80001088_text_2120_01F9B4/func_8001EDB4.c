@@ -3,7 +3,7 @@
 extern u8 D_8007E530[];
 extern u8 D_8007E531[];
 
-void func_8001EDB4(u8 *arg0, u8 *arg1, s32 arg2) {
+void convertToFontChars(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 i;
     s32 j;
     s32 found;

@@ -20,12 +20,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80067540();                            /* extern */
-extern s32 D_800BB28C;
+M2C_UNK relocateSoundBank();                            /* extern */
+extern s32 gSeqFallbackBank;
 
 void func_80065D84(s32 arg0) {
-    func_80067540();
-    if (D_800BB28C == 0) {
-        D_800BB28C = arg0;
+    relocateSoundBank();
+    if (gSeqFallbackBank == 0) {
+        gSeqFallbackBank = arg0;
     }
 }

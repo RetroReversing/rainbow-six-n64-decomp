@@ -65,24 +65,24 @@ typedef struct {
 } Particle;
 
 f32 Vec3f_Sub(Vec3f *, Vec3f *, Vec3f *);
-f32 func_8000EF88(Vec3f *, Vec3f *);
-void func_8000F1CC(Vec3f *, Vec3f *);
+f32 vec3Dot(Vec3f *, Vec3f *);
+void vec3fCopy(Vec3f *, Vec3f *);
 void func_8000F1E8(Vec3f *, Vec3f *);
-Particle *func_80005230(s32);
-void func_800083E0(Obj *, Vec3f *);
-void func_8000D4F8(Vec3f *, s32, f32, s32);
-void func_80010D3C(void *, f32, f32, f32);
-void func_80010D78(void *, void *);
+Particle *allocEffect(s32);
+void shatterGlassPane(Obj *, Vec3f *);
+void queueEffect(Vec3f *, s32, f32, s32);
+void setMatrixTranslation(void *, f32, f32, f32);
+void floatMtxToFixed(void *, void *);
 void func_80011150(void *, Vec3f *);
-f32 func_800197B8(void);
+f32 randomFloat(void);
 f32 func_800197F4(void);
-s32 func_8001989C(s32, s32);
-void func_8003DFEC(s32, Vec3f *, f32, s32);
+s32 randomRange(s32, s32);
+void alertNearbyActors(s32, Vec3f *, f32, s32);
 
-extern Decal *D_8007C5F0;
+extern Decal *gItems;
 extern s32 D_8007C5F4;
-extern s32 D_8007E5B0;
-extern Level *D_8007E6A0;
+extern s32 gSweepSeed;
+extern Level *gCurLevel;
 extern s32 D_800871E0;
 extern s32 D_8008948C;
 extern s32 D_80089490;
@@ -93,13 +93,13 @@ extern s32 D_800894A0;
 extern s32 D_800894A4;
 extern s32 D_800894C4;
 extern s32 D_800894D0;
-extern s32 D_800C1F7C;
-extern s32 D_800C4610;
-extern s32 D_800C46F8;
+extern s32 gBounceEffectType;
+extern s32 gItemNextSlot;
+extern s32 gItemCount;
 
 extern s32 func_80007BE0;
 extern s32 func_80007C70;
-extern s32 func_80008100;
+extern s32 updateParticle;
 extern s32 func_8000838C;
 extern s32 func_8000B630;
 extern s32 func_8000B648;
@@ -119,11 +119,11 @@ void func_80006D8C(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
     Particle *p;
     s32 tex;
 
-    norm.x = D_8007E6A0->normals[arg2->normIdx].x;
-    norm.y = D_8007E6A0->normals[arg2->normIdx].y;
-    norm.z = D_8007E6A0->normals[arg2->normIdx].z;
+    norm.x = gCurLevel->normals[arg2->normIdx].x;
+    norm.y = gCurLevel->normals[arg2->normIdx].y;
+    norm.z = gCurLevel->normals[arg2->normIdx].z;
     Vec3f_Sub(&dir, arg1, arg0);
-    if (func_8000EF88(&dir, &norm) >= 0.0) {
+    if (vec3Dot(&dir, &norm) >= 0.0) {
         func_8000F1E8(&norm, &norm);
     }
 
@@ -153,13 +153,13 @@ void func_80006D8C(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
         case 0x30:
             if (!(arg2->flags & 0x400)) {
                 if (arg2->objIdx != 0xFF) {
-                    obj = &D_8007E6A0->objs[arg2->objIdx];
+                    obj = &gCurLevel->objs[arg2->objIdx];
                     if (obj->unk20 == &D_800871E0) {
-                        func_800083E0(obj, arg1);
+                        shatterGlassPane(obj, arg1);
                         obj->flags |= 2;
-                        for (i = 0; i < D_800C46F8; i++) {
-                            if (D_8007C5F0[i].objIdx == arg2->objIdx) {
-                                D_8007C5F0[i].active = 0;
+                        for (i = 0; i < gItemCount; i++) {
+                            if (gItems[i].objIdx == arg2->objIdx) {
+                                gItems[i].active = 0;
                             }
                         }
                     } else {
@@ -208,33 +208,33 @@ void func_80006D8C(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
         decalTex = 0;
     }
 
-    if (sfx != 0 && D_8007C5F4 != D_8007E5B0) {
-        D_8007C5F4 = D_8007E5B0;
-        func_8003DFEC(arg3, arg1, 60.0f, 1);
-        func_8000D4F8(arg1, D_800C1F7C, func_800197F4() * 2.0, sfx);
-        if (D_8007E5B0 & 1) {
-            func_8000D4F8(arg1, D_800C1F7C, 0.0f, 0x2F);
+    if (sfx != 0 && D_8007C5F4 != gSweepSeed) {
+        D_8007C5F4 = gSweepSeed;
+        alertNearbyActors(arg3, arg1, 60.0f, 1);
+        queueEffect(arg1, gBounceEffectType, func_800197F4() * 2.0, sfx);
+        if (gSweepSeed & 1) {
+            queueEffect(arg1, gBounceEffectType, 0.0f, 0x2F);
         } else {
-            func_8000D4F8(arg1, D_800C1F7C, 0.0f, 0x30);
+            queueEffect(arg1, gBounceEffectType, 0.0f, 0x30);
         }
     }
 
     if (decalTex != 0) {
-        decal = &D_8007C5F0[D_800C4610];
+        decal = &gItems[gItemNextSlot];
         decal->active = decalTex;
         func_80011150(mtx, &norm);
-        func_80010D3C(mtx, off.x, off.y, off.z);
-        func_80010D78(mtx, decal->mtx);
-        decal->life = func_800197B8() * 0.15 + 0.15;
-        decal->sector = D_8007E6A0->sectors + (arg2->sectorIdx * 0x60);
+        setMatrixTranslation(mtx, off.x, off.y, off.z);
+        floatMtxToFixed(mtx, decal->mtx);
+        decal->life = randomFloat() * 0.15 + 0.15;
+        decal->sector = gCurLevel->sectors + (arg2->sectorIdx * 0x60);
         decal->objIdx = arg2->objIdx;
-        D_800C4610++;
-        if (D_800C4610 >= D_800C46F8) {
-            D_800C4610 = 0;
+        gItemNextSlot++;
+        if (gItemNextSlot >= gItemCount) {
+            gItemNextSlot = 0;
         }
     }
 
-    p = func_80005230(3);
+    p = allocEffect(3);
     if (p != NULL) {
         p->pos.x = arg1->x + norm.x * 10.16;
         p->pos.y = arg1->y + norm.y * 10.16;
@@ -251,7 +251,7 @@ void func_80006D8C(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
         p->life = 0.05f;
     }
 
-    p = func_80005230(3);
+    p = allocEffect(3);
     if (p != NULL) {
         p->pos.x = arg1->x + norm.x * 15.24;
         p->pos.y = arg1->y + norm.y * 15.24;
@@ -267,16 +267,16 @@ void func_80006D8C(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
         p->a = 0xFF;
         p->tex = t; }
         p->life = 0.05f;
-        p->rotZ = func_800197B8() * 360.0;
+        p->rotZ = randomFloat() * 360.0;
     }
 
     if (sparkTex != 0) {
-        count = func_8001989C(3, 6);
+        count = randomRange(3, 6);
         for (i = 0; i < count; i++) {
-            p = func_80005230(3);
+            p = allocEffect(3);
             if (p != NULL) {
-                func_8000F1CC(&p->pos, &off);
-                p->update = &func_80008100;
+                vec3fCopy(&p->pos, &off);
+                p->update = &updateParticle;
                 p->draw = &func_8000838C;
                 p->unk0 = 0x1F;
                 p->r = 0xFF;
@@ -284,10 +284,10 @@ void func_80006D8C(Vec3f *arg0, Vec3f *arg1, Hit *arg2, s32 arg3) {
                 p->b = 0xFF;
                 p->a = 0xFF;
                 p->tex = sparkTex;
-                p->life = func_800197B8() + 0.25;
-                p->rotX = func_800197B8() * 360.0;
-                p->rotY = func_800197B8() * 360.0;
-                p->rotZ = func_800197B8() * 360.0;
+                p->life = randomFloat() + 0.25;
+                p->rotX = randomFloat() * 360.0;
+                p->rotY = randomFloat() * 360.0;
+                p->rotZ = randomFloat() * 360.0;
                 p->vel.x = norm.x * 4.0 + func_800197F4() * 4.0;
                 p->vel.y = norm.y * 4.0 + func_800197F4() * 4.0;
                 p->vel.z = norm.z * 4.0 + func_800197F4() * 4.0;

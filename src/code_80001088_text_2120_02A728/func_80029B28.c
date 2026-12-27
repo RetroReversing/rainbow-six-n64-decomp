@@ -1,7 +1,7 @@
 #include "common_local_source_940597838479.h"
 
-void func_80029B84(void);
-void func_80029E30(void);
+void recordReplayFrame(void);
+void playReplayFrame(void);
 extern s32 gRenderState;
 
 void func_80029B28(void) {
@@ -9,10 +9,10 @@ void func_80029B28(void) {
     case 0:
         break;
     case 1:
-        func_80029B84();
+        recordReplayFrame();
         break;
     case 2:
-        func_80029E30();
+        playReplayFrame();
         break;
     }
 }

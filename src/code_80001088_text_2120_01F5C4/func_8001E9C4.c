@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
-M2C_UNK func_8001E7F0();                            /* extern */
+M2C_UNK pollMergedControllers();                            /* extern */
 extern M2C_UNK gRenderState;
 
 void func_8001E9C4(void) {
@@ -31,6 +31,6 @@ void func_8001E9C4(void) {
         if (*sp10 != 1) {
             continue;
         }
-        func_8001E7F0();
+        pollMergedControllers();
     }
 }

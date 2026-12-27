@@ -2,7 +2,7 @@
 
 #define FTOFIX32(x) (s32)((x) * 65536.0)
 
-void func_80010D78(f32 mf[4][4], s32 *m) {
+void floatMtxToFixed(f32 mf[4][4], s32 *m) {
     s32 i;
     s32 e0, e1, e2, e3;
     s32 *ai, *af;

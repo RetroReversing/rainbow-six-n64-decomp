@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8002498C();                              /* extern */
+void *findObjectiveTarget();                              /* extern */
 extern f64 D_8008B410;
 
 void func_8003B58C(void) {
@@ -28,7 +28,7 @@ void func_8003B58C(void) {
     s32 var_v0;
     void *temp_v0;
 
-    temp_v0 = func_8002498C();
+    temp_v0 = findObjectiveTarget();
     if (temp_v0 != NULL) {
         temp_v1 = M2C_FIELD(temp_v0, s32 *, 0);
         if (!(temp_v1 & 0x40) && ((temp_f2 = (f64) M2C_FIELD(temp_v0, f32 *, 0x54), (temp_f2 == 0.0)) || (temp_f2 == D_8008B410))) {

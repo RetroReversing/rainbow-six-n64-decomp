@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80062E8C(M2C_UNK *, void *);           /* extern */
-M2C_UNK func_800634E8(M2C_UNK *, s32);              /* extern */
+M2C_UNK unpackPackedFlags(M2C_UNK *, void *);           /* extern */
+M2C_UNK encodePasswordChars(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK gRenderState;
 
 void func_80060C1C(s32 arg0) {
     M2C_UNK sp10;
 
-    func_80062E8C(&sp10, (char *)&gRenderState + 0x32628);
-    func_800634E8(&sp10, arg0);
+    unpackPackedFlags(&sp10, (char *)&gRenderState + 0x32628);
+    encodePasswordChars(&sp10, arg0);
 }

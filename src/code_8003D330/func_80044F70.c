@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800848F0;
+extern void *gMenuScroll;
 
-void func_80044F70(s32 *arg0, s32 *arg1) {
-    if (D_800848F0 != NULL) {
-        *arg0 = (s32) **M2C_FIELD(M2C_FIELD(D_800848F0, M2C_UNK **, 4), s16 ***, 0xC);
-        *arg1 = (s32) M2C_FIELD(*M2C_FIELD(M2C_FIELD(D_800848F0, M2C_UNK **, 4), void ***, 0xC), s16 *, 2);
+void getMenuScrollPos(s32 *arg0, s32 *arg1) {
+    if (gMenuScroll != NULL) {
+        *arg0 = (s32) **M2C_FIELD(M2C_FIELD(gMenuScroll, M2C_UNK **, 4), s16 ***, 0xC);
+        *arg1 = (s32) M2C_FIELD(*M2C_FIELD(M2C_FIELD(gMenuScroll, M2C_UNK **, 4), void ***, 0xC), s16 *, 2);
     }
 }

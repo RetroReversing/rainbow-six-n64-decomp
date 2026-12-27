@@ -45,6 +45,6 @@ extern f32 m2c_fbits;
 
 M2C_UNK guRandom();                            /* extern */
 
-void func_80019798(void) {
+void advanceRandom(void) {
     guRandom();
 }

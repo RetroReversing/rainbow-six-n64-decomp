@@ -18,15 +18,15 @@ typedef struct {
 } Manager;
 
 extern Manager *D_800BFB6C;
-s32 func_80021F50(s32);
-s32 func_80028624(s32, s16 *, s32);
+s32 getTexTable(s32);
+s32 scrollTexCoords(s32, s16 *, s32);
 
 void func_8002AB3C(void) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
         if (D_800BFB6C->slots[i + 1].inner->flags & 1) {
-            func_80028624(func_80021F50(D_800BFB6C->slots[i + 1].inner->resId + 0x200000), &D_800BFB6C->out[i], 0x10);
+            scrollTexCoords(getTexTable(D_800BFB6C->slots[i + 1].inner->resId + 0x200000), &D_800BFB6C->out[i], 0x10);
         } else {
             D_800BFB6C->out[i] = 0;
         }

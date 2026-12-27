@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8002716C(s32, M2C_UNK *);                /* extern */
+void *findTriBelow(s32, M2C_UNK *);                /* extern */
 M2C_UNK func_80028420(s32, void *, M2C_UNK *, f32); /* extern */
 M2C_UNK func_8002850C(s32);                         /* extern */
 extern M2C_UNK D_8007C620;
-extern void *D_8007E6A0;
+extern void *gCurLevel;
 extern f64 D_80087460;
 
 void func_8000B060(void *arg0) {
@@ -32,7 +32,7 @@ void func_8000B060(void *arg0) {
     u8 temp_a0;
     void *temp_v0;
 
-    temp_v0 = func_8002716C(arg0 + 0x20, sp10);
+    temp_v0 = findTriBelow(arg0 + 0x20, sp10);
     if (temp_v0 == NULL)
     {
       var_a0 = 0;
@@ -42,7 +42,7 @@ void func_8000B060(void *arg0) {
         temp_a0 = M2C_FIELD(temp_v0, u8 *, 0xF);
         if (temp_a0 != 0xFF)
         {
-            var_a0 = M2C_FIELD(D_8007E6A0, s32 *, 0x1C) + (temp_a0 * 0x60);
+            var_a0 = M2C_FIELD(gCurLevel, s32 *, 0x1C) + (temp_a0 * 0x60);
         }
         else
         {

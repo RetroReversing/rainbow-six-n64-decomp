@@ -6,7 +6,7 @@ s32 func_8001BA90();
 s32 func_8001BB64();
 s32 func_8001BB8C();
 
-void func_8001B998(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void updateBonePose(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8001BA10(arg0, arg2);
     func_8001BA90(arg1, arg2);
     func_8001BB64(arg0, arg2, arg3);

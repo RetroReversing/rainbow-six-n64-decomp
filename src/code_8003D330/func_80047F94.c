@@ -18,27 +18,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001BF94(void **, void *);             /* extern */
-void *func_800459C4(M2C_UNK, M2C_UNK *);            /* extern */
-M2C_UNK func_8007A820(s32, s32);                    /* extern */
+M2C_UNK nodeListPush(void **, void *);             /* extern */
+void *slabAlloc(M2C_UNK, M2C_UNK *);            /* extern */
+M2C_UNK strCompare(s32, s32);                    /* extern */
 M2C_UNK strcpy(void *, s32);                 /* extern */
 extern void *D_8008495C;
 extern M2C_UNK func_800463E4;
 
-void func_80047F94(s32 arg0, s32 arg1, s32 arg2) {
+void addMenuButton(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
     void *var_s2;
 
     var_s2 = D_8008495C;
-    temp_v0 = func_800459C4(0x28, &func_800463E4);
+    temp_v0 = slabAlloc(0x28, &func_800463E4);
     strcpy(temp_v0, arg0);
     M2C_FIELD(temp_v0, s32 *, 0x20) = arg1;
     M2C_FIELD(temp_v0, s32 *, 0x24) = arg2;
     if (var_s2 != NULL) {
         do {
-            func_8007A820(M2C_FIELD(var_s2, s32 *, 0), arg0);
+            strCompare(M2C_FIELD(var_s2, s32 *, 0), arg0);
             var_s2 = M2C_FIELD(var_s2, M2C_UNK **, 4);
         } while (var_s2 != NULL);
     }
-    func_8001BF94(&D_8008495C, temp_v0);
+    nodeListPush(&D_8008495C, temp_v0);
 }

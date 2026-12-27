@@ -21,8 +21,8 @@ typedef struct {
 } Anim;
 
 void func_80018650(Vec4 *, Vec4 *);
-void func_80018A50(Vec4 *, Vec4 *, Vec4 *, f32);
-void func_80018C14(Vec4 *, Vec4 *, Vec4 *, f32);
+void slerpQuat(Vec4 *, Vec4 *, Vec4 *, f32);
+void lerpQuat(Vec4 *, Vec4 *, Vec4 *, f32);
 f32 func_8001A958(Anim *, f32, s16);
 
 void func_8001AF04(Anim *arg0) {
@@ -38,9 +38,9 @@ void func_8001AF04(Anim *arg0) {
         Vec4 *k0 = &arg0->keys[idx];
         Vec4 *k1 = &arg0->keys[idx + 1];
         if (arg0->flags & 8) {
-            func_80018C14(out, k0, k1, t);
+            lerpQuat(out, k0, k1, t);
         } else {
-            func_80018A50(out, k0, k1, t);
+            slerpQuat(out, k0, k1, t);
         }
     }
 }

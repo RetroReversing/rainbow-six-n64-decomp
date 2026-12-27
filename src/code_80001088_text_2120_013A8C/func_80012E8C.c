@@ -2,7 +2,7 @@
 
 extern u16 D_8007D908[];
 
-f32 func_80012E8C(f32 arg0) {
+f32 dotToAngleDeg(f32 arg0) {
     f32 x = arg0;
     s32 idx;
     f32 r;

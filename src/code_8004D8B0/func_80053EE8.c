@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80056D8C(void *);                          /* extern */
-M2C_UNK func_80057CB4(void *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+s32 mapObjGetFloorId(void *);                          /* extern */
+M2C_UNK mapObjGetScaledEdges(void *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern M2C_UNK gRenderState;
 
 void func_80053EE8(s32 arg0, s32 *arg1, M2C_UNK arg2, M2C_UNK arg3, s32 arg4, s32 arg5) {
     void *temp_s0;
 
     temp_s0 = (arg0 * 0x94) + ((char *)&gRenderState + 0x256B8);
-    *arg1 = func_80056D8C(temp_s0);
-    func_80057CB4(temp_s0, arg2, arg3, arg4, arg5);
+    *arg1 = mapObjGetFloorId(temp_s0);
+    mapObjGetScaledEdges(temp_s0, arg2, arg3, arg4, arg5);
 }

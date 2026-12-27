@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006BB00(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern void *D_800848F0;
+M2C_UNK osAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+extern void *gMenuScroll;
 extern M2C_UNK D_8008C598;
 extern M2C_UNK D_8008C59C;
 
 void func_80044E98(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
-    if (D_800848F0 != NULL) {
+    if (gMenuScroll != NULL) {
         if (arg2 == 0.0f) {
-            func_8006BB00(&D_8008C598, &D_8008C59C, 0xCA);
+            osAssertFail(&D_8008C598, &D_8008C59C, 0xCA);
         }
-        M2C_FIELD(D_800848F0, s32 *, 0x14) = arg0;
-        M2C_FIELD(D_800848F0, s32 *, 0x18) = arg1;
-        M2C_FIELD(D_800848F0, f32 *, 0x1C) = arg2;
-        M2C_FIELD(D_800848F0, s32 *, 0x20) = arg3;
+        M2C_FIELD(gMenuScroll, s32 *, 0x14) = arg0;
+        M2C_FIELD(gMenuScroll, s32 *, 0x18) = arg1;
+        M2C_FIELD(gMenuScroll, f32 *, 0x1C) = arg2;
+        M2C_FIELD(gMenuScroll, s32 *, 0x20) = arg3;
     }
 }

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8003EC48(void *); /* matched callee */
-M2C_UNK func_8001E030(void *);                      /* extern */
+M2C_UNK heapFree(void *);                      /* extern */
 
 void func_8003EC00(void *arg0) {
     void *temp_a0;
@@ -29,7 +29,7 @@ void func_8003EC00(void *arg0) {
     func_8003EC48(arg0);
     temp_a0 = M2C_FIELD(temp_s0, M2C_UNK **, 0x28);
     if (temp_a0 != NULL) {
-        func_8001E030(temp_a0);
+        heapFree(temp_a0);
     }
-    func_8001E030(temp_s0);
+    heapFree(temp_s0);
 }

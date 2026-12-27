@@ -1,0 +1,65 @@
+#include "common_local_source_940597838369.h"
+
+extern volatile u32 gObjAnimTick;
+extern volatile u32 gObjAnimLastTick;
+extern u32 gObjAnimFrameTicks;
+extern void *gMainAnimChain;
+extern s32 gSweepSeed;
+extern s32 gPaused;
+extern u8 D_80087DA4[];
+extern u8 D_800BF040[];
+extern f32 gGravity;
+extern f32 gFrameTime;
+void osCreateMesgQueue(void *, void *, s32);
+void func_8000E698(void *, void *, void *);
+void runLevelLoop(void);
+void updateFrameTime(void);
+void profileStart(s32, void *);
+void pollPads(void);
+void func_80029B28(void);
+void func_8000D324(void);
+void func_8001C148(void);
+void func_800147BC(void);
+void func_8000D394(void);
+void func_8000DA50(void);
+void animAdvanceChain(void *, f32);
+void func_80011C4C(void);
+void func_8001D850(s32);
+void profileStop(s32);
+/* Main game loop. Starts the level thread, then each frame: advances the random
+ * seed and frame timing, polls the pads, runs the level and camera updates
+ * (skipped while paused), and waits until the animation tick has moved on by
+ * gObjAnimFrameTicks before starting the next frame. */
+void gameMainLoop(void) {
+    u8 mq[0x18];
+    void *msgs[8];
+    u8 client[8];
+
+    osCreateMesgQueue(mq, msgs, 8);
+    func_8000E698(D_800BF040, client, mq);
+    spawnTask(0x400, 0x5000, runLevelLoop, 0, 0x800);
+    while (1) {
+        gSweepSeed++;
+        updateFrameTime();
+        gGravity = gFrameTime * 1.0837333333333334;
+        profileStart(0, D_80087DA4);
+        pollPads();
+        func_80029B28();
+        func_8000D324();
+        if (gPaused == 0) {
+            func_8001C148();
+        }
+        func_800147BC();
+        if (gPaused == 0) {
+            func_8000D394();
+            func_8000DA50();
+            animAdvanceChain(gMainAnimChain, 1.0f);
+        }
+        func_80011C4C();
+        while (gObjAnimTick - gObjAnimLastTick < gObjAnimFrameTicks) {
+        }
+        gObjAnimLastTick = gObjAnimTick;
+        func_8001D850(1);
+        profileStop(0);
+    }
+}

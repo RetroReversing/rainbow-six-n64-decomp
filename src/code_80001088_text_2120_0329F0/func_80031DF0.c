@@ -17,28 +17,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80031D58(s32, s32); /* matched callee */
-void func_80058E80(s32, f32); /* matched callee */
+s32 isActorAction(s32, s32); /* matched callee */
+void setHudBarValue(s32, f32); /* matched callee */
 M2C_UNK func_8002DE9C(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_80031E9C();                            /* extern */
+M2C_UNK nullActorHook();                            /* extern */
 
 void func_80031DF0(void *arg0) {
     s32 temp_s0;
 
-    func_80031E9C();
+    nullActorHook();
     if (M2C_FIELD(arg0, s32 *, 0x778) != 0) {
-        func_80058E80(M2C_FIELD(arg0, s32 *, 0x764) - 1, 1.0f);
+        setHudBarValue(M2C_FIELD(arg0, s32 *, 0x764) - 1, 1.0f);
         M2C_FIELD(arg0, s32 *, 0x778) = 0;
     }
     M2C_FIELD(arg0, s32 *, 0x764) = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = (s32) (M2C_FIELD(arg0, s32 *, 0x80) & ~4);
-    if (func_80031D58((s32) arg0, 0x1B) != 0) {
+    if (isActorAction((s32) arg0, 0x1B) != 0) {
         temp_s0 = M2C_FIELD(arg0, s32 *, 0x2C0);
         func_8002DE9C(arg0, 0x37, 0);
         M2C_FIELD(arg0, s32 *, 0x2C0) = temp_s0;
         return;
     }
-    if (func_80031D58((s32) arg0, 0x37) == 0) {
+    if (isActorAction((s32) arg0, 0x37) == 0) {
         func_8002DE9C(arg0, 0, 0);
     }
 }

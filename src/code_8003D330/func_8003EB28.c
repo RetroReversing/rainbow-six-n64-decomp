@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001FCF0(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK memSet(void *, M2C_UNK, M2C_UNK);    /* extern */
 
 void func_8003EB28(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    func_8001FCF0(arg1, 0, 0x34);
+    memSet(arg1, 0, 0x34);
     M2C_FIELD(arg1, M2C_UNK **, 0x24) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0x54);
     M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x54), M2C_UNK **, 0x20) = arg1;
     M2C_FIELD(arg0, M2C_UNK **, 0x54) = arg1;
