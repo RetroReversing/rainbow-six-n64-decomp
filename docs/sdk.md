@@ -8,7 +8,7 @@ Code that came with the console's SDK or another library, not written for this g
 
 | Library | Version | Functions | Code |
 | --- | --- | --- | --- |
-| libultra |  | 90: [osAfterPreNMI](../progress/src/osAfterPreNMI.c "[[osAfterPreNMI]]"), [guMtxCatL](../src/code_8005D740/guMtxCatL.c "[[guMtxCatL]]"), [guMtxXFML](../progress/src/guMtxXFML.c "[[guMtxXFML]]"), [guOrthoF](../progress/src/guOrthoF.c "[[guOrthoF]]"), [guOrtho](../src/code_8005D740/guOrtho.c "[[guOrtho]]"), … | 18,656 bytes |
+| libultra |  | 90: [osAfterPreNMI](../progress/src/osAfterPreNMI.c "[[osAfterPreNMI]]"), [guMtxCatL](../src/code_8005D740/guMtxCatL.c "[[guMtxCatL]]"), [guMtxXFML](../progress/src/guMtxXFML.c "[[guMtxXFML]]"), [guOrthoF](../progress/src/guOrthoF.c "[[guOrthoF]]"), [guOrtho](../src/util/guOrtho.c "[[guOrtho]]"), … | 18,656 bytes |
 | naudio |  | 33: [alEnvmixerNew](../progress/src/alEnvmixerNew.c "[[alEnvmixerNew]]"), [alLoadNew](../progress/src/alLoadNew.c "[[alLoadNew]]"), [alResampleNew](../progress/src/alResampleNew.c "[[alResampleNew]]"), [alAuxBusNew](../progress/src/alAuxBusNew.c "[[alAuxBusNew]]"), [alMainBusNew](../progress/src/alMainBusNew.c "[[alMainBusNew]]"), … | 10,816 bytes |
 | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 |  | 22: `osGetTime`, `osSetEventMesg`, `osStopThread`, `__osTimerServicesInit`, `alFxNew`, … | 10,324 bytes |
 | decompals/ultralib e24c836796df |  | 12: `__osPfsReleasePages`, `osPfsReadWriteFile`, `__osPfsRequestData`, `osPfsInitPak`, `osCartRomInit`, … | 8,852 bytes |
@@ -52,9 +52,9 @@ None recognised.
 | `0x8006A130` | [guMtxCatL](../src/code_8005D740/guMtxCatL.c "[[guMtxCatL]]") | `guMtxCatL` | libultra | Multiplies two fixed-point 4x4 matrices. | Its name |
 | `0x8006A1A4` | [guMtxXFML](../progress/src/guMtxXFML.c "[[guMtxXFML]]") | `guMtxXFML` | libultra | Transforms a point by a fixed-point matrix. | Its name |
 | `0x8006A230` | [guOrthoF](../progress/src/guOrthoF.c "[[guOrthoF]]") | `guOrthoF` | libultra | Builds a floating-point orthographic projection matrix. | Its name |
-| `0x8006A360` | [guOrtho](../src/code_8005D740/guOrtho.c "[[guOrtho]]") | `guOrtho` | libultra | Builds a fixed-point orthographic projection matrix. | Its name |
+| `0x8006A360` | [guOrtho](../src/util/guOrtho.c "[[guOrtho]]") | `guOrtho` | libultra | Builds a fixed-point orthographic projection matrix. | Its name |
 | `0x8006A4B0` | [guRotateF](../progress/src/guRotateF.c "[[guRotateF]]") | `guRotateF` | libultra | Builds a floating-point rotation matrix about an arbitrary axis. | Its name |
-| `0x8006A60C` | [guRotate](../src/code_8005D740/guRotate.c "[[guRotate]]") | `guRotate` | libultra | Builds a fixed-point rotation matrix about an arbitrary axis. | Its name |
+| `0x8006A60C` | [guRotate](../src/gfx/guRotate.c "[[guRotate]]") | `guRotate` | libultra | Builds a fixed-point rotation matrix about an arbitrary axis. | Its name |
 | `0x8006A790` | [guScaleF](../progress/src/guScaleF.c "[[guScaleF]]") | `guScaleF` | libultra | Builds a floating-point scale matrix. | Its name |
 | `0x8006A7F0` | [guScale](../src/code_8005D740/guScale.c "[[guScale]]") | `guScale` | libultra | Builds a fixed-point scale matrix. | Its name |
 | `0x8006AA10` | [guTranslateF](../progress/src/guTranslateF.c "[[guTranslateF]]") | `guTranslateF` | libultra | Builds a floating-point translation matrix. | Its name |
@@ -69,9 +69,9 @@ None recognised.
 | `0x8006ADB0` | [osCreateThread](../src/code_8005D740/osCreateThread.c "[[osCreateThread]]") | `osCreateThread` | libultra | Initialises a thread control block with its entry point, argument, stack and priority, leaving it stopped until osStartThread. | Its name |
 | `0x8006AE80` | [osDestroyThread](../src/code_8005D740/osDestroyThread.c "[[osDestroyThread]]") | `osDestroyThread` | libultra | Removes a thread from all scheduler queues so it never runs again; destroying the current thread switches to another. | Its name |
 | `0x8006AF50` | `osGetTime` | `osGetTime` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Returns the 64-bit system time in CPU count ticks since the clock was last set. | Exact bytes |
-| `0x8006AFE0` | [osInitialize](../src/code_8005D740/osInitialize.c "[[osInitialize]]") | `osInitialize` | libultra | Boot-time OS initialisation: sets up exception vectors, the FPU, PI access and boot globals such as osTvType and osMemSize. | Its name |
+| `0x8006AFE0` | [osInitialize](../src/util/osInitialize.c "[[osInitialize]]") | `osInitialize` | libultra | Boot-time OS initialisation: sets up exception vectors, the FPU, PI access and boot globals such as osTvType and osMemSize. | Its name |
 | `0x8006B1F0` | [osRecvMesg](../src/code_8005D740/osRecvMesg.c "[[osRecvMesg]]") | `osRecvMesg` | libultra | Takes the oldest message from a queue, optionally blocking until one arrives; returns -1 if empty and not blocking. | Its name |
-| `0x8006B320` | [osSendMesg](../src/code_8005D740/osSendMesg.c "[[osSendMesg]]") | `osSendMesg` | libultra | Appends a message to a queue, optionally blocking while it is full, and wakes a waiting receiver; returns -1 if full and not blocking. | Its name |
+| `0x8006B320` | [osSendMesg](../src/util/osSendMesg.c "[[osSendMesg]]") | `osSendMesg` | libultra | Appends a message to a queue, optionally blocking while it is full, and wakes a waiting receiver; returns -1 if full and not blocking. | Its name |
 | `0x8006B450` | `osSetEventMesg` | `osSetEventMesg` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Associates a system event (SP, DP, VI, PI, SI, timer, pre-NMI...) with a message queue and message to send when it occurs. | Exact bytes |
 | `0x8006B4B0` | [osSetThreadPri](../src/code_8005D740/osSetThreadPri.c "[[osSetThreadPri]]") | `osSetThreadPri` | libultra | Changes a thread's priority, rescheduling if a higher-priority thread becomes runnable. | Its name |
 | `0x8006B580` | [osStartThread](../src/code_8005D740/osStartThread.c "[[osStartThread]]") | `osStartThread` | libultra | Makes a stopped or new thread runnable, switching to it if it has higher priority than the caller. | Its name |
@@ -133,14 +133,14 @@ None recognised.
 | `0x8006F9E0` | [alSynSetVol](../progress/src/alSynSetVol.c "[[alSynSetVol]]") | `alSynSetVol` | libultra | Ramps a synthesizer voice's volume to a target over a given time. | Its name |
 | `0x8006FAA0` | [alSynSetFXMix](../progress/src/alSynSetFXMix.c "[[alSynSetFXMix]]") | `alSynSetFXMix` | libultra | Sets how much of a voice is sent to the effects bus. | Its name |
 | `0x8006FB30` | [alSynSetPan](../progress/src/alSynSetPan.c "[[alSynSetPan]]") | `alSynSetPan` | libultra | Sets the stereo pan of a synthesizer voice. | Its name |
-| `0x8006FC80` | [osAiSetFrequency](../src/code_8005D740/osAiSetFrequency.c "[[osAiSetFrequency]]") | `osAiSetFrequency` | libultra | Sets the audio DAC output frequency, returning the rate actually used. | Its name |
-| `0x8006FE50` | [osSpTaskLoad](../src/code_8005D740/osSpTaskLoad.c "[[osSpTaskLoad]]") | `osSpTaskLoad` | libultra | Loads an RSP task's microcode and task structure into the RSP, ready to run. | Its name |
+| `0x8006FC80` | [osAiSetFrequency](../src/audio/osAiSetFrequency.c "[[osAiSetFrequency]]") | `osAiSetFrequency` | libultra | Sets the audio DAC output frequency, returning the rate actually used. | Its name |
+| `0x8006FE50` | [osSpTaskLoad](../src/util/osSpTaskLoad.c "[[osSpTaskLoad]]") | `osSpTaskLoad` | libultra | Loads an RSP task's microcode and task structure into the RSP, ready to run. | Its name |
 | `0x8007005C` | [osSpTaskStartGo](../src/code_8005D740/osSpTaskStartGo.c "[[osSpTaskStartGo]]") | `osSpTaskStartGo` | libultra | Starts the RSP running the loaded task. | Its name |
 | `0x800700B0` | [osSpTaskYielded](../src/code_8005D740/osSpTaskYielded.c "[[osSpTaskYielded]]") | `osSpTaskYielded` | libultra | Returns whether the RSP task yielded, marking the task so it can be resumed. | Its name |
-| `0x80070180` | [osCreateViManager](../src/code_8005D740/osCreateViManager.c "[[osCreateViManager]]") | `osCreateViManager` | libultra | Creates and starts the VI manager thread that handles retrace interrupts, framebuffer swaps and VI events. | Its name |
+| `0x80070180` | [osCreateViManager](../src/gfx/vi/osCreateViManager.c "[[osCreateViManager]]") | `osCreateViManager` | libultra | Creates and starts the VI manager thread that handles retrace interrupts, framebuffer swaps and VI events. | Its name |
 | `0x800704B0` | [osViSetEvent](../src/code_8005D740/osViSetEvent.c "[[osViSetEvent]]") | `osViSetEvent` | libultra | Sets the message queue, message and retrace count the VI manager sends retrace notifications with. | Its name |
 | `0x80070510` | [osViSetMode](../src/code_8005D740/osViSetMode.c "[[osViSetMode]]") | `osViSetMode` | libultra | Sets the VI mode (resolution, colour depth, interlacing) applied at the next retrace. | Its name |
-| `0x80070560` | [osViSetSpecialFeatures](../src/code_8005D740/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]") | `osViSetSpecialFeatures` | libultra | Turns VI features on or off: gamma, gamma dither, divot filtering and dither filtering. | Its name |
+| `0x80070560` | [osViSetSpecialFeatures](../src/gfx/vi/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]") | `osViSetSpecialFeatures` | libultra | Turns VI features on or off: gamma, gamma dither, divot filtering and dither filtering. | Its name |
 | `0x800706D0` | [osViSwapBuffer](../src/code_8005D740/osViSwapBuffer.c "[[osViSwapBuffer]]") | `osViSwapBuffer` | libultra | Requests that the VI display the given framebuffer from the next retrace. | Its name |
 | `0x80070720` | `__osViSwapContext` | `__osViSwapContext` | libultra 2.0D | Programs the video interface's registers from the next context at retrace. | Exact bytes |
 | `0x80070A10` | [osViBlack](../src/code_8005D740/osViBlack.c "[[osViBlack]]") | `osViBlack` | libultra | Blanks the screen (or restores it) from the next retrace. | Its name |

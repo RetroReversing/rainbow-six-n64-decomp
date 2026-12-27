@@ -31,7 +31,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x80066574` | `func_80066574` |  | Calls alSynSetFXMix, alSynSetVol, alSynStopVoice | Matched C |
 | `0x80066ADC` | [func\_80066ADC](../src/code_8005D740/func_80066ADC.c "[[func_80066ADC]]") |  | Calls alSynStartVoice, alSynStopVoice | Matched C |
 | `0x80066B68` | `func_80066B68` |  | Calls alSynSetPan, alSynSetVol | Matched C |
-| `0x80066CCC` | [func\_80066CCC](../src/code_8005D740/func_80066CCC.c "[[func_80066CCC]]") |  | Calls alSynSetPitch | Matched C |
+| `0x80066CCC` | `func_80066CCC` |  | Calls alSynSetPitch | Matched C |
 | `0x80066E50` | `__MusIntProcessEnvelope` |  | Its name | Matched C |
 | `0x80068A08` | `func_80068A08` |  | Calls alAuxBusNew, alEnvmixerNew, alEnvmixerParam and 9 more | Matched C |
 | `0x80068D68` | `func_80068D68` |  | Calls alFxParamHdl, alFxPull, alHeapDBAlloc | Matched C |
@@ -95,4 +95,4 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8006F9E0` | [alSynSetVol](../progress/src/alSynSetVol.c "[[alSynSetVol]]") | libultra | Ramps a synthesizer voice's volume to a target over a given time. | Its name |
 | `0x8006FAA0` | [alSynSetFXMix](../progress/src/alSynSetFXMix.c "[[alSynSetFXMix]]") | libultra | Sets how much of a voice is sent to the effects bus. | Its name |
 | `0x8006FB30` | [alSynSetPan](../progress/src/alSynSetPan.c "[[alSynSetPan]]") | libultra | Sets the stereo pan of a synthesizer voice. | Its name |
-| `0x8006FC80` | [osAiSetFrequency](../src/code_8005D740/osAiSetFrequency.c "[[osAiSetFrequency]]") | libultra | Sets the audio DAC output frequency, returning the rate actually used. | Its name |
+| `0x8006FC80` | [osAiSetFrequency](../src/audio/osAiSetFrequency.c "[[osAiSetFrequency]]") | libultra | Sets the audio DAC output frequency, returning the rate actually used. | Its name |

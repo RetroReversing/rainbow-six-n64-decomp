@@ -8,7 +8,7 @@ Code for graphics that came with the console's SDK or another library.
 
 | Library | Version | Functions | Code | Recognised by |
 | --- | --- | --- | --- | --- |
-| libultra |  | 17: [guMtxCatL](../src/code_8005D740/guMtxCatL.c "[[guMtxCatL]]"), [guMtxXFML](../progress/src/guMtxXFML.c "[[guMtxXFML]]"), [guOrthoF](../progress/src/guOrthoF.c "[[guOrthoF]]"), [guOrtho](../src/code_8005D740/guOrtho.c "[[guOrtho]]"), [guRotateF](../progress/src/guRotateF.c "[[guRotateF]]"), … | 3,140 bytes | Its functions |
+| libultra |  | 17: [guMtxCatL](../src/code_8005D740/guMtxCatL.c "[[guMtxCatL]]"), [guMtxXFML](../progress/src/guMtxXFML.c "[[guMtxXFML]]"), [guOrthoF](../progress/src/guOrthoF.c "[[guOrthoF]]"), [guOrtho](../src/util/guOrtho.c "[[guOrtho]]"), [guRotateF](../progress/src/guRotateF.c "[[guRotateF]]"), … | 3,140 bytes | Its functions |
 | libultra C library | libultra 2.0J | 4: `guMtxF2L`, `guMtxL2F`, `guMtxIdentF`, `guMtxIdent` | 640 bytes | Its functions |
 | libultra 2.0D |  | 2: `__osViSwapContext`, `osDpSetNextBuffer` | 900 bytes | Its functions |
 | libultra handwritten assembly | libultra 2.0J | 2: `guMtxCatF`, `guMtxXFMF` | 392 bytes | Its functions |
@@ -48,16 +48,16 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8006A130` | [guMtxCatL](../src/code_8005D740/guMtxCatL.c "[[guMtxCatL]]") | libultra | Multiplies two fixed-point 4x4 matrices. | Its name |
 | `0x8006A1A4` | [guMtxXFML](../progress/src/guMtxXFML.c "[[guMtxXFML]]") | libultra | Transforms a point by a fixed-point matrix. | Its name |
 | `0x8006A230` | [guOrthoF](../progress/src/guOrthoF.c "[[guOrthoF]]") | libultra | Builds a floating-point orthographic projection matrix. | Its name |
-| `0x8006A360` | [guOrtho](../src/code_8005D740/guOrtho.c "[[guOrtho]]") | libultra | Builds a fixed-point orthographic projection matrix. | Its name |
+| `0x8006A360` | [guOrtho](../src/util/guOrtho.c "[[guOrtho]]") | libultra | Builds a fixed-point orthographic projection matrix. | Its name |
 | `0x8006A4B0` | [guRotateF](../progress/src/guRotateF.c "[[guRotateF]]") | libultra | Builds a floating-point rotation matrix about an arbitrary axis. | Its name |
-| `0x8006A60C` | [guRotate](../src/code_8005D740/guRotate.c "[[guRotate]]") | libultra | Builds a fixed-point rotation matrix about an arbitrary axis. | Its name |
+| `0x8006A60C` | [guRotate](../src/gfx/guRotate.c "[[guRotate]]") | libultra | Builds a fixed-point rotation matrix about an arbitrary axis. | Its name |
 | `0x8006A790` | [guScaleF](../progress/src/guScaleF.c "[[guScaleF]]") | libultra | Builds a floating-point scale matrix. | Its name |
 | `0x8006A7F0` | [guScale](../src/code_8005D740/guScale.c "[[guScale]]") | libultra | Builds a fixed-point scale matrix. | Its name |
 | `0x8006AA10` | [guTranslateF](../progress/src/guTranslateF.c "[[guTranslateF]]") | libultra | Builds a floating-point translation matrix. | Its name |
 | `0x8006AA64` | [guTranslate](../src/code_8005D740/guTranslate.c "[[guTranslate]]") | libultra | Builds a fixed-point translation matrix. | Its name |
 | `0x800704B0` | [osViSetEvent](../src/code_8005D740/osViSetEvent.c "[[osViSetEvent]]") | libultra | Sets the message queue, message and retrace count the VI manager sends retrace notifications with. | Its name |
 | `0x80070510` | [osViSetMode](../src/code_8005D740/osViSetMode.c "[[osViSetMode]]") | libultra | Sets the VI mode (resolution, colour depth, interlacing) applied at the next retrace. | Its name |
-| `0x80070560` | [osViSetSpecialFeatures](../src/code_8005D740/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]") | libultra | Turns VI features on or off: gamma, gamma dither, divot filtering and dither filtering. | Its name |
+| `0x80070560` | [osViSetSpecialFeatures](../src/gfx/vi/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]") | libultra | Turns VI features on or off: gamma, gamma dither, divot filtering and dither filtering. | Its name |
 | `0x800706D0` | [osViSwapBuffer](../src/code_8005D740/osViSwapBuffer.c "[[osViSwapBuffer]]") | libultra | Requests that the VI display the given framebuffer from the next retrace. | Its name |
 | `0x80070720` | `__osViSwapContext` | libultra 2.0D | Programs the video interface's registers from the next context at retrace. | Exact bytes |
 | `0x80070A10` | [osViBlack](../src/code_8005D740/osViBlack.c "[[osViBlack]]") | libultra | Blanks the screen (or restores it) from the next retrace. | Its name |
