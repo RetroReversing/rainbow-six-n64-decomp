@@ -14,4 +14,4 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_8003D330` | `0x0003DF30` | `0x8003D330` | 66,936 bytes |  | 321: `func_8003D330`, `func_8003D468`, `func_8003D540`, `func_8003D5A4`, `func_8003D5DC`, … | 307 |
 | `code_8004D8B0` | `0x0004E4B0` | `0x8004D8B0` | 37,844 bytes |  | 134: `func_8004D8B0`, `func_8004D940`, `func_8004D9CC`, `func_8004DBE4`, `func_8004DC0C`, … | 123 |
 | `code_80056C84` | `0x00057884` | `0x80056C84` | 27,324 bytes |  | 64: `func_80056C84`, `func_80056C90`, `func_80056C9C`, [func\_80056CBC](../src/code_80056C84/func_80056CBC.c "[[func_80056CBC]]"), [func\_80056CC4](../src/code_80056C84/func_80056CC4.c "[[func_80056CC4]]"), … | 54 |
-| `code_8005D740` | `0x0005E340` | `0x8005D740` | 122,432 bytes |  | 481: `func_8005D740`, `func_8005D998`, `func_8005DBF0`, [func\_8005DC6C](../src/code_8005D740/func_8005DC6C.c "[[func_8005DC6C]]"), `func_8005E40C`, … | 382 |
+| `code_8005D740` | `0x0005E340` | `0x8005D740` | 122,432 bytes |  | 481: `func_8005D740`, `func_8005D998`, `func_8005DBF0`, `func_8005DC6C`, `func_8005E40C`, … | 382 |

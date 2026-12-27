@@ -13,7 +13,7 @@ The compiler and flags each function is built with today. Matched functions are 
 | KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g` | 18: `func_8000F384`, `func_800144E0`, `func_80018EEC`, `func_8001945C`, `func_8001989C`, … | 18 |
 | KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O1` | 11: `func_8001A63C`, `func_8001E498`, `func_80025770`, `func_8006203C`, `func_8007A58C`, … | 11 |
 | SN64 GCC 2.7.2 (0001 + 0004 assembler) | `-G0 -mips3 -O2 -mgas -meb -mhard-float` | 10: `func_8000B12C`, `func_80012B0C`, `func_80012B70`, `func_80012BA0`, `func_8001800C`, … | 10 |
-| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O1 -g` | 5: [signalRumbleThread](../progress/src/signalRumbleThread.c "[[signalRumbleThread]]"), [Letterbox\_Init](../progress/src/Letterbox_Init.c "[[Letterbox_Init]]"), `func_80051400`, `func_8005A4E0`, [strncmp](../src/util/strncmp.c "[[strncmp]]") | 5 |
+| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O1 -g` | 5: [signalRumbleThread](../progress/src/signalRumbleThread.c "[[signalRumbleThread]]"), `Letterbox_Init`, `func_80051400`, `func_8005A4E0`, [strncmp](../src/util/strncmp.c "[[strncmp]]") | 5 |
 | SN64 GCC 2.7.2 (0001) | `-G0 -mips3 -O1 -mgas -meb -mhard-float` | 3: `func_80013E74`, `func_80013E9C`, `func_800140BC` | 3 |
 | SN64 GCC 2.7.2 (0006) | `-G0 -mips3 -mgp32 -mfp32 -O2` | 2: `func_800195A4`, `func_80039F38` | 2 |
 | KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2` | 2: `func_800740E4`, `func_800767B4` | 2 |
