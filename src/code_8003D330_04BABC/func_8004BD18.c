@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80043FE8();                              /* extern */
+void *getSelectionLink();                              /* extern */
 M2C_UNK func_800440C8(s32);                         /* extern */
 
 void func_8004BD18(void) {
     void *temp_v0;
 
-    temp_v0 = func_80043FE8();
+    temp_v0 = getSelectionLink();
     if (M2C_FIELD(temp_v0, s32 *, 0x28) != 0) {
         func_800440C8(*M2C_FIELD(temp_v0, s32 **, 0x24));
     }

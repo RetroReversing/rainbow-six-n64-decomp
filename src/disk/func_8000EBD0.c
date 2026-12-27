@@ -14,7 +14,7 @@ extern s32 func_8000CAD8(s32);
 extern void func_800140E4(s32, s32, s32, s32);
 extern void reallocRenderBuffers(s32);
 extern void func_800144E0(void);
-extern void func_8001FEE4(void);
+extern void resetRumbleThread(void);
 
 extern s32 osTvType;
 extern OSViMode gViModeNtscTemplate;
@@ -43,7 +43,7 @@ void haltGameDisplay(void) {
     osViSetSpecialFeatures(2);
     func_8000CAD8(0);
     osViBlack(1);
-    func_8001FEE4();
+    resetRumbleThread();
     func_800144E0();
     osWritebackDCacheAll();
     while (1) {

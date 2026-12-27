@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800326FC();                            /* extern */
+M2C_UNK updateTeamActors();                            /* extern */
 M2C_UNK func_800392E8();                            /* extern */
 M2C_UNK tickSlotTimers();                            /* extern */
 M2C_UNK func_8003D5A4();                            /* extern */
@@ -52,6 +52,6 @@ extern M2C_UNK gWorld;
         gFrameParity = 1 - gFrameParity;
         tickSlotTimers();
         func_8003D5A4();
-        func_800326FC();
+        updateTeamActors();
     }
 }

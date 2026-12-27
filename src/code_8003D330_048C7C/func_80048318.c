@@ -1,7 +1,7 @@
 #include "common_local_source_940597839040.h"
 
 s32 playSound();
-s32 *func_80043FE8();
+s32 *getSelectionLink();
 extern s32 D_80084AB0[];
 
 void func_80048318(s32 *arg0) {
@@ -9,7 +9,7 @@ void func_80048318(s32 *arg0) {
     s32 *temp_a3;
     s32 *temp_v0;
 
-    temp_v0 = func_80043FE8(arg0[10]);
+    temp_v0 = getSelectionLink(arg0[10]);
     idx = temp_v0[10];
     idx = idx - 1;
     temp_a3 = *(s32 **)temp_v0[9];

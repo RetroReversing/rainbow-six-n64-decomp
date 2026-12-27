@@ -23,7 +23,7 @@ s32 func_80069D08(u32);
 u32 func_8006FC60(void);
 s32 func_8006FC70(void);
 s32 osVirtualToPhysical(s32);
-extern u8 D_80000520[];
+extern u8 gRspBootCodeEnd[];
 extern u8 D_8007B580[];
 extern AudFuncs *gAudFuncs;
 extern AudBuf *gAudPrevBuf;
@@ -41,7 +41,7 @@ void audioThreadMain(void) {
     Acmd *cmdEnd;
 
     audMsg.list = gAudCmdList;
-    audMsg.a = D_80000520;
+    audMsg.a = gRspBootCodeEnd;
     audMsg.b = D_8007B580;
     bufIndex = 0;
     gAudFuncs->init();

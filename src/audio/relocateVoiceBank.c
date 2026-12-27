@@ -10,7 +10,7 @@
 /* identical to func_80087C0C in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D96C in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800963CC in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80065F4C in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to relocateVoiceBank in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s32 offset; s32 unk4; } BankEntry;
 typedef struct {
     s32 count;
@@ -25,7 +25,7 @@ extern BankHeader *gCurrentVoiceBank;
 
 /* Converts a sound bank's offsets to absolute addresses once, at the given base.
  * Bit 0 of flags marks the bank as already relocated. */
-void func_80065F4C(s32 base) {
+/* Converts a sound bank's offsets to absolute addresses once, at the given base. Bit 0 of flags marks the bank as already relocated. */ void relocateVoiceBank(s32 base) {
     s32 i;
     BankHeader *header;
 

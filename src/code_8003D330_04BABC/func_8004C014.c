@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80043B64(s32, M2C_UNK);                /* extern */
-s32 func_80043FE8();                                /* extern */
+M2C_UNK sendObjSecondaryEvent(s32, M2C_UNK);                /* extern */
+s32 getSelectionLink();                                /* extern */
 
 void func_8004C014(void) {
     s32 temp_v0;
 
-    temp_v0 = func_80043FE8();
+    temp_v0 = getSelectionLink();
     if (temp_v0 != 0) {
-        func_80043B64(temp_v0, 1);
+        sendObjSecondaryEvent(temp_v0, 1);
     }
 }

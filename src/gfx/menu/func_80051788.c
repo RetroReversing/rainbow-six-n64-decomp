@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80043FE8(void *); /* matched callee */
+s32 getSelectionLink(void *); /* matched callee */
 
 typedef struct {
     char pad0[0x25490];
@@ -41,18 +41,18 @@ typedef struct {
     s32 m28;
 } Rec_func_80051788_temp_v0_2;
 
-void func_80051788(void) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    void *temp_s0;
+/* Copies a value from each of the two selected HUD links into the current panel's record. */ void syncSelectedPanelFields(void) {
+    s32 linkA;
+    s32 linkB;
+    void *panel;
 
-    temp_s0 = M2C_FIELD(M2C_FIELD(*(s32 *)((char *)&gRenderState + 0x25648 + (gRenderState.m25490 * 4)), M2C_UNK **, 0x24), M2C_UNK **, 4);
-    temp_v0 = func_80043FE8(gRenderState.m25670);
-    if (temp_v0 != 0) {
-        M2C_FIELD((((Rec_func_80051788_temp_s0 *) temp_s0)->m4C), s32 *, 0x18) = (s32) (((Rec_func_80051788_temp_v0 *) temp_v0)->m28);
+    panel = M2C_FIELD(M2C_FIELD(*(s32 *)((char *)&gRenderState + 0x25648 + (gRenderState.m25490 * 4)), M2C_UNK **, 0x24), M2C_UNK **, 4);
+    linkA = getSelectionLink(gRenderState.m25670);
+    if (linkA != 0) {
+        M2C_FIELD((((Rec_func_80051788_temp_s0 *) panel)->m4C), s32 *, 0x18) = (s32) (((Rec_func_80051788_temp_v0 *) linkA)->m28);
     }
-    temp_v0_2 = func_80043FE8(gRenderState.m25674);
-    if (temp_v0_2 != 0) {
-        M2C_FIELD((((Rec_func_80051788_temp_s0 *) temp_s0)->m4C), s32 *, 0xC) = (s32) (((Rec_func_80051788_temp_v0_2 *) temp_v0_2)->m28);
+    linkB = getSelectionLink(gRenderState.m25674);
+    if (linkB != 0) {
+        M2C_FIELD((((Rec_func_80051788_temp_s0 *) panel)->m4C), s32 *, 0xC) = (s32) (((Rec_func_80051788_temp_v0_2 *) linkB)->m28);
     }
 }

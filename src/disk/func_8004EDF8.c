@@ -12,7 +12,7 @@ M2C_UNK preparePakSlots(u16, s32, s32, M2C_UNK *);
 M2C_UNK func_8001FAAC(s32);
 s32 findFreePakSlot(s32 *, M2C_UNK);
 M2C_UNK setSceneLoadState(M2C_UNK *, M2C_UNK);
-void *func_80043FE8();
+void *getSelectionLink();
 M2C_UNK showPakRepairResult(s32);
 M2C_UNK func_8004ED6C();
 s32 checkSaveFileSpace(M2C_UNK);
@@ -32,7 +32,7 @@ extern M2C_UNK gRenderState;
         func_8004ED6C();
         goto block_13;
     }
-    var_a0 = M2C_FIELD(func_80043FE8(), s32 *, 0x28);
+    var_a0 = M2C_FIELD(getSelectionLink(), s32 *, 0x28);
     if (M2C_FIELD(&gRenderState, u8 *, 0x25400) != 0) {
         var_a0 = 1;
     }

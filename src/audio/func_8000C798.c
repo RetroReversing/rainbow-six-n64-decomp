@@ -37,7 +37,7 @@ extern void initAudioDriver(Cfg *);
 extern void func_80065D84(void *, void *);
 extern void func_80065DE8(void *);
 extern void func_80065EF0(s32);
-extern void func_80065F4C(void *);
+extern void relocateVoiceBank(void *);
 extern s32 func_80065FD0(void *);
 extern void func_80065FD8(void *);
 extern void func_8006600C(void *);
@@ -115,7 +115,7 @@ extern u8 D_800EBD10[];
     gSfxMono = 0;
     for (i = 0; i < 4; i++) {
         func_80065D84(D_800BEFA8[i].f4, D_800BEFA8[i].f0);
-        func_80065F4C(D_800BEFA8[i].f8);
+        relocateVoiceBank(D_800BEFA8[i].f8);
     }
     for (i = 0; i < 4; i++) {
         D_800BEFA8[i].fC = func_80065FD0(D_800BEFA8[i].f8);

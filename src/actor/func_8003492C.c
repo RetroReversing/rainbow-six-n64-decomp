@@ -18,7 +18,7 @@ typedef struct {
 
 void func_8002E2B8(Actor *);
 s32 stepActorAction(Actor *, s32, s32);
-s32 func_8003B63C(void);
+s32 isObjectiveTargetDone(void);
 s32 findNearbyEntity(Actor *);
 s32 func_8003BDC4(Actor *);
 s32 findEntryNearActor(Actor *);
@@ -28,7 +28,7 @@ extern Global7E6A0 *gCurLevel;
     s32 nearbyIdx;
     s32 entryIdx;
 
-    if (func_8003B63C() != 0) {
+    if (isObjectiveTargetDone() != 0) {
         actor->unk2C4 = 3;
         func_8002E2B8(actor);
         stepActorAction(actor, 1, 0);

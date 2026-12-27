@@ -113,7 +113,7 @@ Actor *getActorGroupHead(Actor *);
 Actor *getNextGroupActor(Actor *);
 void updatePartAnimByPhase(Actor *);
 void func_80033290(Actor *);
-void func_80033414(Actor *);
+void resetActorAnimParts(Actor *);
 void func_800336D4(Actor *);
 s32 updateChaseRoute(Actor *);
 void updateActorLevelAction(Actor *);
@@ -151,7 +151,7 @@ s32 func_8003C4C8(Actor *);
 void updateActorTurnToTarget(Actor *);
 s32 updateActorHoldTimer(Actor *);
 void updateActorFollowLeader(Actor *);
-void func_8003DE04(Actor *);
+void updateSquadLeaderState(Actor *);
 void func_8003E694(PathInfo *);
 void advancePathNode(Actor *);
 void setActorPathWaypoint(Actor *);
@@ -447,7 +447,7 @@ void func_80031010(Actor *arg0) {
         updateWaypointFollower(arg0);
         break;
     case 0x17:
-        func_80033414(arg0);
+        resetActorAnimParts(arg0);
         break;
     case 0x1B:
         if (func_8003C4C8(arg0) != 0) {
@@ -495,7 +495,7 @@ void func_80031010(Actor *arg0) {
         }
         break;
     case 0x2C:
-        func_8003DE04(arg0);
+        updateSquadLeaderState(arg0);
         break;
     case 0x2E:
         updateActorFollowLeader(arg0);

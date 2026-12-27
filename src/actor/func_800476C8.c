@@ -17,7 +17,7 @@ extern void *readConfigValue(s32);
 extern s32 func_80041364(void *, s16, s16);
 extern s32 setRgbaColor(void *, u8, u8, u8, s32);
 extern s32 func_80041454(void *, s32, s32);
-extern f64 func_80041050(void *);
+extern f64 parseTokenFloat(void *);
 extern s16 parseDecimal(void *);
 
 extern void *gObjKeywords[];
@@ -61,7 +61,7 @@ extern char gTokenBuf[];
             obj->pC = readConfigValue(8);
         } else if (strCompare(token, D_8008C8D8) == 0) {
             readToken(scriptPos, token);
-            obj->f14 = (f32)func_80041050(token);
+            obj->f14 = (f32)parseTokenFloat(token);
         } else if (strCompare(token, D_8008C8E0) == 0) {
             readToken(scriptPos, token);
             obj->s18 = parseDecimal(token);

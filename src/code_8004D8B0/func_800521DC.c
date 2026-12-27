@@ -22,14 +22,14 @@ M2C_UNK playSound(M2C_UNK);                     /* extern */
 M2C_UNK func_80044054(s32);                         /* extern */
 M2C_UNK func_80049E5C(s32);                         /* extern */
 M2C_UNK updateLandmarkSelection();                            /* extern */
-M2C_UNK func_80051788();                            /* extern */
+M2C_UNK syncSelectedPanelFields();                            /* extern */
 s32 func_80051A74();                                /* extern */
 extern M2C_UNK gRenderState;
 
 void func_800521DC(void) {
     if (M2C_FIELD(&gRenderState, u8 *, 0x25495) != 0) {
         func_80044054(func_80051A74());
-        func_80051788();
+        syncSelectedPanelFields();
         playSound(0x81);
         return;
     }

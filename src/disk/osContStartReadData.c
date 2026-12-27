@@ -20,7 +20,7 @@ s32 __osSiRawStartDma(s32, void *);
 /* Starts a controller read: if the last PIF command was not a button read, sends the
    packed command first and waits for the reply. Then starts the PIF read DMA and
    returns its result. Holds the PIF lock for the whole sequence. */
-s32 osContStartReadData(s32 mq)
+/* Starts a controller read: if the last PIF command was not a button read, sends the packed command first and waits for the reply. Then starts the PIF read DMA and returns its result. Holds the PIF lock for the whole sequence. */ s32 osContStartReadData(s32 msgQueue)
 {
     s32 ret;
 
@@ -28,7 +28,7 @@ s32 osContStartReadData(s32 mq)
     if (gPfsReqState != 1) {
         packContReadData();
         __osSiRawStartDma(1, gContPif);
-        osRecvMesg(mq, 0, 1);
+        osRecvMesg(msgQueue, 0, 1);
     }
     ret = __osSiRawStartDma(0, gContPif);
     gPfsReqState = 1;

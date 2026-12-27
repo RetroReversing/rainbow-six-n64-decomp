@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 setObjPartAnim();
 
-void func_80033414(void *arg0) {
+void resetActorAnimParts(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xA4) = 0;
     setObjPartAnim(arg0, (void *)2, 0x20005);
     setObjPartAnim(arg0, 3, 0x20005);

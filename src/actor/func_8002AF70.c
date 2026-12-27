@@ -7,12 +7,12 @@ s32 memSet();
 s32 bindObjEntry();
 extern char gRenderState[];
 
-void func_8002AF70(void) {
-    s32 temp_v0;
+/* Allocates and clears the 0x214-byte spin state block, stores it in gSpinState, and binds four object entries into it. */ void initSpinState(void) {
+    s32 stateBlock;
 
-    temp_v0 = heapAlloc(0x214);
-    gSpinState = temp_v0;
-    memSet(temp_v0, 0, 0x214);
+    stateBlock = heapAlloc(0x214);
+    gSpinState = stateBlock;
+    memSet(stateBlock, 0, 0x214);
     bindObjEntry(gSpinState + 4, 0);
     bindObjEntry(gSpinState + 0x88, 0x3E);
     bindObjEntry(gSpinState + 0x10C, 0x3F);

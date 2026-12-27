@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 extern int gRosterListOut;
 extern int gRosterListIn;
-void *func_80043FE8();
+void *getSelectionLink();
 s32 appendWidgetChild();
 s32 objRemoveChild();
 s32 findChildById();
@@ -33,7 +33,7 @@ extern char gRenderState[];
     s32 dstList;
     s32 entry;
 
-    entryId = M2C_FIELD(func_80043FE8(), s32 *, 0x28);
+    entryId = M2C_FIELD(getSelectionLink(), s32 *, 0x28);
     if (loaded & 0xFF) {
         entry = findChildById(gRosterListOut, entryId);
         if ((entry != 0) && (queueLoadSlot(entryId) & 0xFF)) {

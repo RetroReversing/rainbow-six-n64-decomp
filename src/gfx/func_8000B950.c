@@ -77,7 +77,7 @@ f32 asinToDeg(f32);
 void updateCameraProjection(Cam *);
 void flagNearbyEntities(Obj *, Room *);
 s32 pushOutOfWalls(Room *, Vec3f *, Obj *);
-Hit *func_80027CB0(Room *, Vec3f *, Obj *);
+Hit *snapToFloor(Room *, Vec3f *, Obj *);
 s16 func_800296D4(s32);
 s16 getPadStickY(s32);
 f32 func_80039A60(Obj *);
@@ -213,7 +213,7 @@ extern f32 gFrameTime;
     if (target == NULL) {
         flagNearbyEntities(chaser, chaser->room);
         pushOutOfWalls(chaser->room, &chaser->prevPos, chaser);
-        wallHit = func_80027CB0(chaser->room, &chaser->prevPos, chaser);
+        wallHit = snapToFloor(chaser->room, &chaser->prevPos, chaser);
         if (wallHit != NULL) {
             chaser->room = &gCurLevel->rooms[wallHit->idx];
         }

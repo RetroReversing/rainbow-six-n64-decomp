@@ -61,7 +61,7 @@ extern s32 updateDebugMenu;
 extern s32 drawLevelFrame;
 extern s32 updateTargetReticle;
 extern s32 updateAiTimersAndTick;
-extern s32 func_80032F70;
+extern s32 updateTeamSkeletons;
 extern s32 drawHudFrame;
 
 void initNodePool(s32);
@@ -95,7 +95,7 @@ void resetHudViews(void);
     resetItemTable(0);
     func_8000D970();
     func_8001C0D4(&updateAiTimersAndTick, 0);
-    func_8001C0D4(&func_80032F70, 0);
+    func_8001C0D4(&updateTeamSkeletons, 0);
     for (i = 0; i < 4; i++) {
         if (gDebugObj[i] != 0) {
             func_8001C0D4(&updateChaseCamera, gDebugObj[i]);

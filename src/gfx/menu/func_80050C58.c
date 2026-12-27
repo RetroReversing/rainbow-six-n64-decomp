@@ -2,7 +2,7 @@
 
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-void *func_80043FE8();
+void *getSelectionLink();
 extern char gRenderState[];
 
 /* Copies the 7-halfword record selected by the current menu index into all 20 slots of the menu table in gRenderState. */ void fillMenuSlots(void) {
@@ -10,7 +10,7 @@ extern char gRenderState[];
     s32 slotOffset;
     s32 i;
 
-    recOffset = M2C_FIELD(func_80043FE8(), s32 *, 0x28) * 0xE;
+    recOffset = M2C_FIELD(getSelectionLink(), s32 *, 0x28) * 0xE;
     i = 0;
     slotOffset = 0;
     do {

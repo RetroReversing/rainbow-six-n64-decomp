@@ -17,15 +17,15 @@ s32 isActorAction(void *, M2C_UNK);
 void *getNextGroupActor(void *);
 extern M2C_UNK gWorld;
 
-s32 actorListIdle(s32 arg0) {
-    void *var_s0;
+/* Returns 1 if no active actor in the team's group list is still engaged, ignoring actors that are in action 0x17. */ s32 isTeamIdle(s32 teamIndex) {
+    void *actor;
 
-    var_s0 = *((void **)((s8 *)&gWorld + 0x6440 + (arg0 * 0xD0)));
-    while (var_s0 != NULL) {
-        if (M2C_FIELD(var_s0, s32 *, 0x74C) != 0 || !(M2C_FIELD(var_s0, s32 *, 0x758) & 1)) {
-            var_s0 = getNextGroupActor(var_s0);
-        } else if (isActorAction(var_s0, 0x17) != 0) {
-            var_s0 = getNextGroupActor(var_s0);
+    actor = *((void **)((s8 *)&gWorld + 0x6440 + (teamIndex * 0xD0)));
+    while (actor != NULL) {
+        if (M2C_FIELD(actor, s32 *, 0x74C) != 0 || !(M2C_FIELD(actor, s32 *, 0x758) & 1)) {
+            actor = getNextGroupActor(actor);
+        } else if (isActorAction(actor, 0x17) != 0) {
+            actor = getNextGroupActor(actor);
         } else {
             return 0;
         }

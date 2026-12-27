@@ -17,7 +17,7 @@ typedef struct {
 
 extern State gSlotTeams;
 
-s32 assignSlotToGroup(s32 groupIdx, s32 itemIdx) {
+/* Adds slot itemIdx to team group groupIdx (a group holds at most two slots) and records the group in the slot's id. Returns 1 on success, 0 if the group is full. */ s32 assignSlotToGroup(s32 groupIdx, s32 itemIdx) {
     s16 count = gSlotTeams.groups[groupIdx].count;
 
     if (count == 2) {

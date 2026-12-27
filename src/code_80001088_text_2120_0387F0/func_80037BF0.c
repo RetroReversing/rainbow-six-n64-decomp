@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK replaceActorAction(void *, M2C_UNK, s32);        /* extern */
 s32 func_80032E48(void *);                          /* extern */
-M2C_UNK func_80033414(void *);                      /* extern */
+M2C_UNK resetActorAnimParts(void *);                      /* extern */
 
 void func_80037BF0(void *arg0) {
     s32 temp_v0;
@@ -33,7 +33,7 @@ void func_80037BF0(void *arg0) {
         }
         goto block_4;
     }
-    func_80033414(arg0);
+    resetActorAnimParts(arg0);
     M2C_FIELD(arg0, s32 *, 0x2C0) = 1;
 block_4:
     temp_v0 = func_80032E48(arg0);

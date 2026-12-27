@@ -8,6 +8,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 strToDouble();
 
-void func_80041050(s32 arg0) {
+void parseTokenFloat(s32 arg0) {
     strToDouble(arg0, 0);
 }

@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 layoutWidgetChain();
 
-void func_8004429C(void *arg0, void *arg1) {
+void moveWidgetDown(void *arg0, void *arg1) {
     void *temp_a2;
     void *temp_v0;
     void *temp_v0_2;

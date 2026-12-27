@@ -3,7 +3,7 @@
 s32 createEffectTimer(void);
 void func_800425E8(void *, s16);
 void nodeListAppend(void *, void *);
-void *func_80043FE8(s32);
+void *getSelectionLink(s32);
 void *slabAlloc(s32, void *);
 extern void func_8004232C(void);
 extern void func_800437DC(void);
@@ -23,7 +23,7 @@ extern void retargetAttachedWidget(void);
     *(s32 *)((u8 *)widget + 8) = 0;
     *(s32 *)((u8 *)widget + 0x24) = id;
     *(void **)((u8 *)widget + 0x28) = owner;
-    *(void **)((u8 *)widget + 0x2C) = func_80043FE8(id);
+    *(void **)((u8 *)widget + 0x2C) = getSelectionLink(id);
     *(u8 *)((u8 *)widget + 0x30) = linkOwnerFlag;
     if (*(void **)((u8 *)widget + 0x2C) != NULL) {
         nodeListAppend(*(void **)((u8 *)widget + 0x2C), widget);

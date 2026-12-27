@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80043FE8();                                /* extern */
-M2C_UNK func_8004429C(s32, s32);                    /* extern */
+s32 getSelectionLink();                                /* extern */
+M2C_UNK moveWidgetDown(s32, s32);                    /* extern */
 
 void func_8004BFA4(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_80043FE8();
+    temp_v0 = getSelectionLink();
     if (temp_v0 != 0) {
-        func_8004429C(arg0, temp_v0);
+        moveWidgetDown(arg0, temp_v0);
     }
 }

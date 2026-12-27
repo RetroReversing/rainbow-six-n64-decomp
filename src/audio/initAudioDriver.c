@@ -20,7 +20,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80065494(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80065D84(s32, s32);                    /* extern */
-M2C_UNK func_80065F4C(s32);                         /* extern */
+M2C_UNK relocateVoiceBank(s32);                         /* extern */
 M2C_UNK func_80066100(s32);                         /* extern */
 M2C_UNK resetSeqChannel(s32);                         /* extern */
 M2C_UNK func_800696E0(s32);                         /* extern */
@@ -98,7 +98,7 @@ extern M2C_UNK updateAudioVoices;
     gPendingVoiceBank = 0;
     gCurrentVoiceBank = 0;
     if (fxTableC != 0) {
-        func_80065F4C(fxTableC);
+        relocateVoiceBank(fxTableC);
     }
     D_800BB2A0 = 0;
     D_800BB294 = 2;

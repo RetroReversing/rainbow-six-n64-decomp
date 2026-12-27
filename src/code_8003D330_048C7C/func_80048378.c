@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 playSound();
-void *func_80043FE8();
+void *getSelectionLink();
 extern char D_80084AB0[];
 
 void func_80048378(void *arg0) {
@@ -28,7 +28,7 @@ void func_80048378(void *arg0) {
     void *temp_a3;
     void *temp_v0;
 
-    temp_v0 = func_80043FE8(M2C_FIELD(arg0, s32 *, 0x28));
+    temp_v0 = getSelectionLink(M2C_FIELD(arg0, s32 *, 0x28));
     temp_a2 = M2C_FIELD(temp_v0, s32 *, 0x28) + 1;
     temp_a3 = *M2C_FIELD(temp_v0, void ***, 0x24);
     temp_a2_2 = temp_a2 & -(temp_a2 != 0x21);

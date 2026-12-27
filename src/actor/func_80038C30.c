@@ -4,7 +4,7 @@ s32 func_8002DB1C(void);
 s32 actorListReady(s32);
 s32 func_80032AE8(s32);
 s32 getSlotQueueCount(s32);
-s32 actorListIdle(s32);
+s32 isTeamIdle(s32);
 void processLevelTriggers(void);
 void setDoneActionFlags(s32);
 s32 getDoneActionHiFlags(void);
@@ -65,7 +65,7 @@ extern f32 gFrameTime;
                 doneActionFlags |= 4;
                 return 1;
             }
-            if (actorListIdle(0)) {
+            if (isTeamIdle(0)) {
                 doneActionFlags |= 2;
                 return 1;
             }
@@ -75,7 +75,7 @@ extern f32 gFrameTime;
                 doneActionFlags |= 0x10;
                 return 1;
             }
-            if (actorListIdle(0)) {
+            if (isTeamIdle(0)) {
                 doneActionFlags |= 2;
                 return 1;
             }
@@ -98,7 +98,7 @@ extern f32 gFrameTime;
             if (!func_80032AE8(0)) {
                 return 0;
             }
-            if (!actorListIdle(0)) return 0;
+            if (!isTeamIdle(0)) return 0;
             pending &= ~2;
             doneActionFlags |= 2;
         }

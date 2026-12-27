@@ -23,7 +23,7 @@ typedef struct {
     Group groups[4];
 } World;
 
-Obj *func_80043FE8(void *);
+Obj *getSelectionLink(void *);
 void appendWidgetChild(void *, void *);
 void objRemoveChild(void *, void *);
 void *findChildById(void *, s32);
@@ -34,7 +34,7 @@ extern World gRenderState;
 
 /* Moves a slot to the next team in the direction given by step. Teams run from -1 (none) to 3 and wrap around, skipping any team whose group already has two or more slots. Moves the entity between the team lists and updates both teams' groups. */
 void cycleSlotTeam(void *owner, s32 step) {
-    Obj *entity = func_80043FE8(owner);
+    Obj *entity = getSelectionLink(owner);
     s32 slotId = entity->id;
     s32 oldTeam = gRenderState.items[slotId].team;
     s32 teamLimit = 4;

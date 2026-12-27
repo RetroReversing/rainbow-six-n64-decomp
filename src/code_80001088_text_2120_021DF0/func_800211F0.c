@@ -71,7 +71,7 @@ void func_80029DD8(s32);
 void initTeamSpawn(s16, Vec3f *);
 void func_8002D378(s32);
 void updateAiTimersAndTick(void);
-void func_80032F70(void);
+void updateTeamSkeletons(void);
 void hudInit(void);
 void drawHudFrame(void);
 
@@ -261,7 +261,7 @@ void func_800211F0(void) {
     func_800135E4(D_800CC9F0, D_800C1C50);
     hudInit();
     func_8001C094(updateAiTimersAndTick, NULL);
-    func_8001C094(func_80032F70, NULL);
+    func_8001C094(updateTeamSkeletons, NULL);
     initTeamSpawn(missionIndex.f0, &spawn);
     func_8002D378(D_800C1BEC);
     func_800146E4(D_800C1BEC, 0x5A, drawLevelFrame, 0);

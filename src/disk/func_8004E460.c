@@ -7,7 +7,7 @@ typedef struct {
 
 s32 func_8001FAAC(s32);
 void setSceneLoadState(void *, s32);
-Sub *func_80043FE8(void *);
+Sub *getSelectionLink(void *);
 void showRepairResult(s32);
 void func_8004E2D8(void);
 void func_8004E34C(void);
@@ -41,7 +41,7 @@ extern s32 gRepairResultObj;
         setSceneLoadState(&D_80089630, 0);
         return;
     }
-    switch (func_80043FE8(menu)->m28) {
+    switch (getSelectionLink(menu)->m28) {
     case 0:
         setSceneLoadState(&D_80089630, 0);
         break;

@@ -13,7 +13,7 @@ void schedAddClient(s32, void *, void *);
 void func_80013E74(s8, s8, s8, s8);
 void func_80013E9C(s8, s8, s8, s8);
 void func_800140BC(s8, s8, s8, s8);
-void func_80016300(Item *);
+void initGfxTask(Item *);
 
 extern Mtx D_8007E1E0;
 extern s32 gDitherFilterWanted;
@@ -39,8 +39,8 @@ extern u8 gRenderMesgBuf[];
 /* Resets the render context: creates its message queue, sets up the buffer descriptors, and clears the display and viewport state. */ void initRenderContext(s32 renderCtx) {
     osCreateMesgQueue(gRenderMesgQueue, gRenderMesgBuf, 1);
     schedAddClient(renderCtx, D_800CCE18, gRenderMesgQueue);
-    func_80016300(&D_800B1730[0]);
-    func_80016300(&D_800B1730[1]);
+    initGfxTask(&D_800B1730[0]);
+    initGfxTask(&D_800B1730[1]);
     D_800BF6B8 = 0;
     D_800C20AC = 0;
     func_80013E74(0, 0, 0, 1);

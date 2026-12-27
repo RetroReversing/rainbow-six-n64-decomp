@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 
 void getSurfaceNormal(void *, void *); /* matched callee */
 f32 atan2Deg(f32, f32);
-void *func_80027CB0(s32, void *, void *);
+void *snapToFloor(s32, void *, void *);
 M2C_UNK setActorAction(void *, M2C_UNK, M2C_UNK);
 s32 isActorAction(void *, M2C_UNK);
 M2C_UNK func_80034530(void *);
@@ -32,7 +32,7 @@ void updateActorSurface(void *actor, s32 allowDrop) {
     void *floorTri;
     void *tri;
 
-    M2C_FIELD(actor, M2C_UNK **, 0x114) = func_80027CB0(M2C_FIELD(actor, s32 *, 0x18), actor + 0xC, actor);
+    M2C_FIELD(actor, M2C_UNK **, 0x114) = snapToFloor(M2C_FIELD(actor, s32 *, 0x18), actor + 0xC, actor);
     if ((allowDrop == 0) && ((u32) (M2C_FIELD(actor, s32 *, 0x74C) - 1) >= 2U) && ((f64) M2C_FIELD(actor, f32 *, 8) < ((f64) M2C_FIELD(actor, f32 *, 0x14) - D_8008ABB8))) {
         if (isActorAction(actor, 0x2B) == 0) {
             if (M2C_FIELD(actor, s32 *, 0x764) != 0) {

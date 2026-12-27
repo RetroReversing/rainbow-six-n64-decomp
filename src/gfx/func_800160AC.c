@@ -65,8 +65,8 @@ void assertFail(char *, char *, char *, s32);
 void osSendMesg(u32, Task *, s32);
 void osWritebackDCacheAll(void);
 
-extern u8 D_80000450[];
-extern u8 D_80000520[];
+extern u8 gRspBootCode[];
+extern u8 gRspBootCodeEnd[];
 extern u8 D_80001340[];
 extern u8 D_800026D0[];
 extern u8 D_80003A60[];
@@ -97,8 +97,8 @@ void submitRenderTask(void) {
         }
     }
     setDebugCounter(0xE, D_80087A94, dlCount);
-    task->ucodeText = D_80000450;
-    task->ucodeTextSize = (s32)(D_80000520 - D_80000450);
+    task->ucodeText = gRspBootCode;
+    task->ucodeTextSize = (s32)(gRspBootCodeEnd - gRspBootCode);
     dlCount *= 8;
     task->dlSize = dlCount;
     task->dlStart = gRenderState.dl[gGfxPoolIndex];
