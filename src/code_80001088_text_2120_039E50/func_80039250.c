@@ -1,0 +1,42 @@
+#include "common_local_source_940597838724.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+extern s32 D_80083EF0;
+extern s32 D_80083EF4;
+extern s32 D_80083EF8;
+extern s32 D_80083EFC;
+extern s32 D_80083F00;
+extern s32 D_80083F04;
+extern s32 D_80083F08;
+extern s32 D_80083F0C;
+extern s32 D_80083F10;
+extern s32 D_80083F14;
+extern s32 D_80083F18;
+extern s32 D_80083F1C;
+extern s32 D_80083F20;
+extern s32 D_80083F24;
+extern s32 D_80083F28;
+extern s32 D_80083F30;
+extern s32 D_80083F34;
+extern s32 D_80083F3C;
+
+void func_80039250(void) {
+    D_80083EF0 = 0;
+    D_80083EF4 = 0;
+    D_80083EF8 = 0;
+    D_80083EFC = 0;
+    D_80083F00 = 0;
+    D_80083F04 = 0;
+    D_80083F08 = 0;
+    D_80083F0C = 0;
+    D_80083F10 = 0;
+    D_80083F14 = 0;
+    D_80083F18 = 0;
+    D_80083F1C = 0;
+    D_80083F20 = 0;
+    D_80083F24 = 0;
+    D_80083F28 = 0;
+    D_80083F30 = 0;
+    D_80083F34 = 0;
+    D_80083F3C = 0;
+}

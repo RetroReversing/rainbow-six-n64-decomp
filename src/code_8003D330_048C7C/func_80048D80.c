@@ -1,0 +1,7 @@
+#include "common_local_source_940597839050.h"
+
+s32 func_80057B78(s32, s32, s32, s32, s32);
+
+s32 func_80048D80(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    return func_80057B78(*(s32 *)((u8 *)arg0 + 0x24), arg1, arg2, arg3, arg4) & 0xFF;
+}
