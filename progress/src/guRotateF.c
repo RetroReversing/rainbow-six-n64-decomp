@@ -1,54 +1,40 @@
-/* identical to func_8001F9A0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80067C90 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to guRotateF in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
-/* identical to guRotateF in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to guRotateF in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to guRotateF in Glover (local match library) (matched), with its names changed by decompdecomp */
-/* identical to guRotateF in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8005ED20 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* identical to guRotateF in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to guRotateF in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to guRotateF in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to guRotateF in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to guRotateF in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-f32 func_80069D60(f32);
+f32 cosRad(f32);
 extern void guNormalize(float *x, float *y, float *z);
 extern void guMtxIdentF(float mf[4][4]);
-extern float func_8006A870(float angle);
-extern float func_80069D60(float angle);
-
-/* Builds a 4x4 float matrix that rotates by angle (degrees) about the axis (x, y, z).
-   The axis is normalised first; the result is written into mf. */
-void guRotateF(float mf[4][4], float angle, float x, float y, float z)
+extern float sinRad(float angle);
+extern float cosRad(float angle);
+/* Builds a 4x4 float matrix that rotates by degrees about the axis (axisX, axisY, axisZ).
+   The axis is normalised first; the result is written into mtx. */
+void guRotateF(float mtx[4][4], float degrees, float axisX, float axisY, float axisZ)
 {
-	static float	dtor = 3.1415926 / 180.0;
-	float	sine;
-	float	cosine;
+	static float	degToRad = 3.1415926 / 180.0;
+	float	sinAngle;
+	float	cosAngle;
 	float	ab, bc, ca, t;
 
-	guNormalize(&x, &y, &z);
-	angle *= dtor;
-	sine = func_8006A870(angle);
-	cosine = func_80069D60(angle);
-	t = (1 - cosine);
-	ab = x * y * t;
-	bc = y * z * t;
-	ca = z * x * t;
+	guNormalize(&axisX, &axisY, &axisZ);
+	degrees *= degToRad;
+	sinAngle = sinRad(degrees);
+	cosAngle = cosRad(degrees);
+	t = (1 - cosAngle);
+	ab = axisX * axisY * t;
+	bc = axisY * axisZ * t;
+	ca = axisZ * axisX * t;
 
-	guMtxIdentF(mf);
+	guMtxIdentF(mtx);
 
-	t = x * x;
-	mf[0][0] = t + cosine * (1 - t);
-	mf[2][1] = bc - (x * sine);
-	mf[1][2] = bc + (x * sine);
+	t = axisX * axisX;
+	mtx[0][0] = t + cosAngle * (1 - t);
+	mtx[2][1] = bc - (axisX * sinAngle);
+	mtx[1][2] = bc + (axisX * sinAngle);
 
-	t = y * y;
-	mf[1][1] = t + cosine * (1 - t);
-	mf[2][0] = ca + (y * sine);
-	mf[0][2] = ca - (y * sine);
+	t = axisY * axisY;
+	mtx[1][1] = t + cosAngle * (1 - t);
+	mtx[2][0] = ca + (axisY * sinAngle);
+	mtx[0][2] = ca - (axisY * sinAngle);
 
-	t = z * z;
-	mf[2][2] = t + cosine * (1 - t);
-	mf[1][0] = ab - (z * sine);
-	mf[0][1] = ab + (z * sine);
+	t = axisZ * axisZ;
+	mtx[2][2] = t + cosAngle * (1 - t);
+	mtx[1][0] = ab - (axisZ * sinAngle);
+	mtx[0][1] = ab + (axisZ * sinAngle);
 }

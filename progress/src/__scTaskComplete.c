@@ -19,7 +19,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006BB00();
+s32 osAssertFail();
 s32 osSendMesg();
 s32 osViBlack();
 s32 osViSwapBuffer();
@@ -31,7 +31,7 @@ s32 __scTaskComplete(s32 arg0, void *arg1) {
 
     if (!(M2C_FIELD(arg1, s32 *, 4) & 3)) {
         if (M2C_FIELD(arg1, s32 *, 0x50) == 0) {
-            func_8006BB00(D_8008F378, D_8008F37C, 0x178);
+            osAssertFail(D_8008F378, D_8008F37C, 0x178);
         }
         osSendMesg(M2C_FIELD(arg1, s32 *, 0x50), M2C_FIELD(arg1, s32 *, 0x54), 1);
         if (M2C_FIELD(arg1, s32 *, 0x10) == 1) {

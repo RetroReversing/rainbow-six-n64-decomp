@@ -62,12 +62,12 @@ typedef struct {
 } Arg0;
 
 void func_80005448(void);
-void func_80006270(s32, Vec3f *, Vec3f *, Vec3f *);
+void drawTexEntry3D(s32, Vec3f *, Vec3f *, Vec3f *);
 void func_80013C30(s32);
 void func_80014F64(void *, s32);
-void func_80056D98(void);
+void applyViewTransform(void);
 
-extern s32 D_8007E304;
+extern s32 gCurViewport;
 extern s32 gActorCount;
 extern u8 D_80084DD0[];
 extern u8 D_80084DE0[];
@@ -110,7 +110,7 @@ void func_80056FE4(Arg0 *arg0, f32 arg1) {
     if (arg1 == 0.0f) {
         return;
     }
-    func_80056D98();
+    applyViewTransform();
     vtx = arg0->vtx;
     switch (D_800B4EA0) {
     case 2:
@@ -203,9 +203,9 @@ void func_80056FE4(Arg0 *arg0, f32 arg1) {
                 a.x = gRenderState.objs[i]->x;
                 a.y = gRenderState.objs[i]->y;
                 c.z = gRenderState.objs[i]->z + 90.0f;
-                func_80006270(idx, &a, &b, &c);
+                drawTexEntry3D(idx, &a, &b, &c);
             }
         }
     }
-    func_80013C30(D_8007E304);
+    func_80013C30(gCurViewport);
 }

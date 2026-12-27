@@ -50,15 +50,15 @@ typedef struct {
 } GlobalState;
 
 void Vec3f_Sub(Vec3f *, Vec3f *, Vec3f *);
-void func_80008B10(Vec3f *, Vec3f *);
-f32 func_8000EEA0(Vec3f *, Vec3f *);
-f32 func_8000EF88(Vec3f *, Vec3f *);
-void func_8000EFB8(Vec3f *);
-void func_8000F5A8(void *, f32, f32, f32);
-void func_80010A68(void *, f32, f32, f32);
-void func_80010D3C(void *, f32, f32, f32);
-void func_80017D10(Vec3f *, Vec3f *, Vec3f *, Vec3f *);
-Part *func_80019980(Actor *, s16);
+void spawnSparkEffect(Vec3f *, Vec3f *);
+f32 vec3fDistance(Vec3f *, Vec3f *);
+f32 vec3Dot(Vec3f *, Vec3f *);
+void vec3fNormalize(Vec3f *);
+void mtxScale(void *, f32, f32, f32);
+void buildEulerMatrix(void *, f32, f32, f32);
+void setMatrixTranslation(void *, f32, f32, f32);
+void closestPointOnSegment(Vec3f *, Vec3f *, Vec3f *, Vec3f *);
+Part *getObjPart(Actor *, s16);
 void func_8001BA90(void *, Bone *);
 void func_8001BB64(void *, Bone *, void *);
 void func_8001BB8C(void *, Bone *);
@@ -107,16 +107,16 @@ Actor **func_80026A44(Vec3f *arg0, Vec3f *arg1, Actor *arg2) {
         diff.y = actor->pos.y - arg0->y;
         diff.z = actor->pos.z - arg0->z;
         actorPos = &actor->pos;
-        if (func_8000EF88(&diff, &ray) < 0.0) {
+        if (vec3Dot(&diff, &ray) < 0.0) {
             continue;
         }
         diff.x = actor->pos.x - arg1->x;
         diff.y = actor->pos.y - arg1->y;
         diff.z = actor->pos.z - arg1->z;
-        if (func_8000EF88(&diff, &ray) > 0.0 || actor->state == 1) {
+        if (vec3Dot(&diff, &ray) > 0.0 || actor->state == 1) {
             continue;
         }
-        func_80017D10(&actor->pos, arg0, arg1, &hit);
+        closestPointOnSegment(&actor->pos, arg0, arg1, &hit);
         d = hit.x - actor->pos.x;
         if (d < 0.0f) d = -d;
         if (d > 91.44) continue;
@@ -125,15 +125,15 @@ Actor **func_80026A44(Vec3f *arg0, Vec3f *arg1, Actor *arg2) {
         if (d > 91.44) continue;
         d = hit.z - actor->pos.z;
         if (d > 182.88) continue;
-        part2 = func_80019980(actor, 2);
-        part3 = func_80019980(actor, 3);
+        part2 = getObjPart(actor, 2);
+        part3 = getObjPart(actor, 3);
         bones = part2->bones;
         skel = part2->skel;
         if (actor->flags & 2) {
             actor->flags &= ~2;
-            func_80010A68(&actor->mtx, actor->rot.x, actor->rot.y, actor->rot.z + 90.0);
-            func_80010D3C(&actor->mtx, actor->pos.x, actor->pos.y, actor->pos.z);
-            func_8000F5A8(&actor->mtx, actor->scale.x, actor->scale.y, actor->scale.z);
+            buildEulerMatrix(&actor->mtx, actor->rot.x, actor->rot.y, actor->rot.z + 90.0);
+            setMatrixTranslation(&actor->mtx, actor->pos.x, actor->pos.y, actor->pos.z);
+            mtxScale(&actor->mtx, actor->scale.x, actor->scale.y, actor->scale.z);
             func_8001BA90(part2->anim, bones);
             func_8001BA90(part3->anim, bones);
             func_8001BB64(skel, bones, &actor->mtx);
@@ -157,7 +157,7 @@ Actor **func_80026A44(Vec3f *arg0, Vec3f *arg1, Actor *arg2) {
             nPts++;
         }
         Vec3f_Sub(&delta, &bones[4].pos, &bones[3].pos);
-        func_8000EFB8(&delta);
+        vec3fNormalize(&delta);
         pts[nPts].x = bones[4].pos.x + delta.x * 2.54 * 6.0;
         pts[nPts].y = bones[4].pos.y + delta.y * 2.54 * 6.0;
         pts[nPts].z = bones[4].pos.z + delta.z * 2.54 * 6.0;
@@ -170,11 +170,11 @@ Actor **func_80026A44(Vec3f *arg0, Vec3f *arg1, Actor *arg2) {
                 dbgPos.x = pts[k].x + actor->dirX * 5.0f * 30.48;
                 dbgPos.y = pts[k].y + actor->dirY * 5.0f * 30.48;
                 dbgPos.z = pts[k].z;
-                func_80008B10(&dbgPos, &up);
+                spawnSparkEffect(&dbgPos, &up);
             }
-            func_80017D10(&pts[k], arg0, arg1, &hit);
-            if (func_8000EEA0(&pts[k], &hit) < D_80081560[k].radius) {
-                d = func_8000EEA0(actorPos, arg0);
+            closestPointOnSegment(&pts[k], arg0, arg1, &hit);
+            if (vec3fDistance(&pts[k], &hit) < D_80081560[k].radius) {
+                d = vec3fDistance(actorPos, arg0);
                 if (d < bestDist) {
                     bestActor = actor;
                     bestPos.x = hit.x;

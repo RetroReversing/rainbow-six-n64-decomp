@@ -1,0 +1,105 @@
+s32 func_8002DB1C(void);
+s32 actorListReady(s32);
+s32 func_80032AE8(s32);
+s32 func_80032B10(s32);
+s32 actorListIdle(s32);
+void processLevelTriggers(void);
+void setDoneActionFlags(s32);
+s32 getDoneActionHiFlags(void);
+s32 renderSlotsSettled1(void);
+s32 renderSlotsSettled4(void);
+
+extern s32 pendingActionFlags;
+extern s32 doneActionFlags;
+extern f32 sequenceTimer;
+extern s32 updateParity;
+extern s32 successFlag;
+extern s32 failureFlag;
+extern s32 updatesPaused;
+extern f32 gFrameTime;
+
+/* Per-frame level sequencer: returns 1 when finished, -1 on failure, and 0 while still waiting on actors or render slots. */ s32 pollLevelState(s32 forceAdvance) {
+    s32 pad[8];
+    s32 pending;
+    s32 busyCount;
+    updateParity = 1 - updateParity;
+    if (updateParity != 0) {
+        processLevelTriggers();
+    }
+    sequenceTimer += gFrameTime;
+    if (!forceAdvance && sequenceTimer < 240.0f) {
+        return 0;
+    }
+    sequenceTimer = 0.0f;
+    if (updatesPaused != 0) {
+        return 0;
+    }
+    if (getDoneActionHiFlags() != 0 || failureFlag != 0) {
+        failureFlag = 0;
+        return -1;
+    }
+    if (successFlag != 0) {
+        successFlag = 0;
+        return 1;
+    }
+    if (doneActionFlags & 0x80) {
+        return 1;
+    }
+    busyCount = func_80032B10(2);
+    busyCount += func_80032B10(3);
+    busyCount += func_80032B10(4);
+    busyCount += func_80032B10(5);
+    if (busyCount == 0) {
+        setDoneActionFlags(0x20000);
+        return -1;
+    }
+    pending = pendingActionFlags;
+    if (pending == 0) {
+        return 0;
+    }
+    while (pending != 0) {
+        if (pending & 4) {
+            if (actorListReady(1)) {
+                doneActionFlags |= 4;
+                return 1;
+            }
+            if (actorListIdle(0)) {
+                doneActionFlags |= 2;
+                return 1;
+            }
+        }
+        if (pending & 0x10) {
+            if (renderSlotsSettled1()) {
+                doneActionFlags |= 0x10;
+                return 1;
+            }
+            if (actorListIdle(0)) {
+                doneActionFlags |= 2;
+                return 1;
+            }
+        }
+        if (pending & 0x40) {
+            processLevelTriggers();
+            pending &= ~0x40;
+            doneActionFlags |= 0x40;
+        } else if (pending & 8) {
+            if (!actorListReady(2)) return 0;
+            if (!actorListReady(3)) return 0;
+            if (!actorListReady(4)) return 0;
+            if (!actorListReady(5)) return 0;
+            pending &= ~8;
+        } else if (pending & 0x20) {
+            if (!renderSlotsSettled4()) return 0;
+            pending &= ~0x20;
+            doneActionFlags |= 0x20;
+        } else if ((pending & 2) && !func_8002DB1C()) {
+            if (!func_80032AE8(0)) {
+                return 0;
+            }
+            if (!actorListIdle(0)) return 0;
+            pending &= ~2;
+            doneActionFlags |= 2;
+        }
+    }
+    return 1;
+}

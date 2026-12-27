@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK updateObjBounds(s32, s32);                    /* extern */
-M2C_UNK func_80048E3C(s32, void *, M2C_UNK);        /* extern */
+M2C_UNK updateMapMarker(s32, void *, M2C_UNK);        /* extern */
 
 void func_80049EF0(void *arg0) {
     void *temp_s0;
 
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x28) + (M2C_FIELD(arg0, s32 *, 0x30) * 0x14);
     updateObjBounds(M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(temp_s0, s32 *, 0x10));
-    func_80048E3C(M2C_FIELD(arg0, s32 *, 0x24), temp_s0, 1);
+    updateMapMarker(M2C_FIELD(arg0, s32 *, 0x24), temp_s0, 1);
 }

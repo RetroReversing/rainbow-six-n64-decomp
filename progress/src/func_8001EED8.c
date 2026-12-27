@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_80072E00(s32 *); /* matched callee */
+u32 readPakEntry(s32 *); /* matched callee */
 s32 osPfsInitPak(void *, void *, int); /* matched callee */
 s32 pfsInitPak(void *, void *, int); /* matched callee */
-extern M2C_UNK D_800BFB70;
+extern M2C_UNK gPakMesgQueue;
 extern M2C_UNK D_800BA1D8;
 
 s32 func_8001EED8(s32 arg0) {
@@ -32,11 +32,11 @@ s32 func_8001EED8(s32 arg0) {
     }
     temp_s0 = (arg0 * 0x90) + ((char *)&D_800BA1D8 + 0x3930);
     temp_s2 = temp_s0 + 4;
-    if (pfsInitPak(&D_800BFB70, temp_s2, arg0) != 0) {
+    if (pfsInitPak(&gPakMesgQueue, temp_s2, arg0) != 0) {
         M2C_FIELD(temp_s0, s32 *, 0x6C) = 0x12E;
     } else {
-        func_80072E00(temp_s2);
+        readPakEntry(temp_s2);
     }
-    osPfsInitPak(&D_800BFB70, temp_s0 + 4, arg0);
+    osPfsInitPak(&gPakMesgQueue, temp_s0 + 4, arg0);
     return M2C_FIELD(temp_s0, s32 *, 0x6C) == 0xA;
 }

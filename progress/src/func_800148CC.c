@@ -10,9 +10,9 @@ typedef struct {
     Node *head;
 } List;
 
-void func_800101E4(void *, void *, void *);
-void *func_8001453C(void);
-void func_80010D78(void *, void *);
+void mtxMultiplyF(void *, void *, void *);
+void *allocMatrix(void);
+void floatMtxToFixed(void *, void *);
 extern u8 D_800BF6C0[];
 extern Gfx *gGfxPtr;
 
@@ -20,9 +20,9 @@ void func_800148CC(List *arg0, u8 *arg1, u8 *arg2) {
     void *mtx;
     Node *n;
 
-    func_800101E4(D_800BF6C0, arg2 + 0x9C, arg1 + 0x54);
-    mtx = func_8001453C();
-    func_80010D78(D_800BF6C0, mtx);
+    mtxMultiplyF(D_800BF6C0, arg2 + 0x9C, arg1 + 0x54);
+    mtx = allocMatrix();
+    floatMtxToFixed(D_800BF6C0, mtx);
     gGfxPtr->w0 = 0xDA380007;
     gGfxPtr->w1 = (u32)mtx - 0x80000000;
     gGfxPtr++;

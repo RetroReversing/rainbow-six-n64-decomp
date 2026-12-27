@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK mtxMultiply(void *, M2C_UNK *, void *);   /* extern */
-M2C_UNK func_80010A68(M2C_UNK *, f32, M2C_UNK, f32); /* extern */
+M2C_UNK buildEulerMatrix(M2C_UNK *, f32, M2C_UNK, f32); /* extern */
 extern void *gCurLevel;
 extern f64 D_80087450;
 extern M2C_UNK D_800E2FB0;
@@ -31,7 +31,7 @@ void func_8000ACA0(void *arg0) {
     M2C_FIELD(temp_s0, f32 *, 0x98) = (f32) (M2C_FIELD(temp_s0, f32 *, 0x98) + (M2C_FIELD(arg0, f32 *, 0x38) * M2C_FIELD(&D_800E2FB0, f32 *, 0x3248)));
     M2C_FIELD(temp_s0, f32 *, 0x9C) = (f32) (M2C_FIELD(temp_s0, f32 *, 0x9C) + (M2C_FIELD(arg0, f32 *, 0x3C) * M2C_FIELD(&D_800E2FB0, f32 *, 0x3248)));
     M2C_FIELD(temp_s0, f32 *, 0xA0) = (f32) (M2C_FIELD(temp_s0, f32 *, 0xA0) + (M2C_FIELD(arg0, f32 *, 0x40) * M2C_FIELD(&D_800E2FB0, f32 *, 0x3248)));
-    func_80010A68(sp10, (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x38) / D_80087450), 0, (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x3C) / D_80087450));
+    buildEulerMatrix(sp10, (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x38) / D_80087450), 0, (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x3C) / D_80087450));
     temp_s0_2 = temp_s0 + 0x68;
     mtxMultiply(temp_s0_2, sp10, temp_s0_2);
 }

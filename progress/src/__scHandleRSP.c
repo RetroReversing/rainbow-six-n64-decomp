@@ -23,7 +23,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK __scExec(void *, s32, s32);                 /* extern */
 s32 __scSchedule(void *, s32 *, s32 *, s32);        /* extern */
 M2C_UNK __scTaskComplete(void *, void *);           /* extern */
-M2C_UNK func_8006BB00(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK osAssertFail(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 s32 osSpTaskYielded(void *);                        /* extern */
 extern M2C_UNK D_8008F378;
 extern M2C_UNK D_8008F37C;
@@ -38,7 +38,7 @@ void __scHandleRSP(void *arg0) {
     sp10 = 0;
     sp14 = 0;
     if (((__repair_field_274 *)arg0)->value == NULL) {
-        func_8006BB00(&D_8008F378, &D_8008F37C, 0x110);
+        osAssertFail(&D_8008F378, &D_8008F37C, 0x110);
     }
     temp_s0 = ((__repair_field_274 *)arg0)->value;
     ((__repair_field_274 *)arg0)->value = NULL;

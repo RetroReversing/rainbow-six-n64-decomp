@@ -106,10 +106,10 @@ typedef struct
   char pad[0x1C];
 } Voice;
 typedef u8 *(*SeqCommand)(Channel *, u8 *);
-extern SeqCommand D_80085AA0[];
-extern s32 D_800BB268;
-extern s32 D_800BB278;
-extern char D_800E61A8[];
+extern SeqCommand gSeqOpcodeHandlers[];
+extern s32 synVoiceBuf;
+extern s32 audioFrameUsec;
+extern char gAudioSynth[];
 s32 alSynSetFXMix();
 s32 alSynSetVol();
 s32 alSynStopVoice();
@@ -162,7 +162,7 @@ inline static void setEnvelope(Channel *cp, Envelope *envelope)
 
     if (cmd >= 0x80)
     {
-      seqPtr = D_80085AA0[cmd & 0x7F](channel, seqPtr + 1);
+      seqPtr = gSeqOpcodeHandlers[cmd & 0x7F](channel, seqPtr + 1);
       if (seqPtr)
       {
         goto loop;
@@ -264,7 +264,7 @@ inline static void setEnvelope(Channel *cp, Envelope *envelope)
       if (channel->playing && channel->sweepSpeed)
       {
         channel->sweepSpeed = 0;
-        alSynSetVol(D_800E61A8, ((Voice *) D_800BB268) + voiceIdx, 0, D_800BB278);
+        alSynSetVol(gAudioSynth, ((Voice *) synVoiceBuf) + voiceIdx, 0, audioFrameUsec);
       }
       else
       {
@@ -278,7 +278,7 @@ inline static void setEnvelope(Channel *cp, Envelope *envelope)
     if (newFxMix != channel->lastFxMix)
     {
       channel->lastFxMix = newFxMix;
-      alSynSetFXMix(D_800E61A8, ((Voice *) D_800BB268) + voiceIdx, (channel->dryMix + (((0x80 - channel->dryMix) * newFxMix) >> 7)) & 0xFF);
+      alSynSetFXMix(gAudioSynth, ((Voice *) synVoiceBuf) + voiceIdx, (channel->dryMix + (((0x80 - channel->dryMix) * newFxMix) >> 7)) & 0xFF);
     }
   }
   else
@@ -294,8 +294,8 @@ inline static void setEnvelope(Channel *cp, Envelope *envelope)
   if (channel->playing)
   {
     channel->playing = 0;
-    alSynSetVol(D_800E61A8, ((Voice *) D_800BB268) + voiceIdx, 0, D_800BB278);
-    alSynStopVoice(D_800E61A8, ((Voice *) D_800BB268) + voiceIdx);
+    alSynSetVol(gAudioSynth, ((Voice *) synVoiceBuf) + voiceIdx, 0, audioFrameUsec);
+    alSynStopVoice(gAudioSynth, ((Voice *) synVoiceBuf) + voiceIdx);
   }
 
 }

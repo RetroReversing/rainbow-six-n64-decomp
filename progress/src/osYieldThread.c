@@ -11,10 +11,10 @@ s32 func_80075B44();
 s32 __osDisableInt();
 s32 __osRestoreInt();
 extern char D_80085DD8[];
-extern void *D_80085DE0;
+extern void *gRunningThread;
 static inline char *inline_fn()
 {
-  return ((char *) D_80085DE0) + 0x10;
+  return ((char *) gRunningThread) + 0x10;
 }
 
 /* Marks the current thread as yielding (state 2 at the thread's +0x10 field) and

@@ -1,21 +1,21 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern int D_800E0F64;
-s32 func_8001DCD8();
-s32 func_8001FCF0();
+extern int gHeli;
+s32 heapAlloc();
+s32 memSet();
 s32 bindObjEntry();
 extern char gRenderState[];
 
 void func_8002B140(void) {
     s32 temp_v0;
 
-    temp_v0 = func_8001DCD8(0x420);
-    D_800E0F64 = temp_v0;
-    func_8001FCF0(temp_v0, 0, 0x420);
-    bindObjEntry(D_800E0F64 + 0x84, 0x5C);
-    bindObjEntry(D_800E0F64 + 0x108, 0x9E);
-    bindObjEntry(D_800E0F64 + 0x18C, 0xA1);
-    bindObjEntry(D_800E0F64 + 0x210, 0x5B);
-    bindObjEntry(D_800E0F64 + 0x294, 0xA0);
-    bindObjEntry(D_800E0F64 + 0x318, 0x9F);
-    bindObjEntry(D_800E0F64 + 0x39C, 0xB1);
+    temp_v0 = heapAlloc(0x420);
+    gHeli = temp_v0;
+    memSet(temp_v0, 0, 0x420);
+    bindObjEntry(gHeli + 0x84, 0x5C);
+    bindObjEntry(gHeli + 0x108, 0x9E);
+    bindObjEntry(gHeli + 0x18C, 0xA1);
+    bindObjEntry(gHeli + 0x210, 0x5B);
+    bindObjEntry(gHeli + 0x294, 0xA0);
+    bindObjEntry(gHeli + 0x318, 0x9F);
+    bindObjEntry(gHeli + 0x39C, 0xB1);
 }

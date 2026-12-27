@@ -23,7 +23,7 @@ s32 setActorAction();
 s32 func_8002DE9C();
 s32 func_8002DEEC();
 s32 func_8002DF40();
-s32 func_80030F14();
+s32 pushWaypoint();
 
 void func_8003E854(void *arg0) {
     struct {
@@ -51,6 +51,6 @@ void func_8003E854(void *arg0) {
         __repair_frame.f14 = M2C_FIELD(temp_s2, f32 *, 4);
         __repair_frame.f18 = M2C_FIELD(temp_s2, f32 *, 8);
         __repair_frame.f1C = 1;
-        func_80030F14(arg0, &__repair_frame);
+        pushWaypoint(arg0, &__repair_frame);
     }
 }

@@ -1,0 +1,74 @@
+typedef struct {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} Color;
+
+typedef struct {
+    char pad0[0xA];
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} Sub24;
+
+typedef struct {
+    char pad0[0xC];
+    void *unkC;
+    char pad10[0x14];
+    Sub24 *unk24;
+} Item;
+
+void hudPanelSetColor(void *, Color *);
+void setRgbaColor(void *, s32, s32, s32, s32);
+void func_80043A50(void *, void *);
+void func_80043ACC(void *, void *);
+void func_80049E2C(void *, s32);
+void func_8004AD34(void *, s32);
+void updateSelectionLabel(void);
+void func_80051638(void);
+void func_800516E8(void);
+void func_80052054(void);
+
+extern Color panelBaseColors[];
+extern Color hudPanelColors[];
+extern s32 hudSelectedPanel;
+extern Item *D_800B4C74;
+extern Item *hudPanelList[];
+extern Item *gRectOverviewOutline;
+extern Item *D_800B4CC8;
+extern Item *D_800B4CCC;
+
+/* Moves the HUD panel selection to newIndex (-1 for the overview): restores the previous panel's colors and outline, then highlights the new panel and its outline frame. */ void setHudPanelSelection(s32 newIndex) {
+    s32 prevIndex;
+
+    prevIndex = hudSelectedPanel;
+    hudSelectedPanel = newIndex;
+    func_80052054();
+    if (prevIndex != -1) {
+        func_8004AD34(hudPanelList[prevIndex], 0);
+        hudPanelList[prevIndex]->unk24->r = panelBaseColors[prevIndex].r;
+        hudPanelList[prevIndex]->unk24->g = panelBaseColors[prevIndex].g;
+        hudPanelList[prevIndex]->unk24->b = panelBaseColors[prevIndex].b;
+        hudPanelList[prevIndex]->unk24->a = panelBaseColors[prevIndex].a;
+    } else {
+        func_80049E2C(D_800B4C74, 0);
+    }
+    if (newIndex != -1) {
+        func_8004AD34(hudPanelList[newIndex], 1);
+        hudPanelSetColor(hudPanelList[newIndex]->unk24, &hudPanelColors[newIndex]);
+        setRgbaColor(gRectOverviewOutline->unkC, hudPanelColors[newIndex].r, hudPanelColors[newIndex].g, hudPanelColors[newIndex].b, hudPanelColors[newIndex].a);
+        setRgbaColor(D_800B4CCC->unkC, hudPanelColors[newIndex].r >> 1, hudPanelColors[newIndex].g >> 1, hudPanelColors[newIndex].b >> 1, hudPanelColors[newIndex].a);
+        func_80043ACC(D_800B4CC8, hudPanelList[newIndex]);
+        func_80043A50(D_800B4CC8, hudPanelList[newIndex]);
+        func_80043ACC(D_800B4CC8, gRectOverviewOutline);
+        func_80043A50(D_800B4CC8, gRectOverviewOutline);
+        func_800516E8();
+    } else {
+        func_80049E2C(D_800B4C74, 1);
+        setRgbaColor(gRectOverviewOutline->unkC, 0x80, 0x80, 0x80, 0xFF);
+        func_80051638();
+    }
+    updateSelectionLabel();
+}

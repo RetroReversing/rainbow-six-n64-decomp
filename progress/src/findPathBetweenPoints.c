@@ -9,16 +9,16 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-s32 func_8001BF18(Node **, void *);
-s32 func_8001BF94(Node **, void *);
+s32 nodeListRemove(Node **, void *);
+s32 nodeListPush(Node **, void *);
 Vec3 *func_8005F420(void);
 void func_8005F46C(Node **, Node *);
 void func_8005F83C(Node **, void *, void *, s32, s32);
 void func_8005F954(Vec3 *, Vec3 *, void *);
 void func_8005FA7C(Node **, s32, s32);
 void func_8005FB44(Node **, s32, s32);
-s32 func_8005FB4C(Node **, Node *, Node *, s32);
-u8 func_80060170(Vec3 *, void *, s32, s32);
+s32 concatNodeLists(Node **, Node *, Node *, s32);
+u8 isSegmentClear(Vec3 *, void *, s32, s32);
 
 extern u8 gRenderState[];
 
@@ -58,17 +58,17 @@ extern u8 gRenderState[];
     v = func_8005F420();
     *v = *fromPos;
     tmp = NULL;
-    func_8001BF94(&tmp, v);
-    func_8001BF94(&listA, tmp);
+    nodeListPush(&tmp, v);
+    nodeListPush(&listA, tmp);
     startVec = v;
     countA = 0;
 
     v = func_8005F420();
     *v = *toPos;
     tmp = NULL;
-    func_8001BF94(&tmp, v);
+    nodeListPush(&tmp, v);
     iter = 0;
-    func_8001BF94(&listB, tmp);
+    nodeListPush(&listB, tmp);
 
     maxIter = 2;
     if (!allowDirect) {
@@ -94,35 +94,35 @@ extern u8 gRenderState[];
                 func_8005F83C(&hits, pathA->val, pathB->val, arg3, arg4);
                 hitCount = 0;
                 if (hits == NULL) {
-                    ret = func_8005FB4C(outPath, pathA, pathB, allowDirect != 0);
+                    ret = concatNodeLists(outPath, pathA, pathB, allowDirect != 0);
                     if (!allowDirect) {
                         func_8005FA7C(outPath, arg3, arg4);
                         func_8005FB44(outPath, arg3, arg4);
                     }
-                    func_8001BF18(outPath, startVec);
+                    nodeListRemove(outPath, startVec);
                     goto done;
                 }
                 while (hits != NULL) {
                     hit = hits->val;
-                    func_8001BF18(&hits, hit);
+                    nodeListRemove(&hits, hit);
                     hitCount++;
                     if (hitCount < 8) {
                         func_8005F954(&pts[0], &pts[1], hit);
                         for (k = 0; k < 2; k++) {
-                            if (countA < 8 && func_80060170(&pts[k], pathA->val, arg3, arg4)) {
+                            if (countA < 8 && isSegmentClear(&pts[k], pathA->val, arg3, arg4)) {
                                 countA++;
                                 v = func_8005F420();
                                 *v = pts[k];
                                 tmp = pathA;
-                                func_8001BF94(&tmp, v);
-                                func_8001BF94(&nextA, tmp);
+                                nodeListPush(&tmp, v);
+                                nodeListPush(&nextA, tmp);
                             }
-                            if (countB < 8 && func_80060170(&pts[k], pathB->val, arg3, arg4)) {
+                            if (countB < 8 && isSegmentClear(&pts[k], pathB->val, arg3, arg4)) {
                                 v = func_8005F420();
                                 *v = pts[k];
                                 tmp = pathB;
-                                func_8001BF94(&tmp, v);
-                                func_8001BF94(&nextB, tmp);
+                                nodeListPush(&tmp, v);
+                                nodeListPush(&nextB, tmp);
                                 countB++;
                             }
                         }
@@ -139,8 +139,8 @@ done:
     func_8005F46C(&cleanup, nextB);
     while (cleanup != NULL) {
         tmp = cleanup->val;
-        func_8001BF18(&tmp, tmp->val);
-        func_8001BF18(&cleanup, cleanup->val);
+        nodeListRemove(&tmp, tmp->val);
+        nodeListRemove(&cleanup, cleanup->val);
     }
     return ret;
 }

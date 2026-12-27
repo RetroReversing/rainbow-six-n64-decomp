@@ -7,28 +7,28 @@ typedef struct {
     u8 pad[3];
     u8 buf[0x8C];
 } S1;
-u32 func_80072E00(void *);
-s32 func_8001EC70(void);
+u32 readPakEntry(void *);
+s32 waitForPakReady(void);
 s32 signalRumbleThread(void);
 s32 pfsInitPak(void *, void *, s32);
 extern s32 D_8007E5A4;
 extern S0 D_800E0F20[];
-extern S1 D_800BDB08[];
-extern char D_800BFB70[];
+extern S1 gPakCtrls[];
+extern char gPakMesgQueue[];
 
 void func_800208D4(void) {
     s32 i;
     if (D_8007E5A4 != 0) {
-        func_8001EC70();
+        waitForPakReady();
         for (i = 0; i < 4; i++) {
             D_800E0F20[i].flags &= 0x7FFFFFFF;
             D_800E0F20[i].flags &= 0xDFFFFFFF;
             D_800E0F20[i].flags &= 0xEFFFFFFF;
-            D_800BDB08[i].flag = 0;
-            if (pfsInitPak(D_800BFB70, D_800BDB08[i].buf, i) == 0) {
+            gPakCtrls[i].flag = 0;
+            if (pfsInitPak(gPakMesgQueue, gPakCtrls[i].buf, i) == 0) {
                 D_800E0F20[i].flags |= 0x10000000;
                 D_800E0F20[i].flags |= 0x40000000;
-                func_80072E00(D_800BDB08[i].buf);
+                readPakEntry(gPakCtrls[i].buf);
             }
         }
         signalRumbleThread();

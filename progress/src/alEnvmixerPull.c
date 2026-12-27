@@ -26,7 +26,7 @@ typedef struct PosStreamObj {
 } PosStreamObj;
 #define F(p,t,o) (*(t *)((u8 *)(p)+(o)))
 extern s16 D_80085F90[];extern u8 D_8008F120[],D_8008F124[];extern void *D_800860B0;
-extern void func_8006BB00(void *,void *,s32);extern void func_8006F408(void *);extern void _freePVoice(void *,void *);
+extern void osAssertFail(void *,void *,s32);extern void func_8006F408(void *);extern void _freePVoice(void *,void *);
 extern void *_pullSubFrame(VRALEnv *,s16 *,s16 *,s32,s32,void *);extern f32 _getVol(f32,s32,s16,u16);
 
 /* Mixes one audio frame of envelope state for an envmixer. Walks the env's control
@@ -54,10 +54,10 @@ void *alEnvmixerPull(VRALEnv *env, s16 *out, s32 count, s32 time, void *cmd)
             break;
         }
         if (frameDelta < 0) {
-            func_8006BB00(D_8008F120, D_8008F124, 104);
+            osAssertFail(D_8008F120, D_8008F124, 104);
         }
         if (frameDelta > 160) {
-            func_8006BB00(D_8008F120, D_8008F124, 105);
+            osAssertFail(D_8008F120, D_8008F124, 105);
         }
         switch (env->ctrl->type) {
         case 13:

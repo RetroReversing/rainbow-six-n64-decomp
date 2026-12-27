@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8000F95C(void *, void *); /* matched callee */
-void * func_8001453C(void); /* matched callee */
-M2C_UNK func_80010D78(void *, void *);              /* extern */
+void * allocMatrix(void); /* matched callee */
+M2C_UNK floatMtxToFixed(void *, void *);              /* extern */
 M2C_UNK func_80025770(M2C_UNK, void *, void *, M2C_UNK); /* extern */
-extern s32 D_8007E110;
-extern s32 D_8007E300;
+extern s32 gCurOwnerId;
+extern s32 gCurObj;
 extern void *gCurLevel;
 
 void func_80023B9C(s32 arg0, M2C_UNK arg1) {
@@ -30,13 +30,13 @@ void func_80023B9C(s32 arg0, M2C_UNK arg1) {
     void *temp_v0;
 
     temp_s0 = M2C_FIELD(gCurLevel, s32 *, 0x14) + ((arg0 & 0xFF) * 0xA8);
-    if (M2C_FIELD(temp_s0, s32 *, 0) != D_8007E110) {
-        M2C_FIELD(temp_s0, s32 *, 0) = (s32) D_8007E110;
+    if (M2C_FIELD(temp_s0, s32 *, 0) != gCurOwnerId) {
+        M2C_FIELD(temp_s0, s32 *, 0) = (s32) gCurOwnerId;
         if (M2C_FIELD(temp_s0, s32 *, 4) & 8) {
-            func_8000F95C(temp_s0 + 0x68, D_8007E300 + 0xDC);
+            func_8000F95C(temp_s0 + 0x68, gCurObj + 0xDC);
         }
-        temp_v0 = func_8001453C();
-        func_80010D78(temp_s0 + 0x68, temp_v0);
+        temp_v0 = allocMatrix();
+        floatMtxToFixed(temp_s0 + 0x68, temp_v0);
         if (*M2C_FIELD(temp_s0, s32 **, 0x20) & 0x8000)
         {
           func_80025770(1, temp_s0, temp_v0, arg1);

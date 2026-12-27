@@ -21,3 +21,19 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* One texture cache slot: 0x18 bytes at TexCache + 0x10. */
+typedef struct TexCacheEntry {
+    u8 *data;       /* 0x00: decoded texture, NULL until loaded */
+    u8 pad4[4];
+    s32 allocSize;  /* 0x08: bytes to allocate for the decoded texture */
+    u8 padC[4];
+    s16 decodeMode; /* 0x10: 0 = raw copy, else decodeTexData mode */
+    u8 pad12[2];
+    s32 stamp;      /* 0x14: gSweepSeed at last use */
+} TexCacheEntry;
+
+typedef struct TexCache {
+    u8 pad0[0x10];
+    TexCacheEntry entries[1];
+} TexCache;

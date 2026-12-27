@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8001453C(void); /* matched callee */
-M2C_UNK func_80010D78(s32, void *);                 /* extern */
-M2C_UNK func_8002528C(s32, M2C_UNK);       /* extern */
+void * allocMatrix(void); /* matched callee */
+M2C_UNK floatMtxToFixed(s32, void *);                 /* extern */
+M2C_UNK drawObjIfVisible(s32, M2C_UNK);       /* extern */
 extern void *gCurLevel;
 extern M2C_UNK D_800E2FB0;
 
@@ -29,12 +29,12 @@ void func_8000AD88(void *arg0) {
     void *temp_v1;
 
     temp_s0 = M2C_FIELD(gCurLevel, s32 *, 0x14) + (M2C_FIELD(arg0, s32 *, 0x14) * 0xA8);
-    temp_v0 = func_8001453C();
-    func_80010D78(temp_s0 + 0x68, temp_v0);
+    temp_v0 = allocMatrix();
+    floatMtxToFixed(temp_s0 + 0x68, temp_v0);
     __base_D_800E2FB0 = &D_800E2FB0;
     temp_v1 = M2C_FIELD(__base_D_800E2FB0, M2C_UNK **, 0x7CFC);
     M2C_FIELD(__base_D_800E2FB0, M2C_UNK **, 0x7CFC) = (void *) (temp_v1 + 8);
     M2C_FIELD(temp_v1, s32 *, 0) = 0xDA380003;
     M2C_FIELD(temp_v1, s32 *, 4) = (s32) (temp_v0 - 0x80000000);
-    func_8002528C(temp_s0, 0);
+    drawObjIfVisible(temp_s0, 0);
 }

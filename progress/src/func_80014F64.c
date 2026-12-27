@@ -36,7 +36,7 @@ extern s32 D_8007C70C;
 extern s32 D_8007C710;
 extern s32 D_8007C714;
 extern s32 D_8007C718;
-extern Light *D_8007E304;
+extern Light *gCurViewport;
 extern s32 D_800BDAF0;
 extern Mat D_800BEFF8;
 extern union { u32 w; u8 b[4]; } D_800C4164;
@@ -114,11 +114,11 @@ void func_80014F64(Mat *arg0, s32 arg1) {
         PKT(0xE200001C, rm1 | rm2);
     }
     if (arg0->flags & 2) {
-        if (D_8007E304 != NULL) {
-            s32 r = arg0->env.r + D_8007E304->envAdd.r;
-            s32 g = arg0->env.g + D_8007E304->envAdd.g;
-            s32 b = arg0->env.b + D_8007E304->envAdd.b;
-            s32 a = arg0->env.a + D_8007E304->envAdd.a;
+        if (gCurViewport != NULL) {
+            s32 r = arg0->env.r + gCurViewport->envAdd.r;
+            s32 g = arg0->env.g + gCurViewport->envAdd.g;
+            s32 b = arg0->env.b + gCurViewport->envAdd.b;
+            s32 a = arg0->env.a + gCurViewport->envAdd.a;
             if (r >= 0x100) r = 0xFF;
             if (g >= 0x100) g = 0xFF;
             if (b >= 0x100) b = 0xFF;
@@ -133,11 +133,11 @@ void func_80014F64(Mat *arg0, s32 arg1) {
             env.b = arg0->env.b;
             env.a = arg0->env.a;
         }
-    } else if (D_8007E304 != NULL) {
-        s32 r = D_800EACBC.r + D_8007E304->envAdd.r;
-        s32 g = D_800EACBC.g + D_8007E304->envAdd.g;
-        s32 b = D_800EACBC.b + D_8007E304->envAdd.b;
-        s32 a = D_800EACBC.a + D_8007E304->envAdd.a;
+    } else if (gCurViewport != NULL) {
+        s32 r = D_800EACBC.r + gCurViewport->envAdd.r;
+        s32 g = D_800EACBC.g + gCurViewport->envAdd.g;
+        s32 b = D_800EACBC.b + gCurViewport->envAdd.b;
+        s32 a = D_800EACBC.a + gCurViewport->envAdd.a;
         if (r >= 0x100) r = 0xFF;
         if (g >= 0x100) g = 0xFF;
         if (b >= 0x100) b = 0xFF;

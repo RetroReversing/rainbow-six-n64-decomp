@@ -1,7 +1,7 @@
 /* identical to func_800767A0 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _collectPVoices in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80024310 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80069D50 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sqrtf in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802B3BAC in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001A520 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_803CF89C_code_80386014 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */

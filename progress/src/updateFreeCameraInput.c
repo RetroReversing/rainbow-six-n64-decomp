@@ -1,0 +1,103 @@
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+
+typedef struct {
+    Vec3f pos;      /* 0x0 */
+    u8 padC[0x90];
+    f32 m9C;        /* 0x9C */
+    u8 padA0[4];
+    f32 mA4;        /* 0xA4 */
+    u8 padA8[4];
+    f32 mAC;        /* 0xAC */
+    u8 padB0[4];
+    f32 mB4;        /* 0xB4 */
+    u8 padB8[0xA4];
+    Vec3f dst;      /* 0x15C */
+    Vec3f vel;      /* 0x168 */
+} Obj;
+
+extern void vec3fSet(Vec3f *, f32, f32, f32);
+extern void func_800196FC(Obj *);
+extern void func_800196B4(Obj *, Vec3f *);
+extern void func_800196D8(Obj *, Vec3f *);
+extern void Vec3f_Add(Vec3f *, Vec3f *, Vec3f *);
+extern void Vec3f_Sub(Vec3f *, Vec3f *, Vec3f *);
+extern void vec3fCopy(Vec3f *, Vec3f *);
+extern f32 angleFromToXY(Vec3f *, Vec3f *);
+extern f32 vec3fDistance(Vec3f *, Vec3f *);
+extern void sinCosDeg(f32, f32 *, f32 *);
+extern s16 func_80029444(s32);
+extern s16 func_800294B8(s32);
+extern s16 func_8002950C(s32);
+extern s16 func_80029560(s32);
+extern s16 func_800295B4(s32);
+extern s16 func_8002974C(s32);
+extern void func_80029858(s32);
+
+/* Free-camera step for camera camIdx: the pad moves it forward, back and sideways, the turn input swings its look point around it, and the look point is set at eye height (152.4 units above the camera). */
+void updateFreeCameraInput(Obj *cam, s32 camIdx) {
+    Vec3f fwdDir;
+    Vec3f sideDir;
+    Vec3f pad;
+    Vec3f posFlat;
+    Vec3f dstFlat;
+    f32 sinA;
+    f32 cosA;
+    f32 speed;
+    f32 turnRate;
+    f32 heading;
+    f32 dist;
+
+    vec3fSet(&cam->vel, 0.0f, 0.0f, 30.48f);
+    func_800196FC(cam);
+    fwdDir.x = -cam->mA4;
+    fwdDir.y = -cam->mB4;
+    fwdDir.z = 0.0f;
+    sideDir.x = cam->m9C;
+    sideDir.y = cam->mAC;
+    sideDir.z = 0.0f;
+    if (func_80029444(camIdx)) {
+        speed = 30.48f;
+    } else {
+        speed = 15.24f;
+    }
+    fwdDir.x *= speed;
+    fwdDir.y *= speed;
+    fwdDir.z *= speed;
+    sideDir.x *= speed;
+    sideDir.y *= speed;
+    sideDir.z *= speed;
+    if (func_80029560(camIdx)) {
+        func_800196B4(cam, &fwdDir);
+        Vec3f_Add(&cam->dst, &cam->dst, &fwdDir);
+    }
+    if (func_800295B4(camIdx)) {
+        func_800196D8(cam, &fwdDir);
+        Vec3f_Sub(&cam->dst, &cam->dst, &fwdDir);
+    }
+    if (func_800294B8(camIdx)) {
+        func_800196B4(cam, &sideDir);
+        Vec3f_Add(&cam->dst, &cam->dst, &sideDir);
+    }
+    if (func_8002950C(camIdx)) {
+        func_800196D8(cam, &sideDir);
+        Vec3f_Sub(&cam->dst, &cam->dst, &sideDir);
+    }
+    turnRate = func_8002974C(camIdx);
+    func_80029858(camIdx);
+    if (turnRate != 0.0f) {
+        vec3fCopy(&posFlat, &cam->pos);
+        vec3fCopy(&dstFlat, &cam->dst);
+        posFlat.z = 0.0f;
+        dstFlat.z = 0.0f;
+        heading = angleFromToXY(&posFlat, &dstFlat);
+        dist = vec3fDistance(&posFlat, &dstFlat);
+        sinCosDeg((f32)((f64)heading - (f64)turnRate / 20.0), &sinA, &cosA);
+        cam->dst.x = cam->pos.x + dist * cosA;
+        cam->dst.y = cam->pos.y + dist * sinA;
+    }
+    cam->dst.z = (f32)((f64)cam->pos.z + 152.4);
+}

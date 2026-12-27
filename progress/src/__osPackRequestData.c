@@ -1,7 +1,7 @@
 /* identical to func_800474D0 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPackRequestData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_800BE4B0[];
-extern u8 D_800C46F4;
+extern u8 gContChannelCount;
 
 typedef struct {
     u8 b[8];
@@ -33,7 +33,7 @@ void __osPackRequestData(u8 cmd)
     packet.b[5] = 0xFF;
     packet.b[6] = 0xFF;
     packet.b[7] = 0xFF;
-    for (i = 0; i < D_800C46F4; i++) {
+    for (i = 0; i < gContChannelCount; i++) {
         *out = packet;
         out += 1;
     }

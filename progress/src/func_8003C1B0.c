@@ -1,10 +1,10 @@
 s32 isActorAction(void *, s32);
-void *func_80032C20();
+void *getNextGroupActor();
 
 void func_8003C1B0(void *arg0) {
     void *var_s0;
 
-    var_s0 = func_80032C20();
+    var_s0 = getNextGroupActor();
     if (var_s0 != NULL) {
         do {
             if ((var_s0 != arg0) && (isActorAction(var_s0, 0x1B) != 0)) {
@@ -42,7 +42,7 @@ void func_8003C1B0(void *arg0) {
                     break;
                 }
             }
-            var_s0 = func_80032C20(var_s0);
+            var_s0 = getNextGroupActor(var_s0);
         } while (var_s0 != NULL);
     }
 }

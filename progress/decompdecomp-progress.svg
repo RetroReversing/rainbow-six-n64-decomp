@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 616" width="880" height="616" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
-<title id="title">1,864 / 1,871 functions matched (99.6%)</title>
+<title id="title">1,869 / 1,871 functions matched (99.9%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; dark: open; red: set aside.</desc>
 <rect width="880" height="616" fill="#0d1117"/>
 <text x="18" y="42" font-size="26" font-weight="600" fill="#e6edf3">RAINBOW SIX</text>
 <text x="18" y="66" font-size="13" fill="#8b949e">n64 · code matched byte for byte</text>
-<text x="862" y="48" font-size="36" font-weight="700" text-anchor="end" fill="#e6edf3">99.6%</text>
-<text x="862" y="66" font-size="13" fill="#8b949e" text-anchor="end">1,864 / 1,871 functions · 438,704 / 443,972 bytes</text>
+<text x="862" y="48" font-size="36" font-weight="700" text-anchor="end" fill="#e6edf3">99.9%</text>
+<text x="862" y="66" font-size="13" fill="#8b949e" text-anchor="end">1,869 / 1,871 functions · 443,276 / 443,972 bytes</text>
 <rect x="12" y="80" width="856" height="6" rx="3" fill="#161b22"/>
 <rect x="12" y="80" width="856.00" height="6" rx="3" fill="#d29922"/>
-<rect x="12" y="80" width="852.80" height="6" rx="3" fill="#3fb950"/>
+<rect x="12" y="80" width="855.08" height="6" rx="3" fill="#3fb950"/>
 <rect x="18" y="98" width="10" height="10" rx="2" fill="#3fb950" stroke="#30363d" stroke-width="0.5"/>
-<text x="33" y="107" font-size="12" fill="#8b949e">Matched: 1,864</text>
+<text x="33" y="107" font-size="12" fill="#8b949e">Matched: 1,869</text>
 <rect x="163" y="98" width="10" height="10" rx="2" fill="#d29922" stroke="#30363d" stroke-width="0.5"/>
-<text x="178" y="107" font-size="12" fill="#8b949e">Attempted: 7</text>
+<text x="178" y="107" font-size="12" fill="#8b949e">Attempted: 2</text>
 <rect x="308" y="98" width="10" height="10" rx="2" fill="#21262d" stroke="#30363d" stroke-width="0.5"/>
 <text x="323" y="107" font-size="12" fill="#8b949e">Open: 0</text>
 <rect x="453" y="98" width="10" height="10" rx="2" fill="#6e3630" stroke="#30363d" stroke-width="0.5"/>
@@ -125,9 +125,9 @@
 1.6 KB code, 0.0% matched
 0 of 0 functions matched, 1 set aside</title><rect x="290.7" y="370.9" width="37.6" height="34.5" fill="#6e3630" stroke="#161b22" stroke-width="1"/>
 </g>
-<g><title>code_80001088_text_2120_01AAD8
-1.5 KB code, 0.0% matched
-0 of 1 functions matched, 1 attempted</title><rect x="290.7" y="405.3" width="37.6" height="33.2" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+<g><title>local_source_940597838222
+1.5 KB code, 100.0% matched
+1 of 1 functions matched</title><rect x="290.7" y="405.3" width="37.6" height="33.2" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>local_source_940597838125
 1.5 KB code, 100.0% matched
@@ -177,9 +177,9 @@
 1.2 KB code, 100.0% matched
 1 of 1 functions matched</title><rect x="328.3" y="352.0" width="31.1" height="31.7" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
-<g><title>code_80001088_text_2120_012BC8
-1.2 KB code, 0.0% matched
-0 of 1 functions matched, 1 attempted</title><rect x="328.3" y="383.8" width="31.1" height="31.5" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+<g><title>local_source_940597838066
+1.2 KB code, 100.0% matched
+1 of 1 functions matched</title><rect x="328.3" y="383.8" width="31.1" height="31.5" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>local_source_940597838120
 1.2 KB code, 100.0% matched
@@ -217,9 +217,9 @@
 1.1 KB code, 100.0% matched
 1 of 1 functions matched</title><rect x="359.4" y="202.8" width="30.0" height="29.6" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
-<g><title>code_80001088_text_2120_0069B4
-1.1 KB code, 0.0% matched
-0 of 1 functions matched, 1 attempted</title><rect x="359.4" y="232.4" width="30.0" height="29.4" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+<g><title>local_source_940597837844
+1.1 KB code, 100.0% matched
+1 of 1 functions matched</title><rect x="359.4" y="232.4" width="30.0" height="29.4" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>local_source_940597839282
 1.1 KB code, 100.0% matched
@@ -362,8 +362,8 @@
 1 of 1 functions matched</title><rect x="579.1" y="143.0" width="26.6" height="26.3" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_80056C84
-856 B code, 94.4% matched
-17 of 18 functions matched, 1 attempted</title><rect x="605.6" y="143.0" width="26.5" height="26.3" fill="#238636" stroke="#161b22" stroke-width="1"/>
+856 B code, 100.0% matched
+18 of 18 functions matched</title><rect x="605.6" y="143.0" width="26.5" height="26.3" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>local_source_940597838310
 856 B code, 100.0% matched
@@ -665,9 +665,9 @@
 576 B code, 100.0% matched
 1 of 1 functions matched</title><rect x="735.1" y="193.7" width="21.8" height="21.5" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
-<g><title>code_80001088_text_2120_0057F0
-572 B code, 0.0% matched
-0 of 1 functions matched, 1 attempted</title><rect x="756.9" y="193.7" width="21.6" height="21.5" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+<g><title>local_source_940597837825
+572 B code, 100.0% matched
+1 of 1 functions matched</title><rect x="756.9" y="193.7" width="21.6" height="21.5" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>local_source_940597838436
 572 B code, 100.0% matched

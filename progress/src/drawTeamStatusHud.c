@@ -48,14 +48,14 @@ void func_80005448(void);
 void func_80005D44(s32, f32, f32, f32, f32, u8 *);
 void func_800061F0(s32, s32, f32, f32, f32, f32, u8, u8 *);
 void func_80014F64(u8 *, s32);
-void *func_80021F50(s32);
-void func_80059370(s32, s32, s32, s32, s32, u8 *, s32, f32);
-s32 func_80062590(s32);
+void *getTexTable(s32);
+void drawHudLabelPanel(s32, s32, s32, s32, s32, u8 *, s32, f32);
+s32 getTextById(s32);
 
 extern u8 D_80084FB0[];
-extern u8 D_80084FF0[];
-extern u8 D_80084FF4[][4];
-extern u8 D_80085004[][4];
+extern u8 gHudTint[];
+extern u8 gTeamColors[][4];
+extern u8 gMemberColors[][4];
 extern s32 D_8008993C;
 extern s32 D_80089948;
 extern s32 D_8008A14C;
@@ -67,11 +67,11 @@ extern s32 D_8008A1C4;
 extern s32 D_8008A1DC;
 extern s32 D_8008A1E0;
 extern s32 D_8008A1E4;
-extern OpEntry D_800C1C5A[];
-extern Team gGameCfg[4];
+extern OpEntry menuItemSettings[];
+extern Team gTeamGroups[4];
 typedef struct { u8 pad0[0x3D3A8]; f32 x0; f32 y0; u8 pad4[4]; f32 x1; f32 y1; } View8F;
 extern View8F gRenderState;
-extern SlotD0 D_800E93F0[];
+extern SlotD0 gTeamLists[];
 extern Gfx *gGfxPtr;
 
 /* Draws the team status panel in the bottom-right corner: a header, then one row per team with its mission-objective icon and the names of its members. */ void drawTeamStatusHud(f32 arg0) {
@@ -94,40 +94,40 @@ extern Gfx *gGfxPtr;
     dl->w0 = 0xED000000 | (((s32)(gRenderState.x0 * 4.0f) & 0xFFF) << 12) | ((s32)(gRenderState.y0 * 4.0f) & 0xFFF);
     dl->w1 = (((s32)(gRenderState.x1 * 4.0f) & 0xFFF) << 12) | ((s32)(gRenderState.y1 * 4.0f) & 0xFFF);
     tex1Id = D_8008993C;
-    texData = func_80021F50(tex1Id);
+    texData = getTexTable(tex1Id);
     w = ((TexHdr *)texData)->w;
     h = ((TexHdr *)texData)->h;
     tex2Id = D_80089948;
-    texData = func_80021F50(tex2Id);
+    texData = getTexTable(tex2Id);
     { s32 tw = ((TexInfo2 *)texData)->x; s32 th = ((TexInfo2 *)texData)->h1 + ((TexInfo2 *)texData)->h2 + ((TexInfo2 *)texData)->h3 + ((TexInfo2 *)texData)->h4;
     x = (s32)((gRenderState.x1 - (f32)tw) + 4.0f);
     y = (s32)((gRenderState.y1 - (f32)th) + 3.0f); }
     func_80005448();
     func_80014F64(D_80084FB0, 1);
-    func_800061F0(tex2Id, tex2Id + 3, x, y, 1.0f, 1.0f, 0, D_80084FF0);
+    func_800061F0(tex2Id, tex2Id + 3, x, y, 1.0f, 1.0f, 0, gHudTint);
     x = (s32)(gRenderState.x1 - 105.0f);
     y = (s32)(gRenderState.y1 - 72.0f);
     fontTexId = tex1Id;
     for (i = 0; i < 4; i++) {
-        if (gGameCfg[i].count != 0) {
-            obj = D_800E93F0[i + 2].obj;
+        if (gTeamGroups[i].count != 0) {
+            obj = gTeamLists[i + 2].obj;
             switch (obj->f2D0) {
                 case 0:
                     switch (obj->f770) {
                         case 0:
-                            iconId = func_80062590(D_8008A150);
+                            iconId = getTextById(D_8008A150);
                             break;
                         case 1:
-                            iconId = func_80062590(D_8008A14C);
+                            iconId = getTextById(D_8008A14C);
                             break;
                         case 2:
-                            iconId = func_80062590(D_8008A1E4);
+                            iconId = getTextById(D_8008A1E4);
                             break;
                         case 3:
-                            iconId = func_80062590(D_8008A1E0);
+                            iconId = getTextById(D_8008A1E0);
                             break;
                         case 4:
-                            iconId = func_80062590(D_8008A1DC);
+                            iconId = getTextById(D_8008A1DC);
                             break;
                         default:
                             iconId = 0;
@@ -135,32 +135,32 @@ extern Gfx *gGfxPtr;
                     }
                     break;
                 case 1:
-                    iconId = func_80062590(D_8008A1C4);
+                    iconId = getTextById(D_8008A1C4);
                     break;
                 case 2:
-                    iconId = func_80062590(D_8008A1C0);
+                    iconId = getTextById(D_8008A1C0);
                     break;
                 case 3:
-                    iconId = func_80062590(D_8008A1BC);
+                    iconId = getTextById(D_8008A1BC);
                     break;
                 case 4:
-                    iconId = func_80062590(D_8008A1B8);
+                    iconId = getTextById(D_8008A1B8);
                     break;
                 default:
                     iconId = 0;
                     break;
             }
-            func_80059370(x, y, w, h, iconId, D_80084FF4[i], 0, arg0);
+            drawHudLabelPanel(x, y, w, h, iconId, gTeamColors[i], 0, arg0);
             textY = y + 5;
             func_80005448();
             func_80014F64(D_80084FB0, 1);
             {
                 s32 tx = x + 0x48;
-                for (j = 0; j < gGameCfg[i].count; j++) {
+                for (j = 0; j < gTeamGroups[i].count; j++) {
                     {
-                        u8 (*tbl)[4] = D_80085004;
-                        s32 idx = gGameCfg[i].members[j];
-                        func_80005D44(fontTexId + 1, (f32)tx, (f32)textY, 1.0f, 1.0f, tbl[D_800C1C5A[idx].unk0]);
+                        u8 (*tbl)[4] = gMemberColors;
+                        s32 idx = gTeamGroups[i].members[j];
+                        func_80005D44(fontTexId + 1, (f32)tx, (f32)textY, 1.0f, 1.0f, tbl[menuItemSettings[idx].unk0]);
                     }
                     textY += 5;
                 }

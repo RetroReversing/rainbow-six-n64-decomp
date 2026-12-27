@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-u32 func_80072E00();
+u32 readPakEntry();
 void osDestroyThread(void *); /* matched callee */
 s32 pfsInitPak();
 s32 osStopThread();
@@ -21,7 +21,7 @@ temp_s0 = 0;
         var_s0 = (char *)gRenderState + 0x2E4DC;
         do {
             pfsInitPak((char *)gRenderState + 0x30540, var_s0, var_s1);
-            func_80072E00(var_s0);
+            readPakEntry(var_s0);
             var_s1 += 1;
             var_s0 += 0x90;
         } while (var_s1 < 4);

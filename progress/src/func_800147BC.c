@@ -17,8 +17,8 @@ typedef struct Viewport {
     u8 padBC[4];
 } Viewport;
 
-extern Obj *D_8007E300;
-extern Viewport *D_8007E304;
+extern Obj *gCurObj;
+extern Viewport *gCurViewport;
 extern s32 D_800BDAF0;
 extern Viewport D_800CCA18[5];
 
@@ -35,18 +35,18 @@ void func_800147BC(void) {
     beginRenderFrame();
     for (i = 0; i < 5; i++) {
         if (D_800CCA18[i].flags & 1) {
-            D_8007E304 = &D_800CCA18[i];
-            func_800135EC(D_8007E304);
-            node = D_8007E304->list;
+            gCurViewport = &D_800CCA18[i];
+            func_800135EC(gCurViewport);
+            node = gCurViewport->list;
             D_800BDAF0 = 1;
             while (node != NULL) {
-                D_8007E300 = node->obj;
-                if (D_8007E300 != NULL && (D_8007E300->flags & 1) && D_8007E300->model != NULL) {
-                    func_800148CC(D_8007E300->model, D_8007E304, D_8007E300);
+                gCurObj = node->obj;
+                if (gCurObj != NULL && (gCurObj->flags & 1) && gCurObj->model != NULL) {
+                    func_800148CC(gCurObj->model, gCurViewport, gCurObj);
                 }
                 node = node->next;
             }
-            func_80013CD4(D_8007E304);
+            func_80013CD4(gCurViewport);
         }
     }
     func_80015AF8();

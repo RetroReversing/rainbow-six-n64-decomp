@@ -1,0 +1,57 @@
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+
+extern s32 nodeListRemove(void **, s32);
+extern s32 nodeListPush(void **, Vec3f *);
+extern void func_80025088(s32, s32, Vec3f *, Vec3f *, f32);
+extern void func_8002F908(s32, void **);
+extern s32 findPathBetweenPoints(void **, Vec3f *, Vec3f *, s32, s32, s32);
+extern s32 findPortalRoute(void **, void **, s32, s32, Vec3f *, Vec3f *, s32);
+
+/* Appends a route from 'from' to 'to' to the route list. If the two levels differ, it first detours around each blocking object found between them, offset by 76.2 units, then walks the final leg to the destination. */
+void buildPathAroundObstacles(s32 route, Vec3f *from, Vec3f *to, s32 fromLevel, s32 toLevel, s32 flags) {
+    Vec3f cur;
+    Vec3f dst;
+    void *path;
+    s32 obj;
+    s32 id;
+
+    cur = *from;
+    dst = *to;
+    if (toLevel != fromLevel) {
+        void *objs;
+        void *ids;
+        objs = NULL;
+        ids = NULL;
+        if (!findPortalRoute(&objs, &ids, toLevel, fromLevel, to, from, flags)) {
+            return;
+        }
+        while (objs != NULL) {
+            Vec3f a;
+            Vec3f b;
+            obj = *(s32 *)objs;
+            id = *(s32 *)ids;
+            nodeListRemove(&objs, obj);
+            nodeListRemove(&ids, *(s32 *)ids);
+            if (obj != 0) {
+                func_80025088(obj, id, &a, &b, 76.2f);
+                path = NULL;
+                if (!findPathBetweenPoints(&path, &cur, &a, id, flags, 1)) {
+                    return;
+                }
+                func_8002F908(route, &path);
+                path = NULL;
+                nodeListPush(&path, &b);
+                func_8002F908(route, &path);
+                cur = b;
+            }
+        }
+    }
+    path = NULL;
+    if (findPathBetweenPoints(&path, &cur, &dst, toLevel, flags, 1)) {
+        func_8002F908(route, &path);
+    }
+}

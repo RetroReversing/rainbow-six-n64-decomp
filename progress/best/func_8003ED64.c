@@ -1,4 +1,4 @@
-extern void *func_80021EF4(s32 arg0);
+extern void *acquireTexture(s32 arg0);
 
 void *func_8003ED64(s32 arg0) {
     u8 frame[8];
@@ -7,7 +7,7 @@ void *func_8003ED64(s32 arg0) {
     u32 var_a2;
     u8 *temp_v0;
 
-    temp_v0 = func_80021EF4(arg0);
+    temp_v0 = acquireTexture(arg0);
     var_v1 = (f32 *)(temp_v0 + 0x58);
     if (temp_v0 == NULL) {
         return NULL;

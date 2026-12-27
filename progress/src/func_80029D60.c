@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80063818(M2C_UNK *, s32, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK writeFile(M2C_UNK *, s32, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, s32, s32);    /* extern */
 extern void *gCurLevel;
 extern s32 D_80081880;
@@ -36,6 +36,6 @@ void func_80029D60(void) {
         temp_a3 = D_80081880;
         D_80081880 = temp_a3 + 1;
         sprintf(sp10, &D_8008A580, (((Rec_func_80029D60_D_8007E6A0 *) gCurLevel)->m4), temp_a3);
-        func_80063818(sp10, M2C_FIELD(&gRenderState, s32 *, 0x3D8A0), 0x5788, 1);
+        writeFile(sp10, M2C_FIELD(&gRenderState, s32 *, 0x3D8A0), 0x5788, 1);
     }
 }

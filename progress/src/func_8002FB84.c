@@ -22,8 +22,8 @@ typedef struct {
     Info *f114;
 } Obj;
 
-s32 func_80024528(s32, Entry *);
-void func_8002F98C(Obj *, Obj *, s32, s32, s32, Entry *);
+s32 findRoomAtPoint(s32, Entry *);
+void buildPathAroundObstacles(Obj *, Obj *, s32, s32, s32, Entry *);
 
 extern Table *gCurLevel;
 
@@ -44,9 +44,9 @@ s32 func_8002FB84(Obj *arg0, s32 arg1) {
     }
     if (found != NULL) {
         s32 s2 = arg0->f18;
-        res = func_80024528(arg1, found);
+        res = findRoomAtPoint(arg1, found);
         if (res != 0) {
-            func_8002F98C(arg0, arg0, arg1, s2, res, found);
+            buildPathAroundObstacles(arg0, arg0, arg1, s2, res, found);
             return 1;
         }
     }

@@ -1,11 +1,11 @@
 /* identical to func_80048970 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800257E0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to rayPlaneIntersect in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osLeoDiskInit in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80085D00 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osLeoDiskInit in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osLeoDiskInit in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osLeoDiskInit in Glover (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8005BB00 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
+/* identical to drawObjInfoRow in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osLeoDiskInit in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osLeoDiskInit in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osLeoDiskInit in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */

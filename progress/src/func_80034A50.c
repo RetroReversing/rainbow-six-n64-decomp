@@ -68,14 +68,14 @@ typedef struct {
 } GameData;
 
 void Vec3f_Sub(Vec3f *, Vec3f *, Vec3f *);
-Vec3f *func_80004ED8(void *, s32);
-void func_8000EFB8(Vec3f *);
+Vec3f *getActorPartPos(void *, s32);
+void vec3fNormalize(Vec3f *);
 f32 sinDeg(f32);
 f32 cosDeg(f32);
 f32 atan2Deg(f32, f32);
 void func_80019628(Obj *);
 s32 func_80019B90(Obj *, s16, s32);
-s32 func_8002796C(s32, Vec3f *, Obj *);
+s32 pushOutOfWalls(s32, Vec3f *, Obj *);
 s16 func_8002939C(s32);
 s16 func_80029444(s32);
 s16 func_800294B8(s32);
@@ -89,24 +89,24 @@ s16 func_800296D4(s32);
 s16 func_800296FC(s32);
 s16 func_8002974C(s32);
 void func_8002E2B8(Obj *);
-void func_8002FD98(Obj *, s32);
+void updateActorSurface(Obj *, s32);
 s32 func_8002FFD8(Obj *);
 void func_800331C8(Obj *);
 void func_80033320(Obj *);
 void func_80033348(Obj *);
 void func_80033370(Obj *);
-void func_80033BA4(Obj *);
-s32 func_80034768(Obj *, s16, s16);
+void updatePositionHistory(Obj *);
+s32 stepActorAction(Obj *, s16, s16);
 s32 func_8003492C(Obj *);
 s32 func_800395A4(Obj *);
 void func_80039730(Obj *);
-void func_800398C8(Obj *, s16);
+void updateWeaponSlot(Obj *, s16);
 s32 func_80039AF4(Obj *);
 s32 func_80039B14(Obj *);
 s32 func_80039BD4(Obj *);
 
-extern Obj *D_80083C90;
-extern f32 D_80083C94;
+extern Obj *debugPosOffset;
+extern f32 debugFloatValue;
 extern s32 D_80083F20;
 extern GlobalData gRenderState;
 extern GameData D_800E2FB0;
@@ -135,7 +135,7 @@ void func_80034A50(Obj *arg0) {
             gRenderState.players[idx]->f94 = 1;
         }
     }
-    if (arg0->state != 0 && func_80034768(arg0, func_800296FC(idx), func_8002939C(idx)) != 0) {
+    if (arg0->state != 0 && stepActorAction(arg0, func_800296FC(idx), func_8002939C(idx)) != 0) {
         return;
     }
     if (!(arg0->flags & 1)) {
@@ -150,8 +150,8 @@ void func_80034A50(Obj *arg0) {
     while (arg0->yaw > 359.0f) {
         arg0->yaw -= 360.0;
     }
-    D_80083C90 = arg0;
-    D_80083C94 = arg0->yaw;
+    debugPosOffset = arg0;
+    debugFloatValue = arg0->yaw;
     dirVec.x = 0.0f;
     dirVec.y = 0.0f;
     dirVec.z = 0.0f;
@@ -188,12 +188,12 @@ void func_80034A50(Obj *arg0) {
             arg0->look.y = -p->fB4;
             arg0->look.z = -p->fC4;
             if (p->f1A0 != NULL) {
-                v = func_80004ED8(p->f1A0, 4);
+                v = getActorPartPos(p->f1A0, 4);
                 pos.x = p->x;
                 pos.y = p->y;
                 pos.z = p->z + 152.4;
                 Vec3f_Sub(&arg0->look, v, &pos);
-                func_8000EFB8(&arg0->look);
+                vec3fNormalize(&arg0->look);
                 break;
             }
         }
@@ -245,7 +245,7 @@ void func_80034A50(Obj *arg0) {
                 return;
             }
         } else {
-            func_800398C8(arg0, func_8002939C(idx));
+            updateWeaponSlot(arg0, func_8002939C(idx));
         }
     }
     if ((arg0->state == 0 || arg0->state == 0xE) && func_80029684(idx)) {
@@ -301,9 +301,9 @@ void func_80034A50(Obj *arg0) {
     if (func_8002FFD8(arg0) == 0) {
         func_80019628(arg0);
         arg0->f118++;
-        arg0->f110 = func_8002796C(arg0->f18, &arg0->pos, arg0);
-        func_8002FD98(arg0, 0);
-        func_80033BA4(arg0);
+        arg0->f110 = pushOutOfWalls(arg0->f18, &arg0->pos, arg0);
+        updateActorSurface(arg0, 0);
+        updatePositionHistory(arg0);
         fnoise = fnoise + (0x6E - arg0->stealth) * 0.01;
         if (fnoise > arg0->maxNoise) {
             arg0->maxNoise = fnoise;

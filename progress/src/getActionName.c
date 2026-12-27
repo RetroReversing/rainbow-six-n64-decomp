@@ -79,10 +79,10 @@ extern M2C_UNK D_8008C1E8;
 extern M2C_UNK D_8008C20C;
 extern M2C_UNK gRenderState;
 
-M2C_UNK *getActionName(s32 arg0) {
-    M2C_UNK *temp_s0;
+/* Returns the debug name of an actor action id; unknown ids are formatted as a number into a scratch buffer. */ M2C_UNK *getActionName(s32 actionId) {
+    M2C_UNK *fallbackBuf;
 
-    switch (arg0) {
+    switch (actionId) {
     case -2:
         return &D_8008BD18;
     case -1:
@@ -202,8 +202,8 @@ M2C_UNK *getActionName(s32 arg0) {
     case 56:
         return &D_8008C1E8;
     default:
-        temp_s0 = (char *)&gRenderState + 0x245D0;
-        sprintf(temp_s0, &D_8008C20C, arg0);
-        return temp_s0;
+        fallbackBuf = (char *)&gRenderState + 0x245D0;
+        sprintf(fallbackBuf, &D_8008C20C, actionId);
+        return fallbackBuf;
     }
 }

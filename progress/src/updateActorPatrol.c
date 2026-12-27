@@ -1,0 +1,70 @@
+extern void *peekWaypoint(void *);
+extern void func_80037378(void *);
+extern void func_8002DE9C(void *, s32, s32);
+extern s32 turnActorToYaw(void *, f32, f32);
+extern void steerActorToWaypoint(void *);
+extern void func_800331C8(void *);
+extern void func_80033290(void *);
+extern void func_800352A0(void *);
+extern f32 gFrameTime;
+
+typedef struct {
+    u32 val;
+    u32 pad;
+} Entry;
+
+typedef struct {
+    u8 pad0[0x110];
+    s32 flag110;
+    u8 pad114[0x18];
+    Entry entries[0x32];
+    u8 pad2BC[0x4];
+    s32 state;
+    u8 pad2C4[0x4];
+    s32 idx;
+    u8 pad2CC[0x42C];
+    f32 f6F8;
+    f32 f6FC;
+    u8 pad700[0x224];
+    f32 timer;
+} Obj;
+
+/* Patrol state machine: walks the actor along its waypoints, turns to face its next look-at yaw, and after a 300-unit timer either ends the patrol or queues action 0x12. */ void updateActorPatrol(Obj *actor) {
+    switch (actor->state) {
+        case 0:
+            actor->timer = 0.0f;
+            func_80037378(actor);
+            actor->state = 1;
+        case 1:
+            if (peekWaypoint(actor) != NULL && actor->flag110 == 0) {
+                actor->f6F8 = 14.0f;
+                func_800331C8(actor);
+                steerActorToWaypoint(actor);
+            } else {
+                func_80033290(actor);
+                if (actor->flag110 != 0) {
+                    actor->state = 3;
+                } else {
+                    actor->state = 2;
+                }
+            }
+            break;
+        case 2:
+            if (turnActorToYaw(actor, actor->entries[actor->idx].val, 270.0f) == 0) {
+                break;
+            }
+            actor->state = 3;
+        case 3:
+            func_80033290(actor);
+            actor->timer += gFrameTime;
+            if (actor->timer < 300.0f) {
+                break;
+            }
+            if (actor->flag110 != 0) {
+                func_800352A0(actor);
+            } else {
+                func_8002DE9C(actor, 0x12, (s32)actor->f6FC);
+            }
+            break;
+    }
+}

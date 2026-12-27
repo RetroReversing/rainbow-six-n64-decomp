@@ -29,10 +29,10 @@ typedef struct {
     void *m28;
 } Arg0;
 
-void func_8000CC60(s32);
+void playSound(s32);
 void updateObjBounds(void *, s32);
 s32 func_80048DAC(void *, s32, s32);
-void func_80048E3C(void *, void *, s32);
+void updateMapMarker(void *, void *, s32);
 s32 func_8004A124(void *, s32);
 void func_80058A4C(void *);
 
@@ -43,7 +43,7 @@ void func_8004AC38(Arg0 *arg0) {
     Entry *cur;
 
     if (s1->cur == s1->end) {
-        func_8000CC60(0x85);
+        playSound(0x85);
         return;
     }
     func_80058A4C(arg0->m24);
@@ -58,7 +58,7 @@ void func_8004AC38(Arg0 *arg0) {
     }
     cur = s1->cur;
     if (!(func_80048DAC(arg0->m28, cur->x, cur->y) & 0xFF)) {
-        func_80048E3C(arg0->m28, s1->cur, 1);
+        updateMapMarker(arg0->m28, s1->cur, 1);
     }
-    func_8000CC60(0x80);
+    playSound(0x80);
 }

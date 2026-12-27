@@ -1,12 +1,12 @@
 
-u8 *func_8001DCD8(s32);
-s32 func_8001FCF0(u8 *, s8, s32);
+u8 *heapAlloc(s32);
+s32 memSet(u8 *, s8, s32);
 void bindObjEntry(u8 *, s32);
 extern u8 *gObjEntryTable;
 
 /* Allocates the level's object entry table and binds each object slot to its entry, copying the entry's per-object values. */ void initObjEntryTable(void) {
-    gObjEntryTable = func_8001DCD8(0x19B0);
-    func_8001FCF0(gObjEntryTable, 0, 0x19B0);
+    gObjEntryTable = heapAlloc(0x19B0);
+    memSet(gObjEntryTable, 0, 0x19B0);
     bindObjEntry(gObjEntryTable + 0x11C4, 0x83);
     bindObjEntry(gObjEntryTable + 0x1248, 0x82);
     bindObjEntry(gObjEntryTable + 0x12CC, 0x81);

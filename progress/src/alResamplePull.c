@@ -4107,7 +4107,7 @@ typedef struct {
 void    alFxNew(ALFx *r, ALSynConfig *c, ALHeap *hp);
 Acmd    *alFxPull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
 s32     alFxParam(void *filter, s32 paramID, void *param);
-s32     alFxParamHdl(void *filter, s32 paramID, void *param);
+s32     setFxParam(void *filter, s32 paramID, void *param);
 
 
 typedef struct ALMainBus_s {
@@ -7466,67 +7466,45 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 s32 alResampleParam(void *filter, s32 paramID, void *param);
-Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd *p)
+Acmd *alResamplePull(void *filter, s16 *outBuf, s32 outCount, s32 sampleOffset, Acmd *cmdList)
 {
-    ALResampler *f = (ALResampler *)filter;
-    Acmd        *ptr = p;
-    s16         inp;
+    /* Pulls outCount resampled samples: runs the upstream source into a DMEM buffer, then emits the RSP resample commands, or a fixed-pitch command when upitch is set. */
+    ALResampler *resampler = (ALResampler *)filter;
+    Acmd        *cmd = cmdList;
+    s16         inAddr;
     s32         inCount;
-    ALFilter    *source = f->filter.source;
-    s32		incr;
-    f32         finCount;
+    ALFilter    *source = resampler->filter.source;
+    s32         resampleIncr;
+    f32         exactInCount;
 
+    inAddr = 320;
 
+    if (!outCount)
+        return cmd;
 
-    inp = 320 ;
+    if (resampler->upitch) {
 
-    if (!outCnt)
-        return ptr;
-
-     
-
-
-    if (f->upitch) {
-
-	ptr = (*source->handler)(source, &inp, outCnt, sampleOffset, p);
-	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 10  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   inp  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = ((unsigned int) (((unsigned int)(   *outp  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCnt<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+        cmd = (*source->handler)(source, &inAddr, outCount, sampleOffset, cmdList);
+        {   Acmd *_a = (Acmd *) cmd++ ;   _a->words.w0 = ((unsigned int) (((unsigned int)( 10  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   inAddr  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;   _a->words.w1 = ((unsigned int) (((unsigned int)(   *outBuf  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;   } ;
 
     } else {
 
-	 
+        if (resampler->ratio > 1.99996 ) resampler->ratio = 1.99996 ;
 
+        resampler->ratio = (s32)(resampler->ratio * 0x8000 );
+        resampler->ratio = resampler->ratio / 0x8000 ;
 
+        exactInCount = resampler->delta + (resampler->ratio * (f32) outCount);
+        inCount = (s32) exactInCount;
+        resampler->delta = exactInCount - (f32)inCount;
 
-	if (f->ratio > 1.99996 ) f->ratio = 1.99996 ;
+        cmd = (*source->handler)(source, &inAddr, inCount, sampleOffset, cmdList);
 
-	 
-
-
-	f->ratio = (s32)(f->ratio * 0x8000 );
-	f->ratio = f->ratio / 0x8000 ;
-
-	 
-
-
-	finCount = f->delta + (f->ratio * (f32) outCnt);
-	inCount = (s32) finCount;
-	f->delta = finCount - (f32)inCount;
-
-	 
-
-
-
-	ptr = (*source->handler)(source, &inp, inCount, sampleOffset, p);
-
-	 
-
-
-	incr = (s32)(f->ratio * 0x8000 );
-	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   inp  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   *outp  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCnt<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 5  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   f->first  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   incr  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = (unsigned int)(  osVirtualToPhysical(f->state) );	} ;
-	f->first = 0;
+        resampleIncr = (s32)(resampler->ratio * 0x8000 );
+        {   Acmd *_a = (Acmd *) cmd++ ;   _a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |   ((unsigned int) (((unsigned int)(   inAddr  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   *outBuf  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;   } ;
+        {   Acmd *_a = (Acmd *) cmd++ ;   _a->words.w0 = (((unsigned int) (((unsigned int)( 5  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   resampler->first  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |   ((unsigned int) (((unsigned int)(   resampleIncr  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = (unsigned int)(  osVirtualToPhysical(resampler->state) );   } ;
+        resampler->first = 0;
     }
 
-
-    return ptr;
+    return cmd;
 }

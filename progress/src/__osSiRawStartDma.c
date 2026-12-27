@@ -23,14 +23,14 @@ void func_8029C610(void) ;
 
 extern s32 D_8008F420;
 extern s32 D_8008F424;
-s32 func_8006BB00(void *, void *, s32);
+s32 osAssertFail(void *, void *, s32);
 s32 osVirtualToPhysical(s32);
 s32 osInvalDCache(s32, s32);
 s32 osWritebackDCache(s32, s32);
 
 s32 __osSiRawStartDma(s32 arg0, s32 arg1) {
     if (arg1 & 3) {
-        func_8006BB00(&D_8008F420, &D_8008F424, 0x37);
+        osAssertFail(&D_8008F420, &D_8008F424, 0x37);
     }
     if (func_80076680() != 0) {
         return -1;

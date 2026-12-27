@@ -16,63 +16,63 @@
 /* identical to func_800099D0 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
 s32 __osClearPage(u8 *, s32, s32, u8);
 
-s32 __osPfsDeclearPage(u8 *arg0, u16 *arg1, s32 arg2, s32 *arg3, u8 arg4, s32 *arg5, s32 *arg6) {
-    u8 buf[0x20];
-    s32 ret;
-    s32 start;
-    s32 i;
-    s32 prev;
-    s32 first;
-    s32 k;
+/* Claims the free pages needed for a file in the controller pak, linking them in pageTable; returns a nonzero error code on failure. */ s32 __osPfsDeclearPage(u8 *pfs, u16 *pageTable, s32 pagesNeeded, s32 *firstPageOut, u8 bank, s32 *pagesAllocated, s32 *lastPageOut) {
+    u8 pageBuf[0x20];
+    s32 result;
+    s32 startPage;
+    s32 page;
+    s32 prevPage;
+    s32 firstPage;
+    s32 clearIdx;
 
-    ret = 0;
-    start = 1;
-    if (arg4 == 0) {
-        start = *(s32 *)(arg0 + 0x60);
+    result = 0;
+    startPage = 1;
+    if (bank == 0) {
+        startPage = *(s32 *)(pfs + 0x60);
     }
-    i = start;
-    for (; i < 0x80; i++) {
-        if (arg1[i] == 3) {
+    page = startPage;
+    for (; page < 0x80; page++) {
+        if (pageTable[page] == 3) {
             break;
         }
     }
-    if (i == 0x80) {
-        *arg3 = -1;
-        return ret;
+    if (page == 0x80) {
+        *firstPageOut = -1;
+        return result;
     }
-    for (k = 0x1F; k >= 0; k--) {
-        buf[k] = 0;
+    for (clearIdx = 0x1F; clearIdx >= 0; clearIdx--) {
+        pageBuf[clearIdx] = 0;
     }
-    *arg5 = 1;
-    prev = i;
-    first = prev;
-    i = prev + 1;
-    if (*arg5 < arg2 && i < 0x80) {
+    *pagesAllocated = 1;
+    prevPage = page;
+    firstPage = prevPage;
+    page = prevPage + 1;
+    if (*pagesAllocated < pagesNeeded && page < 0x80) {
         do {
-            if (arg1[i] == 3) {
-                u8 *p = (u8 *)(arg1 + prev);
-                p[0] = arg4;
-                p[1] = i;
-                ret = __osClearPage(arg0, prev, (s32)buf, arg4 & 0xFF);
-                if (ret != 0) {
-                    return ret;
+            if (pageTable[page] == 3) {
+                u8 *entry = (u8 *)(pageTable + prevPage);
+                entry[0] = bank;
+                entry[1] = page;
+                result = __osClearPage(pfs, prevPage, (s32)pageBuf, bank & 0xFF);
+                if (result != 0) {
+                    return result;
                 }
-                (*arg5)++;
-                prev = i;
+                (*pagesAllocated)++;
+                prevPage = page;
             }
-            i++;
-        } while (*arg5 < arg2 && i < 0x80);
+            page++;
+        } while (*pagesAllocated < pagesNeeded && page < 0x80);
     }
-    *arg3 = first;
-    if (i == 0x80 && *arg5 < arg2) {
-        *arg6 = prev;
-        return ret;
+    *firstPageOut = firstPage;
+    if (page == 0x80 && *pagesAllocated < pagesNeeded) {
+        *lastPageOut = prevPage;
+        return result;
     }
     {
-        u16 *q = arg1 + prev;
-        *q = 1;
+        u16 *lastEntry = pageTable + prevPage;
+        *lastEntry = 1;
     }
-    ret = __osClearPage(arg0, prev, (s32)buf, arg4);
-    *arg6 = 0;
-    return ret;
+    result = __osClearPage(pfs, prevPage, (s32)pageBuf, bank);
+    *lastPageOut = 0;
+    return result;
 }

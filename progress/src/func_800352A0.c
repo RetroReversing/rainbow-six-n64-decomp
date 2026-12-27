@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80025BB0(void *, void *); /* matched callee */
+void getSurfaceNormal(void *, void *); /* matched callee */
 void func_80037378(void *); /* matched callee */
 f32 atan2Deg(f32, f32);                        /* extern */
 M2C_UNK func_8002DE9C(void *, M2C_UNK, s32);        /* extern */
-M2C_UNK func_80031E9C();                            /* extern */
-s32 func_800353AC(f32 *, void *);                   /* extern */
+M2C_UNK nullActorHook();                            /* extern */
+s32 isSightLineClear(f32 *, void *);                   /* extern */
 extern f64 D_8008AD50;
 
 void func_800352A0(void *arg0) {
@@ -29,18 +29,18 @@ void func_800352A0(void *arg0) {
     f32 sp20[3];
     f32 var_fs0;
 
-    func_80031E9C();
+    nullActorHook();
     var_fs0 = M2C_FIELD(arg0, f32 *, 0x6FC);
     if (M2C_FIELD(arg0, M2C_UNK **, 0x110) != NULL) {
         sp10[0] = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0) + ((f64) M2C_FIELD(arg0, f32 *, 0x708) * D_8008AD50));
         sp10[1] = (f32) ((f64) M2C_FIELD(arg0, f32 *, 4) + ((f64) M2C_FIELD(arg0, f32 *, 0x70C) * D_8008AD50));
         sp10[2] = (f32) ((f64) M2C_FIELD(arg0, f32 *, 8) + ((f64) M2C_FIELD(arg0, f32 *, 0x710) * D_8008AD50));
         sp10[3] = 0;
-        if (func_800353AC(sp10, arg0) != 0) {
+        if (isSightLineClear(sp10, arg0) != 0) {
             var_fs0 = M2C_FIELD(arg0, f32 *, 0x6FC);
             M2C_FIELD(arg0, M2C_UNK **, 0x110) = NULL;
         } else {
-            func_80025BB0(M2C_FIELD(arg0, M2C_UNK **, 0x110), sp20);
+            getSurfaceNormal(M2C_FIELD(arg0, M2C_UNK **, 0x110), sp20);
             var_fs0 = atan2Deg(sp20[1], sp20[0]);
             goto block_4;
         }

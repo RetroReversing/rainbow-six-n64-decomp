@@ -4108,7 +4108,7 @@ typedef struct {
 void    alFxNew(ALFx *r, ALSynConfig *c, ALHeap *hp);
 Acmd    *alFxPull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
 s32     alFxParam(void *filter, s32 paramID, void *param);
-s32     alFxParamHdl(void *filter, s32 paramID, void *param);
+s32     setFxParam(void *filter, s32 paramID, void *param);
 
 
 typedef struct ALMainBus_s {
@@ -7949,7 +7949,7 @@ Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s
 
 
 
-s32
+/* Handles a parameter change for a sample-load filter: on AL_FILTER_SET_WAVETABLE it binds the wave table and picks the ADPCM or raw16 pull handler and loop info; on AL_FILTER_RESET it rewinds the filter state. */ s32
 alLoadParam(void *filter, s32 paramID, void *param)
 {
     ALLoadFilter *a = (ALLoadFilter *) filter;

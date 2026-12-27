@@ -20,7 +20,7 @@ typedef struct {
     s32 curBuf; s32 zbuf; s32 fbuf; s32 width; s32 pad3D82C; s32 height;
     u8 pad3D834[0x10]; s32 stride;
 } Global8F;
-extern s32 D_8007E110;
+extern s32 gCurOwnerId;
 extern s32 D_8007E2EC;
 extern Global8F gRenderState;
 extern Gfx *gGfxPtr;
@@ -43,7 +43,7 @@ void func_800135EC(Viewport *arg0) {
     s32 zbuf;
     cimg = gRenderState.fbuf + (gRenderState.curBuf * gRenderState.stride);
     zbuf = gRenderState.zbuf;
-    D_8007E110++;
+    gCurOwnerId++;
     gSPPerspNormalize(arg0->perspNorm);
     gSPViewport(&arg0->vp);
     gDPSetScissor(0, 0, 0, gRenderState.width - 1, gRenderState.height - 1);

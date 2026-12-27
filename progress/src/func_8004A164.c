@@ -12,7 +12,7 @@ typedef struct {
 } Obj;
 
 extern Obj *gCurLevel;
-s32 func_80017018(void *, s32, s32);
+s32 pointInBoxXY(void *, s32, s32);
 
 s32 func_8004A164(s32 *arg0, s32 arg1) {
     s32 i;
@@ -20,7 +20,7 @@ s32 func_8004A164(s32 *arg0, s32 arg1) {
     for (i = 0; i < gCurLevel->count; i++) {
         if ((gCurLevel->elems[i].flags & 0xF0) &&
             (gCurLevel->elems[i].mask & arg1) &&
-            func_80017018(gCurLevel->elems[i].f14, arg0[0], arg0[1])) {
+            pointInBoxXY(gCurLevel->elems[i].f14, arg0[0], arg0[1])) {
             return gCurLevel->elems[i].flags & 0xF0;
         }
     }

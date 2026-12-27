@@ -10,14 +10,14 @@ typedef struct {
     s16 slots[4];
 } Cfg;
 
-s16 func_8001983C(s32);
-s32 func_80061C88(void);
+s16 randomUpTo(s32);
+s32 updateHudMaps(void);
 
 extern s32 D_800E9910;
 extern s32 D_80085A74;
-extern Team gGameCfg[4];
-extern Cfg D_800C1F10;
-extern s16 D_800C46D0;
+extern Team gTeamGroups[4];
+extern Cfg missionIndex;
+extern s16 gHudMapLayout;
 extern s16 D_800C46E2;
 
 void func_80061F34(void) {
@@ -25,23 +25,23 @@ void func_80061F34(void) {
     s32 j;
 
     if (D_800E9910 == 4) {
-        D_800C1F10.m0 = func_8001983C(0xB);
-        while (D_800C1F10.m0 == D_80085A74 || D_800C1F10.m0 == 9) {
-            D_800C1F10.m0 = func_8001983C(0xB);
+        missionIndex.m0 = randomUpTo(0xB);
+        while (missionIndex.m0 == D_80085A74 || missionIndex.m0 == 9) {
+            missionIndex.m0 = randomUpTo(0xB);
         }
-        D_800C1F10.m2 = 1;
-        D_800C1F10.count = 2;
-        D_80085A74 = D_800C1F10.m0;
-        D_800C46E2 = func_8001983C(1);
-        D_800C46D0 = 0;
+        missionIndex.m2 = 1;
+        missionIndex.count = 2;
+        D_80085A74 = missionIndex.m0;
+        D_800C46E2 = randomUpTo(1);
+        gHudMapLayout = 0;
     }
-    func_80061C88();
-    if (D_800C1F10.count == 0) {
-        D_800C1F10.count = 1;
+    updateHudMaps();
+    if (missionIndex.count == 0) {
+        missionIndex.count = 1;
     }
-    for (i = 0, j = 0; i < 4 && j < D_800C1F10.count; i++) {
-        if (gGameCfg[i].active > 0) {
-            D_800C1F10.slots[j++] = i;
+    for (i = 0, j = 0; i < 4 && j < missionIndex.count; i++) {
+        if (gTeamGroups[i].active > 0) {
+            missionIndex.slots[j++] = i;
         }
     }
 }

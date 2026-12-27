@@ -17,8 +17,8 @@ typedef struct {
 
 extern Actor *gActorList;
 f32 atan2Deg(f32 y, f32 x);
-s32 func_800305C4(Actor *arg0, f32 angle, f32 speed);
-void func_800308D0(Actor *arg0);
+s32 turnActorToYaw(Actor *arg0, f32 angle, f32 speed);
+void steerActorToWaypoint(Actor *arg0);
 void func_800331C8(Actor *arg0);
 void func_80033290(Actor *arg0);
 
@@ -33,7 +33,7 @@ void func_8003DB80(Actor *arg0) {
         if (arg0->m6F4 != 0) {
             arg0->m6F8 = 14.0f;
             func_800331C8(arg0);
-            func_800308D0(arg0);
+            steerActorToWaypoint(arg0);
             break;
         }
         t = gActorList;
@@ -43,7 +43,7 @@ void func_8003DB80(Actor *arg0) {
         arg0->m928 = atan2Deg(diff.y, diff.x);
         arg0->state = 2;
     case 2:
-        if (func_800305C4(arg0, arg0->m928, 90.0f) != 0) {
+        if (turnActorToYaw(arg0, arg0->m928, 90.0f) != 0) {
             t = gActorList;
             if (t->state < 3) {
                 t->state = 3;

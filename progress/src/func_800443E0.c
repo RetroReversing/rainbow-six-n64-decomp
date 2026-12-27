@@ -46,7 +46,7 @@ void func_8001D850(s32);
 f32 sinDeg(f32);
 u32 osGetCount(void);
 
-extern Cursor *D_800848F0;
+extern Cursor *gMenuScroll;
 extern State8F gRenderState;
 extern StateE2 D_800E2FB0;
 
@@ -69,22 +69,22 @@ void func_800443E0(void) {
 
     while (1) {
         func_8001D850(1);
-        if (D_800848F0 == NULL || D_800848F0->active == 0) {
+        if (gMenuScroll == NULL || gMenuScroll->active == 0) {
             continue;
         }
 
-        obj1 = D_800848F0->obj1;
-        obj2 = D_800848F0->obj2;
+        obj1 = gMenuScroll->obj1;
+        obj2 = gMenuScroll->obj2;
         now = osGetCount();
-        if (D_800848F0->lastCount == 0) {
-            D_800848F0->lastCount = now;
+        if (gMenuScroll->lastCount == 0) {
+            gMenuScroll->lastCount = now;
         }
 
-        dt1 = ((f64)OS_CYCLES_TO_USEC(now - D_800848F0->lastCount) / 1000000.0) / (f64)D_800848F0->scale1;
+        dt1 = ((f64)OS_CYCLES_TO_USEC(now - gMenuScroll->lastCount) / 1000000.0) / (f64)gMenuScroll->scale1;
         if (obj2 != NULL) {
-            dt2 = ((f64)OS_CYCLES_TO_USEC(now - D_800848F0->lastCount) / 1000000.0) / (f64)D_800848F0->scale2;
+            dt2 = ((f64)OS_CYCLES_TO_USEC(now - gMenuScroll->lastCount) / 1000000.0) / (f64)gMenuScroll->scale2;
         }
-        D_800848F0->lastCount = now;
+        gMenuScroll->lastCount = now;
 
         sx = (f32)D_800E2FB0.pad->stickX;
         sy = (f32)D_800E2FB0.pad->stickY;
@@ -114,7 +114,7 @@ void func_800443E0(void) {
 
         vx = sx / 68.0f;
         vy = sy / 68.0f;
-        if (D_800848F0->invY1 == 0) {
+        if (gMenuScroll->invY1 == 0) {
             vy = -vy;
         }
 
@@ -139,44 +139,44 @@ void func_800443E0(void) {
 
         hitX = 0;
         hitY = 0;
-        if ((*obj1->pos)[0] < D_800848F0->rect1->x) {
-            (*obj1->pos)[0] = D_800848F0->rect1->x;
+        if ((*obj1->pos)[0] < gMenuScroll->rect1->x) {
+            (*obj1->pos)[0] = gMenuScroll->rect1->x;
             hitX = 1;
         }
-        if ((*obj1->pos)[0] > D_800848F0->rect1->w - *obj1->size) {
-            (*obj1->pos)[0] = D_800848F0->rect1->w - *obj1->size;
+        if ((*obj1->pos)[0] > gMenuScroll->rect1->w - *obj1->size) {
+            (*obj1->pos)[0] = gMenuScroll->rect1->w - *obj1->size;
             hitX = 1;
         }
-        if ((*obj1->pos)[1] < D_800848F0->rect1->y) {
-            (*obj1->pos)[1] = D_800848F0->rect1->y;
+        if ((*obj1->pos)[1] < gMenuScroll->rect1->y) {
+            (*obj1->pos)[1] = gMenuScroll->rect1->y;
             hitY = 1;
         }
-        if ((*obj1->pos)[1] > D_800848F0->rect1->h - *obj1->size) {
-            (*obj1->pos)[1] = D_800848F0->rect1->h - *obj1->size;
+        if ((*obj1->pos)[1] > gMenuScroll->rect1->h - *obj1->size) {
+            (*obj1->pos)[1] = gMenuScroll->rect1->h - *obj1->size;
             hitY = 1;
         }
 
         if (obj2 != NULL) {
-            if (D_800848F0->invY2 != D_800848F0->invY1) {
+            if (gMenuScroll->invY2 != gMenuScroll->invY1) {
                 vy = -vy;
             }
             if (hitX) {
-                Cursor *c = D_800848F0;
+                Cursor *c = gMenuScroll;
                 (*obj2->pos)[0] += vx * sp2;
                 if ((*obj2->pos)[0] < c->rect2->x) {
                     (*obj2->pos)[0] = c->rect2->x;
                 }
-                if ((*obj2->pos)[0] > D_800848F0->rect2->w - *obj2->size) {
-                    (*obj2->pos)[0] = D_800848F0->rect2->w - *obj2->size;
+                if ((*obj2->pos)[0] > gMenuScroll->rect2->w - *obj2->size) {
+                    (*obj2->pos)[0] = gMenuScroll->rect2->w - *obj2->size;
                 }
             }
             if (hitY) {
                 (*obj2->pos)[1] += vy * sp2;
-                if ((*obj2->pos)[1] < D_800848F0->rect2->y) {
-                    (*obj2->pos)[1] = D_800848F0->rect2->y;
+                if ((*obj2->pos)[1] < gMenuScroll->rect2->y) {
+                    (*obj2->pos)[1] = gMenuScroll->rect2->y;
                 }
-                if ((*obj2->pos)[1] > D_800848F0->rect2->h - *obj2->size) {
-                    (*obj2->pos)[1] = D_800848F0->rect2->h - *obj2->size;
+                if ((*obj2->pos)[1] > gMenuScroll->rect2->h - *obj2->size) {
+                    (*obj2->pos)[1] = gMenuScroll->rect2->h - *obj2->size;
                 }
             }
         }

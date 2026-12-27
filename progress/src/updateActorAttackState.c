@@ -27,34 +27,34 @@ typedef struct {
 } Actor;
 
 void Vec3f_Sub(Vec3f *, Vec3f *, Vec3f *);
-Vec3f *func_80004ED8(Actor *, s32);
-f32 func_8000EEF0(Actor *, Actor *);
-void func_8000EFB8(Vec3f *);
-f32 func_80010F04(Actor *, Actor *);
+Vec3f *getActorPartPos(Actor *, s32);
+f32 vec3DistanceBetween(Actor *, Actor *);
+void vec3fNormalize(Vec3f *);
+f32 angleFromToXY(Actor *, Actor *);
 f32 atan2Deg(f32, f32);
 s32 func_80019D88(Actor *, s16);
-s32 func_8002DA9C(Actor *);
+s32 isPlayerTeamActor(Actor *);
 s32 func_8002DAD0(Actor *);
 void setActorAction(Actor *, s32, s32);
 void func_8002DDBC(Actor *);
 void func_8002DE9C(Actor *, s32, s32);
-s32 func_800305C4(Actor *, f32, f32);
-void func_800308D0(Actor *);
+s32 turnActorToYaw(Actor *, f32, f32);
+void steerActorToWaypoint(Actor *);
 s32 func_80030E9C(Actor *, Vec3f *, f32);
-void *func_80030F64(Actor *);
+void *popWaypoint(Actor *);
 void func_80030F98(Actor *);
-Vec3f *func_80030FE8(Actor *);
+Vec3f *peekWaypoint(Actor *);
 s32 isActorAction(Actor *, s32);
 void func_800331C8(Actor *);
 void func_800332D8(Actor *);
 void func_80033398(Actor *);
 void func_800352A0(Actor *);
-s32 func_8003542C(Actor *, Actor *, s32);
-s32 func_80035590(Actor *, Actor *);
+s32 actorHasSightLine(Actor *, Actor *, s32);
+s32 isActorBlockingPath(Actor *, Actor *);
 void func_80037378(Actor *);
-void func_800398C8(Actor *, s32);
-f32 func_80069D50(f32);
-extern s32 D_80083C18;
+void updateWeaponSlot(Actor *, s32);
+f32 sqrtf(f32);
+extern s32 gStatDifficulty;
 extern u8 D_800E2FB0[];
 
 /* Runs one step of an actor's attack state machine: approach the target, aim at it, fire and return to idle. Sets state and returns 1 once the attack is idle-ready. */ s32 updateActorAttackState(Actor *actor) {
@@ -75,10 +75,10 @@ extern u8 D_800E2FB0[];
     actor->timer += *(f32 *)(D_800E2FB0 + 0x3248);
     switch (actor->state) {
     case 0:
-        if (func_8000EEF0(target, actor) > 457.2 && func_8003542C(actor, target, 1) == 0) {
+        if (vec3DistanceBetween(target, actor) > 457.2 && actorHasSightLine(actor, target, 1) == 0) {
             if (func_8002DAD0(actor) != 0) {
                 actor->state = 7;
-                func_80030F64(actor);
+                popWaypoint(actor);
                 return 0;
             }
             actor->state = 9;
@@ -89,11 +89,11 @@ extern u8 D_800E2FB0[];
         }
         actor->state = 1;
     case 1:
-        if (func_8000EEF0(target, actor) > 3657.6 && actor->f110 == 0) {
+        if (vec3DistanceBetween(target, actor) > 3657.6 && actor->f110 == 0) {
 stop_and_wait:
             actor->f6F8 = 14.0f;
             func_800331C8(actor);
-            func_800308D0(actor);
+            steerActorToWaypoint(actor);
             return 0;
         }
         actor->state = 2;
@@ -112,24 +112,24 @@ stop_and_wait:
             actor->state = 0;
             return 0;
         }
-        if (func_800305C4(actor, aimAngle, 270.0f) == 0) {
+        if (turnActorToYaw(actor, aimAngle, 270.0f) == 0) {
             return 0;
         }
         actor->state = 6;
     case 6:
-        if (func_8003542C(actor, target, 1) == 0) {
+        if (actorHasSightLine(actor, target, 1) == 0) {
             if (func_8002DAD0(actor) != 0) {
                 actor->state = 7;
-                func_80030F64(actor);
+                popWaypoint(actor);
                 return 0;
             }
             actor->state = 9;
             return 0;
         }
-        if (func_800305C4(actor, func_80010F04(actor, target), 270.0f) == 0) {
+        if (turnActorToYaw(actor, angleFromToXY(actor, target), 270.0f) == 0) {
             return 0;
         }
-        if (func_80035590(actor, target)) {
+        if (isActorBlockingPath(actor, target)) {
             actor->state = 7;
             return 0;
         }
@@ -141,8 +141,8 @@ stop_and_wait:
         if (func_80019D88(actor, 2) != 0x10021) {
             return 0;
         }
-        func_8000EEF0(target, actor);
-        switch (D_80083C18) {
+        vec3DistanceBetween(target, actor);
+        switch (gStatDifficulty) {
         case 0:
             boneIndex = 2;
             break;
@@ -151,23 +151,23 @@ stop_and_wait:
             boneIndex = 4;
             break;
         }
-        if (func_8002DA9C(target) != 0 || func_8002DAD0(actor) != 0) {
+        if (isPlayerTeamActor(target) != 0 || func_8002DAD0(actor) != 0) {
             boneIndex = 4;
         }
         muzzlePos.x = actor->pos.x;
         muzzlePos.y = actor->pos.y;
         muzzlePos.z = actor->pos.z + 152.4;
-        Vec3f_Sub(&actor->dir, func_80004ED8(target, boneIndex), &muzzlePos);
-        func_8000EFB8(&actor->dir);
+        Vec3f_Sub(&actor->dir, getActorPartPos(target, boneIndex), &muzzlePos);
+        vec3fNormalize(&actor->dir);
         if (func_8002DAD0(actor) != 0) {
             actor->spread = 0.05f;
         } else {
-            actor->spread = (2.0 - D_80083C18) / 20.0 + 0.1;
+            actor->spread = (2.0 - gStatDifficulty) / 20.0 + 0.1;
         }
-        if (func_8002DA9C(target) != 0) {
+        if (isPlayerTeamActor(target) != 0) {
             actor->spread = 0.0f;
         }
-        func_800398C8(actor, 1);
+        updateWeaponSlot(actor, 1);
         if (target->flags & 1) {
             if (actor->timer > 30.0f) {
                 actor->timer = 0.0f;
@@ -180,7 +180,7 @@ stop_and_wait:
         }
         return 0;
     case 3:
-        if (func_8003542C(actor, target, 1) != 0) {
+        if (actorHasSightLine(actor, target, 1) != 0) {
 to_state4:
             actor->state = 4;
             return 0;
@@ -196,7 +196,7 @@ to_state4:
         actor->state = 8;
     case 8:
         if (actor->f748 == 0) {
-            if (func_8002DA9C(target) != 0) {
+            if (isPlayerTeamActor(target) != 0) {
                 setActorAction(actor, 0x12, actor->f6FC);
             } else {
                 setActorAction(actor, 0x16, (s32)target);
@@ -207,7 +207,7 @@ to_state4:
         return 1;
     case 9:
         func_80037378(actor);
-        point = func_80030FE8(actor);
+        point = peekWaypoint(actor);
         if (func_80030E9C(actor, point, 60.96f) == 0) {
             if (actor->f110 == 0) {
                 goto stop_and_wait;

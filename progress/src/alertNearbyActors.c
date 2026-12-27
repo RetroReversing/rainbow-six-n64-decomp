@@ -34,27 +34,27 @@ typedef struct Obj {
     Vec3 alertPos;
 } Obj;
 
-f32 func_8000EEF0(Obj *, Obj *);
+f32 vec3DistanceBetween(Obj *, Obj *);
 f32 sinDeg(f32);
 f32 cosDeg(f32);
 f32 atan2Deg(f32, f32);
-s32 func_8001983C(s32);
-s32 func_8002DA9C(Obj *);
+s32 randomUpTo(s32);
+s32 isPlayerTeamActor(Obj *);
 s32 func_8002DAB8(Obj *);
 s32 func_8002DAD0(Obj *);
 void setActorAction(Obj *, s32, Vec3 *);
 void func_8002DE9C(Obj *, s32, s32);
 void func_8002E00C(Obj *, s32);
-void func_80030F14(Obj *, Vec4 *);
+void pushWaypoint(Obj *, Vec4 *);
 void func_80030F90(Obj *);
 s32 isActorAction(Obj *, s32);
-void func_80031E9C(Obj *);
-s32 func_8003542C(Obj *, Obj *, s32);
+void nullActorHook(Obj *);
+s32 actorHasSightLine(Obj *, Obj *, s32);
 void func_80037378(Obj *);
-void func_80037388(Obj *, Obj *);
-s32 func_8003DE90(Obj *);
+void setActorChaseTarget(Obj *, Obj *);
+s32 isActorIdle(Obj *);
 
-extern s32 D_80083C1C;
+extern s32 gActorClass;
 extern s32 gActorCount;
 extern f32 D_80084820[];
 extern Obj *gActorList[];
@@ -73,7 +73,7 @@ void alertNearbyActors(Obj *noiseSrc, Obj *origin, f32 loudness0, s32 mode) {
     Obj *target;
     Obj *src = noiseSrc;
     for (i = 0; i < gActorCount; i++) {
-        func_80031E9C(gActorList[i]);
+        nullActorHook(gActorList[i]);
         if (gActorList[i]->state == 1) {
             continue;
         }
@@ -92,7 +92,7 @@ void alertNearbyActors(Obj *noiseSrc, Obj *origin, f32 loudness0, s32 mode) {
         if (gActorList[i]->f768 != 0 || gActorList[i]->f76C != 0) {
             continue;
         }
-        if (func_8002DA9C(gActorList[i])) {
+        if (isPlayerTeamActor(gActorList[i])) {
             if (isActorAction(gActorList[i], 0x34)) {
                 func_8002DE9C(gActorList[i], 0x15, 0);
             }
@@ -101,16 +101,16 @@ void alertNearbyActors(Obj *noiseSrc, Obj *origin, f32 loudness0, s32 mode) {
         if (isActorAction(gActorList[i], 0x31) || isActorAction(gActorList[i], 0x1C)) {
             continue;
         }
-        loudness = func_8000EEF0(gActorList[i], origin) / 30.48;
+        loudness = vec3DistanceBetween(gActorList[i], origin) / 30.48;
         absDist = (loudness < 0.0f) ? -loudness : loudness;
         thresh = 100.0 - gActorList[i]->hear * 0.9;
         loudness = loudness0 - absDist * 0.3;
-        loudness -= D_80084820[D_80083C1C];
+        loudness -= D_80084820[gActorClass];
         loudness = (loudness < 0.0f) ? 0.0f : loudness;
         if (loudness > thresh * 0.8f) {
             func_8002E00C(gActorList[i], 100);
         }
-        if (!func_8003DE90(gActorList[i]) || !(loudness > thresh)) {
+        if (!isActorIdle(gActorList[i]) || !(loudness > thresh)) {
             continue;
         }
         if (isActorAction(gActorList[i], 0x14)) {
@@ -121,38 +121,38 @@ void alertNearbyActors(Obj *noiseSrc, Obj *origin, f32 loudness0, s32 mode) {
             if (func_8002DAB8(gActorList[i]) && func_8002DAB8(src)) {
                 target = src->target;
                 if (target != NULL && (target->flags & 1)) {
-                    if (func_8003542C(gActorList[i], target, 0)) {
-                        func_80037388(gActorList[i], target);
+                    if (actorHasSightLine(gActorList[i], target, 0)) {
+                        setActorChaseTarget(gActorList[i], target);
                     } else if (gActorList[i]->f746 != 0) {
-                        if (func_8003542C(src, gActorList[i], 0)) {
-                            r = func_8000EEF0(src, gActorList[i]);
+                        if (actorHasSightLine(src, gActorList[i], 0)) {
+                            r = vec3DistanceBetween(src, gActorList[i]);
                             diff.x = src->x - gActorList[i]->x;
                             diff.y = src->y - gActorList[i]->y;
                             diff.z = src->z - gActorList[i]->z;
                             ang = atan2Deg(diff.y, diff.x);
-                            r *= (func_8001983C(0x46) + 10.0f) / 100.0f;
+                            r *= (randomUpTo(0x46) + 10.0f) / 100.0f;
                             pt.x = gActorList[i]->x + cosDeg(ang) * r;
                             pt.y = gActorList[i]->y + sinDeg(ang) * r;
                             pt.z = gActorList[i]->z;
                             pt.w = 0;
                             func_8002DE9C(gActorList[i], 0x35, (s32)src->heading);
                             func_80030F90(gActorList[i]);
-                            func_80030F14(gActorList[i], &pt);
+                            pushWaypoint(gActorList[i], &pt);
                         } else {
                             func_8002DE9C(gActorList[i], 0x16, (s32)target);
                         }
                     }
                 }
-            } else if (func_8003542C(gActorList[i], src, 0)) {
+            } else if (actorHasSightLine(gActorList[i], src, 0)) {
                 func_80037378(gActorList[i]);
-                func_80037388(gActorList[i], src);
+                setActorChaseTarget(gActorList[i], src);
             } else {
-                r = func_8000EEF0(src, gActorList[i]);
+                r = vec3DistanceBetween(src, gActorList[i]);
                 diff.x = src->x - gActorList[i]->x;
                 diff.y = src->y - gActorList[i]->y;
                 diff.z = src->z - gActorList[i]->z;
                 ang = atan2Deg(diff.y, diff.x);
-                r *= (func_8001983C(0x50) + 10.0f) / 100.0f;
+                r *= (randomUpTo(0x50) + 10.0f) / 100.0f;
                 gActorList[i]->alertPos.x = gActorList[i]->x + cosDeg(ang) * r;
                 gActorList[i]->alertPos.y = gActorList[i]->y + sinDeg(ang) * r;
                 gActorList[i]->alertPos.z = gActorList[i]->z;

@@ -1,5 +1,11 @@
+/* its saved C fitted to the target by autopilot */
 typedef struct { s16 x; s16 y; } Pos;
-typedef struct { u8 r; u8 g; u8 b; u8 a; } Color;
+typedef struct {
+  u8 a;
+  u8 r;
+  u8 g;
+  u8 b;
+} Color;
 typedef struct { f32 sx; f32 sy; } Scale;
 typedef struct {
     Pos *pos;
@@ -17,7 +23,7 @@ typedef struct {
 } Obj;
 
 void drawRectOutline(u32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_8005459C(s32, s32, s32, s32, s32, s32, s32, s32);
+void drawRectFill(s32, s32, s32, s32, s32, s32, s32, s32);
 extern DrawCtx *gDrawCtx;
 
 void func_80043528(Obj *obj) {
@@ -32,7 +38,9 @@ void func_80043528(Obj *obj) {
     }
     ctx = gDrawCtx;
     wf = size->x * ctx->scale->sx;
-    do { hf = ctx->scale->sy * size->y; } while (0);
+    do {
+ hf = ctx->scale->sy * size->y;
+ } while (0);
     x = ctx->pos->x;
     w = wf;
     h = hf;
@@ -52,7 +60,7 @@ void func_80043528(Obj *obj) {
         drawRectOutline(x, y, w, h, 4, r, g, b, a);
     case 2:
         a = a >> 1;
-        func_8005459C(x, y, w, h, r, g, b, a);
+        drawRectFill(x, y, w, h, r, g, b, a);
         break;
     case 4:
         obj->cb(x, y, w, h, r, g, b, a, obj->f1C);

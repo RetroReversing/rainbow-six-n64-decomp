@@ -15,11 +15,11 @@ typedef struct {
 } Actor;
 
 void func_8002E2B8(Actor *);
-s32 func_80034768(Actor *, s32, s32);
+s32 stepActorAction(Actor *, s32, s32);
 s32 func_8003B63C(void);
-s32 func_8003B8A4(Actor *);
+s32 findNearbyEntity(Actor *);
 s32 func_8003BDC4(Actor *);
-s32 func_8003D330(Actor *);
+s32 findEntryNearActor(Actor *);
 extern Global7E6A0 *gCurLevel;
 
 s32 func_8003492C(Actor *arg0) {
@@ -29,28 +29,28 @@ s32 func_8003492C(Actor *arg0) {
     if (func_8003B63C() != 0) {
         arg0->unk2C4 = 3;
         func_8002E2B8(arg0);
-        func_80034768(arg0, 1, 0);
+        stepActorAction(arg0, 1, 0);
         return 1;
     }
-    val = func_8003B8A4(arg0);
+    val = findNearbyEntity(arg0);
     if (val != -1) {
         arg0->unk2C4 = 6;
         func_8002E2B8(arg0);
-        func_80034768(arg0, 1, 0);
+        stepActorAction(arg0, 1, 0);
         return 1;
     }
     if (func_8003BDC4(arg0) != 0) {
         arg0->unk2C4 = 1;
         func_8002E2B8(arg0);
-        func_80034768(arg0, 1, 0);
+        stepActorAction(arg0, 1, 0);
         return 1;
     }
-    val2 = func_8003D330(arg0);
+    val2 = findEntryNearActor(arg0);
     if (val2 != val) {
         arg0->unk2C4 = 2;
         func_8002E2B8(arg0);
         arg0->unk724 = &gCurLevel->unk4C[val2];
-        func_80034768(arg0, 1, 0);
+        stepActorAction(arg0, 1, 0);
         return 1;
     }
     return 0;

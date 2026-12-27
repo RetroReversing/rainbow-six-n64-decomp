@@ -4087,7 +4087,7 @@ typedef struct {
 void    alFxNew(ALFx *r, ALSynConfig *c, ALHeap *hp);
 Acmd    *alFxPull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
 s32     alFxParam(void *filter, s32 paramID, void *param);
-s32     alFxParamHdl(void *filter, s32 paramID, void *param);
+s32     setFxParam(void *filter, s32 paramID, void *param);
 
 
 typedef struct ALMainBus_s {
@@ -7928,7 +7928,7 @@ alLoadParam(void *filter, s32 paramID, void *param);
 
 
 
-Acmd *_decodeChunk(Acmd *cmd, ALLoadFilter *filter, s32 sampleCount, s32 nbytes, s16 outPos, s16 inPos, u32 flags)
+/* Appends the audio command list that DMAs one ADPCM chunk in (when nbytes is set), optionally restores the loop state, and decodes sampleCount samples into outPos; clears filter->first. */ Acmd *_decodeChunk(Acmd *cmd, ALLoadFilter *filter, s32 sampleCount, s32 nbytes, s16 outPos, s16 inPos, u32 flags)
 {
     s32 dramPad, dramAddr;
 

@@ -4094,7 +4094,7 @@ typedef struct {
 void    alFxNew(ALFx *r, ALSynConfig *c, ALHeap *hp);
 Acmd    *alFxPull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
 s32     alFxParam(void *filter, s32 paramID, void *param);
-s32     alFxParamHdl(void *filter, s32 paramID, void *param);
+s32     setFxParam(void *filter, s32 paramID, void *param);
 
 
 typedef struct ALMainBus_s {
@@ -4259,16 +4259,16 @@ static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
 
 
 
-Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen)
+/* Renders one audio frame: runs the due client handlers until enough samples are ready, then emits the output-filter command list for outLen samples. */ Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen)
 {
     ALPlayer    *client;
     ALFilter    *output;
     ALSynth     *drvr = &D_800860B0->drvr;
     s16         tmp = 0;         
-    Acmd        *cmdlEnd = cmdList;
+    Acmd        *cmdEnd = cmdList;
     Acmd        *cmdPtr;
-    s32         nOut;
-    s16         *lOutBuf = outBuf;
+    s32         nSamples;
+    s16         *outPtr = outBuf;
 
 
 
@@ -4318,28 +4318,28 @@ Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen)
 
 
     while (outLen > 0){
-        nOut = (( drvr->maxOutSamples ) < (  outLen ) ? ( drvr->maxOutSamples ) : (  outLen )) ;
+        nSamples = (( drvr->maxOutSamples ) < (  outLen ) ? ( drvr->maxOutSamples ) : (  outLen )) ;
 
          
 
 
 
-        cmdPtr = cmdlEnd;
+        cmdPtr = cmdEnd;
         {	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 7  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	} ;
         output = drvr->outputFilter;
-        (*output->setParam)(output, AL_FILTER_SET_DRAM, lOutBuf);
-        cmdlEnd = (*output->handler)(output, &tmp, nOut, drvr->curSamples,
+        (*output->setParam)(output, AL_FILTER_SET_DRAM, outPtr);
+        cmdEnd = (*output->handler)(output, &tmp, nSamples, drvr->curSamples,
                                      cmdPtr);
 
-        outLen -= nOut;
-        lOutBuf += nOut<<1;      
-        drvr->curSamples += nOut;
+        outLen -= nSamples;
+        outPtr += nSamples<<1;      
+        drvr->curSamples += nSamples;
 
     }
-    *cmdLen = (s32) (cmdlEnd - cmdList);
+    *cmdLen = (s32) (cmdEnd - cmdList);
 
     _collectPVoices(drvr);  
 
 
-    return cmdlEnd;
+    return cmdEnd;
 }

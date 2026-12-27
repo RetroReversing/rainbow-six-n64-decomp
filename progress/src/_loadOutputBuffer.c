@@ -4256,7 +4256,7 @@ typedef struct {
 void    alFxNew(ALFx *r, ALSynConfig *c, ALHeap *hp);
 Acmd    *alFxPull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
 s32     alFxParam(void *filter, s32 paramID, void *param);
-s32     alFxParamHdl(void *filter, s32 paramID, void *param);
+s32     setFxParam(void *filter, s32 paramID, void *param);
 
 
 typedef struct ALMainBus_s {
@@ -8173,7 +8173,7 @@ s32 alFxParam(void *filter, s32 paramID, void *param);
 
 
 
-s32 alFxParamHdl(void *filter, s32 paramID, void *param);
+s32 setFxParam(void *filter, s32 paramID, void *param);
  
 
 
@@ -8204,64 +8204,39 @@ f32 _doModFunc(ALDelay *d, s32 count);
 
 
 
-Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
+Acmd *_loadOutputBuffer(ALFx *fx, ALDelay *delay, s32 outBuf, s32 inCount, Acmd *cmds)
 {
-    Acmd        *ptr = p;
-    s32         ratio, count, rbuff = 640 ;
-    s16         *out_ptr;
-    f32         fincount, fratio, delta;
-    s32         ramalign = 0, length;
+    Acmd        *ptr = cmds;
+    s32         ratioFixed, outCount, ringLen = 640 ;
+    s16         *outPtr;
+    f32         fOutCount, fRatio, delta;
+    s32         alignOffset = 0, length;
     static f32  val=0.0, lastval=-10.0;
     static f32  blob=0;
- 
 
-
-
-    if (d->rs) {
-        length = d->output - d->input;
-        delta = _doModFunc(d, incount);  
-         
-
-
-
-        delta /= length;   
-        delta = (s32)(delta * 0x8000 );  
+    /* Writes a resampled block: load the delay line into the ring, then queue the resample command. */
+    if (delay->rs) {
+        length = delay->output - delay->input;
+        delta = _doModFunc(delay, inCount);
+        delta /= length;
+        delta = (s32)(delta * 0x8000 );
         delta = delta / 0x8000 ;
-        fratio = 1.0 - delta;   
+        fRatio = 1.0 - delta;
+        fOutCount = delay->rs->delta + (fRatio * (f32)inCount);
+        outCount = (s32) fOutCount;
+        delay->rs->delta = fOutCount - (f32)outCount;
+        outPtr = &fx->input[-(delay->output - delay->rsdelta)];
+        alignOffset = ((s32)outPtr & 0x7) >> 1;
+        ptr = _loadBuffer(fx, outPtr - alignOffset, ringLen, outCount + alignOffset, ptr);
+        ratioFixed = (s32)(fRatio * 0x8000 );
+        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   ringLen + (alignOffset<<1)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   outBuf  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   inCount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 5  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   delay->rs->first  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   ratioFixed  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = (unsigned int)(  osVirtualToPhysical(delay->rs->state) );	} ;
 
-         
-
-
-
-        fincount = d->rs->delta + (fratio * (f32)incount);
-        count = (s32) fincount;  
-        d->rs->delta = fincount - (f32)count;  
-
-         
-
-
-
-
-
-        out_ptr = &r->input[-(d->output - d->rsdelta)];
-        ramalign = ((s32)out_ptr & 0x7) >> 1;  
-
-
-         
-
-        ptr = _loadBuffer(r, out_ptr - ramalign, rbuff, count + ramalign, ptr);
-
-         
-        ratio = (s32)(fratio * 0x8000 );
-         
-        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   rbuff + (ramalign<<1)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   buff  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   incount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 5  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   d->rs->first  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   ratio  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = (unsigned int)(  osVirtualToPhysical(d->rs->state) );	} ;
-
-        d->rs->first = 0;  
-        d->rsdelta += count - incount;  
+        delay->rs->first = 0;
+        delay->rsdelta += outCount - inCount;
     } else {
-        out_ptr = &r->input[-d->output];
-        ptr = _loadBuffer(r, out_ptr, buff, incount, ptr);
+        outPtr = &fx->input[-delay->output];
+        ptr = _loadBuffer(fx, outPtr, outBuf, inCount, ptr);
     }
 
     return ptr;

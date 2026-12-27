@@ -45,18 +45,18 @@ typedef struct {
 } Panel;
 
 void func_80005448(void);
-void func_80006270(s32, Vec3f *, Vec3f *, Vec3f *);
+void drawTexEntry3D(s32, Vec3f *, Vec3f *, Vec3f *);
 void func_80013C30(void *);
 void func_80014F64(void *, s32);
-s32 func_80056D8C(s32 *);
-void func_80056D98(s32 *);
+s32 mapObjGetFloorId(s32 *);
+void applyViewTransform(s32 *);
 f32 func_800581B8(Obj *, Node *, Vec3f *);
 
-extern void *D_8007E304;
+extern void *gCurViewport;
 extern u8 D_80084F20[];
 extern u8 D_80084F60[];
 extern s32 gMapPulseTimer;
-extern s32 D_80089938;
+extern s32 markerIconBase;
 extern Vec3f D_8008EB48;
 extern Vec3f D_8008EB54;
 extern Gfx *gGfxPtr;
@@ -84,12 +84,12 @@ void drawMapPathNodes(Panel *panel, f32 alphaScale) {
     if (alphaScale == 0.0f) {
         return;
     }
-    func_80056D98(panel->f0);
+    applyViewTransform(panel->f0);
     vtx = panel->vtx + panel->startIdx;
     func_80014F64(D_80084F20, 1);
     { Gfx *_g = gGfxPtr++; _g->w0 = 0xFA000000; _g->w1 = (panel->r << 24) | (panel->g << 16) | (panel->b << 8) | ((u32)(panel->a * alphaScale) & 0xFF); }
     for (i = panel->startIdx; i < panel->endIdx; i += 4, vtx += 4) {
-        if (vtx->flag & func_80056D8C(panel->f0)) {
+        if (vtx->flag & mapObjGetFloorId(panel->f0)) {
             { Gfx *_g = gGfxPtr++; _g->w0 = 0x01004008; _g->w1 = (u32)vtx; }
             { Gfx *_g = gGfxPtr++; _g->w0 = 0x07000204; _g->w1 = 0x00000406; }
         }
@@ -103,7 +103,7 @@ void drawMapPathNodes(Panel *panel, f32 alphaScale) {
     func_80014F64(D_80084F60, 1);
     cur = panel->first;
     info = &panel->info;
-    baseIcon = D_80089938;
+    baseIcon = markerIconBase;
     do {
         node = cur;
         p = pos;
@@ -113,7 +113,7 @@ void drawMapPathNodes(Panel *panel, f32 alphaScale) {
             pos = &cur->pos;
             info = cur->info;
         }
-        if ((panel->f9 != 0 || node != panel->obj->cur) && inf->type == 2 && (inf->mask & func_80056D8C(panel->f0))) {
+        if ((panel->f9 != 0 || node != panel->obj->cur) && inf->type == 2 && (inf->mask & mapObjGetFloorId(panel->f0))) {
             icon = baseIcon + 4;
             if (node->f18 != 0) {
                 icon = baseIcon + 7;
@@ -131,8 +131,8 @@ void drawMapPathNodes(Panel *panel, f32 alphaScale) {
             v1.x = p->x;
             v1.y = p->y;
             v3.z = func_800581B8(panel->obj, node, p);
-            func_80006270(icon, &v1, &v2, &v3);
+            drawTexEntry3D(icon, &v1, &v2, &v3);
         }
     } while (node != panel->obj->end);
-    func_80013C30(D_8007E304);
+    func_80013C30(gCurViewport);
 }

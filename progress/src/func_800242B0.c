@@ -1,7 +1,7 @@
-void func_8002EDC4(void *, void *);
-void func_8002F060(void *, void *);
-extern s32 D_8007E110;
-extern void *D_8007E300;
+void drawActorModel(void *, void *);
+void updateActorVisibility(void *, void *);
+extern s32 gCurOwnerId;
+extern void *gCurObj;
 extern s32 gActorCount;
 extern s32 gRenderState;
 
@@ -21,13 +21,13 @@ void func_800242B0(void) {
         do {
             temp_a0 = *var_s1;
             temp_a1 = ((void **)temp_a0)[6];
-            if (*(s32 *)((char *)temp_a1 + 0x14) == D_8007E110) {
-                if ((*(void **)((char *)D_8007E300 + 0x1A4) != temp_a0) || !(*(s32 *)((char *)temp_a0 + 0x758) & 1)) {
-                    func_8002EDC4(temp_a0, (char *)temp_a1 + 0x34);
+            if (*(s32 *)((char *)temp_a1 + 0x14) == gCurOwnerId) {
+                if ((*(void **)((char *)gCurObj + 0x1A4) != temp_a0) || !(*(s32 *)((char *)temp_a0 + 0x758) & 1)) {
+                    drawActorModel(temp_a0, (char *)temp_a1 + 0x34);
                 }
             } else {
                 *(s32 *)((char *)temp_a0 + 0x80) &= mask;
-                func_8002F060(temp_a0, temp_a1);
+                updateActorVisibility(temp_a0, temp_a1);
             }
             var_s0 += 1;
             var_s1 += 1;

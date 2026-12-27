@@ -25,13 +25,13 @@ typedef struct {
 } Actor;
 
 void setActorAnim(Actor *, s32);
-void func_8000CB5C(s32, s32);
+void playSoundClip(s32, s32);
 void func_8000DE50(Actor *);
 void func_8000DEB0(Actor *);
 f32 sinDeg(f32);
 f32 cosDeg(f32);
 f32 atan2Deg(f32, f32);
-s32 func_8001983C(s32);
+s32 randomUpTo(s32);
 s32 getActorVar(Actor *, s16);
 s32 isLineClear(f32 *, f32 *, s32);
 void setActorAction(Actor *, s32, s32);
@@ -40,7 +40,7 @@ void func_80034560(Actor *);
 void beginActorMove(Actor *, void *);
 f32 func_8003BD38(Actor *);
 
-extern s32 D_800895D0;
+extern s32 gActorSounds;
 
 /* Turns the actor toward the nearest clear heading: probes 36 headings 10 degrees apart around its facing,
    picks the clear one closest to the facing, then starts the matching walk animation. */
@@ -182,6 +182,6 @@ void steerActorAroundObstacles(Actor *actor, Vec3f *goal, s32 mode) {
     beginActorMove(actor, actor->moveTarget);
     setActorAnim(actor, anim);
     if (actor->f764 != 0) {
-        func_8000CB5C(D_800895D0 + ((func_8001983C(2) & 0x1FFF) << 8), 0x80);
+        playSoundClip(gActorSounds + ((randomUpTo(2) & 0x1FFF) << 8), 0x80);
     }
 }

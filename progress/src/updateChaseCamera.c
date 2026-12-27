@@ -65,25 +65,25 @@ typedef struct Obj {
 } Obj;
 
 void func_8000B87C(Obj *);
-void func_8000BEF4(Obj *, s32);
-void func_8000C1BC(Obj *, Obj *);
-void func_8000F1CC(Vec3f *, Vec3f *);
-void func_800105E8(void *, f32);
+void updateFreeCameraInput(Obj *, s32);
+void repositionChaseCamera(Obj *, Obj *);
+void vec3fCopy(Vec3f *, Vec3f *);
+void setRotationX(void *, f32);
 f32 cosDeg(f32);
 f32 atan2Deg(f32, f32);
 f32 func_80012DCC(f32);
-void func_8001306C(Cam *);
-void func_80024F4C(Obj *, Room *);
-s32 func_8002796C(Room *, Vec3f *, Obj *);
+void updateCameraProjection(Cam *);
+void flagNearbyEntities(Obj *, Room *);
+s32 pushOutOfWalls(Room *, Vec3f *, Obj *);
 Hit *func_80027CB0(Room *, Vec3f *, Obj *);
 s16 func_800296D4(s32);
 s16 func_80029858(s32);
 f32 func_80039A60(Obj *);
 
-extern u32 D_8007C6B0;
+extern u32 gObjAnimTick;
 extern World *gCurLevel;
-extern Cam *gHudBarRects[];
-extern f32 D_800E61F8;
+extern Cam *gCamViews[];
+extern f32 gFrameTime;
 
 /* Moves a chase camera behind its target: sets position and velocity, follows the target's heading and FOV, and pulls the camera back into its room when there is no target. */ void updateChaseCamera(Obj *chaser) {
     Obj *target;
@@ -108,14 +108,14 @@ extern f32 D_800E61F8;
     chaser->vel2.z = z;
     if (target != NULL) {
         if (target->m758 & 6) {
-            func_8000C1BC(chaser, target);
+            repositionChaseCamera(chaser, target);
             func_8000B87C(chaser);
             return;
         }
         if (target->m6F8 == 14.0f || target->m6F8 == 16.0f) {
-            chaser->vel2.z += cosDeg(D_8007C6B0 * 24.0) * 2.54 / 4.0;
+            chaser->vel2.z += cosDeg(gObjAnimTick * 24.0) * 2.54 / 4.0;
         } else if (target->m6F8 == 4.0f || target->m6F8 == 8.0f) {
-            chaser->vel2.z += cosDeg(D_8007C6B0 * 16.0) * 2.54 / 4.0;
+            chaser->vel2.z += cosDeg(gObjAnimTick * 16.0) * 2.54 / 4.0;
         }
         chaser->vel.z = chaser->vel2.z;
         chaser->flags &= ~2;
@@ -134,14 +134,14 @@ extern f32 D_800E61F8;
             yawAngle = yawAngle * 1.2;
         }
         if (target->m734 != 0) {
-            func_8000F1CC(&chaser->prevPos, &chaser->pos);
-            func_8000F1CC(&chaser->pos, &target->m728);
+            vec3fCopy(&chaser->prevPos, &chaser->pos);
+            vec3fCopy(&chaser->pos, &target->m728);
             chaser->dst.x = target->m728.x + target->m708 * 60.96;
             chaser->dst.y = target->m728.y + target->m70C * 60.96;
             chaser->dst.z = target->m728.z;
         } else {
-            func_8000F1CC(&chaser->pos, &target->pos);
-            func_8000F1CC(&chaser->prevPos, &target->prevPos);
+            vec3fCopy(&chaser->pos, &target->pos);
+            vec3fCopy(&chaser->prevPos, &target->prevPos);
             chaser->dst.x = target->pos.x + target->m708 * 60.96;
             chaser->dst.y = target->pos.y + target->m70C * 60.96;
             chaser->dst.z = target->pos.z;
@@ -153,9 +153,9 @@ extern f32 D_800E61F8;
         camIdx = 0;
         rawYaw = func_80029858(0);
         yawAngle = rawYaw;
-        func_8000BEF4(chaser, 0);
+        updateFreeCameraInput(chaser, 0);
     }
-    cam = gHudBarRects[camIdx];
+    cam = gCamViews[camIdx];
     if (cam != NULL) {
         if (chaser->m90 != 0) {
             cam->flag = 0;
@@ -170,7 +170,7 @@ extern f32 D_800E61F8;
                 targetFov = minFov;
             }
         }
-        step = (targetFov - minFov) * 0.125 * D_800E61F8;
+        step = (targetFov - minFov) * 0.125 * gFrameTime;
         if (step < 5.0) {
             step = 5.0f;
         }
@@ -204,13 +204,13 @@ extern f32 D_800E61F8;
                     cam->mA4 = targetFov;
                 }
             }
-            func_8001306C(cam);
+            updateCameraProjection(cam);
         }
     }
-    func_800105E8(&chaser->mtx, -rawYaw);
+    setRotationX(&chaser->mtx, -rawYaw);
     if (target == NULL) {
-        func_80024F4C(chaser, chaser->room);
-        func_8002796C(chaser->room, &chaser->prevPos, chaser);
+        flagNearbyEntities(chaser, chaser->room);
+        pushOutOfWalls(chaser->room, &chaser->prevPos, chaser);
         wallHit = func_80027CB0(chaser->room, &chaser->prevPos, chaser);
         if (wallHit != NULL) {
             chaser->room = &gCurLevel->rooms[wallHit->idx];

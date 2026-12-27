@@ -46,13 +46,13 @@ typedef struct {
 typedef struct { u32 w0; u32 w1; } Acmd;
 
 extern s32 osVirtualToPhysical(void *);
-extern void func_8006BB00(void *, void *, s32);
+extern void osAssertFail(void *, void *, s32);
 extern s16 _getRate(f64, f64, s32, u16 *);
 extern s16 D_80085F90[];
 extern u8 D_8008F120[];
 extern u8 D_8008F124[];
 
-Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+/* Mixes one sub-frame of an envelope mixer: runs the source filter, emits the volume and pan ramp commands on the first frame, then advances the input position and sample count. */ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
 {
     ALEnvMixer *e = (ALEnvMixer *)filter;
     ALFilter *source = e->filter.source;
@@ -62,7 +62,7 @@ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleO
         return ptr;
     }
     if (!source) {
-        func_8006BB00(D_8008F120, D_8008F124, 367);
+        osAssertFail(D_8008F120, D_8008F124, 367);
     }
     ptr = (*(Acmd *(*)(void *, s16 *, s32, s32, Acmd *))source->handler)(source, inp, outCount, sampleOffset, ptr);
 

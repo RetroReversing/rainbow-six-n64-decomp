@@ -28,7 +28,7 @@ typedef struct {
     s32 f48;
 } Obj;
 
-void func_80055ABC(s32);
+void hudBuildFloorGeometry(s32);
 extern Level *gCurLevel;
 
 /* Recomputes an object's bounding box (minX/minY/maxX/maxY) for the given level id, widening it over every segment in that level's entry. */ void updateObjBounds(Obj *obj, s32 levelId) {
@@ -40,7 +40,7 @@ extern Level *gCurLevel;
 
     if (obj->id != levelId) {
         obj->id = levelId;
-        func_80055ABC(obj->f24);
+        hudBuildFloorGeometry(obj->f24);
         obj->f3C = 0;
         obj->f48 = 0;
         obj->minX = 4294967296.0f;

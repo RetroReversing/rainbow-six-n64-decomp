@@ -1,0 +1,57 @@
+s32 func_80041214();
+void func_800425E8();
+s32 func_80042ED0();
+s32 func_80043480();
+s32 func_80043700();
+void *func_80043890();
+s32 func_80043A30();
+s32 newLayoutNode();
+s32 objAppendChild();
+void *slabAlloc();
+extern s32 D_80084AB0;
+extern u8 *D_80084B34;
+extern s32 D_80084B38;
+extern s32 func_8004232C;
+extern s32 func_8004827C;
+extern s32 func_80048284;
+
+/* Creates a list object holding count child nodes, each initialised from the shared tables, and attaches them
+   under the list's child slot. */
+s16 *createSlotList(s32 count, s32 seed) {
+    u8 *list;
+    s16 *buf;
+    s32 i;
+    s32 e;
+    void *node;
+    s32 pad[2];
+
+    list = slabAlloc(0x44, &func_8004232C);
+    *(s32 *)(list + 0) = (s32)&func_8004827C;
+    *(s32 *)(list + 4) = (s32)&func_80048284;
+    *(s32 *)(list + 0xC) = func_80041214();
+    *(s32 *)(list + 0x10) = 0;
+    *(s32 *)(list + 0x14) = 0;
+    *(s16 *)(list + 0x18) = 0;
+    func_800425E8(list, 0);
+    buf = slabAlloc(4, 0);
+    *(s16 **)(list + 8) = buf;
+    buf[0] = 0;
+    (*(s16 **)(list + 8))[1] = 0;
+    *(s16 *)(list + 0x24) = count;
+    *(s32 *)(list + 0x28) = newLayoutNode(0, 0);
+    i = 0;
+    if (count > 0) {
+        do {
+            *(u8 *)(list + i + 0x34) = *D_80084B34;
+            node = func_80043890(&D_80084B38);
+            *(s32 *)((u8 *)node + 0x28) = 0;
+            func_80043A30(node, func_80042ED0(&D_80084B38, &D_80084AB0, seed, 1));
+            i++;
+            objAppendChild(*(s32 *)(list + 0x28), node);
+        } while (i < count);
+    }
+    e = func_80043480(0, 0, 0);
+    *(s32 *)(list + 0x2C) = e;
+    *(s32 *)(list + 0x30) = func_80043700(*(s32 *)(list + 0x28), e, 1);
+    return (s16 *)list;
+}

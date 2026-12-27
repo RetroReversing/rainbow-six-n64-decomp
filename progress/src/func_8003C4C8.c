@@ -66,7 +66,7 @@ typedef struct Actor {
 
 extern s32 gActorCount;
 extern Actor *gActorList[];
-extern f32 D_800E61F8;
+extern f32 gFrameTime;
 
 f32 sinDeg(f32);
 f32 cosDeg(f32);
@@ -76,13 +76,13 @@ s16 func_80029560(s32);
 s16 func_800295B4(s32);
 void func_8002E014(Actor *, Vec3f);
 void func_8002E2B8(Actor *);
-void func_8002FD98(Actor *, s32);
-s32 func_800305C4(Actor *, f32, f32);
-void func_800308D0(Actor *);
-s32 func_80030C94(Actor *, Vec3f *, f32);
+void updateActorSurface(Actor *, s32);
+s32 turnActorToYaw(Actor *, f32, f32);
+void steerActorToWaypoint(Actor *);
+s32 walkToPoint(Actor *, Vec3f *, f32);
 s32 func_80030E9C(Actor *, Vec3f *, f32);
-void func_80030F14(Actor *, Waypoint4 *);
-Vec3f *func_80030FE8(Actor *);
+void pushWaypoint(Actor *, Waypoint4 *);
+Vec3f *peekWaypoint(Actor *);
 void func_800331C8(Actor *);
 void func_80033290(Actor *);
 void func_80033468(Actor *);
@@ -136,7 +136,7 @@ s32 func_8003C4C8(Actor *arg0) {
         sp10.x = arg0->unk94C;
         sp10.y = arg0->unk950;
         sp10.unkC = 0;
-        func_80030F14(arg0, &sp10);
+        pushWaypoint(arg0, &sp10);
         if (idx < 0) {
             arg0->unk2C0 = 1;
         }
@@ -168,14 +168,14 @@ s32 func_8003C4C8(Actor *arg0) {
         sp10.y = arg0->unk950;
         sp10.z = arg0->unk954;
         sp10.unkC = 0;
-        func_80030F14(arg0, &sp10);
+        pushWaypoint(arg0, &sp10);
         func_800331C8(arg0);
         arg0->unk2C0 = 2;
         /* fallthrough */
     case 2:
-        if (func_80030E9C(arg0, func_80030FE8(arg0), 76.2f) == 0) {
+        if (func_80030E9C(arg0, peekWaypoint(arg0), 76.2f) == 0) {
             arg0->unk6F8 = 14.0f;
-            func_800308D0(arg0);
+            steerActorToWaypoint(arg0);
             return 0;
         }
         if (arg0->unk938 == 0) {
@@ -185,14 +185,14 @@ s32 func_8003C4C8(Actor *arg0) {
         }
         break;
     case 3:
-        if (func_800305C4(arg0, arg0->unk928, 140.0f) != 0) {
+        if (turnActorToYaw(arg0, arg0->unk928, 140.0f) != 0) {
             arg0->unk2C0 = arg0->unk934;
         }
         break;
     case 8:
         func_800331C8(arg0);
-        if (func_80030C94(arg0, func_80030FE8(arg0), 91.44f) != 0) {
-            wp = func_80030FE8(arg0);
+        if (walkToPoint(arg0, peekWaypoint(arg0), 91.44f) != 0) {
+            wp = peekWaypoint(arg0);
             arg0->pos.x = wp->x;
             arg0->pos.y = wp->y;
             arg0->unk928 = atan2Deg(ladder->unkC, ladder->unk8) - 180.0f;
@@ -228,21 +228,21 @@ s32 func_8003C4C8(Actor *arg0) {
             } else {
                 func_80033468(arg0);
                 if (idx < 0) {
-                    arg0->pos.z += D_800E61F8 * 3.048;
+                    arg0->pos.z += gFrameTime * 3.048;
                 } else if (func_80029560(idx) == 0) {
                     arg0->unk10C = 0.0f;
                     return 0;
                 } else {
                     arg0->unk10C = 1.0f;
-                    arg0->pos.z += D_800E61F8 * 3.048;
+                    arg0->pos.z += gFrameTime * 3.048;
                 }
             }
         }
         break;
     case 4:
         func_800331C8(arg0);
-        if (func_80030C94(arg0, func_80030FE8(arg0), 91.44f) != 0) {
-            wp = func_80030FE8(arg0);
+        if (walkToPoint(arg0, peekWaypoint(arg0), 91.44f) != 0) {
+            wp = peekWaypoint(arg0);
             arg0->pos.x = wp->x;
             arg0->pos.y = wp->y;
             arg0->unk928 = atan2Deg(ladder->unkC, ladder->unk8) - 180.0f;
@@ -266,10 +266,10 @@ s32 func_8003C4C8(Actor *arg0) {
         arg0->unk2C0 = 6;
         /* fallthrough */
     case 6:
-        arg0->unk728.x -= arg0->unk940 * D_800E61F8;
-        arg0->unk728.y -= arg0->unk944 * D_800E61F8;
-        arg0->unk728.z -= arg0->unk948 * D_800E61F8;
-        arg0->unk924 += D_800E61F8;
+        arg0->unk728.x -= arg0->unk940 * gFrameTime;
+        arg0->unk728.y -= arg0->unk944 * gFrameTime;
+        arg0->unk728.z -= arg0->unk948 * gFrameTime;
+        arg0->unk924 += gFrameTime;
         if (arg0->unk924 < 70.0f) {
             return 0;
         }
@@ -298,10 +298,10 @@ s32 func_8003C4C8(Actor *arg0) {
             } else {
                 func_800334B0(arg0);
                 if (idx < 0) {
-                    arg0->pos.z -= D_800E61F8 * 3.048;
+                    arg0->pos.z -= gFrameTime * 3.048;
                 } else if (func_800295B4(idx) != 0) {
                     arg0->unk10C = 1.0f;
-                    arg0->pos.z -= D_800E61F8 * 3.048;
+                    arg0->pos.z -= gFrameTime * 3.048;
                 } else {
                     arg0->unk10C = 0.0f;
                 }
@@ -327,15 +327,15 @@ s32 func_8003C4C8(Actor *arg0) {
         sp10.y = arg0->pos.y + ladder->unkC * 182.88;
         sp10.z = arg0->pos.z;
         sp10.unkC = 0;
-        func_80030F14(arg0, &sp10);
+        pushWaypoint(arg0, &sp10);
         arg0->unk2C0 = 15;
         /* fallthrough */
     case 15:
-        if (func_80030E9C(arg0, func_80030FE8(arg0), 76.2f) == 0) {
+        if (func_80030E9C(arg0, peekWaypoint(arg0), 76.2f) == 0) {
         shared_walk:
             arg0->unk6F8 = 4.0f;
             func_800331C8(arg0);
-            func_800308D0(arg0);
+            steerActorToWaypoint(arg0);
             return 0;
         }
         arg0->unk724 = NULL;
@@ -348,7 +348,7 @@ s32 func_8003C4C8(Actor *arg0) {
         sp20.y = arg0->pos.y + arg0->unk70C * 60.96;
         sp20.z = arg0->pos.z + 60.96;
         func_8002E014(arg0, sp20);
-        func_8002FD98(arg0, 1);
+        updateActorSurface(arg0, 1);
         arg0->unk940 = (arg0->pos.x - arg0->unk728.x) / 70.0f;
         arg0->unk944 = (arg0->pos.y - arg0->unk728.y) / 70.0f;
         arg0->unk948 = (arg0->pos.z - arg0->unk728.z) / 70.0f;
@@ -358,10 +358,10 @@ s32 func_8003C4C8(Actor *arg0) {
         arg0->unk2C0 = 11;
         /* fallthrough */
     case 11:
-        arg0->unk728.x += arg0->unk940 * D_800E61F8;
-        arg0->unk728.y += arg0->unk944 * D_800E61F8;
-        arg0->unk728.z += arg0->unk948 * D_800E61F8;
-        arg0->unk924 += D_800E61F8;
+        arg0->unk728.x += arg0->unk940 * gFrameTime;
+        arg0->unk728.y += arg0->unk944 * gFrameTime;
+        arg0->unk728.z += arg0->unk948 * gFrameTime;
+        arg0->unk924 += gFrameTime;
         if (arg0->unk924 < 70.0f) {
             return 0;
         }
@@ -384,11 +384,11 @@ s32 func_8003C4C8(Actor *arg0) {
         sp10.y = arg0->pos.y - ladder->unkC * 182.88;
         sp10.z = arg0->pos.z;
         sp10.unkC = 0;
-        func_80030F14(arg0, &sp10);
+        pushWaypoint(arg0, &sp10);
         arg0->unk2C0 = 16;
         /* fallthrough */
     case 16:
-        if (func_80030E9C(arg0, func_80030FE8(arg0), 76.2f) == 0) {
+        if (func_80030E9C(arg0, peekWaypoint(arg0), 76.2f) == 0) {
             goto shared_walk;
         }
         arg0->unk2C0 = 12;

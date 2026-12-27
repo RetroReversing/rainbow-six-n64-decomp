@@ -16,11 +16,11 @@ typedef struct {
     u8 m2C[0x10];
     s32 m3C;
 } Obj;
-void func_80057DE0(Obj *, s32, s32, void *, s32);
+void buildLineQuad(Obj *, s32, s32, void *, s32);
 
 void func_800580E4(Obj *arg0) {
     if (arg0->node != arg0->sub->m54) {
         s32 a2 = arg0->node->m20;
-        func_80057DE0(arg0, arg0->m24, a2, arg0->m2C, arg0->m3C);
+        buildLineQuad(arg0, arg0->m24, a2, arg0->m2C, arg0->m3C);
     }
 }

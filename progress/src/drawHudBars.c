@@ -36,21 +36,21 @@ typedef struct {
 } Bar;
 
 void func_80013C30(Rect *);
-void func_8001C1CC(s32);
-void func_8001C334(void);
-void func_8001C6C8(f32, f32);
+void setFont(s32);
+void setTextClipRect(void);
+void setTextPos(f32, f32);
 void func_8001C74C(s32, s32, s32, s32);
-void func_8001C7BC(u8);
-void func_8001C7D4(u8, u8, u8);
-void func_8001C884(s32);
+void setTextAlpha(u8);
+void setTextColor(u8, u8, u8);
+void drawText(s32);
 void func_8001D44C(s32, f32 *, f32 *);
 void drawRectOutline(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_80062590(s32);
+s32 getTextById(s32);
 
 extern Bar gHudBars[];
-extern Rect *gHudBarRects[];
-extern s16 gHudBarCount;
+extern Rect *gCamViews[];
+extern s16 gSlotPool;
 
 /* Draws every active HUD bar at the given fade level (0..1): a filled background with a
    two-colour gradient, a border, and the bar's label centred below it. */
@@ -66,9 +66,9 @@ void drawHudBars(f32 fade) {
     textH = 0.0f;
     halfOffset = 0.0f;
     if (fade != 0.0f) {
-        for (i = 0; i < gHudBarCount; i++) {
+        for (i = 0; i < gSlotPool; i++) {
             if (gHudBars[i].active) {
-                func_80013C30(gHudBarRects[i]);
+                func_80013C30(gCamViews[i]);
                 drawRectGradient(
                     gHudBars[i].x,
                     gHudBars[i].y,
@@ -96,21 +96,21 @@ void drawHudBars(f32 fade) {
                 );
                 centerX = gHudBars[i].x + (gHudBars[i].w / 2);
                 textY = gHudBars[i].y + gHudBars[i].h + 0xA;
-                func_8001C1CC(gHudBars[i].font);
+                setFont(gHudBars[i].font);
                 func_8001C74C(
-                    (s32)gHudBarRects[i]->ulx,
-                    (s32)gHudBarRects[i]->uly,
-                    (s32)gHudBarRects[i]->lrx,
-                    (s32)gHudBarRects[i]->lry
+                    (s32)gCamViews[i]->ulx,
+                    (s32)gCamViews[i]->uly,
+                    (s32)gCamViews[i]->lrx,
+                    (s32)gCamViews[i]->lry
                 );
-                func_8001C7D4(gHudBars[i].tr, gHudBars[i].tg, gHudBars[i].tb);
-                func_8001C7BC((u8)(gHudBars[i].ta * fade));
-                func_8001C334();
-                func_8001C6C8(centerX, textY);
-                func_8001D44C(func_80062590(gHudBars[i].textId), &textW, &textH);
+                setTextColor(gHudBars[i].tr, gHudBars[i].tg, gHudBars[i].tb);
+                setTextAlpha((u8)(gHudBars[i].ta * fade));
+                setTextClipRect();
+                setTextPos(centerX, textY);
+                func_8001D44C(getTextById(gHudBars[i].textId), &textW, &textH);
                 halfOffset = (textW - centerX) / 2.0f;
-                func_8001C6C8(centerX - halfOffset, textY);
-                func_8001C884(func_80062590(gHudBars[i].textId));
+                setTextPos(centerX - halfOffset, textY);
+                drawText(getTextById(gHudBars[i].textId));
             }
         }
     }

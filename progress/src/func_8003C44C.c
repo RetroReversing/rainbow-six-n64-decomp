@@ -16,20 +16,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80032BF4();                              /* extern */
-s32 func_8003D330(void *);                          /* extern */
+void *getActorGroupHead();                              /* extern */
+s32 findEntryNearActor(void *);                          /* extern */
 extern void *gCurLevel;
 
 void func_8003C44C(void *arg0) {
     s32 temp_v0_2;
     void *temp_v0;
 
-    temp_v0 = func_80032BF4();
+    temp_v0 = getActorGroupHead();
     if (M2C_FIELD(temp_v0, s32 *, 0x764) != 0) {
         M2C_FIELD(arg0, s32 *, 0x724) = (s32) M2C_FIELD(temp_v0, s32 *, 0x724);
         return;
     }
-    temp_v0_2 = func_8003D330(arg0);
+    temp_v0_2 = findEntryNearActor(arg0);
     if (temp_v0_2 >= 0) {
         M2C_FIELD(arg0, s32 *, 0x724) = (s32) (M2C_FIELD(gCurLevel, s32 *, 0x4C) + (temp_v0_2 * 0x2C));
     }

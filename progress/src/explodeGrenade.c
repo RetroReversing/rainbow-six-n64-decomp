@@ -69,22 +69,22 @@ typedef struct {
     Vec3f pos;
 } Grenade;
 
-extern void *func_80005230(s32);
-extern void func_800083E0(Obj *, void *);
-extern void func_80008F30(void);
+extern void *allocEffect(s32);
+extern void shatterGlassPane(Obj *, void *);
+extern void updateDebrisParticle(void);
 extern void func_80009074(void);
 extern void func_8000ACA0(void);
 extern void func_8000AD88(void);
-extern f32 func_8000EF40(Vec3f *, Vec3f *);
-extern f32 func_8000EF88(Vec3f *, Vec3f *);
+extern f32 vec3fDistSq(Vec3f *, Vec3f *);
+extern f32 vec3Dot(Vec3f *, Vec3f *);
 extern void Vec3f_Sub(Vec3f *, Vec3f *, Vec3f *);
-extern void func_8000F1CC(Vec3f *, Vec3f *);
+extern void vec3fCopy(Vec3f *, Vec3f *);
 extern void func_8000F1E8(Vec3f *, Vec3f *);
-extern f32 func_800197B8(void);
+extern f32 randomFloat(void);
 extern f32 func_800197F4(void);
-extern s32 func_80026508(Vec3f *, Vec3f *, Vec3f *);
+extern s32 raycastLevelTri(Vec3f *, Vec3f *, Vec3f *);
 extern void func_800286BC(Obj *, s32, s32, s32);
-extern void func_80035F3C(Actor *, s32, Vec3f *, s32, f64);
+extern void damageActor(Actor *, s32, Vec3f *, s32, f64);
 
 extern World *gCurLevel;
 extern s32 gActorCount;
@@ -110,11 +110,11 @@ extern Actor *gActorList[];
         pos.x = act->pos.x;
         pos.y = act->pos.y;
         pos.z = act->pos.z;
-        dist = func_8000EF40(&grenade->pos, &pos);
+        dist = vec3fDistSq(&grenade->pos, &pos);
         if (dist < 580644.0) {
-            if (!func_80026508(&grenade->pos, &pos, &hit) || !(func_8000EF40(&grenade->pos, &hit) < dist)) {
+            if (!raycastLevelTri(&grenade->pos, &pos, &hit) || !(vec3fDistSq(&grenade->pos, &hit) < dist)) {
                 Vec3f_Sub(&dir, &pos, &grenade->pos);
-                func_80035F3C(act, 0, &dir, 4, 762.0);
+                damageActor(act, 0, &dir, 4, 762.0);
             }
         }
     }
@@ -128,15 +128,15 @@ extern Actor *gActorList[];
             pos.x = obj->center.x;
             pos.y = obj->center.y;
             pos.z = obj->center.z;
-            if (func_8000EF40(&grenade->pos, &pos) < 580644.0) {
-                func_800083E0(obj, (u8 *)obj + 0x58);
+            if (vec3fDistSq(&grenade->pos, &pos) < 580644.0) {
+                shatterGlassPane(obj, (u8 *)obj + 0x58);
                 obj->flags |= 2;
             }
         } else if (obj->flags & 0x400) {
             pos.x = obj->center.x;
             pos.y = obj->center.y;
             pos.z = obj->center.z;
-            if (func_8000EF40(&grenade->pos, &pos) < (304.8 * 304.8)) {
+            if (vec3fDistSq(&grenade->pos, &pos) < (304.8 * 304.8)) {
                 for (j = 0; j < gCurLevel->numGlass; j++) {
                     gl = &gCurLevel->glass[j];
                     found = 0;
@@ -161,10 +161,10 @@ extern Actor *gActorList[];
                             }
                             gl->flags = (gl->flags | 4) & ~0x40;
                             gl->broken = 1.0f;
-                            p = func_80005230(3);
+                            p = allocEffect(3);
                             if (p != NULL) {
-                                func_8000F1CC(&p->pos, &pos);
-                                p->update = func_80008F30;
+                                vec3fCopy(&p->pos, &pos);
+                                p->update = updateDebrisParticle;
                                 p->draw = func_80009074;
                                 p->type = 0x12;
                                 p->f14 = D_800894C8;
@@ -177,7 +177,7 @@ extern Actor *gActorList[];
                             }
                             for (k = 0; k < 8; k++) {
                                 if (gl->refs[k] != 0xFF) {
-                                    p = func_80005230(1);
+                                    p = allocEffect(1);
                                     if (p != NULL) {
                                         p->update = func_8000ACA0;
                                         p->draw = func_8000AD88;
@@ -187,12 +187,12 @@ extern Actor *gActorList[];
                                         dir.y = gl->normal.y;
                                         dir.z = gl->normal.z;
                                         Vec3f_Sub(&diff, &pos, &grenade->pos);
-                                        if (func_8000EF88(&dir, &diff) < 0.0f) {
+                                        if (vec3Dot(&dir, &diff) < 0.0f) {
                                             func_8000F1E8(&dir, &dir);
                                         }
                                         p->vel.x = dir.x * 30.48 + func_800197F4() * 2.54 * 3.0;
                                         p->vel.y = dir.y * 30.48 + func_800197F4() * 2.54 * 3.0;
-                                        p->vel.z = func_800197B8() * 2.54 * 3.0 + 7.62;
+                                        p->vel.z = randomFloat() * 2.54 * 3.0 + 7.62;
                                     }
                                     gl->refs[k] = 0xFF;
                                 }

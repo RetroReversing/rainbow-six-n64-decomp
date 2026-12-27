@@ -53,11 +53,11 @@ typedef struct {
 } GlobalE2;
 
 extern s32 D_8007C644;
-extern s32 D_80084C20;
+extern s32 gHudFont;
 extern s32 D_80084C24;
-extern u8 D_80085064;
-extern u8 D_80085065;
-extern u8 D_80085066;
+extern u8 gLabelColorR;
+extern u8 gLabelColorG;
+extern u8 gLabelColorB;
 extern s32 D_80085460;
 extern const char **D_800859C4[];
 extern s32 D_800895BC;
@@ -88,39 +88,39 @@ extern s32 D_8008A2A4;
 extern s32 D_8008A2A8;
 extern s32 D_8008A2B0;
 extern s32 D_8008A2B4;
-extern const s32 D_8008EBE4;
-extern const s32 D_8008EBE8;
-extern const s32 D_8008EBEC;
-extern const s32 D_8008EBF0;
+extern const s32 gPanelLeftX;
+extern const s32 gPanelMidX;
+extern const s32 gPanelTopY;
+extern const s32 gPanelBottomY;
 extern char D_8008EC10[];
 extern char D_8008EC18[];
 extern char D_8008EC20[];
 typedef struct { f32 x0; f32 y0; u32 pad; f32 x1; f32 y1; } Sc;
 extern Global8F gRenderState;
-extern Sc D_800CC9D8;
+extern Sc gMenuRect;
 extern GlobalE2 D_800E2FB0;
 extern Gfx *gGfxPtr;
 
-extern void func_8000CB5C(s32, s32);
-extern void func_8001C1CC(s32);
-extern void func_8001C334(void);
-extern void func_8001C6C8(f32, f32);
-extern void func_8001C7BC(u8);
-extern void func_8001C7D4(u8, u8, u8);
-extern void func_8001C808(f32, f32);
-extern void func_8001C884(const char *);
-extern s32 func_80038C30(s32);
-extern void func_800391C8(s32);
+extern void playSoundClip(s32, s32);
+extern void setFont(s32);
+extern void setTextClipRect(void);
+extern void setTextPos(f32, f32);
+extern void setTextAlpha(u8);
+extern void setTextColor(u8, u8, u8);
+extern void spriteSetScale(f32, f32);
+extern void drawText(const char *);
+extern s32 pollLevelState(s32);
+extern void setDoneActionFlags(s32);
 extern s32 func_80039200(void);
-extern s32 func_80039210(void);
-extern f32 func_80053C84(void);
+extern s32 getDoneActionHiFlags(void);
+extern f32 getAnimClock(void);
 extern f32 func_80053C94(f32 *, f32, f32);
 extern void drawRectGradient(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_8005557C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_8005BEF0(s32, s32, s32, s32, f32);
+extern void drawButtonRow(s32, s32, s32, s32, f32);
 extern u8 drawSlidingPanel(Obj *, f32);
 extern void func_80060C1C(char *);
-extern const char *func_80062590(s32);
+extern const char *getTextById(s32);
 extern s32 sprintf(char *, const char *, ...);
 
 #define gDPSetScissor(pkt, mode, ulx, uly, lrx, lry) \
@@ -154,15 +154,15 @@ void func_8005C814(Obj *arg0, f32 arg1) {
     obj = arg0;
     flag157 = 0;
     D_80085460 = (D_80085460 + 8) % 256;
-    isMission = (((u32)~func_80038C30(1)) >> 31) & -(gRenderState.missionIdx != 12);
+    isMission = (((u32)~pollLevelState(1)) >> 31) & -(gRenderState.missionIdx != 12);
 
     if (obj->f04 != 0 && obj->f28 == 0.0f) {
-        func_800391C8(0x01000000);
-        obj->f28 = func_80053C84();
+        setDoneActionFlags(0x01000000);
+        obj->f28 = getAnimClock();
         obj->f2D = 1;
     }
     if (obj->f05 != 0 && obj->f28 == 0.0f) {
-        obj->f28 = func_80053C84();
+        obj->f28 = getAnimClock();
         obj->f2D = 1;
     }
 
@@ -170,14 +170,14 @@ void func_8005C814(Obj *arg0, f32 arg1) {
     if (!isMission) {
         if (drawSlidingPanel(arg0, arg1) != 0) {
             showBody = 1;
-            drawRectGradient(D_8008EBE4, D_8008EBEC, D_8008EBE8 - D_8008EBE4, D_8008EBF0 - D_8008EBEC, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
-            drawRectGradient(D_8008EBE8, D_8008EBEC, 0x3C, D_8008EBF0 - D_8008EBEC, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
+            drawRectGradient(gPanelLeftX, gPanelTopY, gPanelMidX - gPanelLeftX, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
+            drawRectGradient(gPanelMidX, gPanelTopY, 0x3C, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
         }
     } else {
         if (func_80053C94(&obj->f24, 0.0f, 2.0f) == 1.0) {
             img = D_800895BC + ((((s16)gRenderState.missionIdx % 2) & 0x1FFF) << 8);
             if (img != D_8007C644) {
-                func_8000CB5C(img, gRenderState.param32A50);
+                playSoundClip(img, gRenderState.param32A50);
             }
             t = func_80053C94(&obj->f24, 2.0f, 4.0f);
             func_8005557C(D_8008A010 + (((u16)gRenderState.missionIdx & 0x1FFF) << 8), 0, 8, 8, 0x1F0, 0xE0, 0xFF, 0xFF, 0xFF, (s32)(t * 255.0f));
@@ -187,36 +187,36 @@ void func_8005C814(Obj *arg0, f32 arg1) {
                 arg1 *= t2;
                 pulse = arg1 * 192.0f;
                 alpha = (s32)pulse;
-                drawRectGradient(D_8008EBE4 - 0x3C, D_8008EBEC, 0x3C, D_8008EBF0 - D_8008EBEC, 5, 8, 0x1F, 0, 5, 8, 0x1F, alpha);
-                drawRectGradient(D_8008EBE4, D_8008EBEC, D_8008EBE8 - D_8008EBE4, D_8008EBF0 - D_8008EBEC, 5, 8, 0x1F, alpha, 5, 8, 0x1F, alpha);
-                drawRectGradient(D_8008EBE8, D_8008EBEC, 0x3C, D_8008EBF0 - D_8008EBEC, 5, 8, 0x1F, alpha, 5, 8, 0x1F, 0);
+                drawRectGradient(gPanelLeftX - 0x3C, gPanelTopY, 0x3C, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, 0, 5, 8, 0x1F, alpha);
+                drawRectGradient(gPanelLeftX, gPanelTopY, gPanelMidX - gPanelLeftX, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, alpha, 5, 8, 0x1F, alpha);
+                drawRectGradient(gPanelMidX, gPanelTopY, 0x3C, gPanelBottomY - gPanelTopY, 5, 8, 0x1F, alpha, 5, 8, 0x1F, 0);
             }
         }
     }
 
     if (showBody != 0) {
-        func_8001C1CC(D_80084C20);
+        setFont(gHudFont);
         if (!isMission) {
-            func_8001C7D4(D_80085064, D_80085065, D_80085066);
+            setTextColor(gLabelColorR, gLabelColorG, gLabelColorB);
         } else {
-            func_8001C7D4(0xFF, 0xFF, 0xFF);
+            setTextColor(0xFF, 0xFF, 0xFF);
         }
-        func_8001C7BC((u8)(arg1 * 192.0f));
-        func_8001C334();
+        setTextAlpha((u8)(arg1 * 192.0f));
+        setTextClipRect();
 
         if (isMission && gRenderState.missionIdx == 0xB && (u32)(D_800E2FB0.state - 2) < 2U) {
             x = obj->x + 10;
             y = obj->y + 10;
             t2 = func_80053C94(&obj->f24, 6.5f, 7.5f);
             func_8005557C(D_8008995C, 0, x, y, 0x50, 0x28, 0xFF, 0xFF, 0xFF, (s32)(t2 * 255.0f));
-            func_8005BEF0(0xC3, 0, 0, D_8008A268, arg1 * t2);
-            y = D_8008EBF0;
+            drawButtonRow(0xC3, 0, 0, D_8008A268, arg1 * t2);
+            y = gPanelBottomY;
             t = func_80053C94(&obj->f24, 6.5f, 20.0f);
             h = y - 0x46;
-            func_8001C6C8((f32)x, (f32)y - t * (f32)(h - D_8008EBEC));
-            gDPSetScissor(gGfxPtr, 0, D_800CC9D8.x0, D_8008EBEC, D_800CC9D8.x1, D_8008EBF0 - 0x1E);
-            func_8001C884(func_80062590(D_8008A284));
-            gDPSetScissor(gGfxPtr, 0, D_800CC9D8.x0, D_800CC9D8.y0, D_800CC9D8.x1, D_800CC9D8.y1);
+            setTextPos((f32)x, (f32)y - t * (f32)(h - gPanelTopY));
+            gDPSetScissor(gGfxPtr, 0, gMenuRect.x0, gPanelTopY, gMenuRect.x1, gPanelBottomY - 0x1E);
+            drawText(getTextById(D_8008A284));
+            gDPSetScissor(gGfxPtr, 0, gMenuRect.x0, gMenuRect.y0, gMenuRect.x1, gMenuRect.y1);
             return;
         }
 
@@ -224,44 +224,44 @@ void func_8005C814(Obj *arg0, f32 arg1) {
         iy = obj->y;
         y = iy + 0x14;
         if (!isMission) {
-            s32 flags = func_80039210();
-            func_8001C6C8((f32)x, (f32)y);
-            func_8001C884(func_80062590(D_8008A260));
-            func_8001C6C8((f32)x, (f32)(iy + 0x24));
+            s32 flags = getDoneActionHiFlags();
+            setTextPos((f32)x, (f32)y);
+            drawText(getTextById(D_8008A260));
+            setTextPos((f32)x, (f32)(iy + 0x24));
             if (flags & 0x20000) {
-                func_8001C884(func_80062590(D_8008A2A4));
+                drawText(getTextById(D_8008A2A4));
             } else if (flags & 0x40000) {
-                func_8001C884(func_80062590(D_8008A2A0));
+                drawText(getTextById(D_8008A2A0));
             } else if (flags & 0x80000) {
-                func_8001C884(func_80062590(D_8008A29C));
+                drawText(getTextById(D_8008A29C));
             } else if (flags & 0x100000) {
-                func_8001C884(func_80062590(D_8008A298));
+                drawText(getTextById(D_8008A298));
             } else if (flags & 0x200000) {
-                func_8001C884(func_80062590(D_8008A294));
+                drawText(getTextById(D_8008A294));
             } else if (flags & 0x400000) {
-                func_8001C884(func_80062590(D_8008A290));
+                drawText(getTextById(D_8008A290));
             } else if (flags & 0x800000) {
-                func_8001C884(func_80062590(D_8008A2A8));
+                drawText(getTextById(D_8008A2A8));
             }
         } else {
             s32 flags = func_80039200();
-            func_8001C6C8((f32)x, (f32)y);
-            func_8001C884(func_80062590(D_8008A264));
-            func_8001C6C8((f32)x, (f32)(iy + 0x24));
+            setTextPos((f32)x, (f32)y);
+            drawText(getTextById(D_8008A264));
+            setTextPos((f32)x, (f32)(iy + 0x24));
             if (flags & 0x1) {
-                func_8001C884(func_80062590(D_8008A248));
+                drawText(getTextById(D_8008A248));
             } else if (flags & 0x2) {
-                func_8001C884(func_80062590(D_8008A244));
+                drawText(getTextById(D_8008A244));
             } else if (flags & 0x4) {
-                func_8001C884(func_80062590(D_8008A240));
+                drawText(getTextById(D_8008A240));
             } else if (flags & 0x8) {
-                func_8001C884(func_80062590(D_8008A23C));
+                drawText(getTextById(D_8008A23C));
             } else if (flags & 0x10) {
-                func_8001C884(func_80062590(D_8008A238));
+                drawText(getTextById(D_8008A238));
             } else if (flags & 0x20) {
-                func_8001C884(func_80062590(D_8008A2B4));
+                drawText(getTextById(D_8008A2B4));
             } else if (flags & 0x40) {
-                func_8001C884(func_80062590(D_8008A2B0));
+                drawText(getTextById(D_8008A2B0));
             }
             if ((u32)(D_800E2FB0.state - 2) < 2U) {
                 gRenderState.missionIdx++;
@@ -273,22 +273,22 @@ void func_8005C814(Obj *arg0, f32 arg1) {
 
         y += 0x28;
         fy = (f32)y;
-        sprintf(sp50, D_8008EC10, func_80062590(D_8008A258));
-        func_8001C6C8((f32)(x + 0x4B), fy);
-        func_8001C884(sp50);
+        sprintf(sp50, D_8008EC10, getTextById(D_8008A258));
+        setTextPos((f32)(x + 0x4B), fy);
+        drawText(sp50);
         y += 0x14;
 
-        sprintf(sp50, D_8008EC10, func_80062590(D_8008A254));
-        func_8001C6C8((f32)(x + 0x87), fy);
-        func_8001C884(sp50);
+        sprintf(sp50, D_8008EC10, getTextById(D_8008A254));
+        setTextPos((f32)(x + 0x87), fy);
+        drawText(sp50);
 
-        sprintf(sp50, D_8008EC10, func_80062590(D_8008A250));
-        func_8001C6C8((f32)(x + 0xC3), fy);
-        func_8001C884(sp50);
+        sprintf(sp50, D_8008EC10, getTextById(D_8008A250));
+        setTextPos((f32)(x + 0xC3), fy);
+        drawText(sp50);
 
-        sprintf(sp50, D_8008EC10, func_80062590(D_8008A24C));
-        func_8001C6C8((f32)(x + 0x104), fy);
-        func_8001C884(sp50);
+        sprintf(sp50, D_8008EC10, getTextById(D_8008A24C));
+        setTextPos((f32)(x + 0x104), fy);
+        drawText(sp50);
 
         for (i = 0; i < gRenderState.numOps; i++) {
             id = gRenderState.opIds[i];
@@ -298,21 +298,21 @@ void func_8005C814(Obj *arg0, f32 arg1) {
                 } else {
                     pct = 0.0f;
                 }
-                sprintf(sp50, D_8008EC10, func_80062590((s32)(*D_800859C4[id])));
-                func_8001C6C8((f32)(x + 0x19), (f32)y);
-                func_8001C884(sp50);
+                sprintf(sp50, D_8008EC10, getTextById((s32)(*D_800859C4[id])));
+                setTextPos((f32)(x + 0x19), (f32)y);
+                drawText(sp50);
                 sprintf(sp50, D_8008EC18, gRenderState.stats[id].a);
-                func_8001C6C8((f32)(x + 0x4B), (f32)y);
-                func_8001C884(sp50);
+                setTextPos((f32)(x + 0x4B), (f32)y);
+                drawText(sp50);
                 sprintf(sp50, D_8008EC18, gRenderState.stats[id].b);
-                func_8001C6C8((f32)(x + 0x87), (f32)y);
-                func_8001C884(sp50);
+                setTextPos((f32)(x + 0x87), (f32)y);
+                drawText(sp50);
                 sprintf(sp50, D_8008EC18, gRenderState.stats[id].c);
-                func_8001C6C8((f32)(x + 0xC3), (f32)y);
-                func_8001C884(sp50);
+                setTextPos((f32)(x + 0xC3), (f32)y);
+                drawText(sp50);
                 sprintf(sp50, D_8008EC20, (f64)pct);
-                func_8001C6C8((f32)(x + 0x104), (f32)y);
-                func_8001C884(sp50);
+                setTextPos((f32)(x + 0x104), (f32)y);
+                drawText(sp50);
                 y += 0x10;
             }
         }
@@ -320,19 +320,19 @@ void func_8005C814(Obj *arg0, f32 arg1) {
         if (flag157 != 0) {
             pulse = (f32)((D_80085460 >= 0x80) ? (0x17F - D_80085460) : (D_80085460 + 0x80));
             y += 0xA;
-            func_8001C6C8((f32)(x - 0x14), (f32)y);
-            func_8001C884(func_80062590(D_8008A25C));
-            func_8001C1CC(D_80084C24);
-            func_8001C808(1.5f, 1.0f);
-            func_8001C7D4(0xFF, 0xFF, 0xFF);
-            func_8001C7BC((u8)(pulse * arg1));
-            func_8001C334();
-            func_8001C6C8((f32)(x + 0x4B), (f32)y);
-            func_8001C884(sp30);
-            func_8001C808(1.0f, 1.0f);
-            func_8005BEF0(0xC3, 0, 0, D_8008A288, arg1);
+            setTextPos((f32)(x - 0x14), (f32)y);
+            drawText(getTextById(D_8008A25C));
+            setFont(D_80084C24);
+            spriteSetScale(1.5f, 1.0f);
+            setTextColor(0xFF, 0xFF, 0xFF);
+            setTextAlpha((u8)(pulse * arg1));
+            setTextClipRect();
+            setTextPos((f32)(x + 0x4B), (f32)y);
+            drawText(sp30);
+            spriteSetScale(1.0f, 1.0f);
+            drawButtonRow(0xC3, 0, 0, D_8008A288, arg1);
         } else {
-            func_8005BEF0(0xC3, 0, D_8008A100, D_8008A268, arg1);
+            drawButtonRow(0xC3, 0, D_8008A100, D_8008A268, arg1);
         }
     }
 }

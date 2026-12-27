@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800CCEC8;
-extern s32 D_800CCED0;
+extern s32 replayActive;
+extern s32 gReplay;
 extern s32 D_800CCECC;
 
-/* Clears the dialogue request and active-dialogue state, and the flag at D_800CCEC8. */ void Letterbox_Init(void) {
-    D_800CCEC8 = 0;
+/* Clears the dialogue request and active-dialogue state, and the flag at replayActive. */ void Letterbox_Init(void) {
+    replayActive = 0;
     D_800CCECC = 0;
-    D_800CCED0 = 0;
+    gReplay = 0;
 }

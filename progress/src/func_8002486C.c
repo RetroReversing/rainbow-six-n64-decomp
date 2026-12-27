@@ -1,4 +1,4 @@
-f32 func_8000EF40(void *, void *);
+f32 vec3fDistSq(void *, void *);
 extern void *gCurLevel;
 
 void *func_8002486C(void *arg0, f32 arg1) {
@@ -27,7 +27,7 @@ void *func_8002486C(void *arg0, f32 arg1) {
         do {
             p = *(s8 **)(base + 0x24) + off;
             if (*(u8 *)(p + 0x70) != sent) {
-                d = func_8000EF40(p + 0x30, arg0);
+                d = vec3fDistSq(p + 0x30, arg0);
                 ok1 = 1;
                 if (!(d < sq)) {
                     ok1 = 0;
