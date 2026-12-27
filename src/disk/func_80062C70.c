@@ -20,7 +20,7 @@ typedef struct {
 } HashCtx;
 
 u32 getSaveSize(State *);
-void func_80063750(HashCtx *);
+void clearObjPair(HashCtx *);
 void accumulateSaveChecksum(HashCtx *, State *, u32);
 u8 checksumMatches(void *, HashCtx *);
 void loadChannelStreams(State *, State *);
@@ -33,7 +33,7 @@ void loadChannelStreams(State *, State *);
 
     saveSize = getSaveSize(src);
     storedSum = (u8 *)src + saveSize - 8;
-    func_80063750(&hash);
+    clearObjPair(&hash);
     accumulateSaveChecksum(&hash, src, saveSize - 8);
     if (!checksumMatches(storedSum, &hash)) {
         return 0;

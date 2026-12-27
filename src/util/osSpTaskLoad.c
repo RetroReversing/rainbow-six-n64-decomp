@@ -24,7 +24,7 @@ extern RspTask gSpTaskWork;
 void bcopy(void *, void *, s32);
 u32 osVirtualToPhysical(void *);
 void osWritebackDCache(void *, s32);
-void writeSpStatus(s32);
+void writeSpStatusReg(s32);
 s32 __osSpSetPc(u32);
 s32 __osSpRawStartDma(s32, u32, void *, u32);
 s32 osSpDeviceBusy(void);
@@ -66,7 +66,7 @@ void osSpTaskLoad(RspTask *inTask) {
         }
     }
     osWritebackDCache(task, 0x40);
-    writeSpStatus(0x2B00);
+    writeSpStatusReg(0x2B00);
     do {
     } while (__osSpSetPc(0x04001000) == -1);
     do {

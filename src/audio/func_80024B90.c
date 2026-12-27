@@ -12,7 +12,7 @@ extern s32 D_800E93E4;
 s32 startSound(s32, s32, s32);
 s32 queueEffect(Vec3 *, s32, s32, s32);
 void stopWorldSoundSlot(s32);
-s32 func_8000D5AC(s32);
+s32 getWorldSoundSlotId(s32);
 s32 randomUpTo(s32);
 s32 randomRange(s32, s32);
 
@@ -29,7 +29,7 @@ s32 randomRange(s32, s32);
                 snd->timer--;
             }
             if (snd->flags & 8) {
-                if (func_8000D5AC(snd->channel) != snd->soundId) {
+                if (getWorldSoundSlotId(snd->channel) != snd->soundId) {
                     snd->flags &= ~8;
                 }
             } else if (snd->timer == 0) {

@@ -1,7 +1,7 @@
 #include "common_local_source_940597838935.h"
 
 void *createEffectTimer(void);
-void func_800425E8(void *, s16);
+void resetAnimTween(void *, s16);
 s16 *slabAlloc(s32, void *);
 extern s32 invokeSlabCallback;
 extern s32 func_80043F34;
@@ -18,7 +18,7 @@ extern s32 updateLayoutChildren;
     *(s32 *)((u8 *)node + 0x10) = 0;
     *(s32 *)((u8 *)node + 0x14) = 0;
     *(s16 *)((u8 *)node + 0x18) = 0;
-    func_800425E8(node, 0);
+    resetAnimTween(node, 0);
     if (buffer != NULL) {
         *(s16 **)((u8 *)node + 0x8) = buffer;
     } else {

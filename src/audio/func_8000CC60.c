@@ -4,7 +4,7 @@ extern u8 gRenderState[];
 s32 randomUpTo(s32);
 s32 startSeqWithVoiceBank(s32);
 void latchActiveVoice(void *);
-void func_80065FE4(s32);
+void setPendingSoundBank(s32);
 void setOwnerVoiceValue(s32, f32);
 
 /* Plays a sound by id: a negative id picks a random entry of its group, the top nibble selects the bank and the low 12 bits the sound. Returns the voice, or 0 if nothing plays. */ s32 playSound(s32 soundId) {
@@ -25,7 +25,7 @@ void setOwnerVoiceValue(s32, f32);
     if (resolvedId < *(s32 *)(gRenderState + 0x2F984 + bankOffset)) {
         if (bank != 0) {
             latchActiveVoice(*(void **)(gRenderState + 0x2F97C + bankOffset));
-            func_80065FE4(*(s32 *)(gRenderState + 0x2F980 + bankOffset));
+            setPendingSoundBank(*(s32 *)(gRenderState + 0x2F980 + bankOffset));
         }
         voice = startSeqWithVoiceBank(resolvedId);
         volume = *(f32 *)(gRenderState + 0x2F988 + bankOffset);

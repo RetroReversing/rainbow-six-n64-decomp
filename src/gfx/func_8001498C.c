@@ -5,7 +5,7 @@ typedef struct {
     u32 w1;
 } Gfx;
 
-void func_80025274(void);
+void clearFrameRenderRefs(void);
 void osViSetSpecialFeatures(u32);
 s32 osVirtualToPhysical(void *);
 
@@ -30,7 +30,7 @@ extern EnvColor gEnvColor;
 
 /* Starts a frame's display list: applies a changed dither-filter setting, points gGfxPtr at this frame's
    pool buffer, queues the render-state setup commands, sets the color and z-buffers, fills the environment
-   color, then calls func_80025274 to finish the list. */
+   color, then calls clearFrameRenderRefs to finish the list. */
 void beginRenderFrame(void) {
     if (gDitherFilterWanted != gDitherFilterApplied) {
         gDitherFilterApplied = gDitherFilterWanted;
@@ -76,5 +76,5 @@ void beginRenderFrame(void) {
     }
     PKT(0xFB000000, (gEnvColor.r << 24) | (gEnvColor.g << 16) | (gEnvColor.b << 8) | gEnvColor.a);
     PKT(0xE7000000, 0);
-    func_80025274();
+    clearFrameRenderRefs();
 }

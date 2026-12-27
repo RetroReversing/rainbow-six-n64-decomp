@@ -14,7 +14,7 @@ typedef struct {
 extern Global8F630 gRenderState;
 s32 randomUpTo(s32);
 void *latchActiveVoice(void *);
-void func_80065FE4(s32);
+void setPendingSoundBank(s32);
 s32 playBankVoice(s32, s32, s32, s32, s32);
 s32 setOwnerVoiceValue(s32, f32);
 
@@ -30,7 +30,7 @@ s32 playBankSound(s32 soundId, s32 volume, s32 pan, f32 pitchOffset) {
     voice = 0;
     if (bank != 0) {
         latchActiveVoice(gRenderState.banks[bank].unk0);
-        func_80065FE4(gRenderState.banks[bank].unk4);
+        setPendingSoundBank(gRenderState.banks[bank].unk4);
     }
     if (soundId < gRenderState.banks[bank].unk8) {
         voice = playBankVoice(soundId, volume, pan, 0, -1);

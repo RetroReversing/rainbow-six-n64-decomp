@@ -23,7 +23,7 @@ M2C_UNK setFallbackSoundBank(s32, s32);                    /* extern */
 M2C_UNK relocateVoiceBank(s32);                         /* extern */
 M2C_UNK initAudioEventQueue(s32);                         /* extern */
 M2C_UNK resetSeqChannel(s32);                         /* extern */
-M2C_UNK func_800696E0(s32);                         /* extern */
+M2C_UNK setAudioConfigValue(s32);                         /* extern */
 M2C_UNK initAudioSynth(void *, s32, M2C_UNK);        /* extern */
 M2C_UNK audioHeapInit(s32, s32);                    /* extern */
 s32 audioHeapAlloc(s32);                             /* extern */
@@ -79,7 +79,7 @@ extern M2C_UNK updateAudioVoices;
     }
     audioFrameUsec = 0xF4240 / (s32) audioUpdateRate;
     audioHeapInit(M2C_FIELD(config, const s32 *, 0x10), M2C_FIELD(config, const s32 *, 0x14));
-    func_800696E0(M2C_FIELD(config, const s32 *, 8));
+    setAudioConfigValue(M2C_FIELD(config, const s32 *, 8));
     synVoiceBuf = audioHeapAlloc((gAudioVoiceCount - 4) * 0x1C);
     voiceBlock = audioHeapAlloc(gAudioVoiceCount * 0x13C);
     gAudioVoices = voiceBlock;

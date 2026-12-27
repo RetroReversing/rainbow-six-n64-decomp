@@ -19,7 +19,7 @@ typedef struct {
 
 extern void freeNodeList(Node **);
 extern Node *allocModelObj(void);
-extern void func_8001A62C(Node **, Node *);
+extern void animPushToChain(Node **, Node *);
 extern void initModelPart(Node *, s16, s32, s16, void *, void *, void *);
 extern void pushHeapMode(s32);
 extern void popHeapMode(void);
@@ -62,7 +62,7 @@ typedef struct {
                 a = (u8 *)model + modelPart->off4;
                 b = (u8 *)model + modelPart->off8;
                 node = allocModelObj();
-                func_8001A62C(nodeList, node);
+                animPushToChain(nodeList, node);
                 switch (flags & 0x7F) {
                     case 0:
                     case 3:

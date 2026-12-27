@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void getSurfaceNormal(void *, void *); /* matched callee */
-void func_80037378(void *); /* matched callee */
+void clearActorStateFields(void *); /* matched callee */
 f32 atan2Deg(f32, f32);                        /* extern */
 M2C_UNK replaceActorAction(void *, M2C_UNK, s32);        /* extern */
 M2C_UNK nullActorHook();                            /* extern */
@@ -50,6 +50,6 @@ extern f64 D_8008AD50;
 block_4:
         M2C_FIELD(actor, M2C_UNK **, 0x110) = NULL;
     }
-    func_80037378(actor);
+    clearActorStateFields(actor);
     replaceActorAction(actor, 0x12, (s32) yaw);
 }

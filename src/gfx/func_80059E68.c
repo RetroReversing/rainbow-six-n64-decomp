@@ -49,7 +49,7 @@ typedef struct {
     u8 pad;
 } RGB;
 
-void func_80005448(void);
+void clearCachedRenderRefs(void);
 void drawTexEntryTinted(s32, f32, f32, f32, f32, u8 *);
 void gfxSetScissor(Rect *);
 void applyMaterialState(void *, s32);
@@ -121,7 +121,7 @@ void drawHudBarSlot(s32 barIndex, f32 alpha) {
         __repair_phase_storage.value = (s32)barRect->lry;
         __repair_phase_storage.value -= 0xF;
         textX += 0x14;
-        func_80005448();
+        clearCachedRenderRefs();
         applyMaterialState(D_80084FB0, 1);
         drawTexEntryTinted(sprite, textX, __repair_phase_storage.value, 1.0f, 1.0f, gHudTint);
         drawRectOutline(textX, __repair_phase_storage.value, iconW - 3, iconH, 1, gTeamColors[barColor].r >> 1, gTeamColors[barColor].g >> 1, gTeamColors[barColor].b >> 1, alpha * 255.0f);

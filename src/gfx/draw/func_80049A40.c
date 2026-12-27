@@ -1,7 +1,7 @@
 #include "common_local_source_940597839058.h"
 
 s32 createEffectTimer(void);
-void func_800425E8(void *, s16);
+void resetAnimTween(void *, s16);
 s32 heapAlloc(s32);
 void *slabAlloc(s32, void *);
 s32 bindLevelMarkerTexture(void *, s16, s16);
@@ -24,7 +24,7 @@ s32 createMarkerWidget(s32 owner, s32 markerKind) {
     *(s32 *)((s8 *)marker + 0x10) = 0;
     *(s32 *)((s8 *)marker + 0x14) = 0;
     *(s16 *)((s8 *)marker + 0x18) = 0;
-    func_800425E8(marker, 0);
+    resetAnimTween(marker, 0);
     *(s32 *)((s8 *)marker + 8) = owner;
     *(s32 *)((s8 *)marker + 0x24) = markerKind;
     *(s32 *)((s8 *)marker + 0x28) = heapAlloc(0xA00);

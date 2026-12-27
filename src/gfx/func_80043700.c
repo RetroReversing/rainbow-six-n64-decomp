@@ -1,7 +1,7 @@
 #include "common.h"
 
 s32 createEffectTimer(void);
-void func_800425E8(void *, s16);
+void resetAnimTween(void *, s16);
 void nodeListAppend(void *, void *);
 void *getSelectionLink(s32);
 void *slabAlloc(s32, void *);
@@ -19,7 +19,7 @@ extern void retargetAttachedWidget(void);
     *(s32 *)((u8 *)widget + 0x10) = 0;
     *(s32 *)((u8 *)widget + 0x14) = 0;
     *(s16 *)((u8 *)widget + 0x18) = 0;
-    func_800425E8(widget, 0);
+    resetAnimTween(widget, 0);
     *(s32 *)((u8 *)widget + 8) = 0;
     *(s32 *)((u8 *)widget + 0x24) = id;
     *(void **)((u8 *)widget + 0x28) = owner;

@@ -64,7 +64,7 @@ void setLevelEntryFlag8000(s32);
 Particle *allocEffect(s32);
 void updateDebrisParticle(void);
 void drawTexEntryObj(void);
-void func_800090C0(void);
+void noopActorHook(void);
 
 extern u32 gObjAnimTick;
 extern s32 D_800894C8;
@@ -115,7 +115,7 @@ extern Heli *gHeli;
             vec3fCopy(&p->pos, &obj->pos);
             p->fn1 = updateDebrisParticle;
             p->fn2 = drawTexEntryObj;
-            p->fn3 = func_800090C0;
+            p->fn3 = noopActorHook;
             p->type = 0x12;
             p->unk14 = D_800894C8;
             p->unk18 = 1.0f;

@@ -1,7 +1,7 @@
 #include "common_local_source_940597839072.h"
 
 extern void *createEffectTimer(void);
-extern void func_800425E8(void *, s16);
+extern void resetAnimTween(void *, s16);
 extern void *slabAlloc(s32, void *);
 extern s32 initSlotBuffer(s32, s32, s32, s32);
 extern s32 invokeSlabCallback;
@@ -18,7 +18,7 @@ extern s32 drawMatchPathNodes;
     *(s32 *)((s8 *)slot + 0x10) = 0;
     *(s32 *)((s8 *)slot + 0x14) = 0;
     *(s16 *)((s8 *)slot + 0x18) = 0;
-    func_800425E8(slot, 0);
+    resetAnimTween(slot, 0);
     *(s32 *)((s8 *)slot + 8) = ownerId;
     *(void **)((s8 *)slot + 0x28) = owner;
     *(s32 *)((s8 *)slot + 0x24) = heapOwner;

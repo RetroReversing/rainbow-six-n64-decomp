@@ -1,7 +1,7 @@
 #include "common_local_source_940597838917.h"
 
 extern s32 createEffectTimer(void);
-extern void func_800425E8(void *, s16);
+extern void resetAnimTween(void *, s16);
 extern void *slabAlloc(s32, void *);
 extern s32 invokeSlabCallback;
 extern s32 func_80043520;
@@ -17,7 +17,7 @@ extern s32 func_80043528;
     *(s32 *)((s8 *)widget + 0x10) = 0;
     *(s32 *)((s8 *)widget + 0x14) = 0;
     *(s16 *)((s8 *)widget + 0x18) = 0;
-    func_800425E8(widget, 0);
+    resetAnimTween(widget, 0);
     *(s32 *)((s8 *)widget + 8) = kind;
     *(s32 *)((s8 *)widget + 0x24) = id;
     *(s32 *)((s8 *)widget + 0x28) = owner;

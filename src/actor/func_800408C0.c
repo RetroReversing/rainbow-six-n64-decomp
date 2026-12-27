@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *D_8008487C;
-extern s32 D_80084880;
+extern M2C_UNK *gSceneCallback;
+extern s32 gSceneCallbackArg;
 extern M2C_UNK noopCallback;
 
 /* Points the callback handler at noopCallback and clears its state word. */ void resetCallbackHandler(void) {
-    D_8008487C = &noopCallback;
-    D_80084880 = 0;
+    gSceneCallback = &noopCallback;
+    gSceneCallbackArg = 0;
 }

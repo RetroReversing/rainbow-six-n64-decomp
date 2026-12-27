@@ -36,7 +36,7 @@ typedef struct {
 void mtxMultiplyF(void *, void *, void *);
 void floatMtxToFixed(void *, void *);
 void updateCameraProjection(void *);
-void func_800135D0(void *, f32, f32);
+void setCameraClipPlanes(void *, f32, f32);
 void *allocMatrix(void);
 
 extern s32 D_8007C71C;
@@ -56,7 +56,7 @@ void updateViewportProjection(ViewSize *size) {
             size->height = D_8007C71C;
         }
         if ((f32)size->width != gCurViewport->f9C || (f32)size->height != gCurViewport->fA0) {
-            func_800135D0(gCurViewport, (f32)size->width, (f32)size->height);
+            setCameraClipPlanes(gCurViewport, (f32)size->width, (f32)size->height);
             updateCameraProjection(gCurViewport);
             mtxMultiplyF(gRenderState.m30090, gCurObj->m9C, gCurViewport->m54);
             projMtx = allocMatrix();

@@ -59,7 +59,7 @@ extern f32 D_800BFB64;
 extern Target *gActorList[];
 extern f32 gScreenScaleY;
 
-extern void func_80005448(void);
+extern void clearCachedRenderRefs(void);
 extern void drawTexEntry(s32, f32, f32, f32, f32);
 extern void gfxSetScissor(Cam *);
 extern void applyMaterialState(void *, s32);
@@ -148,7 +148,7 @@ extern s32 isCurrentSlotReady(Player *);
     if (cross->cur < 6.0) {
         cross->cur = 6.0f;
     }
-    func_80005448();
+    clearCachedRenderRefs();
     applyMaterialState(D_8008A4D0, 0);
     cross->x += (targetX - cross->x) * 0.33;
     cross->y += (targetY - cross->y) * 0.33;

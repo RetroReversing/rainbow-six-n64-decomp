@@ -53,7 +53,7 @@ extern s16 missionIndex;
 extern s16 D_800C1F1C;
 extern u8 moveRosterToOutList[];
 extern u8 setMenuItemFromButton[];
-extern u8 func_8005088C[];
+extern u8 setMenuValueFromButton[];
 extern u8 adjustMenuField[];
 extern u8 fillMenuSlots[];
 
@@ -119,7 +119,7 @@ void setupMissionMenu(void) {
     menuAddEntry(D_8008E5F4, 6, &D_800B4A94);
     addMenuButton(D_8008E604, 0, moveRosterToOutList);
     addMenuButton(D_8008E60C, 0, setMenuItemFromButton);
-    addMenuButton(D_8008E620, 0, func_8005088C);
+    addMenuButton(D_8008E620, 0, setMenuValueFromButton);
     addMenuButton(D_8008E634, 0, adjustMenuField);
     addMenuButton(D_8008E644, 0, fillMenuSlots);
 }

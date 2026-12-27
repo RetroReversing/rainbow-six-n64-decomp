@@ -46,13 +46,13 @@ s32 isNeutralTeamActor(Obj *);
 s32 isNonPlayerActorIdle(Obj *);
 void setActorAction(Obj *, s32, Vec3 *);
 void replaceActorAction(Obj *, s32, s32);
-void func_8002E00C(Obj *, s32);
+void setActorHearing(Obj *, s32);
 void pushWaypoint(Obj *, Vec4 *);
 void clearWaypoints(Obj *);
 s32 isActorAction(Obj *, s32);
 void nullActorHook(Obj *);
 s32 actorHasSightLine(Obj *, Obj *, s32);
-void func_80037378(Obj *);
+void clearActorStateFields(Obj *);
 void setActorChaseTarget(Obj *, Obj *);
 s32 isActorIdle(Obj *);
 
@@ -110,7 +110,7 @@ void alertNearbyActors(Obj *noiseSrc, Obj *origin, f32 loudness0, s32 mode) {
         loudness -= D_80084820[gActorClass];
         loudness = (loudness < 0.0f) ? 0.0f : loudness;
         if (loudness > thresh * 0.8f) {
-            func_8002E00C(gActorList[i], 100);
+            setActorHearing(gActorList[i], 100);
         }
         if (!isActorIdle(gActorList[i]) || !(loudness > thresh)) {
             continue;
@@ -146,7 +146,7 @@ void alertNearbyActors(Obj *noiseSrc, Obj *origin, f32 loudness0, s32 mode) {
                     }
                 }
             } else if (actorHasSightLine(gActorList[i], src, 0)) {
-                func_80037378(gActorList[i]);
+                clearActorStateFields(gActorList[i]);
                 setActorChaseTarget(gActorList[i], src);
             } else {
                 r = vec3DistanceBetween(src, gActorList[i]);

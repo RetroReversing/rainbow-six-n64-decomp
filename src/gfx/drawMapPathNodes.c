@@ -46,7 +46,7 @@ typedef struct {
     NodeInfo info;
 } Panel;
 
-void func_80005448(void);
+void clearCachedRenderRefs(void);
 void drawTexEntry3D(s32, Vec3f *, Vec3f *, Vec3f *);
 void gfxSetScissor(void *);
 void applyMaterialState(void *, s32);
@@ -101,7 +101,7 @@ void drawMapPathNodes(Panel *panel, f32 alphaScale) {
     v3 = D_8008EB48;
     gMapPulseTimer = (gMapPulseTimer + 8) % 512;
     pos = &panel->pos;
-    func_80005448();
+    clearCachedRenderRefs();
     applyMaterialState(D_80084F60, 1);
     cur = panel->first;
     info = &panel->info;

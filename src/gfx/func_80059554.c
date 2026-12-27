@@ -46,7 +46,7 @@ typedef struct {
     u8 pad2[0xC];
 } OpEntry;
 
-void func_80005448(void);
+void clearCachedRenderRefs(void);
 void drawTexEntryTinted(s32, f32, f32, f32, f32, u8 *);
 void drawTexEntryRangeTinted(s32, s32, f32, f32, f32, f32, u8, u8 *);
 void applyMaterialState(u8 *, s32);
@@ -104,7 +104,7 @@ extern Gfx *gGfxPtr;
     { s32 tw = ((TexInfo2 *)texData)->x; s32 th = ((TexInfo2 *)texData)->h1 + ((TexInfo2 *)texData)->h2 + ((TexInfo2 *)texData)->h3 + ((TexInfo2 *)texData)->h4;
     x = (s32)((gRenderState.x1 - (f32)tw) + 4.0f);
     y = (s32)((gRenderState.y1 - (f32)th) + 3.0f); }
-    func_80005448();
+    clearCachedRenderRefs();
     applyMaterialState(D_80084FB0, 1);
     drawTexEntryRangeTinted(tex2Id, tex2Id + 3, x, y, 1.0f, 1.0f, 0, gHudTint);
     x = (s32)(gRenderState.x1 - 105.0f);
@@ -154,7 +154,7 @@ extern Gfx *gGfxPtr;
             }
             drawHudLabelPanel(x, y, w, h, iconId, gTeamColors[i], 0, arg0);
             textY = y + 5;
-            func_80005448();
+            clearCachedRenderRefs();
             applyMaterialState(D_80084FB0, 1);
             {
                 s32 tx = x + 0x48;

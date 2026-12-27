@@ -42,12 +42,12 @@ s32 hudGetIndicatorValue(void);
 void clearHudStateWords(void);
 void clearHudRenderFlags(void);
 void func_80056CBC(Entry94 *, f32);
-void func_80056CC4(Entry94 *, f32, f32);
+void setHudObjPos(Entry94 *, f32, f32);
 void func_80056CD0(Entry94 *, f32);
 void setHudObjColors(Entry94 *, s32, s32, s32, s32, s32, s32, s32, s32);
 void setHudElementStyle(Entry94 *, s32, s32, s32, s32, s32, s32, s32, s32);
 void setHudObjAltColors(Entry94 *, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_80056D80(Entry94 *, s32, s32);
+void setHudObjFlags(Entry94 *, s32, s32);
 void initSlotBuffer(Entry44 *, Entry94 *, s32, s32);
 
 extern Level *gCurLevel;
@@ -107,12 +107,12 @@ void hudInit(void) {
             Entry94 *bar = &gHudMapObjs[i];
             hudBarInit(bar);
             func_80056CBC(bar, 20.0f);
-            func_80056CC4(bar, 5.0f, 10.0f);
+            setHudObjPos(bar, 5.0f, 10.0f);
             func_80056CD0(bar, 6.0f);
             setHudObjColors(bar, 0, 0, 0xFF, 0x30, 0xFF, 0, 0, 0x30);
             setHudElementStyle(bar, 0xFF, 0xFF, 0xFF, 0x28, 0xFF, 0xFF, 0xFF, 0x28);
             setHudObjAltColors(bar, 0, 0xFF, 0, 0x80, 0xFF, 0, 0, 0x80);
-            func_80056D80(bar, 1, hudGetIndicatorValue() & 0xFF);
+            setHudObjFlags(bar, 1, hudGetIndicatorValue() & 0xFF);
             buildFloorMapGeometry(bar, barSource->unk4);
             if ((gHudMode == 2 || gHudMode == 3)) {
                 initSlotBuffer(&hudPanels[i], bar, 0, 0);

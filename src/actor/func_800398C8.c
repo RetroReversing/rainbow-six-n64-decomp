@@ -21,7 +21,7 @@ typedef struct {
 void queueWeaponSlotEvent(void *);
 void startObjPart2FireAnim(void *);
 void runWeaponSlotAction(void *, void *, s32);
-u8 func_80039DA4(void *);
+u8 getWeaponObjState(void *);
 s32 isWeaponReady(void *);
 void fireWeapon(void *, void *, void *, void *);
 
@@ -44,7 +44,7 @@ void updateWeaponSlot(Actor *actor, s32 triggerHeld) {
             runWeaponSlotAction(actor, slot->obj, 1);
             break;
         }
-        if (func_80039DA4(slot->obj) == 2) {
+        if (getWeaponObjState(slot->obj) == 2) {
             if (slot->active != 0) {
                 if (actor->unk764 == 0) {
                     slot->active = 0;

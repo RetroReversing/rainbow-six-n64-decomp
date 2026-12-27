@@ -25,7 +25,7 @@ typedef struct {
     u8 pulse;
 } Widget;
 
-void func_80005448(void);
+void clearCachedRenderRefs(void);
 void drawTexEntry3D(s32, Vec3f *, Vec3f *, Vec3f *);
 void applyMaterialState(void *, s32);
 s32 lookupObjFloorId(Sub *);
@@ -52,7 +52,7 @@ extern Gfx *gGfxPtr;
     v2 = D_8008CA88;
     v3 = D_8008CA7C;
     markerPulseTimer = (markerPulseTimer + 0x10) % 512;
-    func_80005448();
+    clearCachedRenderRefs();
     applyMaterialState(D_80084B40, 1);
     marker = widget->markers;
     for (markerIndex = 0; markerIndex < widget->count; markerIndex++, marker++) {

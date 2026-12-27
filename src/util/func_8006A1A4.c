@@ -2,7 +2,7 @@
 
 /* identical to guMtxXFML in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001E1E4 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800688D4 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to readObjByteD4AndAdvance in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxXFML in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxXFML in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007B384 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */

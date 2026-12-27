@@ -10,7 +10,7 @@ extern s16 checkActorFlagBits(s32);
 extern s16 isPortBinding1Pressed(s32);
 extern s32 pollLevelState(s32);
 extern s32 getDoneActionHiFlags(void);
-extern void func_80019484(char *, s32);
+extern void setTaskValue(char *, s32);
 extern void resetAudioLevels(void);
 extern s32 playSound(s32);
 extern void setVideoConfig(s32, s32, s32, s32);
@@ -56,7 +56,7 @@ extern s32 D_800EBD0C;
         yieldCurrentTask(2);
         initVideoMode();
         resetAudioLevels();
-        func_80019484(spawnTask(0x200, 0x5000, runGameScene, 0, 0x800), levelResult);
+        setTaskValue(spawnTask(0x200, 0x5000, runGameScene, 0, 0x800), levelResult);
         waitForTaskById(0x200);
         pollPads();
         if (gCurLevel != NULL) {

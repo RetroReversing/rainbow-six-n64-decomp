@@ -49,7 +49,7 @@ typedef struct {
     u8 pad;
 } RGB;
 
-void func_80005448(void);
+void clearCachedRenderRefs(void);
 void drawTexEntryRangeTinted(s32, s32, f32, f32, f32, f32, s32, u8 *);
 void gfxSetScissor(Rect *);
 void applyMaterialState(void *, s32);
@@ -111,7 +111,7 @@ extern GameData gRenderState;
     y = (s32)rect->lry;
     y = (s32)(y - (1.0 - t) * 11.0);
     x -= 0x73;
-    func_80005448();
+    clearCachedRenderRefs();
     gHudTint[3] = alpha * 192.0f;
     applyMaterialState(D_80084FB0, 1);
     drawTexEntryRangeTinted(D_80089948 + 4, D_80089948 + 6, x, y - 0xA, 1.0f, 1.0f, 0, gHudTint);

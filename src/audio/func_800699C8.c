@@ -20,12 +20,12 @@ void audioDmaStart(s32, s32);
 Acmd *alAudioFrame(Acmd *, s32 *, s32, s32);
 void updateDmaCache(void);
 s32 getAudioBytesAvailable(u32);
-u32 func_8006FC60(void);
-s32 func_8006FC70(void);
+u32 readAiLength(void);
+s32 readAiStatus(void);
 s32 osVirtualToPhysical(s32);
 extern u8 gRspBootCodeEnd[];
 extern u8 D_8007B580[];
-extern AudFuncs *gAudFuncs;
+extern AudFuncs *gAudioFuncTable;
 extern AudBuf *gAudPrevBuf;
 extern AudBuf *gAudFrameBufs;
 extern Acmd *gAudCmdList;
@@ -44,12 +44,12 @@ void audioThreadMain(void) {
     audMsg.a = gRspBootCodeEnd;
     audMsg.b = D_8007B580;
     bufIndex = 0;
-    gAudFuncs->init();
+    gAudioFuncTable->init();
     for (;;) {
         do {
-            gAudFuncs->wait();
-            audStatus = func_8006FC70();
-            frameLen = func_8006FC60() >> 2;
+            gAudioFuncTable->wait();
+            audStatus = readAiStatus();
+            frameLen = readAiLength() >> 2;
         } while (audStatus & 0x80000000);
         updateDmaCache();
         if (gAudPrevBuf != NULL && cmdBytes != 0) {
@@ -60,7 +60,7 @@ void audioThreadMain(void) {
         cmdEnd = alAudioFrame(gAudCmdList, &cmdBytes, osVirtualToPhysical(frameBuf->addr), frameBuf->len);
         if (cmdBytes != 0) {
             audMsg.size = (cmdEnd - gAudCmdList) * sizeof(Acmd);
-            gAudFuncs->rdbSend(&audMsg);
+            gAudioFuncTable->rdbSend(&audMsg);
             gAudPrevBuf = frameBuf;
         }
         bufIndex = (bufIndex + 1) % 3;

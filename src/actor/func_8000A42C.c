@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 #endif
 
 void * allocMatrix(void); /* matched callee */
-M2C_UNK func_80005448();                            /* extern */
+M2C_UNK clearCachedRenderRefs();                            /* extern */
 M2C_UNK buildEulerMatrix(M2C_UNK *, s32, s32, s32);    /* extern */
 M2C_UNK setMatrixTranslation(M2C_UNK *, s32, s32, s32);    /* extern */
 M2C_UNK floatMtxToFixed(M2C_UNK *, void *);           /* extern */
@@ -33,7 +33,7 @@ extern M2C_UNK gWorld;
     s32 mtx[0x10];
     void *fixedMtx;
 
-    func_80005448();
+    clearCachedRenderRefs();
     buildEulerMatrix(mtx, M2C_FIELD(obj, s32 *, 0x2C), M2C_FIELD(obj, s32 *, 0x30), M2C_FIELD(obj, s32 *, 0x34));
     setMatrixTranslation(mtx, M2C_FIELD(obj, s32 *, 0x20), M2C_FIELD(obj, s32 *, 0x24), M2C_FIELD(obj, s32 *, 0x28));
     fixedMtx = allocMatrix();

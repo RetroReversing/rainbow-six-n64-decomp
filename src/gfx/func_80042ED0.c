@@ -1,7 +1,7 @@
 #include "common.h"
 
 void *createEffectTimer(void);
-void func_800425E8(void *, s16);
+void resetAnimTween(void *, s16);
 s16 *slabAlloc(s32, void *);
 s32 setTextFontEntry(void *, s32);
 extern s32 invokeSlabCallback;
@@ -19,7 +19,7 @@ extern s32 drawTextWidget;
     *(s32 *)((u8 *)widget + 0x10) = 0;
     *(s32 *)((u8 *)widget + 0x14) = 0;
     *(s16 *)((u8 *)widget + 0x18) = 0;
-    func_800425E8(widget, 0);
+    resetAnimTween(widget, 0);
     *(s32 *)((u8 *)widget + 0x24) = arg1;
     *(s32 *)((u8 *)widget + 0x2C) = arg3;
     *(s32 *)((u8 *)widget + 0x30) = 0;

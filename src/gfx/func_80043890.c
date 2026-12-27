@@ -3,7 +3,7 @@
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 createEffectTimer(void);
-void func_800425E8(void *, s16);
+void resetAnimTween(void *, s16);
 s16 *slabAlloc(s32, void *);
 extern void invokeSlabCallback(void);
 extern void clearEventObjLists(void);
@@ -20,7 +20,7 @@ extern void updateObjChildren(void);
     M2C_FIELD(obj, s32 *, 0x10) = 0;
     M2C_FIELD(obj, s32 *, 0x14) = 0;
     M2C_FIELD(obj, s16 *, 0x18) = 0;
-    func_800425E8(obj, 0);
+    resetAnimTween(obj, 0);
     if (parent != NULL) {
         M2C_FIELD(obj, s16 **, 8) = parent;
     } else {

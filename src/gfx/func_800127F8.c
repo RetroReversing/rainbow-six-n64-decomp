@@ -1,7 +1,7 @@
 #include "common.h"
 
 void updateOptionsMenu(void *);
-void func_800135D0(void *, float, f32);
+void setCameraClipPlanes(void *, float, f32);
 void updateCameraProjection(void *);
 extern s32 D_8007C71C;
 extern char D_8007C728[];
@@ -19,7 +19,7 @@ extern char gRenderState[];
         do {
             view = *viewSlot;
             if (view != NULL) {
-                func_800135D0(view, 20.0f, (f32) D_8007C71C);
+                setCameraClipPlanes(view, 20.0f, (f32) D_8007C71C);
                 updateCameraProjection(view);
             }
             i++;

@@ -63,7 +63,7 @@ typedef struct {
     s32 c5;
 } HudBar;
 
-void func_80005448(void);
+void clearCachedRenderRefs(void);
 void drawTexEntry3D(s32, Vec3f *, Vec3f *, Vec3f *);
 void gfxSetScissor(s32);
 void applyMaterialState(void *, s32);
@@ -180,7 +180,7 @@ void drawSegmentedHudBar(HudBar *bar, f32 alpha) {
         b = D_8008EB3C;
         c = D_8008EB30;
         idx = D_8008993C + 2;
-        func_80005448();
+        clearCachedRenderRefs();
         applyMaterialState(D_80084ED4, 1);
         for (i = 0; i < gActorCount; i++) {
             Obj *obj = gRenderState.objs[i];

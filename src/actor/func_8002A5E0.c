@@ -20,10 +20,10 @@ extern f32 m2c_fbits;
 #endif
 
 void heapFree(void *); /* matched callee */
-M2C_UNK func_80028830();                            /* extern */
+M2C_UNK clearRenderStateWord();                            /* extern */
 extern void *gActorPool;
 
 /* Clears the render state field at +0x34FE8, then frees the actor pool. */ /* Pushes the selected submenu, then unlinks the node after the active menu. */ void freeActorPool(void) {
-    func_80028830();
+    clearRenderStateWord();
     heapFree(gActorPool);
 }

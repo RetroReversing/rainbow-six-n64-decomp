@@ -39,8 +39,8 @@ extern void setSeqFallbackBank(void *);
 extern void requestAudioState(s32);
 extern void relocateVoiceBank(void *);
 extern s32 func_80065FD0(void *);
-extern void func_80065FD8(void *);
-extern void func_8006600C(void *);
+extern void setCurrentVoiceBank(void *);
+extern void setAudioFuncTable(void *);
 
 extern s32 gSoundVoice;
 extern s32 gCurrentSoundClip;
@@ -62,7 +62,7 @@ extern Bank D_800BEFA8[4];
 extern s32 gBounceEffectType;
 extern s32 D_800C2080;
 extern void *D_800C2084;
-extern u8 D_800CCEF0[];
+extern u8 rspDoneQueue[];
 extern s32 D_800E93E4;
 extern u8 D_800EBD10[];
 
@@ -88,8 +88,8 @@ extern u8 D_800EBD10[];
     D_800BEFA8[3].f4 = acquireTexture(D_800895A0);
     D_800BEFA8[3].f8 = acquireTexture(D_80089590);
     D_800BEFA8[3].f10 = 0.0f;
-    osCreateMesgQueue(D_800CCEF0, D_800EBD10, 1);
-    func_8006600C(D_8007C64C);
+    osCreateMesgQueue(rspDoneQueue, D_800EBD10, 1);
+    setAudioFuncTable(D_8007C64C);
     audioCfg.f0 = 0;
     audioCfg.f4 = 0x18;
     audioCfg.f8 = 0;
@@ -120,7 +120,7 @@ extern u8 D_800EBD10[];
     for (i = 0; i < 4; i++) {
         D_800BEFA8[i].fC = func_80065FD0(D_800BEFA8[i].f8);
     }
-    func_80065FD8(D_800BEFA8[0].f8);
+    setCurrentVoiceBank(D_800BEFA8[0].f8);
     setSeqFallbackBank(D_800BEFA8[0].f4);
     resetSfxEmitters();
     requestAudioState(1);

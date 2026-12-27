@@ -11,7 +11,7 @@ s32 resetActorState();
 void setActorSlot();
 s32 isActorAction();
 void popActorActionEntry();
-s32 func_8002CE3C();
+s32 getWaitListCount();
 void *findActiveTeamHead();
 /* Looks for a free actor in actor's group to take over its slot. Returns 1 when the slot was handed over or nothing needs doing, and 0 when there is no candidate or the wait list is full. */ s32 tryReassignActor(void *actor)
 {
@@ -54,7 +54,7 @@ void *findActiveTeamHead();
   {
     return 1;
   }
-  if (func_8002CE3C() != 1)
+  if (getWaitListCount() != 1)
   {
     return 0;
   }

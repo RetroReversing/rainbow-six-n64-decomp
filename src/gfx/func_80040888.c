@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *D_80084874;
-extern s32 D_80084878;
+extern M2C_UNK *gSceneHandler;
+extern s32 gSceneHandlerArg;
 extern M2C_UNK func_80040130;
 
-/* Points D_80084874 at an empty no-op function and clears D_80084878. Called when a scene starts or ends. */ void resetSceneCallback(void) {
-    D_80084874 = &func_80040130;
-    D_80084878 = 0;
+/* Points gSceneHandler at an empty no-op function and clears gSceneHandlerArg. Called when a scene starts or ends. */ void resetSceneCallback(void) {
+    gSceneHandler = &func_80040130;
+    gSceneHandlerArg = 0;
 }

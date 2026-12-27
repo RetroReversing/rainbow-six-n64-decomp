@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* identical to _pullSubFrame in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80028830 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to clearRenderStateWord in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _pullSubFrame in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _pullSubFrame in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80035650 in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */

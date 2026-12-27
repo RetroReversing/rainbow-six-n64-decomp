@@ -1292,7 +1292,7 @@
   },
   "273112:2147753688": {
    "vram": 2147753688,
-   "function": "func_80041ED8",
+   "function": "loadTextPointer",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1331,7 +1331,7 @@
   },
   "240128:2147720704": {
    "vram": 2147720704,
-   "function": "func_80039E00",
+   "function": "getByteField5E",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1344,7 +1344,7 @@
   },
   "240116:2147720692": {
    "vram": 2147720692,
-   "function": "func_80039DF4",
+   "function": "getSlotStateByte",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1370,7 +1370,7 @@
   },
   "240080:2147720656": {
    "vram": 2147720656,
-   "function": "func_80039DD0",
+   "function": "getSlotDefaultValue",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1383,7 +1383,7 @@
   },
   "240188:2147720764": {
    "vram": 2147720764,
-   "function": "func_80039E3C",
+   "function": "getItemBounceFlag",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1396,7 +1396,7 @@
   },
   "240176:2147720752": {
    "vram": 2147720752,
-   "function": "func_80039E30",
+   "function": "getWeaponFlag78",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1409,7 +1409,7 @@
   },
   "240140:2147720716": {
    "vram": 2147720716,
-   "function": "func_80039E0C",
+   "function": "getObjFloatAt60",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1422,7 +1422,7 @@
   },
   "240036:2147720612": {
    "vram": 2147720612,
-   "function": "func_80039DA4",
+   "function": "getWeaponObjState",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1448,7 +1448,7 @@
   },
   "240200:2147720776": {
    "vram": 2147720776,
-   "function": "func_80039E48",
+   "function": "getObjWordAt80",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1474,7 +1474,7 @@
   },
   "191564:2147672140": {
    "vram": 2147672140,
-   "function": "func_8002E04C",
+   "function": "getActorWord738",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1487,7 +1487,7 @@
   },
   "240068:2147720644": {
    "vram": 2147720644,
-   "function": "func_80039DC4",
+   "function": "getObjByteAt52",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1513,7 +1513,7 @@
   },
   "105708:2147586284": {
    "vram": 2147586284,
-   "function": "func_800190EC",
+   "function": "getObjectValue",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1539,7 +1539,7 @@
   },
   "313736:2147794312": {
    "vram": 2147794312,
-   "function": "func_8004BD88",
+   "function": "setWorldMenuValue",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1552,7 +1552,7 @@
   },
   "84580:2147565156": {
    "vram": 2147565156,
-   "function": "func_80013E64",
+   "function": "setObjAnimFrameTicks",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1565,7 +1565,7 @@
   },
   "127968:2147608544": {
    "vram": 2147608544,
-   "function": "func_8001E7E0",
+   "function": "setStickThreshold",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1578,7 +1578,7 @@
   },
   "237056:2147717632": {
    "vram": 2147717632,
-   "function": "func_80039200",
+   "function": "getDoneActionFlagsLow",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1617,7 +1617,7 @@
   },
   "186940:2147667516": {
    "vram": 2147667516,
-   "function": "func_8002CE3C",
+   "function": "getWaitListCount",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1630,7 +1630,7 @@
   },
   "169008:2147649584": {
    "vram": 2147649584,
-   "function": "func_80028830",
+   "function": "clearRenderStateWord",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1695,7 +1695,7 @@
   },
   "332940:2147813516": {
    "vram": 2147813516,
-   "function": "func_8005088C",
+   "function": "setMenuValueFromButton",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1708,7 +1708,7 @@
   },
   "196920:2147677496": {
    "vram": 2147677496,
-   "function": "func_8002F538",
+   "function": "getRenderSubsystemValue",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1721,7 +1721,7 @@
   },
   "57772:2147538348": {
    "vram": 2147538348,
-   "function": "func_8000D5AC",
+   "function": "getWorldSoundSlotId",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1760,7 +1760,7 @@
   },
   "24648:2147505224": {
    "vram": 2147505224,
-   "function": "func_80005448",
+   "function": "clearCachedRenderRefs",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1773,7 +1773,7 @@
   },
   "155252:2147635828": {
    "vram": 2147635828,
-   "function": "func_80025274",
+   "function": "clearFrameRenderRefs",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1812,7 +1812,7 @@
   },
   "267432:2147748008": {
    "vram": 2147748008,
-   "function": "func_800408A8",
+   "function": "setSceneCallback",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -7531,7 +7531,7 @@
   },
   "153472:2147634048": {
    "vram": 2147634048,
-   "function": "func_80024B80",
+   "function": "reserveDebugOverlayStack",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -9755,7 +9755,7 @@
   },
   "123952:2147604528": {
    "vram": 2147604528,
-   "function": "func_8001D830",
+   "function": "saveTaskStackBase",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16692,7 +16692,8 @@
    "vram": 2147503660,
    "rom": 23084,
    "asm": "asm/nonmatchings/code_80001088_text_2120_005A2C/func_80004E2C.s",
-   "c": "src/code_80001088_text_2120_005A2C/func_80004E2C.c",
+   "c": "src/actor/func_80004E2C.c",
+   "symbol": "noopMarkerUpdate",
    "own": {}
   },
   {
@@ -16701,7 +16702,8 @@
    "vram": 2147503668,
    "rom": 23092,
    "asm": "asm/nonmatchings/code_80001088_text_2120_005A2C/func_80004E34.s",
-   "c": "src/code_80001088_text_2120_005A2C/func_80004E34.c",
+   "c": "src/util/func_80004E34.c",
+   "symbol": "emptyCallback",
    "own": {}
   },
   {
@@ -16782,7 +16784,8 @@
    "vram": 2147504664,
    "rom": 24088,
    "asm": "asm/nonmatchings/code_80001088_text_2120_005DF4/func_80005218.s",
-   "c": "src/code_80001088_text_2120_005DF4/func_80005218.c",
+   "c": "src/actor/effect/func_80005218.c",
+   "symbol": "pushFreeEffectNode",
    "own": {}
   },
   {
@@ -16821,7 +16824,8 @@
    "vram": 2147505224,
    "rom": 24648,
    "asm": "asm/nonmatchings/code_80001088_text_2120_006048/func_80005448.s",
-   "c": "src/code_80001088_text_2120_006048/func_80005448.c",
+   "c": "src/gfx/draw/func_80005448.c",
+   "symbol": "clearCachedRenderRefs",
    "own": {}
   },
   {
@@ -16964,7 +16968,8 @@
    "vram": 2147514260,
    "rom": 33684,
    "asm": "asm/nonmatchings/code_80001088_text_2120_008394/func_80007794.s",
-   "c": "src/code_80001088_text_2120_008394/func_80007794.c",
+   "c": "src/gfx/func_80007794.c",
+   "symbol": "noopDrawCallback",
    "own": {}
   },
   {
@@ -17023,7 +17028,8 @@
    "vram": 2147515580,
    "rom": 35004,
    "asm": "asm/nonmatchings/code_80001088_text_2120_0088BC/func_80007CBC.s",
-   "c": "src/code_80001088_text_2120_0088BC/func_80007CBC.c",
+   "c": "src/util/func_80007CBC.c",
+   "symbol": "emptyHandler",
    "own": {}
   },
   {
@@ -17074,7 +17080,8 @@
    "vram": 2147516652,
    "rom": 36076,
    "asm": "asm/nonmatchings/code_80001088_text_2120_008CEC/func_800080EC.s",
-   "c": "src/code_80001088_text_2120_008CEC/func_800080EC.c",
+   "c": "src/util/func_800080EC.c",
+   "symbol": "noopTableCallback",
    "own": {}
   },
   {
@@ -17159,7 +17166,8 @@
    "vram": 2147519228,
    "rom": 38652,
    "asm": "asm/nonmatchings/code_80001088_text_2120_0096FC/func_80008AFC.s",
-   "c": "src/code_80001088_text_2120_0096FC/func_80008AFC.c",
+   "c": "src/util/func_80008AFC.c",
+   "symbol": "emptyStub",
    "own": {}
   },
   {
@@ -17254,7 +17262,8 @@
    "vram": 2147520704,
    "rom": 40128,
    "asm": "asm/nonmatchings/code_80001088_text_2120_009CC0/func_800090C0.s",
-   "c": "src/code_80001088_text_2120_009CC0/func_800090C0.c",
+   "c": "src/actor/func_800090C0.c",
+   "symbol": "noopActorHook",
    "own": {}
   },
   {
@@ -17295,7 +17304,8 @@
    "vram": 2147520988,
    "rom": 40412,
    "asm": "asm/nonmatchings/code_80001088_text_2120_009DDC/func_800091DC.s",
-   "c": "src/code_80001088_text_2120_009DDC/func_800091DC.c",
+   "c": "src/util/func_800091DC.c",
+   "symbol": "emptyUpdate",
    "own": {}
   },
   {
@@ -17344,7 +17354,8 @@
    "vram": 2147521980,
    "rom": 41404,
    "asm": "asm/nonmatchings/code_80001088_text_2120_00A1BC/func_800095BC.s",
-   "c": "src/code_80001088_text_2120_00A1BC/func_800095BC.c",
+   "c": "src/util/func_800095BC.c",
+   "symbol": "emptyCleanup",
    "own": {}
   },
   {
@@ -17389,7 +17400,8 @@
    "vram": 2147523080,
    "rom": 42504,
    "asm": "asm/nonmatchings/code_80001088_text_2120_00A608/func_80009A08.s",
-   "c": "src/code_80001088_text_2120_00A608/func_80009A08.c",
+   "c": "src/actor/effect/func_80009A08.c",
+   "symbol": "noopSwayCallback",
    "own": {}
   },
   {
@@ -17620,7 +17632,8 @@
    "vram": 2147529244,
    "rom": 48668,
    "asm": "asm/nonmatchings/code_80001088_text_2120_00BE1C/func_8000B21C.s",
-   "c": "src/code_80001088_text_2120_00BE1C/func_8000B21C.c",
+   "c": "src/util/func_8000B21C.c",
+   "symbol": "emptyCallbackB",
    "own": {}
   },
   {
@@ -17711,7 +17724,8 @@
    "vram": 2147530388,
    "rom": 49812,
    "asm": "asm/nonmatchings/code_80001088_text_2120_00C294/func_8000B694.s",
-   "c": "src/code_80001088_text_2120_00C294/func_8000B694.c",
+   "c": "src/util/func_8000B694.c",
+   "symbol": "emptyCallbackC",
    "own": {}
   },
   {
@@ -17732,7 +17746,8 @@
    "vram": 2147530680,
    "rom": 50104,
    "asm": "asm/nonmatchings/code_80001088_text_2120_00C3B8/func_8000B7B8.s",
-   "c": "src/code_80001088_text_2120_00C3B8/func_8000B7B8.c",
+   "c": "src/gfx/camera/func_8000B7B8.c",
+   "symbol": "noopCameraCallback",
    "own": {}
   },
   {
@@ -17741,7 +17756,8 @@
    "vram": 2147530688,
    "rom": 50112,
    "asm": "asm/nonmatchings/code_80001088_text_2120_00C3C0/func_8000B7C0.s",
-   "c": "src/code_80001088_text_2120_00C3C0/func_8000B7C0.c",
+   "c": "src/gfx/camera/func_8000B7C0.c",
+   "symbol": "setCameraPoolId",
    "own": {}
   },
   {
@@ -17770,7 +17786,8 @@
    "vram": 2147530860,
    "rom": 50284,
    "asm": "asm/nonmatchings/code_80001088_text_2120_00C46C/func_8000B86C.s",
-   "c": "src/code_80001088_text_2120_00C46C/func_8000B86C.c",
+   "c": "src/gfx/camera/func_8000B86C.c",
+   "symbol": "setCameraPositionWords",
    "own": {}
   },
   {
@@ -17872,7 +17889,7 @@
    "vram": 2147534444,
    "rom": 53868,
    "asm": "asm/nonmatchings/code_80001088_text_2120_00D26C/func_8000C66C.s",
-   "c": "src/audio/func_8000C66C.c",
+   "c": "src/util/task/func_8000C66C.c",
    "symbol": "runRspUcodeTask",
    "own": {}
   },
@@ -17902,7 +17919,8 @@
    "vram": 2147535568,
    "rom": 54992,
    "asm": "asm/nonmatchings/code_80001088_text_2120_00D6D0/func_8000CAD0.s",
-   "c": "src/code_80001088_text_2120_00D6D0/func_8000CAD0.c",
+   "c": "src/audio/func_8000CAD0.c",
+   "symbol": "noopSoundCallback",
    "own": {}
   },
   {
@@ -18123,7 +18141,8 @@
    "vram": 2147538348,
    "rom": 57772,
    "asm": "asm/nonmatchings/code_80001088_text_2120_00E1AC/func_8000D5AC.s",
-   "c": "src/code_80001088_text_2120_00E1AC/func_8000D5AC.c",
+   "c": "src/audio/func_8000D5AC.c",
+   "symbol": "getWorldSoundSlotId",
    "own": {}
   },
   {
@@ -18399,7 +18418,8 @@
    "vram": 2147542424,
    "rom": 61848,
    "asm": "asm/nonmatchings/code_80001088_text_2120_00F198/func_8000E598.s",
-   "c": "src/code_80001088_text_2120_00F198/func_8000E598.c",
+   "c": "src/util/task/func_8000E598.c",
+   "symbol": "getRspSchedulerQueue",
    "own": {}
   },
   {
@@ -18408,7 +18428,7 @@
    "vram": 2147542432,
    "rom": 61856,
    "asm": "asm/nonmatchings/code_80001088_text_2120_00F1A0/func_8000E5A0.s",
-   "c": "src/code_80001088_text_2120_00F1A0/func_8000E5A0.c",
+   "c": "src/util/task/func_8000E5A0.c",
    "symbol": "getRenderMsgQueue",
    "own": {}
   },
@@ -18650,7 +18670,7 @@
    "vram": 2147545616,
    "rom": 65040,
    "asm": "asm/nonmatchings/code_80001088_text_2120_00FE10/func_8000F210.s",
-   "c": "src/code_80001088_text_2120_00FE10/func_8000F210.c",
+   "c": "src/util/math/func_8000F210.c",
    "symbol": "vec3fSet",
    "own": {}
   },
@@ -18660,7 +18680,8 @@
    "vram": 2147545632,
    "rom": 65056,
    "asm": "asm/nonmatchings/code_80001088_text_2120_00FE20/func_8000F220.s",
-   "c": "src/code_80001088_text_2120_00FE20/func_8000F220.c",
+   "c": "src/util/math/func_8000F220.c",
+   "symbol": "clearVec3",
    "own": {}
   },
   {
@@ -19060,7 +19081,8 @@
    "vram": 2147556316,
    "rom": 75740,
    "asm": "asm/nonmatchings/code_80001088_text_2120_0127DC/func_80011BDC.s",
-   "c": "src/code_80001088_text_2120_0127DC/func_80011BDC.c",
+   "c": "src/util/func_80011BDC.c",
+   "symbol": "noopSlotCallback",
    "own": {}
   },
   {
@@ -19069,7 +19091,8 @@
    "vram": 2147556324,
    "rom": 75748,
    "asm": "asm/nonmatchings/code_80001088_text_2120_0127E4/func_80011BE4.s",
-   "c": "src/code_80001088_text_2120_0127E4/func_80011BE4.c",
+   "c": "src/util/func_80011BE4.c",
+   "symbol": "emptyCallbackD",
    "own": {}
   },
   {
@@ -19078,7 +19101,8 @@
    "vram": 2147556332,
    "rom": 75756,
    "asm": "asm/nonmatchings/code_80001088_text_2120_0127EC/func_80011BEC.s",
-   "c": "src/code_80001088_text_2120_0127EC/func_80011BEC.c",
+   "c": "src/util/func_80011BEC.c",
+   "symbol": "emptyModelPartHook",
    "own": {}
   },
   {
@@ -19097,7 +19121,8 @@
    "vram": 2147556428,
    "rom": 75852,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01284C/func_80011C4C.s",
-   "c": "src/code_80001088_text_2120_01284C/func_80011C4C.c",
+   "c": "src/util/func_80011C4C.c",
+   "symbol": "emptyFrameHook",
    "own": {}
   },
   {
@@ -19376,7 +19401,8 @@
    "vram": 2147562424,
    "rom": 81848,
    "asm": "asm/nonmatchings/code_80001088_text_2120_013FB8/func_800133B8.s",
-   "c": "src/code_80001088_text_2120_013FB8/func_800133B8.c",
+   "c": "src/gfx/camera/func_800133B8.c",
+   "symbol": "setCameraWordAtA4",
    "own": {}
   },
   {
@@ -19397,7 +19423,8 @@
    "vram": 2147562952,
    "rom": 82376,
    "asm": "asm/nonmatchings/code_80001088_text_2120_0141C8/func_800135C8.s",
-   "c": "src/code_80001088_text_2120_0141C8/func_800135C8.c",
+   "c": "src/gfx/camera/func_800135C8.c",
+   "symbol": "setCameraScale",
    "own": {}
   },
   {
@@ -19406,7 +19433,8 @@
    "vram": 2147562960,
    "rom": 82384,
    "asm": "asm/nonmatchings/code_80001088_text_2120_0141D0/func_800135D0.s",
-   "c": "src/code_80001088_text_2120_0141D0/func_800135D0.c",
+   "c": "src/gfx/camera/func_800135D0.c",
+   "symbol": "setCameraClipPlanes",
    "own": {}
   },
   {
@@ -19424,7 +19452,8 @@
    "vram": 2147562980,
    "rom": 82404,
    "asm": "asm/nonmatchings/code_80001088_text_2120_0141E4/func_800135E4.s",
-   "c": "src/code_80001088_text_2120_0141E4/func_800135E4.c",
+   "c": "src/gfx/camera/func_800135E4.c",
+   "symbol": "setCameraWordAtB8",
    "own": {}
   },
   {
@@ -19480,7 +19509,8 @@
    "vram": 2147565156,
    "rom": 84580,
    "asm": "asm/nonmatchings/code_80001088_text_2120_014A64/func_80013E64.s",
-   "c": "src/code_80001088_text_2120_014A64/func_80013E64.c",
+   "c": "src/actor/anim/func_80013E64.c",
+   "symbol": "setObjAnimFrameTicks",
    "own": {}
   },
   {
@@ -19883,7 +19913,7 @@
    "vram": 2147577992,
    "rom": 97416,
    "asm": "asm/nonmatchings/code_80001088_text_2120_017C88/func_80017088.s",
-   "c": "src/code_80001088_text_2120_017C88/func_80017088.c",
+   "c": "src/util/math/func_80017088.c",
    "symbol": "setBoxMin",
    "own": {}
   },
@@ -19893,7 +19923,7 @@
    "vram": 2147578008,
    "rom": 97432,
    "asm": "asm/nonmatchings/code_80001088_text_2120_017C98/func_80017098.s",
-   "c": "src/code_80001088_text_2120_017C98/func_80017098.c",
+   "c": "src/gfx/collision/func_80017098.c",
    "symbol": "setBoxMax",
    "own": {}
   },
@@ -20206,7 +20236,8 @@
    "vram": 2147585832,
    "rom": 105256,
    "asm": "asm/nonmatchings/code_80001088_text_2120_019B28/func_80018F28.s",
-   "c": "src/code_80001088_text_2120_019B28/func_80018F28.c",
+   "c": "src/util/func_80018F28.c",
+   "symbol": "setObjActiveFlag",
    "own": {}
   },
   {
@@ -20235,7 +20266,8 @@
    "vram": 2147586268,
    "rom": 105692,
    "asm": "asm/nonmatchings/code_80001088_text_2120_019CDC/func_800190DC.s",
-   "c": "src/code_80001088_text_2120_019CDC/func_800190DC.c",
+   "c": "src/util/func_800190DC.c",
+   "symbol": "setActiveObjectValue",
    "own": {}
   },
   {
@@ -20244,7 +20276,8 @@
    "vram": 2147586284,
    "rom": 105708,
    "asm": "asm/nonmatchings/code_80001088_text_2120_019CEC/func_800190EC.s",
-   "c": "src/code_80001088_text_2120_019CEC/func_800190EC.c",
+   "c": "src/actor/func_800190EC.c",
+   "symbol": "getObjectValue",
    "own": {}
   },
   {
@@ -20303,7 +20336,8 @@
    "vram": 2147586912,
    "rom": 106336,
    "asm": "asm/nonmatchings/code_80001088_text_2120_019F60/func_80019360.s",
-   "c": "src/code_80001088_text_2120_019F60/func_80019360.c",
+   "c": "src/util/task/func_80019360.c",
+   "symbol": "emptyYieldHook",
    "own": {}
   },
   {
@@ -20352,7 +20386,8 @@
    "vram": 2147587148,
    "rom": 106572,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01A04C/func_8001944C.s",
-   "c": "src/code_80001088_text_2120_01A04C/func_8001944C.c",
+   "c": "src/util/func_8001944C.c",
+   "symbol": "setValueAndSetFlag",
    "own": {}
   },
   {
@@ -20371,7 +20406,8 @@
    "vram": 2147587204,
    "rom": 106628,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01A084/func_80019484.s",
-   "c": "src/code_80001088_text_2120_01A084/func_80019484.c",
+   "c": "src/util/task/func_80019484.c",
+   "symbol": "setTaskValue",
    "own": {}
   },
   {
@@ -20380,7 +20416,8 @@
    "vram": 2147587212,
    "rom": 106636,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01A08C/func_8001948C.s",
-   "c": "src/code_80001088_text_2120_01A08C/func_8001948C.c",
+   "c": "src/util/func_8001948C.c",
+   "symbol": "setWordPair",
    "own": {}
   },
   {
@@ -20389,7 +20426,8 @@
    "vram": 2147587224,
    "rom": 106648,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01A098/func_80019498.s",
-   "c": "src/code_80001088_text_2120_01A098/func_80019498.c",
+   "c": "src/util/math/func_80019498.c",
+   "symbol": "setVec3",
    "own": {}
   },
   {
@@ -20505,7 +20543,8 @@
    "vram": 2147587864,
    "rom": 107288,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01A318/func_80019718.s",
-   "c": "src/code_80001088_text_2120_01A318/func_80019718.c",
+   "c": "src/actor/func_80019718.c",
+   "symbol": "clearObjStateWord28",
    "own": {}
   },
   {
@@ -20524,7 +20563,8 @@
    "vram": 2147587968,
    "rom": 107392,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01A380/func_80019780.s",
-   "c": "src/code_80001088_text_2120_01A380/func_80019780.c",
+   "c": "src/util/func_80019780.c",
+   "symbol": "emptyCallbackE",
    "own": {}
   },
   {
@@ -20533,7 +20573,8 @@
    "vram": 2147587984,
    "rom": 107408,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01A390/func_80019790.s",
-   "c": "src/code_80001088_text_2120_01A390/func_80019790.c",
+   "c": "src/util/func_80019790.c",
+   "symbol": "noopInitStep",
    "own": {}
   },
   {
@@ -20804,7 +20845,8 @@
    "vram": 2147591724,
    "rom": 111148,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01B22C/func_8001A62C.s",
-   "c": "src/code_80001088_text_2120_01B22C/func_8001A62C.c",
+   "c": "src/actor/anim/func_8001A62C.c",
+   "symbol": "animPushToChain",
    "own": {}
   },
   {
@@ -20883,7 +20925,7 @@
    "vram": 2147592444,
    "rom": 111868,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01B4FC/func_8001A8FC.s",
-   "c": "src/code_80001088_text_2120_01B4FC/func_8001A8FC.c",
+   "c": "src/actor/anim/func_8001A8FC.c",
    "symbol": "orAnimFlags",
    "own": {}
   },
@@ -20893,7 +20935,7 @@
    "vram": 2147592460,
    "rom": 111884,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01B50C/func_8001A90C.s",
-   "c": "src/code_80001088_text_2120_01B50C/func_8001A90C.c",
+   "c": "src/actor/anim/func_8001A90C.c",
    "symbol": "animPostEvent",
    "own": {}
   },
@@ -20903,7 +20945,7 @@
    "vram": 2147592480,
    "rom": 111904,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01B520/func_8001A920.s",
-   "c": "src/code_80001088_text_2120_01B520/func_8001A920.c",
+   "c": "src/actor/anim/func_8001A920.c",
    "symbol": "animGetFlags",
    "own": {}
   },
@@ -21315,7 +21357,8 @@
    "vram": 2147599392,
    "rom": 118816,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01D020/func_8001C420.s",
-   "c": "src/code_80001088_text_2120_01D020/func_8001C420.c",
+   "c": "src/gfx/func_8001C420.c",
+   "symbol": "emptyCallbackF",
    "own": {}
   },
   {
@@ -21560,7 +21603,8 @@
    "vram": 2147604528,
    "rom": 123952,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01E430/func_8001D830.s",
-   "c": "src/code_80001088_text_2120_01E430/func_8001D830.c",
+   "c": "src/util/task/func_8001D830.c",
+   "symbol": "saveTaskStackBase",
    "own": {}
   },
   {
@@ -21780,7 +21824,8 @@
    "vram": 2147608544,
    "rom": 127968,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01F3E0/func_8001E7E0.s",
-   "c": "src/code_80001088_text_2120_01F3E0/func_8001E7E0.c",
+   "c": "src/util/input/func_8001E7E0.c",
+   "symbol": "setStickThreshold",
    "own": {}
   },
   {
@@ -21960,7 +22005,8 @@
    "vram": 2147611328,
    "rom": 130752,
    "asm": "asm/nonmatchings/code_80001088_text_2120_01FEC0/func_8001F2C0.s",
-   "c": "src/code_80001088_text_2120_01FEC0/func_8001F2C0.c",
+   "c": "src/util/func_8001F2C0.c",
+   "symbol": "noopTableStep",
    "own": {}
   },
   {
@@ -22665,7 +22711,8 @@
    "vram": 2147634048,
    "rom": 153472,
    "asm": "asm/nonmatchings/code_80001088_text_2120_025780/func_80024B80.s",
-   "c": "src/code_80001088_text_2120_025780/func_80024B80.c",
+   "c": "src/gfx/draw/func_80024B80.c",
+   "symbol": "reserveDebugOverlayStack",
    "own": {}
   },
   {
@@ -22763,7 +22810,8 @@
    "vram": 2147635828,
    "rom": 155252,
    "asm": "asm/nonmatchings/code_80001088_text_2120_025E74/func_80025274.s",
-   "c": "src/code_80001088_text_2120_025E74/func_80025274.c",
+   "c": "src/gfx/draw/func_80025274.c",
+   "symbol": "clearFrameRenderRefs",
    "own": {}
   },
   {
@@ -23024,7 +23072,7 @@
    "vram": 2147648532,
    "rom": 167956,
    "asm": "asm/nonmatchings/code_80001088_text_2120_029014/func_80028414.s",
-   "c": "src/code_80001088_text_2120_029014/func_80028414.c",
+   "c": "src/gfx/draw/func_80028414.c",
    "symbol": "copyObjNextPtr",
    "own": {}
   },
@@ -23094,7 +23142,8 @@
    "vram": 2147649584,
    "rom": 169008,
    "asm": "asm/nonmatchings/code_80001088_text_2120_029430/func_80028830.s",
-   "c": "src/code_80001088_text_2120_029430/func_80028830.c",
+   "c": "src/gfx/func_80028830.c",
+   "symbol": "clearRenderStateWord",
    "own": {}
   },
   {
@@ -23642,7 +23691,8 @@
    "vram": 2147659168,
    "rom": 178592,
    "asm": "asm/nonmatchings/code_80001088_text_2120_02B9A0/func_8002ADA0.s",
-   "c": "src/code_80001088_text_2120_02B9A0/func_8002ADA0.c",
+   "c": "src/util/func_8002ADA0.c",
+   "symbol": "emptyCallbackG",
    "own": {}
   },
   {
@@ -23671,7 +23721,8 @@
    "vram": 2147659280,
    "rom": 178704,
    "asm": "asm/nonmatchings/code_80001088_text_2120_02BA10/func_8002AE10.s",
-   "c": "src/code_80001088_text_2120_02BA10/func_8002AE10.c",
+   "c": "src/util/func_8002AE10.c",
+   "symbol": "noopTableHandler",
    "own": {}
   },
   {
@@ -23907,7 +23958,8 @@
    "vram": 2147667516,
    "rom": 186940,
    "asm": "asm/nonmatchings/code_80001088_text_2120_02DA3C/func_8002CE3C.s",
-   "c": "src/code_80001088_text_2120_02DA3C/func_8002CE3C.c",
+   "c": "src/actor/func_8002CE3C.c",
+   "symbol": "getWaitListCount",
    "own": {}
   },
   {
@@ -24159,7 +24211,8 @@
    "vram": 2147672076,
    "rom": 191500,
    "asm": "asm/nonmatchings/code_80001088_text_2120_02EC0C/func_8002E00C.s",
-   "c": "src/code_80001088_text_2120_02EC0C/func_8002E00C.c",
+   "c": "src/actor/func_8002E00C.c",
+   "symbol": "setActorHearing",
    "own": {}
   },
   {
@@ -24178,7 +24231,8 @@
    "vram": 2147672140,
    "rom": 191564,
    "asm": "asm/nonmatchings/code_80001088_text_2120_02EC4C/func_8002E04C.s",
-   "c": "src/code_80001088_text_2120_02EC4C/func_8002E04C.c",
+   "c": "src/actor/func_8002E04C.c",
+   "symbol": "getActorWord738",
    "own": {}
   },
   {
@@ -24247,7 +24301,7 @@
    "vram": 2147673164,
    "rom": 192588,
    "asm": "asm/nonmatchings/code_80001088_text_2120_02F04C/func_8002E44C.s",
-   "c": "src/code_80001088_text_2120_02F04C/func_8002E44C.c",
+   "c": "src/actor/func_8002E44C.c",
    "symbol": "idleUpdate",
    "own": {}
   },
@@ -24297,7 +24351,8 @@
    "vram": 2147674504,
    "rom": 193928,
    "asm": "asm/nonmatchings/code_80001088_text_2120_02F588/func_8002E988.s",
-   "c": "src/code_80001088_text_2120_02F588/func_8002E988.c",
+   "c": "src/actor/func_8002E988.c",
+   "symbol": "noopActorCallback",
    "own": {}
   },
   {
@@ -24380,7 +24435,8 @@
    "vram": 2147677496,
    "rom": 196920,
    "asm": "asm/nonmatchings/code_80001088_text_2120_030138/func_8002F538.s",
-   "c": "src/code_80001088_text_2120_030138/func_8002F538.c",
+   "c": "src/gfx/func_8002F538.c",
+   "symbol": "getRenderSubsystemValue",
    "own": {}
   },
   {
@@ -25612,7 +25668,8 @@
    "vram": 2147709816,
    "rom": 229240,
    "asm": "asm/nonmatchings/code_80001088_text_2120_037F78/func_80037378.s",
-   "c": "src/code_80001088_text_2120_037F78/func_80037378.c",
+   "c": "src/actor/func_80037378.c",
+   "symbol": "clearActorStateFields",
    "own": {}
   },
   {
@@ -25800,7 +25857,7 @@
    "vram": 2147716128,
    "rom": 235552,
    "asm": "asm/nonmatchings/code_80001088_text_2120_039820/func_80038C20.s",
-   "c": "src/code_80001088_text_2120_039820/func_80038C20.c",
+   "c": "src/actor/func_80038C20.c",
    "symbol": "resetSequenceTimer",
    "own": {}
   },
@@ -25890,7 +25947,8 @@
    "vram": 2147717632,
    "rom": 237056,
    "asm": "asm/nonmatchings/code_80001088_text_2120_039E00/func_80039200.s",
-   "c": "src/code_80001088_text_2120_039E00/func_80039200.c",
+   "c": "src/actor/func_80039200.c",
+   "symbol": "getDoneActionFlagsLow",
    "own": {}
   },
   {
@@ -25899,7 +25957,7 @@
    "vram": 2147717648,
    "rom": 237072,
    "asm": "asm/nonmatchings/code_80001088_text_2120_039E10/func_80039210.s",
-   "c": "src/code_80001088_text_2120_039E10/func_80039210.c",
+   "c": "src/actor/func_80039210.c",
    "symbol": "getDoneActionHiFlags",
    "own": {}
   },
@@ -26151,7 +26209,8 @@
    "vram": 2147720612,
    "rom": 240036,
    "asm": "asm/nonmatchings/code_80001088_text_2120_03A9A4/func_80039DA4.s",
-   "c": "src/code_80001088_text_2120_03A9A4/func_80039DA4.c",
+   "c": "src/actor/func_80039DA4.c",
+   "symbol": "getWeaponObjState",
    "own": {}
   },
   {
@@ -26160,7 +26219,7 @@
    "vram": 2147720624,
    "rom": 240048,
    "asm": "asm/nonmatchings/code_80001088_text_2120_03A9B0/func_80039DB0.s",
-   "c": "src/code_80001088_text_2120_03A9B0/func_80039DB0.c",
+   "c": "src/actor/func_80039DB0.c",
    "symbol": "getSlotBestValue",
    "own": {}
   },
@@ -26170,7 +26229,8 @@
    "vram": 2147720644,
    "rom": 240068,
    "asm": "asm/nonmatchings/code_80001088_text_2120_03A9C4/func_80039DC4.s",
-   "c": "src/code_80001088_text_2120_03A9C4/func_80039DC4.c",
+   "c": "src/actor/func_80039DC4.c",
+   "symbol": "getObjByteAt52",
    "own": {}
   },
   {
@@ -26179,7 +26239,8 @@
    "vram": 2147720656,
    "rom": 240080,
    "asm": "asm/nonmatchings/code_80001088_text_2120_03A9D0/func_80039DD0.s",
-   "c": "src/code_80001088_text_2120_03A9D0/func_80039DD0.c",
+   "c": "src/actor/func_80039DD0.c",
+   "symbol": "getSlotDefaultValue",
    "own": {}
   },
   {
@@ -26188,7 +26249,7 @@
    "vram": 2147720668,
    "rom": 240092,
    "asm": "asm/nonmatchings/code_80001088_text_2120_03A9DC/func_80039DDC.s",
-   "c": "src/code_80001088_text_2120_03A9DC/func_80039DDC.c",
+   "c": "src/actor/func_80039DDC.c",
    "symbol": "getWeaponFireRate",
    "own": {}
   },
@@ -26198,7 +26259,7 @@
    "vram": 2147720680,
    "rom": 240104,
    "asm": "asm/nonmatchings/code_80001088_text_2120_03A9E8/func_80039DE8.s",
-   "c": "src/code_80001088_text_2120_03A9E8/func_80039DE8.c",
+   "c": "src/actor/func_80039DE8.c",
    "symbol": "getObjRating",
    "own": {}
   },
@@ -26208,7 +26269,8 @@
    "vram": 2147720692,
    "rom": 240116,
    "asm": "asm/nonmatchings/code_80001088_text_2120_03A9F4/func_80039DF4.s",
-   "c": "src/code_80001088_text_2120_03A9F4/func_80039DF4.c",
+   "c": "src/actor/func_80039DF4.c",
+   "symbol": "getSlotStateByte",
    "own": {}
   },
   {
@@ -26217,7 +26279,8 @@
    "vram": 2147720704,
    "rom": 240128,
    "asm": "asm/nonmatchings/code_80001088_text_2120_03AA00/func_80039E00.s",
-   "c": "src/code_80001088_text_2120_03AA00/func_80039E00.c",
+   "c": "src/actor/func_80039E00.c",
+   "symbol": "getByteField5E",
    "own": {}
   },
   {
@@ -26226,7 +26289,8 @@
    "vram": 2147720716,
    "rom": 240140,
    "asm": "asm/nonmatchings/code_80001088_text_2120_03AA0C/func_80039E0C.s",
-   "c": "src/code_80001088_text_2120_03AA0C/func_80039E0C.c",
+   "c": "src/actor/func_80039E0C.c",
+   "symbol": "getObjFloatAt60",
    "own": {}
   },
   {
@@ -26235,7 +26299,7 @@
    "vram": 2147720728,
    "rom": 240152,
    "asm": "asm/nonmatchings/code_80001088_text_2120_03AA18/func_80039E18.s",
-   "c": "src/code_80001088_text_2120_03AA18/func_80039E18.c",
+   "c": "src/actor/func_80039E18.c",
    "symbol": "getEntryValue",
    "own": {}
   },
@@ -26245,7 +26309,7 @@
    "vram": 2147720740,
    "rom": 240164,
    "asm": "asm/nonmatchings/code_80001088_text_2120_03AA24/func_80039E24.s",
-   "c": "src/code_80001088_text_2120_03AA24/func_80039E24.c",
+   "c": "src/actor/func_80039E24.c",
    "symbol": "getSlotActorIndex",
    "own": {}
   },
@@ -26255,7 +26319,8 @@
    "vram": 2147720752,
    "rom": 240176,
    "asm": "asm/nonmatchings/code_80001088_text_2120_03AA30/func_80039E30.s",
-   "c": "src/code_80001088_text_2120_03AA30/func_80039E30.c",
+   "c": "src/actor/func_80039E30.c",
+   "symbol": "getWeaponFlag78",
    "own": {}
   },
   {
@@ -26264,7 +26329,8 @@
    "vram": 2147720764,
    "rom": 240188,
    "asm": "asm/nonmatchings/code_80001088_text_2120_03AA3C/func_80039E3C.s",
-   "c": "src/code_80001088_text_2120_03AA3C/func_80039E3C.c",
+   "c": "src/actor/func_80039E3C.c",
+   "symbol": "getItemBounceFlag",
    "own": {}
   },
   {
@@ -26273,7 +26339,8 @@
    "vram": 2147720776,
    "rom": 240200,
    "asm": "asm/nonmatchings/code_80001088_text_2120_03AA48/func_80039E48.s",
-   "c": "src/code_80001088_text_2120_03AA48/func_80039E48.c",
+   "c": "src/actor/func_80039E48.c",
+   "symbol": "getObjWordAt80",
    "own": {}
   },
   {
@@ -27114,7 +27181,7 @@
    "vram": 2147746112,
    "rom": 265536,
    "asm": "asm/nonmatchings/code_8003D330/func_80040140.s",
-   "c": "src/code_8003D330/func_80040140.c",
+   "c": "src/util/func_80040140.c",
    "symbol": "commitNextSceneId",
    "own": {}
   },
@@ -27172,7 +27239,7 @@
    "vram": 2147747936,
    "rom": 267360,
    "asm": "asm/nonmatchings/code_8003D330/func_80040860.s",
-   "c": "src/code_8003D330/func_80040860.c",
+   "c": "src/actor/func_80040860.c",
    "symbol": "getCurrentTimeSec",
    "own": {}
   },
@@ -27182,7 +27249,7 @@
    "vram": 2147747952,
    "rom": 267376,
    "asm": "asm/nonmatchings/code_8003D330/func_80040870.s",
-   "c": "src/code_8003D330/func_80040870.c",
+   "c": "src/util/func_80040870.c",
    "symbol": "setSceneHandler",
    "own": {}
   },
@@ -27202,7 +27269,8 @@
    "vram": 2147748008,
    "rom": 267432,
    "asm": "asm/nonmatchings/code_8003D330/func_800408A8.s",
-   "c": "src/code_8003D330/func_800408A8.c",
+   "c": "src/util/func_800408A8.c",
+   "symbol": "setSceneCallback",
    "own": {}
   },
   {
@@ -27241,7 +27309,7 @@
    "vram": 2147748748,
    "rom": 268172,
    "asm": "asm/nonmatchings/code_8003D330/func_80040B8C.s",
-   "c": "src/code_8003D330/func_80040B8C.c",
+   "c": "src/disk/func_80040B8C.c",
    "symbol": "setSceneLoadState",
    "own": {}
   },
@@ -27281,7 +27349,7 @@
    "vram": 2147748956,
    "rom": 268380,
    "asm": "asm/nonmatchings/code_8003D330/func_80040C5C.s",
-   "c": "src/code_8003D330/func_80040C5C.c",
+   "c": "src/gfx/menu/func_80040C5C.c",
    "symbol": "getCurrentSceneObj",
    "own": {}
   },
@@ -27615,7 +27683,8 @@
    "vram": 2147753688,
    "rom": 273112,
    "asm": "asm/nonmatchings/code_8003D330/func_80041ED8.s",
-   "c": "src/code_8003D330/func_80041ED8.c",
+   "c": "src/gfx/hud/func_80041ED8.c",
+   "symbol": "loadTextPointer",
    "own": {}
   },
   {
@@ -27684,7 +27753,8 @@
    "vram": 2147755496,
    "rom": 274920,
    "asm": "asm/nonmatchings/code_8003D330/func_800425E8.s",
-   "c": "src/code_8003D330/func_800425E8.c",
+   "c": "src/actor/anim/func_800425E8.c",
+   "symbol": "resetAnimTween",
    "own": {}
   },
   {
@@ -28076,7 +28146,7 @@
    "vram": 2147762152,
    "rom": 281576,
    "asm": "asm/nonmatchings/code_8003D330/func_80043FE8.s",
-   "c": "src/code_8003D330/func_80043FE8.c",
+   "c": "src/gfx/menu/func_80043FE8.c",
    "symbol": "getSelectionLink",
    "own": {}
   },
@@ -28340,7 +28410,7 @@
    "vram": 2147768564,
    "rom": 287988,
    "asm": "asm/nonmatchings/code_8003D330/func_800458F4.s",
-   "c": "src/code_8003D330/func_800458F4.c",
+   "c": "src/gfx/func_800458F4.c",
    "symbol": "setButtonSuppressed",
    "own": {}
   },
@@ -28578,7 +28648,8 @@
    "vram": 2147771280,
    "rom": 290704,
    "asm": "asm/nonmatchings/code_8003D330/func_80046390.s",
-   "c": "src/code_8003D330/func_80046390.c",
+   "c": "src/util/func_80046390.c",
+   "symbol": "getObjWordAt50",
    "own": {}
   },
   {
@@ -28587,7 +28658,8 @@
    "vram": 2147771292,
    "rom": 290716,
    "asm": "asm/nonmatchings/code_8003D330/func_8004639C.s",
-   "c": "src/code_8003D330/func_8004639C.c",
+   "c": "src/util/func_8004639C.c",
+   "symbol": "copyWordToObjField50",
    "own": {}
   },
   {
@@ -29738,7 +29810,8 @@
    "vram": 2147794312,
    "rom": 313736,
    "asm": "asm/nonmatchings/code_8003D330_04BABC/func_8004BD88.s",
-   "c": "src/code_8003D330_04BABC/func_8004BD88.c",
+   "c": "src/gfx/menu/func_8004BD88.c",
+   "symbol": "setWorldMenuValue",
    "own": {}
   },
   {
@@ -30423,7 +30496,8 @@
    "vram": 2147813516,
    "rom": 332940,
    "asm": "asm/nonmatchings/code_8004D8B0/func_8005088C.s",
-   "c": "src/code_8004D8B0/func_8005088C.c",
+   "c": "src/gfx/menu/func_8005088C.c",
+   "symbol": "setMenuValueFromButton",
    "own": {}
   },
   {
@@ -31055,7 +31129,7 @@
    "vram": 2147826820,
    "rom": 346244,
    "asm": "asm/nonmatchings/code_8004D8B0/func_80053C84.s",
-   "c": "src/code_8004D8B0/func_80053C84.c",
+   "c": "src/gfx/func_80053C84.c",
    "symbol": "getAnimClock",
    "own": {}
   },
@@ -31238,7 +31312,7 @@
    "vram": 2147839108,
    "rom": 358532,
    "asm": "asm/nonmatchings/code_80056C84/mapObjSetPos.s",
-   "c": "src/code_80056C84/mapObjSetPos.c",
+   "c": "src/gfx/hud/mapObjSetPos.c",
    "own": {}
   },
   {
@@ -31247,7 +31321,7 @@
    "vram": 2147839120,
    "rom": 358544,
    "asm": "asm/nonmatchings/code_80056C84/setHudMapObjScale.s",
-   "c": "src/code_80056C84/setHudMapObjScale.c",
+   "c": "src/gfx/hud/setHudMapObjScale.c",
    "own": {}
   },
   {
@@ -31269,12 +31343,12 @@
    "own": {}
   },
   {
-   "name": "func_80056CC4",
+   "name": "setHudObjPos",
    "seg": "code_80056C84",
    "vram": 2147839172,
    "rom": 358596,
-   "asm": "asm/nonmatchings/code_80056C84/func_80056CC4.s",
-   "c": "src/code_80056C84/func_80056CC4.c",
+   "asm": "asm/nonmatchings/code_80056C84/setHudObjPos.s",
+   "c": "src/gfx/hud/setHudObjPos.c",
    "own": {}
   },
   {
@@ -31314,12 +31388,12 @@
    "own": {}
   },
   {
-   "name": "func_80056D80",
+   "name": "setHudObjFlags",
    "seg": "code_80056C84",
    "vram": 2147839360,
    "rom": 358784,
-   "asm": "asm/nonmatchings/code_80056C84/func_80056D80.s",
-   "c": "src/code_80056C84/func_80056D80.c",
+   "asm": "asm/nonmatchings/code_80056C84/setHudObjFlags.s",
+   "c": "src/gfx/hud/setHudObjFlags.c",
    "own": {}
   },
   {
@@ -31328,7 +31402,7 @@
    "vram": 2147839372,
    "rom": 358796,
    "asm": "asm/nonmatchings/code_80056C84/readMapObjFloorId.s",
-   "c": "src/code_80056C84/readMapObjFloorId.c",
+   "c": "src/gfx/hud/readMapObjFloorId.c",
    "own": {}
   },
   {
@@ -31373,7 +31447,7 @@
    "vram": 2147843236,
    "rom": 362660,
    "asm": "asm/nonmatchings/code_80056C84/setRenderMode.s",
-   "c": "src/code_80056C84/setRenderMode.c",
+   "c": "src/gfx/setRenderMode.c",
    "own": {}
   },
   {
@@ -31411,7 +31485,7 @@
    "vram": 2147844196,
    "rom": 363620,
    "asm": "asm/nonmatchings/code_80056C84/func_80058064.s",
-   "c": "src/code_80056C84/func_80058064.c",
+   "c": "src/actor/path/func_80058064.c",
    "symbol": "backUpPathOffset",
    "own": {}
   },
@@ -32389,7 +32463,7 @@
    "vram": 2147888704,
    "rom": 408128,
    "asm": "asm/nonmatchings/code_8005D740/func_80062E40.s",
-   "c": "src/code_8005D740/func_80062E40.c",
+   "c": "src/util/func_80062E40.c",
    "symbol": "passwordValueToChar",
    "own": {}
   },
@@ -32459,7 +32533,8 @@
    "vram": 2147891024,
    "rom": 410448,
    "asm": "asm/nonmatchings/code_8005D740/func_80063750.s",
-   "c": "src/code_8005D740/func_80063750.c",
+   "c": "src/disk/func_80063750.c",
+   "symbol": "clearObjPair",
    "own": {}
   },
   {
@@ -32670,7 +32745,8 @@
    "vram": 2147900940,
    "rom": 420364,
    "asm": "asm/nonmatchings/code_8005D740/func_80065E0C.s",
-   "c": "src/code_8005D740/func_80065E0C.c",
+   "c": "src/audio/func_80065E0C.c",
+   "symbol": "getSeqFallbackBank",
    "own": {}
   },
   {
@@ -32740,21 +32816,21 @@
    "own": {}
   },
   {
-   "name": "func_80065FD8",
+   "name": "setCurrentVoiceBank",
    "seg": "code_8005D740",
    "vram": 2147901400,
    "rom": 420824,
-   "asm": "asm/nonmatchings/code_8005D740/func_80065FD8.s",
-   "c": "src/code_8005D740/func_80065FD8.c",
+   "asm": "asm/nonmatchings/code_8005D740/setCurrentVoiceBank.s",
+   "c": "src/audio/setCurrentVoiceBank.c",
    "own": {}
   },
   {
-   "name": "func_80065FE4",
+   "name": "setPendingSoundBank",
    "seg": "code_8005D740",
    "vram": 2147901412,
    "rom": 420836,
-   "asm": "asm/nonmatchings/code_8005D740/func_80065FE4.s",
-   "c": "src/code_8005D740/func_80065FE4.c",
+   "asm": "asm/nonmatchings/code_8005D740/setPendingSoundBank.s",
+   "c": "src/audio/setPendingSoundBank.c",
    "own": {}
   },
   {
@@ -32763,7 +32839,8 @@
    "vram": 2147901424,
    "rom": 420848,
    "asm": "asm/nonmatchings/code_8005D740/func_80065FF0.s",
-   "c": "src/code_8005D740/func_80065FF0.c",
+   "c": "src/audio/func_80065FF0.c",
+   "symbol": "getCurrentVoiceBank",
    "own": {}
   },
   {
@@ -32785,12 +32862,12 @@
    "own": {}
   },
   {
-   "name": "func_8006600C",
+   "name": "setAudioFuncTable",
    "seg": "code_8005D740",
    "vram": 2147901452,
    "rom": 420876,
-   "asm": "asm/nonmatchings/code_8005D740/func_8006600C.s",
-   "c": "src/code_8005D740/func_8006600C.c",
+   "asm": "asm/nonmatchings/code_8005D740/setAudioFuncTable.s",
+   "c": "src/audio/setAudioFuncTable.c",
    "own": {}
   },
   {
@@ -33122,7 +33199,8 @@
    "vram": 2147909680,
    "rom": 429104,
    "asm": "asm/nonmatchings/code_8005D740/func_80068030.s",
-   "c": "src/code_8005D740/func_80068030.c",
+   "c": "src/util/func_80068030.c",
+   "symbol": "clearFlagB8AndPassValue",
    "own": {}
   },
   {
@@ -33153,7 +33231,8 @@
    "vram": 2147910216,
    "rom": 429640,
    "asm": "asm/nonmatchings/code_8005D740/func_80068248.s",
-   "c": "src/code_8005D740/func_80068248.c",
+   "c": "src/audio/func_80068248.c",
+   "symbol": "storeS16ParamAndAdvance",
    "own": {}
   },
   {
@@ -33194,7 +33273,8 @@
    "vram": 2147910500,
    "rom": 429924,
    "asm": "asm/nonmatchings/code_8005D740/func_80068364.s",
-   "c": "src/code_8005D740/func_80068364.c",
+   "c": "src/audio/func_80068364.c",
+   "symbol": "resetStateAndReturn",
    "own": {}
   },
   {
@@ -33213,7 +33293,8 @@
    "vram": 2147910564,
    "rom": 429988,
    "asm": "asm/nonmatchings/code_8005D740/func_800683A4.s",
-   "c": "src/code_8005D740/func_800683A4.c",
+   "c": "src/audio/func_800683A4.c",
+   "symbol": "setObjByteB7AndReturn",
    "own": {}
   },
   {
@@ -33222,7 +33303,8 @@
    "vram": 2147910580,
    "rom": 430004,
    "asm": "asm/nonmatchings/code_8005D740/func_800683B4.s",
-   "c": "src/code_8005D740/func_800683B4.c",
+   "c": "src/util/func_800683B4.c",
+   "symbol": "readStreamByteToField",
    "own": {}
   },
   {
@@ -33231,7 +33313,8 @@
    "vram": 2147910596,
    "rom": 430020,
    "asm": "asm/nonmatchings/code_8005D740/func_800683C4.s",
-   "c": "src/code_8005D740/func_800683C4.c",
+   "c": "src/audio/func_800683C4.c",
+   "symbol": "setObjByteBAAndReturn",
    "own": {}
   },
   {
@@ -33250,7 +33333,8 @@
    "vram": 2147910700,
    "rom": 430124,
    "asm": "asm/nonmatchings/code_8005D740/func_8006842C.s",
-   "c": "src/code_8005D740/func_8006842C.c",
+   "c": "src/util/func_8006842C.c",
+   "symbol": "setFlagD6AndPassValue",
    "own": {}
   },
   {
@@ -33259,7 +33343,8 @@
    "vram": 2147910716,
    "rom": 430140,
    "asm": "asm/nonmatchings/code_8005D740/func_8006843C.s",
-   "c": "src/code_8005D740/func_8006843C.c",
+   "c": "src/audio/func_8006843C.c",
+   "symbol": "clearFieldD6",
    "own": {}
   },
   {
@@ -33268,7 +33353,8 @@
    "vram": 2147910728,
    "rom": 430152,
    "asm": "asm/nonmatchings/code_8005D740/func_80068448.s",
-   "c": "src/code_8005D740/func_80068448.c",
+   "c": "src/audio/func_80068448.c",
+   "symbol": "setObjByteD7AndReturn",
    "own": {}
   },
   {
@@ -33277,7 +33363,8 @@
    "vram": 2147910744,
    "rom": 430168,
    "asm": "asm/nonmatchings/code_8005D740/func_80068458.s",
-   "c": "src/code_8005D740/func_80068458.c",
+   "c": "src/audio/func_80068458.c",
+   "symbol": "clearFieldD7",
    "own": {}
   },
   {
@@ -33316,7 +33403,8 @@
    "vram": 2147911060,
    "rom": 430484,
    "asm": "asm/nonmatchings/code_8005D740/func_80068594.s",
-   "c": "src/code_8005D740/func_80068594.c",
+   "c": "src/audio/func_80068594.c",
+   "symbol": "clearFlagCEReturn",
    "own": {}
   },
   {
@@ -33325,7 +33413,8 @@
    "vram": 2147911072,
    "rom": 430496,
    "asm": "asm/nonmatchings/code_8005D740/func_800685A0.s",
-   "c": "src/code_8005D740/func_800685A0.c",
+   "c": "src/util/func_800685A0.c",
+   "symbol": "setFlagAndPassValue",
    "own": {}
   },
   {
@@ -33334,7 +33423,8 @@
    "vram": 2147911088,
    "rom": 430512,
    "asm": "asm/nonmatchings/code_8005D740/func_800685B0.s",
-   "c": "src/code_8005D740/func_800685B0.c",
+   "c": "src/audio/func_800685B0.c",
+   "symbol": "clearFieldD2",
    "own": {}
   },
   {
@@ -33343,7 +33433,8 @@
    "vram": 2147911100,
    "rom": 430524,
    "asm": "asm/nonmatchings/code_8005D740/func_800685BC.s",
-   "c": "src/code_8005D740/func_800685BC.c",
+   "c": "src/audio/func_800685BC.c",
+   "symbol": "readStateByte",
    "own": {}
   },
   {
@@ -33352,7 +33443,8 @@
    "vram": 2147911120,
    "rom": 430544,
    "asm": "asm/nonmatchings/code_8005D740/func_800685D0.s",
-   "c": "src/code_8005D740/func_800685D0.c",
+   "c": "src/audio/func_800685D0.c",
+   "symbol": "storeHalvedParamAndAdvance",
    "own": {}
   },
   {
@@ -33380,7 +33472,8 @@
    "vram": 2147911220,
    "rom": 430644,
    "asm": "asm/nonmatchings/code_8005D740/func_80068634.s",
-   "c": "src/code_8005D740/func_80068634.c",
+   "c": "src/util/task/func_80068634.c",
+   "symbol": "clearTaskGateReturn",
    "own": {}
   },
   {
@@ -33408,7 +33501,8 @@
    "vram": 2147911352,
    "rom": 430776,
    "asm": "asm/nonmatchings/code_8005D740/func_800686B8.s",
-   "c": "src/code_8005D740/func_800686B8.c",
+   "c": "src/audio/func_800686B8.c",
+   "symbol": "readObjByteCAAndAdvance",
    "own": {}
   },
   {
@@ -33447,7 +33541,8 @@
    "vram": 2147911608,
    "rom": 431032,
    "asm": "asm/nonmatchings/code_8005D740/func_800687B8.s",
-   "c": "src/code_8005D740/func_800687B8.c",
+   "c": "src/audio/func_800687B8.c",
+   "symbol": "readObjByteBCAndAdvance",
    "own": {}
   },
   {
@@ -33476,7 +33571,8 @@
    "vram": 2147911892,
    "rom": 431316,
    "asm": "asm/nonmatchings/code_8005D740/func_800688D4.s",
-   "c": "src/code_8005D740/func_800688D4.c",
+   "c": "src/audio/func_800688D4.c",
+   "symbol": "readObjByteD4AndAdvance",
    "own": {}
   },
   {
@@ -33505,7 +33601,8 @@
    "vram": 2147912088,
    "rom": 431512,
    "asm": "asm/nonmatchings/code_8005D740/func_80068998.s",
-   "c": "src/code_8005D740/func_80068998.c",
+   "c": "src/audio/func_80068998.c",
+   "symbol": "clearHalfFieldAC",
    "own": {}
   },
   {
@@ -33626,7 +33723,8 @@
    "vram": 2147914964,
    "rom": 434388,
    "asm": "asm/nonmatchings/code_8005D740/func_800694D4.s",
-   "c": "src/code_8005D740/func_800694D4.c",
+   "c": "src/disk/func_800694D4.c",
+   "symbol": "getRomToRamAddrPtr",
    "own": {}
   },
   {
@@ -33655,7 +33753,8 @@
    "vram": 2147915488,
    "rom": 434912,
    "asm": "asm/nonmatchings/code_8005D740/func_800696E0.s",
-   "c": "src/code_8005D740/func_800696E0.c",
+   "c": "src/audio/func_800696E0.c",
+   "symbol": "setAudioConfigValue",
    "own": {}
   },
   {
@@ -33744,7 +33843,8 @@
    "vram": 2147916772,
    "rom": 436196,
    "asm": "asm/nonmatchings/code_8005D740/func_80069BE4.s",
-   "c": "src/code_8005D740/func_80069BE4.c",
+   "c": "src/audio/func_80069BE4.c",
+   "symbol": "getAudioHeapBase",
    "own": {}
   },
   {
@@ -34417,7 +34517,7 @@
    "vram": 2147935360,
    "rom": 454784,
    "asm": "asm/nonmatchings/code_8005D740/func_8006E480.s",
-   "c": "src/code_8005D740/func_8006E480.c",
+   "c": "src/audio/func_8006E480.c",
    "symbol": "synCommandStore",
    "own": {}
   },
@@ -34772,7 +34872,8 @@
    "vram": 2147941472,
    "rom": 460896,
    "asm": "asm/nonmatchings/code_8005D740/func_8006FC60.s",
-   "c": "src/code_8005D740/func_8006FC60.c",
+   "c": "src/audio/func_8006FC60.c",
+   "symbol": "readAiLength",
    "own": {}
   },
   {
@@ -34781,7 +34882,8 @@
    "vram": 2147941488,
    "rom": 460912,
    "asm": "asm/nonmatchings/code_8005D740/func_8006FC70.s",
-   "c": "src/code_8005D740/func_8006FC70.c",
+   "c": "src/audio/func_8006FC70.c",
+   "symbol": "readAiStatus",
    "own": {}
   },
   {
@@ -35379,7 +35481,7 @@
    "vram": 2147960592,
    "rom": 480016,
    "asm": "asm/nonmatchings/code_8005D740/assertFail.s",
-   "c": "src/code_8005D740/assertFail.c",
+   "c": "src/util/assertFail.c",
    "own": {}
   },
   {
@@ -35388,7 +35490,8 @@
    "vram": 2147960612,
    "rom": 480036,
    "asm": "asm/nonmatchings/code_8005D740/func_80074724.s",
-   "c": "src/code_8005D740/func_80074724.c",
+   "c": "src/util/func_80074724.c",
+   "symbol": "noopCallbackWithArg",
    "own": {}
   },
   {
@@ -35724,7 +35827,7 @@
    "vram": 2147967792,
    "rom": 487216,
    "asm": "asm/nonmatchings/code_8005D740/func_80076330.s",
-   "c": "src/code_8005D740/func_80076330.c",
+   "c": "src/audio/func_80076330.c",
    "symbol": "aiFifoFull",
    "own": {}
   },
@@ -35741,7 +35844,7 @@
    "vram": 2147967984,
    "rom": 487408,
    "asm": "asm/nonmatchings/code_8005D740/func_800763F0.s",
-   "c": "src/code_8005D740/func_800763F0.c",
+   "c": "src/util/func_800763F0.c",
    "symbol": "osSpDeviceBusy",
    "own": {}
   },
@@ -35751,7 +35854,7 @@
    "vram": 2147968016,
    "rom": 487440,
    "asm": "asm/nonmatchings/code_8005D740/func_80076410.s",
-   "c": "src/code_8005D740/func_80076410.c",
+   "c": "src/util/func_80076410.c",
    "symbol": "readSpStatusReg",
    "own": {}
   },
@@ -35761,8 +35864,8 @@
    "vram": 2147968032,
    "rom": 487456,
    "asm": "asm/nonmatchings/code_8005D740/func_80076420.s",
-   "c": "src/code_8005D740/func_80076420.c",
-   "symbol": "writeSpStatus",
+   "c": "src/util/func_80076420.c",
+   "symbol": "writeSpStatusReg",
    "own": {}
   },
   {
@@ -35801,7 +35904,8 @@
    "vram": 2147968624,
    "rom": 488048,
    "asm": "asm/nonmatchings/code_8005D740/func_80076670.s",
-   "c": "src/code_8005D740/func_80076670.c",
+   "c": "src/gfx/vi/func_80076670.c",
+   "symbol": "getViContextBufferPtr",
    "own": {}
   },
   {
@@ -36072,7 +36176,8 @@
    "vram": 2147980992,
    "rom": 500416,
    "asm": "asm/nonmatchings/code_8005D740/func_800796C0.s",
-   "c": "src/code_8005D740/func_800796C0.c",
+   "c": "src/gfx/func_800796C0.c",
+   "symbol": "isDpDmaBusy",
    "own": {}
   },
   {
@@ -36414,9 +36519,15 @@
   "gWeaponRecords": 2148024288,
   "levelEntryTable": 2148026368,
   "gSquadRouteIndex": 2148026384,
+  "gSceneHandler": 2148026484,
+  "gSceneHandlerArg": 2148026488,
+  "gSceneCallback": 2148026492,
+  "gSceneCallbackArg": 2148026496,
   "gCurrentSceneObj": 2148026500,
   "gSceneLoadState": 2148026504,
   "gSceneLoadList": 2148026508,
+  "gCurSceneId": 2148026512,
+  "gNextSceneId": 2148026516,
   "debugScrollX": 2148026520,
   "gColorSampleCount": 2148026528,
   "gColorSampleList": 2148026532,
@@ -36475,7 +36586,7 @@
   "gSeqOpcodeHandlers": 2148031136,
   "gSynFxParamCount": 2148031824,
   "gSynFxParamTable": 2148031828,
-  "gAudFuncs": 2148031868,
+  "gAudioFuncTable": 2148031868,
   "gAudPrevBuf": 2148031872,
   "kDegToRad": 2148031888,
   "randomState": 2148031904,
@@ -36868,6 +36979,7 @@
   "gPakMesgQueue": 2148268912,
   "gBoxActors": 2148277136,
   "gFilesOpen": 2148277224,
+  "gRspTask": 2148277240,
   "gSlotTeams": 2148277336,
   "menuItemSettings": 2148277338,
   "gTeamGroups": 2148277616,
@@ -36949,6 +37061,7 @@
   "gPadStates": 2148322960,
   "replayActive": 2148323016,
   "gReplay": 2148323024,
+  "rspDoneQueue": 2148323056,
   "gPfsReqState": 2148323080,
   "gTaskCount": 2148405008,
   "gMainTask": 2148405016,
@@ -37047,6 +37160,8 @@
   "func_80004B00": 2147502848,
   "spawnMarkerActor": 2147503088,
   "func_80004D6C": 2147503468,
+  "noopMarkerUpdate": 2147503660,
+  "emptyCallback": 2147503668,
   "setActorAnim": 2147503676,
   "advanceRenderTimer": 2147503752,
   "spawnSparkAtSavedPos": 2147503792,
@@ -37061,6 +37176,7 @@
   "updateTimers": 2147504828,
   "drawRenderSlot": 2147505116,
   "func_800053F8": 2147505144,
+  "clearCachedRenderRefs": 2147505224,
   "loadTexPalette": 2147505248,
   "func_80005500": 2147505408,
   "loadTexImage": 2147505572,
@@ -37085,17 +37201,20 @@
   "func_80007288": 2147512968,
   "func_80007550": 2147513680,
   "addGroundDecal": 2147513824,
+  "noopDrawCallback": 2147514260,
   "drawItemSprites": 2147514268,
   "func_800078C0": 2147514560,
   "spawnParticle": 2147514832,
   "particleSpawnChildren": 2147514960,
   "particleStep": 2147515360,
   "drawParticleQuad": 2147515504,
+  "emptyHandler": 2147515580,
   "applyHitDamage": 2147515600,
   "fireHitscan": 2147515960,
   "updateProjectile": 2147516340,
   "drawTexEntryObject": 2147516572,
   "func_800080E0": 2147516640,
+  "noopTableCallback": 2147516652,
   "updateParticle": 2147516672,
   "advanceParticleMotion": 2147517116,
   "func_800082E0": 2147517152,
@@ -37108,6 +37227,7 @@
   "func_80008980": 2147518848,
   "drawGlassShard": 2147518884,
   "func_80008A70": 2147519088,
+  "emptyStub": 2147519228,
   "spawnSparkEffect": 2147519248,
   "func_80008C50": 2147519568,
   "updateSparkParticle": 2147519620,
@@ -37119,21 +37239,25 @@
   "drawSparkSprite": 2147520228,
   "updateDebrisParticle": 2147520304,
   "drawTexEntryObj": 2147520628,
+  "noopActorHook": 2147520704,
   "spawnWhiteEffect": 2147520720,
   "func_800090F0": 2147520752,
   "updateWhiteEffect": 2147520844,
   "drawEffectSpriteQuad": 2147520912,
   "func_800091C0": 2147520960,
+  "emptyUpdate": 2147520988,
   "spawnTrailEffect": 2147521008,
   "spawnTrailSegment": 2147521208,
   "func_80009330": 2147521328,
   "updateTrailEffect": 2147521364,
   "emitTriangleGfx": 2147521544,
+  "emptyCleanup": 2147521980,
   "spawnDebugParticle": 2147522000,
   "updateDebugParticle": 2147522360,
   "func_800097B0": 2147522480,
   "drawColoredTriangle": 2147522584,
   "func_800099D0": 2147523024,
+  "noopSwayCallback": 2147523080,
   "spawnSwayEffect": 2147523088,
   "swayObjUpdate": 2147523332,
   "drawSwayEffect": 2147524352,
@@ -37160,6 +37284,7 @@
   "spawnBounceEffect": 2147528584,
   "updateBounceEffect": 2147528800,
   "updateFlashMarker": 2147529004,
+  "emptyCallbackB": 2147529244,
   "spawnWeaponEffects": 2147529264,
   "transformEffectPoints": 2147529696,
   "drawFlickerEffect": 2147529740,
@@ -37168,9 +37293,13 @@
   "queueWeaponEffect": 2147530236,
   "doubleImpactValue": 2147530288,
   "drawParticleTexQuad": 2147530312,
+  "emptyCallbackC": 2147530388,
   "createCameraObj": 2147530400,
+  "noopCameraCallback": 2147530680,
+  "setCameraPoolId": 2147530688,
   "setCameraVec3": 2147530696,
   "isTargetBehind": 2147530728,
+  "setCameraPositionWords": 2147530860,
   "updateCameraMatrix": 2147530876,
   "updateChaseCamera": 2147531088,
   "func_8000BAE4": 2147531492,
@@ -37193,6 +37322,7 @@
   "initAudio": 2147534744,
   "func_8000C900": 2147535104,
   "resetAudioLevels": 2147535520,
+  "noopSoundCallback": 2147535568,
   "fadeAndStopSound": 2147535576,
   "stopSoundClip": 2147535632,
   "playSoundClip": 2147535708,
@@ -37253,6 +37383,7 @@
   "func_8000E214": 2147541524,
   "playRandomSoundIfIdle": 2147541820,
   "initScheduler": 2147541920,
+  "getRspSchedulerQueue": 2147542424,
   "getRenderMsgQueue": 2147542432,
   "runGameScheduler": 2147542440,
   "schedAddClient": 2147542680,
@@ -37289,6 +37420,7 @@
   "vec3fCopy": 2147545548,
   "negateVec3": 2147545576,
   "vec3fSet": 2147545616,
+  "clearVec3": 2147545632,
   "HuVecIsEqual": 2147545648,
   "vec3Lerp": 2147545736,
   "vec3SineLerp": 2147545824,
@@ -37348,7 +37480,11 @@
   "updateOptionsMenu": 2147555488,
   "spinWait16": 2147556236,
   "convertMtxAndSpinWait": 2147556276,
+  "noopSlotCallback": 2147556316,
+  "emptyCallbackD": 2147556324,
+  "emptyModelPartHook": 2147556332,
   "scanEntryNames": 2147556340,
+  "emptyFrameHook": 2147556428,
   "resetProfileSlots": 2147556436,
   "profileStart": 2147556548,
   "setDebugCounter": 2147556676,
@@ -37387,14 +37523,19 @@
   "allocCamera": 2147561348,
   "updateCameraProjection": 2147561580,
   "func_8001330C": 2147562252,
+  "setCameraWordAtA4": 2147562424,
   "setViewportRect": 2147562432,
   "func_800135A0": 2147562912,
+  "setCameraScale": 2147562952,
+  "setCameraClipPlanes": 2147562960,
+  "setCameraWordAtB8": 2147562980,
   "beginViewport": 2147562988,
   "gfxSetScissor": 2147564592,
   "func_80013C88": 2147564680,
   "emitRdpPipeSync": 2147564756,
   "func_80013CE0": 2147564768,
   "initRenderContext": 2147564800,
+  "setObjAnimFrameTicks": 2147565156,
   "setDrawColor": 2147565172,
   "setPrimColor": 2147565212,
   "updateLightColour": 2147565252,
@@ -37508,20 +37649,28 @@
   "countTasksById": 2147585648,
   "waitForTaskById": 2147585704,
   "finishTask": 2147585772,
+  "setObjActiveFlag": 2147585832,
   "setTaskState": 2147585844,
   "spawnTask": 2147585900,
   "func_80018F90": 2147585936,
   "func_80018FC0": 2147585984,
+  "setActiveObjectValue": 2147586268,
+  "getObjectValue": 2147586284,
   "cancelTaskListHead": 2147586296,
   "taskListRemove": 2147586336,
   "cancelTask": 2147586564,
   "cancelTasksWithFlags": 2147586648,
   "cancelMatchingTasks": 2147586772,
+  "emptyYieldHook": 2147586912,
   "heapAllocGuarded": 2147586920,
   "resetTaskListHead": 2147586984,
   "armCurrentTaskRecord": 2147587016,
   "armTaskRecord": 2147587076,
+  "setValueAndSetFlag": 2147587148,
   "idleTaskLoop": 2147587164,
+  "setTaskValue": 2147587204,
+  "setWordPair": 2147587212,
+  "setVec3": 2147587224,
   "setIntParamRecord": 2147587240,
   "setRect": 2147587264,
   "releaseObject": 2147587296,
@@ -37532,7 +37681,10 @@
   "addVec3InPlace": 2147587764,
   "subVec3InPlace": 2147587800,
   "savePrevPosition": 2147587836,
+  "clearObjStateWord28": 2147587864,
   "rebuildObjMatrix": 2147587880,
+  "emptyCallbackE": 2147587968,
+  "noopInitStep": 2147587984,
   "advanceRandom": 2147587992,
   "randomFloat": 2147588024,
   "func_800197E8": 2147588072,
@@ -37580,6 +37732,7 @@
   "freeNodeList": 2147591640,
   "func_8001A5F4": 2147591668,
   "func_8001A5FC": 2147591676,
+  "animPushToChain": 2147591724,
   "animUnlinkFromChain": 2147591740,
   "animSetPlaybackChain": 2147591816,
   "func_8001A6B0": 2147591856,
@@ -37656,6 +37809,7 @@
   "func_8001C320": 2147599136,
   "setTextStateAndScissor": 2147599156,
   "func_8001C400": 2147599360,
+  "emptyCallbackF": 2147599392,
   "spriteCreate": 2147599400,
   "func_8001C444": 2147599428,
   "func_8001C490": 2147599504,
@@ -37690,6 +37844,7 @@
   "writeU32LE": 2147603848,
   "func_8001D594": 2147603860,
   "saveScreenshotBmp": 2147604008,
+  "saveTaskStackBase": 2147604528,
   "yieldCurrentTask": 2147604560,
   "func_8001D948": 2147604808,
   "func_8001D970": 2147604848,
@@ -37727,6 +37882,7 @@
   "func_8001E600": 2147608064,
   "func_8001E660": 2147608160,
   "copySlotWordsToShadow": 2147608488,
+  "setStickThreshold": 2147608544,
   "pollMergedControllers": 2147608560,
   "func_8001E800": 2147608576,
   "func_8001E890": 2147608720,
@@ -37755,6 +37911,7 @@
   "func_8001F170": 2147610992,
   "func_8001F1E0": 2147611104,
   "func_8001F2A0": 2147611296,
+  "noopTableStep": 2147611328,
   "isSaveSlotUsed": 2147611336,
   "countUsedSaveSlots": 2147611380,
   "getPakFreeSpace": 2147611520,
@@ -37908,6 +38065,7 @@
   "func_80024990": 2147633552,
   "func_800249F0": 2147633648,
   "getLevelEntryCenter": 2147633928,
+  "reserveDebugOverlayStack": 2147634048,
   "updateAmbientSounds": 2147634064,
   "func_80024CEC": 2147634412,
   "updateFocusSound": 2147634556,
@@ -37925,6 +38083,7 @@
   "func_80025108": 2147635464,
   "freeObjTextures": 2147635552,
   "updateObjTextureRefs": 2147635668,
+  "clearFrameRenderRefs": 2147635828,
   "drawObjIfVisible": 2147635852,
   "func_800252B0": 2147635888,
   "func_800252FC": 2147635964,
@@ -37993,6 +38152,7 @@
   "scrollTexCoords": 2147649060,
   "tintObjectVertices": 2147649212,
   "tintTexEntriesRed": 2147649448,
+  "clearRenderStateWord": 2147649584,
   "initRenderOrigin": 2147649600,
   "func_80028890": 2147649680,
   "updateFlareOcclusion": 2147649736,
@@ -38064,8 +38224,10 @@
   "func_8002AC90": 2147658896,
   "allocRenderStateBlock": 2147659072,
   "freeSpareHeapBlock": 2147659128,
+  "emptyCallbackG": 2147659168,
   "allocWorldBuffer": 2147659184,
   "freeDebrisObj": 2147659240,
+  "noopTableHandler": 2147659280,
   "initSwayEffects": 2147659296,
   "freeSwayEffects": 2147659492,
   "updateSwayScroll": 2147659532,
@@ -38115,6 +38277,7 @@
   "func_8002CCE0": 2147667168,
   "loadLevelDefFile": 2147667388,
   "func_8002CDF4": 2147667444,
+  "getWaitListCount": 2147667516,
   "initTeamActorStats": 2147667532,
   "mapRosterModelId": 2147667756,
   "spawnTeamActors": 2147667856,
@@ -38146,9 +38309,11 @@
   "setActorGroupValue": 2147671788,
   "setActorMoveSpeed": 2147671872,
   "func_8002DFD0": 2147672016,
+  "setActorHearing": 2147672076,
   "setVec3ValueIfValid": 2147672084,
   "func_8002E024": 2147672100,
   "func_8002E044": 2147672132,
+  "getActorWord738": 2147672140,
   "spawnAiActor": 2147672152,
   "func_8002E074": 2147672180,
   "func_8002E1C8": 2147672520,
@@ -38179,6 +38344,7 @@
   "func_8002E8FC": 2147674364,
   "func_8002E900": 2147674368,
   "func_8002E948": 2147674440,
+  "noopActorCallback": 2147674504,
   "updateObjSkeleton": 2147674512,
   "func_8002EA10": 2147674640,
   "func_8002EA68": 2147674728,
@@ -38194,6 +38360,7 @@
   "setObjPartPairAnim": 2147677136,
   "queueActorRumble": 2147677212,
   "updateFocusActorBounds": 2147677292,
+  "getRenderSubsystemValue": 2147677496,
   "func_8002F540": 2147677504,
   "scaleObjPartAnimByDifficulty": 2147677516,
   "findShortestPortalPath": 2147677648,
@@ -38264,10 +38431,13 @@
   "getGroupLastMember": 2147691716,
   "findTeamTargetActor": 2147691800,
   "findMatchingActorSlot": 2147692104,
+  "emptyFrameStub": 2147692208,
   "updateTeamZones": 2147692216,
   "updateTeamSkeletons": 2147692400,
   "zeroTeamLists": 2147692540,
   "clearTeamLists": 2147692584,
+  "noopTableEntry": 2147692780,
+  "emptyCallbackH": 2147692788,
   "getFirstFilledTeamSlot": 2147692796,
   "getObjPart2AnimKey": 2147692864,
   "getObjPart3AnimKey": 2147692896,
@@ -38282,6 +38452,7 @@
   "ensureObjPart2Anim": 2147693464,
   "startObjPart2FireAnim": 2147693548,
   "resetActorAnimParts": 2147693588,
+  "noopPartAnimHook": 2147693664,
   "startActorLadderPartAnims": 2147693672,
   "setLadderClimbAnims": 2147693744,
   "startActorAltPartAnims": 2147693816,
@@ -38380,6 +38551,7 @@
   "func_800370D0": 2147709136,
   "func_800371D0": 2147709392,
   "func_80037340": 2147709760,
+  "clearActorStateFields": 2147709816,
   "setActorChaseTarget": 2147709832,
   "func_80037390": 2147709840,
   "func_80037500": 2147710208,
@@ -38419,6 +38591,7 @@
   "func_80039120": 2147717408,
   "setDoneActionFlags": 2147717576,
   "markActionDone": 2147717604,
+  "getDoneActionFlagsLow": 2147717632,
   "getDoneActionHiFlags": 2147717648,
   "resetSceneStats": 2147717668,
   "resetTeamSpawnState": 2147717712,
@@ -38447,11 +38620,20 @@
   "getCurrentEntryFlag": 2147720148,
   "actorCanChase": 2147720180,
   "lookupNameCode": 2147720288,
+  "getWeaponObjState": 2147720612,
   "getSlotBestValue": 2147720624,
+  "getObjByteAt52": 2147720644,
+  "getSlotDefaultValue": 2147720656,
   "getWeaponFireRate": 2147720668,
   "getObjRating": 2147720680,
+  "getSlotStateByte": 2147720692,
+  "getByteField5E": 2147720704,
+  "getObjFloatAt60": 2147720716,
   "getEntryValue": 2147720728,
   "getSlotActorIndex": 2147720740,
+  "getWeaponFlag78": 2147720752,
+  "getItemBounceFlag": 2147720764,
+  "getObjWordAt80": 2147720776,
   "updateSlotBest": 2147720788,
   "slotHasValue": 2147720880,
   "fillWeaponSlots": 2147720952,
@@ -38556,6 +38738,7 @@
   "getCurrentTimeSec": 2147747936,
   "setSceneHandler": 2147747952,
   "resetSceneCallback": 2147747976,
+  "setSceneCallback": 2147748008,
   "resetCallbackHandler": 2147748032,
   "loadScreen": 2147748064,
   "endCurrentScene": 2147748624,
@@ -38599,6 +38782,7 @@
   "clearEffectList": 2147753484,
   "allocOwnedString": 2147753552,
   "freeOwnedString": 2147753652,
+  "loadTextPointer": 2147753688,
   "createColoredSprite": 2147753712,
   "func_80041F6C_overlay_001": 2147753836,
   "freeSpriteSlot": 2147753840,
@@ -38610,6 +38794,7 @@
   "invokeSlabCallback": 2147754796,
   "updateObjTree": 2147754832,
   "advanceAnimTimer": 2147755220,
+  "resetAnimTween": 2147755496,
   "copyObjTblEntry": 2147755512,
   "moveNodeToListHead": 2147755548,
   "objDetachChild": 2147755636,
@@ -38716,6 +38901,8 @@
   "func_80046180": 2147770752,
   "readToken": 2147770876,
   "func_800462B0": 2147771056,
+  "getObjWordAt50": 2147771280,
+  "copyWordToObjField50": 2147771292,
   "menuEntryFree": 2147771312,
   "func_800463D0": 2147771344,
   "removeMenuButton": 2147771364,
@@ -38874,6 +39061,7 @@
   "refreshSelectedObjChild": 2147794136,
   "refreshSelectionChild": 2147794200,
   "setKitSlotFromEntry": 2147794264,
+  "setWorldMenuValue": 2147794312,
   "setSelectionFromButton": 2147794328,
   "setRenderStateFromEntry": 2147794360,
   "setRenderStateAltFromEntry": 2147794388,
@@ -38945,6 +39133,7 @@
   "updateKitLoadout": 2147812724,
   "setMenuItemAndRefreshKit": 2147813440,
   "setMenuItemFromButton": 2147813480,
+  "setMenuValueFromButton": 2147813516,
   "adjustMenuField": 2147813536,
   "fillMenuSlots": 2147814488,
   "func_80050F08": 2147815176,
@@ -39238,6 +39427,7 @@
   "func_800635C8": 2147890632,
   "func_8006360C": 2147890700,
   "isValidPassword": 2147890736,
+  "clearObjPair": 2147891024,
   "accumulateSaveChecksum": 2147891036,
   "checksumMatches": 2147891164,
   "D_80063820": 2147891232,
@@ -39297,12 +39487,14 @@
   "func_80065C9C": 2147900572,
   "func_80065D4C": 2147900748,
   "func_80065DD0": 2147900880,
+  "getSeqFallbackBank": 2147900940,
   "lookupVoiceChannelId": 2147900952,
   "func_80065E34": 2147900980,
   "func_80065E38": 2147900984,
   "queueAudioEvent": 2147901044,
   "queueAudioCommand": 2147901080,
   "func_80065ECC": 2147901132,
+  "getCurrentVoiceBank": 2147901424,
   "findVoiceChannelValue": 2147901464,
   "findVoiceValue": 2147901564,
   "initAudioEventQueue": 2147901696,
@@ -39378,6 +39570,7 @@
   "clearAudioVoiceState": 2147909568,
   "readPackedValueToField": 2147909600,
   "readSeqChannelFlag": 2147909648,
+  "clearFlagB8AndPassValue": 2147909680,
   "readSeqEnvelope": 2147909692,
   "func_80068050": 2147909712,
   "func_80068090": 2147909776,
@@ -39385,31 +39578,50 @@
   "seqCmdTrackVolume": 2147909988,
   "func_80068170": 2147910000,
   "func_8006818C": 2147910028,
+  "storeS16ParamAndAdvance": 2147910216,
   "readBe16IntoActor": 2147910236,
   "readSpinEffectParams": 2147910272,
   "readEffectParams": 2147910384,
+  "resetStateAndReturn": 2147910500,
   "readPackedValueToFieldAC": 2147910516,
   "func_80068384": 2147910532,
+  "setObjByteB7AndReturn": 2147910564,
+  "readStreamByteToField": 2147910580,
+  "setObjByteBAAndReturn": 2147910596,
   "stepVolumeDelta": 2147910612,
   "func_800683E0": 2147910624,
   "func_80068424": 2147910692,
+  "setFlagD6AndPassValue": 2147910700,
+  "clearFieldD6": 2147910716,
+  "setObjByteD7AndReturn": 2147910728,
+  "clearFieldD7": 2147910744,
   "pushSeqCallFrame": 2147910756,
   "popStateEntry": 2147910864,
   "readActorThreeBytes": 2147911020,
+  "clearFlagCEReturn": 2147911060,
+  "setFlagAndPassValue": 2147911072,
+  "clearFieldD2": 2147911088,
+  "readStateByte": 2147911100,
+  "storeHalvedParamAndAdvance": 2147911120,
   "readSeqEntryRef": 2147911148,
+  "clearTaskGateReturn": 2147911220,
   "readPackedObjPosition": 2147911240,
   "func_80068690": 2147911312,
+  "readObjByteCAAndAdvance": 2147911352,
   "readRandomNoteBytesAlt": 2147911368,
   "readNoteRandomVolume": 2147911448,
   "readRandomNoteBytes": 2147911528,
+  "readObjByteBCAndAdvance": 2147911608,
   "seqCmdStartVoice": 2147911624,
   "func_80068810": 2147911696,
   "func_80068860": 2147911776,
   "stepVoiceVolume": 2147911832,
+  "readObjByteD4AndAdvance": 2147911892,
   "seqCmdStartSynFx": 2147911908,
   "func_80068910": 2147911952,
   "skipActorScriptCmd": 2147911976,
   "func_80068930": 2147911984,
+  "clearHalfFieldAC": 2147912088,
   "initAudioSynthPools": 2147912112,
   "func_800689D4": 2147912148,
   "alSynNew": 2147912200,
@@ -39436,12 +39648,14 @@
   "func_800692C0": 2147914432,
   "func_80069300": 2147914496,
   "updateDmaCache": 2147914756,
+  "getRomToRamAddrPtr": 2147914964,
   "romToRamAddr": 2147914976,
   "func_80069538": 2147915064,
   "dmaCacheGet": 2147915084,
   "func_80069560": 2147915104,
   "func_80069598": 2147915160,
   "func_800696A0": 2147915424,
+  "setAudioConfigValue": 2147915488,
   "initAudioSchedClient": 2147915500,
   "func_80069700": 2147915520,
   "func_80069744": 2147915588,
@@ -39462,6 +39676,7 @@
   "audioHeapAlloc": 2147916700,
   "getAudioHeapUsed": 2147916748,
   "func_80069BD4": 2147916756,
+  "getAudioHeapBase": 2147916772,
   "memsetBytes": 2147916784,
   "memmoveBytes": 2147916828,
   "computeAudioBufferSizes": 2147916944,
@@ -39634,6 +39849,8 @@
   "alSynSetPan": 2147941168,
   "synAllocFx": 2147941312,
   "func_8006FBF0": 2147941360,
+  "readAiLength": 2147941472,
+  "readAiStatus": 2147941488,
   "func_8006FCC8": 2147941576,
   "func_8006FD1C": 2147941660,
   "func_8006FD3C": 2147941692,
@@ -39789,6 +40006,7 @@
   "func_80074690": 2147960464,
   "func_800746D0": 2147960528,
   "proutSprintf": 2147960536,
+  "noopCallbackWithArg": 2147960612,
   "osCreateScheduler": 2147960640,
   "func_800747E0": 2147960800,
   "func_800747F0": 2147960816,
@@ -39871,12 +40089,13 @@
   "osDpSetNextBuffer": 2147967824,
   "osSpDeviceBusy": 2147967984,
   "readSpStatusReg": 2147968016,
-  "writeSpStatus": 2147968032,
+  "writeSpStatusReg": 2147968032,
   "__osSpSetPc": 2147968048,
   "__osSpRawStartDma": 2147968096,
   "func_80076470": 2147968112,
   "osViInit": 2147968352,
   "func_800765AC": 2147968428,
+  "getViContextBufferPtr": 2147968624,
   "siStatusBusy": 2147968640,
   "__osSiRawStartDma": 2147968672,
   "func_800766E8": 2147968744,
@@ -40354,15 +40573,15 @@
   "gSquadRouteIndex": 2148026384,
   "D_80084820": 2148026400,
   "D_80084870": 2148026480,
-  "D_80084874": 2148026484,
-  "D_80084878": 2148026488,
-  "D_8008487C": 2148026492,
-  "D_80084880": 2148026496,
+  "gSceneHandler": 2148026484,
+  "gSceneHandlerArg": 2148026488,
+  "gSceneCallback": 2148026492,
+  "gSceneCallbackArg": 2148026496,
   "gCurrentSceneObj": 2148026500,
   "gSceneLoadState": 2148026504,
   "gSceneLoadList": 2148026508,
-  "D_80084890": 2148026512,
-  "D_80084894": 2148026516,
+  "gCurSceneId": 2148026512,
+  "gNextSceneId": 2148026516,
   "debugScrollX": 2148026520,
   "gColorSampleCount": 2148026528,
   "gColorSampleList": 2148026532,
@@ -40551,7 +40770,7 @@
   "func_80085D00": 2148031744,
   "gSynFxParamCount": 2148031824,
   "gSynFxParamTable": 2148031828,
-  "gAudFuncs": 2148031868,
+  "gAudioFuncTable": 2148031868,
   "gAudPrevBuf": 2148031872,
   "kDegToRad": 2148031888,
   "randomState": 2148031904,
@@ -42956,7 +43175,6 @@
   "func_800C0288": 2148270728,
   "D_800C1BEC": 2148277228,
   "D_800C1BF0": 2148277232,
-  "D_800C1BF8": 2148277240,
   "D_800C1C50": 2148277328,
   "D_800C1F12": 2148278034,
   "D_800C1F16": 2148278038,
@@ -42981,7 +43199,6 @@
   "D_800CC9F0": 2148321776,
   "D_800CCE18": 2148322840,
   "D_800CCECC": 2148323020,
-  "D_800CCEF0": 2148323056,
   "func_800CE374": 2148328308,
   "func_800CE428": 2148328488,
   "func_800CE480": 2148328576,

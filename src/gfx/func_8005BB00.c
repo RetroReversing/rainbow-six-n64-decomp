@@ -12,7 +12,7 @@ typedef struct {
     s16 *m10;
 } Obj;
 
-void func_80005448(void);
+void clearCachedRenderRefs(void);
 void drawTexEntry(s32, f32, f32, f32, f32);
 void applyMaterialState(void *, s32);
 void setFont(s32);
@@ -50,7 +50,7 @@ void drawObjInfoRow(Obj *obj, f32 rowX, f32 rowY, s32 reserved, f32 alpha) {
     f32 halfW;
 
     iconH = getTexTable(D_8008993C)->h;
-    func_80005448();
+    clearCachedRenderRefs();
     gHudAlpha = (u8)(alpha * 255.0f);
     applyMaterialState(gHudMaterial, 1);
     drawTexEntry(D_8008993C, rowX, rowY, 1.0f, 1.0f);

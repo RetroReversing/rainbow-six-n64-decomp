@@ -24,10 +24,10 @@ typedef struct ModelObj {
     s16 idx;
 } ModelObj;
 
-s32 func_80011BEC(ModelObj *);
+s32 emptyModelPartHook(ModelObj *);
 ModelObj *allocModelObj(void);
 void freeNodeList(void **);
-void func_8001A62C(void **, ModelObj *);
+void animPushToChain(void **, ModelObj *);
 void initModelPart(ModelObj *, s16, s32, s16, void *, void *, void *);
 void pushHeapMode(s32);
 void popHeapMode(void);
@@ -53,7 +53,7 @@ void loadModelParts(void **list, ModelSlot *slots, s32 id) {
     entry = table->entries;
     for (i = 0; i < table->count; i++) {
         obj = allocModelObj();
-        func_8001A62C(list, obj);
+        animPushToChain(list, obj);
         idx = entry->idx;
         type = entry->type;
         p1 = (u8 *)table + entry->off1;
@@ -71,7 +71,7 @@ void loadModelParts(void **list, ModelSlot *slots, s32 id) {
         }
         initModelPart(obj, type, table->base, entry->param, ptr, p1, p2);
         obj->idx = idx;
-        func_80011BEC(obj);
+        emptyModelPartHook(obj);
         entry++;
     }
 }

@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 void clearLevelCounters(void); /* matched callee */
 M2C_UNK drawRenderSlot(M2C_UNK);                     /* extern */
-M2C_UNK func_80005448();                            /* extern */
+M2C_UNK clearCachedRenderRefs();                            /* extern */
 M2C_UNK drawItemSprites();                            /* extern */
 M2C_UNK setDebugCounter(M2C_UNK, M2C_UNK *, s16);     /* extern */
 M2C_UNK gfxSetScissor(s32);                         /* extern */
@@ -48,12 +48,12 @@ extern M2C_UNK D_8008A2E8;
         drawObjGroup(0);
         gfxSetScissor(gCurViewport);
         drawActorList();
-        func_80005448();
+        clearCachedRenderRefs();
         drawRenderSlot(0);
         drawRenderSlot(1);
         drawRenderSlot(2);
         drawObjGroup(1);
-        func_80005448();
+        clearCachedRenderRefs();
         gfxSetScissor(gCurViewport);
         drawItemSprites();
         drawRenderSlot(3);

@@ -3,7 +3,7 @@
 extern void *slabAlloc(s32, void *);
 extern void osAssertFail(void *, void *, s32);
 extern s32 createEffectTimer(void);
-extern void func_800425E8(void *, s16);
+extern void resetAnimTween(void *, s16);
 extern s32 D_8008C524;
 extern s32 D_8008C528;
 extern s32 invokeSlabCallback;
@@ -20,7 +20,7 @@ extern s32 drawBorderRect;
     ((s32 *)obj)[4] = 0;
     ((s32 *)obj)[5] = 0;
     *(s16 *)((u8 *)obj + 0x18) = 0;
-    func_800425E8(obj, 0);
+    resetAnimTween(obj, 0);
     if (ownerId == 0) {
         osAssertFail(&D_8008C524, &D_8008C528, 0x13);
     }

@@ -38,14 +38,14 @@ typedef struct {
 void initNodePool(s32);
 void resetItemTable(s32);
 CamObj *createCameraObj(char *, s32);
-void func_8000B7C0(CamObj *, s32);
+void setCameraPoolId(CamObj *, s32);
 void updateChaseCamera(void);
 void updateSfxEmitterPans(void);
 void resetWorldSlots(void);
 void updateDebugMenu(void);
 void clearRenderSlotHeads(void);
 View *allocCamera(s32, s32, s32, s32);
-void func_800135E4(View *, void *);
+void setCameraWordAtB8(View *, void *);
 void setVideoConfig(s32, s32, s32, s32);
 void reallocRenderBuffers(s32);
 void initVideoMode(void);
@@ -245,20 +245,20 @@ extern s32 D_800EACB0;         /* gWorld + 0x7D00 */
             gDebugObj[i]->f18C = 0;
         }
         registerCallback(updateChaseCamera, gDebugObj[i]);
-        func_8000B7C0(gDebugObj[i], D_800C1BEC);
+        setCameraPoolId(gDebugObj[i], D_800C1BEC);
     }
 
     D_800E85D4 = createCameraObj(D_80087DC0, 0x1B8);
     nodeListPushFront(&D_800C1C50, D_800E85D4);
-    func_8000B7C0(D_800E85D4, D_800EACB0);
+    setCameraPoolId(D_800E85D4, D_800EACB0);
 
     for (i = 0; i < gCamViewCount; i++) {
         if (gCamViews[i] != NULL && D_800BF748[i] != NULL) {
-            func_800135E4(gCamViews[i], D_800BF748[i]);
+            setCameraWordAtB8(gCamViews[i], D_800BF748[i]);
         }
     }
 
-    func_800135E4(D_800CC9F0, D_800C1C50);
+    setCameraWordAtB8(D_800CC9F0, D_800C1C50);
     hudInit();
     registerCallback(updateAiTimersAndTick, NULL);
     registerCallback(updateTeamSkeletons, NULL);

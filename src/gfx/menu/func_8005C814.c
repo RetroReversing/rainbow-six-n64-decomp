@@ -113,7 +113,7 @@ extern void setTextScale(f32, f32);
 extern void drawText(const char *);
 extern s32 pollLevelState(s32);
 extern void setDoneActionFlags(s32);
-extern s32 func_80039200(void);
+extern s32 getDoneActionFlagsLow(void);
 extern s32 getDoneActionHiFlags(void);
 extern f32 getAnimClock(void);
 extern f32 getAnimRampFraction(f32 *, f32, f32);
@@ -246,7 +246,7 @@ extern s32 sprintf(char *, const char *, ...);
                 drawText(getTextById(D_8008A2A8));
             }
         } else {
-            s32 flags = func_80039200();
+            s32 flags = getDoneActionFlagsLow();
             setTextPos((f32)x, (f32)y);
             drawText(getTextById(D_8008A264));
             setTextPos((f32)x, (f32)(iy + 0x24));

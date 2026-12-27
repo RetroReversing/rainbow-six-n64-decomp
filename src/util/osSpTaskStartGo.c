@@ -22,12 +22,12 @@
 /* identical to func_80033DAC in WORMS ARMAGEDDON (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osSpTaskStartGo in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 s32 osSpDeviceBusy(void);
-void writeSpStatus(u32 value);
+void writeSpStatusReg(u32 value);
 
 /* Starts the RSP: waits until it is no longer halted or busy, then writes 0x125 to SP_STATUS. */
 /* Starts the RSP: waits until it is no longer busy, then writes 0x125 to SP_STATUS (0xA4040010). */ void osSpTaskStartGo(void) {
     do {
 
     } while (osSpDeviceBusy() != 0);
-    writeSpStatus(0x125);
+    writeSpStatusReg(0x125);
 }
