@@ -21,7 +21,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_80066574_arg0` | 89 | 224 bytes | 0 | 32: `func_800651FC`, `func_800654F0`, `func_800658D8`, `func_800659A4`, `func_80065A24`, … |
 | `S_func_8003E9C4_arg1` | 11 | 44 bytes | 0 | 25: `func_8002E058`, `func_8003E9C4`, `func_8003EB28`, `func_8003EC00`, `func_8003EC48`, … |
 | `S_func_8001A688_arg0` | 15 | 68 bytes | 0 | 22: `func_8001A688`, `func_8001A70C`, `func_8001A760`, `func_8001A7AC`, `func_8001A7F8`, … |
-| `S_func_80044E98_arg0` | 10 | 84 bytes | 0 | 21: [func\_800443E0](../src/code_8003D330/func_800443E0.c "[[func_800443E0]]"), `func_80044FB8`, `func_80044FF8`, `func_800451D8`, [func\_80048D30](../src/code_8003D330_048C7C/func_80048D30.c "[[func_80048D30]]"), … |
+| `S_func_80044E98_arg0` | 10 | 84 bytes | 0 | 21: [func\_800443E0](../src/code_8003D330/func_800443E0.c "[[func_800443E0]]"), `func_80044FB8`, `func_80044FF8`, `func_800451D8`, `func_80048D30`, … |
 | `S_func_800133C0_arg0` | 23 | 188 bytes | 0 | 20: `func_8000B12C`, `func_80012480`, `func_800133C0`, [func\_800135D0](../src/code_80001088_text_2120_0141D0/func_800135D0.c "[[func_800135D0]]"), [func\_800135DC](../src/code_80001088_text_2120_0141DC/func_800135DC.c "[[func_800135DC]]"), … |
 | `S_func_800083E0_arg0` | 24 | 164 bytes | 0 | 19: `func_80006D8C`, `func_800083E0`, `func_8000A6DC`, `func_8000ACA0`, `func_8000AE24`, … |
 | `S_func_80024F4C_arg1` | 17 | 92 bytes | 0 | 19: `func_8000779C`, `func_8000E078`, `func_80011FC8`, `func_80012480`, `func_800233F0`, … |
@@ -41,11 +41,11 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_80086EA0` | 11 | 48 bytes | 0 | 10: `func_80070100`, `func_80070140`, `func_80070318`, [osViSetEvent](../src/gfx/vi/osViSetEvent.c "[[osViSetEvent]]"), [osViSetMode](../src/gfx/vi/osViSetMode.c "[[osViSetMode]]"), … |
 | `S_func_80025BB0_ret` | 3 | 12 bytes | 0 | 10: `func_80006D8C`, `func_800075E0`, `func_80025BB0`, `func_80025C1C`, `func_8002623C`, … |
 | `S_func_8004A6F4_arg3` | 3 | 12 bytes | 0 | 10: `func_8004A478`, `func_8004A788`, `func_8004AC38`, `func_8004AEF0`, `func_80058128`, … |
-| `S_func_8000F288_arg0` | 4 | 16 bytes | 0 | 9: `func_8000F288`, `func_8000F2E0`, `func_800180B0`, `func_800184C0`, [func\_80018650](../src/code_80001088_text_2120_019250/func_80018650.c "[[func_80018650]]"), … |
+| `S_func_8000F288_arg0` | 4 | 16 bytes | 0 | 9: `func_8000F288`, `func_8000F2E0`, `func_800180B0`, `func_800184C0`, `func_80018650`, … |
 | `S_func_80048440_arg0` | 38 | 114 bytes | 0 | 8: `func_800559C8`, [func\_80056CBC](../src/code_80056C84/func_80056CBC.c "[[func_80056CBC]]"), [func\_80056CC4](../src/code_80056C84/func_80056CC4.c "[[func_80056CC4]]"), [func\_80056CD0](../src/code_80056C84/func_80056CD0.c "[[func_80056CD0]]"), `func_80056CD8`, … |
 | `S_func_80041780_arg0` | 14 | 64 bytes | 0 | 8: `func_80041854`, `func_800418D8`, `func_80041AB4`, `func_80042350`, `func_800424D4`, … |
 | `S_osPfsInitPak_arg1` | 13 | 102 bytes | 0 | 8: `osPfsInitPak`, `osPfsRepairId`, `__osRepairPackId`, `__osCheckPackId`, `__osGetId`, … |
-| `S_func_8001A5C0_arg0` | 11 | 68 bytes | 0 | 8: `func_8001A4E0`, [func\_8001A598](../src/code_80001088_text_2120_01B198/func_8001A598.c "[[func_8001A598]]"), `func_8001A5C0`, `func_8001A5D8`, [func\_8001A62C](../src/code_80001088_text_2120_01B22C/func_8001A62C.c "[[func_8001A62C]]"), … |
+| `S_func_8001A5C0_arg0` | 11 | 68 bytes | 0 | 8: `func_8001A4E0`, `func_8001A598`, `func_8001A5C0`, `func_8001A5D8`, [func\_8001A62C](../src/code_80001088_text_2120_01B22C/func_8001A62C.c "[[func_8001A62C]]"), … |
 | `S_func_8003BAD0_ret` | 9 | 27 bytes | 0 | 8: `func_8003A7A0`, `func_8003A7F0`, `func_8003A840`, `func_8003B004`, `func_8003B750`, … |
 | `S___scMain_arg0` | 9 | 644 bytes | 0 | 8: `__scMain`, [\_\_scHandleRetrace](../progress/src/__scHandleRetrace.c "[[__scHandleRetrace]]"), [\_\_scHandleRSP](../progress/src/__scHandleRSP.c "[[__scHandleRSP]]"), [\_\_scHandleRDP](../progress/src/__scHandleRDP.c "[[__scHandleRDP]]"), [\_\_scAppendList](../progress/src/__scAppendList.c "[[__scAppendList]]"), … |
 | `S_osPfsAllocateFile_arg0` | 8 | 102 bytes | 0 | 8: `osPfsAllocateFile`, [\_\_osPfsDeclearPage](../progress/src/__osPfsDeclearPage.c "[[__osPfsDeclearPage]]"), [\_\_osClearPage](../progress/src/__osClearPage.c "[[__osClearPage]]"), `osPfsDeleteFile`, `__osPfsReleasePages`, … |
@@ -56,7 +56,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_80026508_ret` | 8 | 16 bytes | 0 | 7: `func_80025C1C`, `func_8002623C`, `func_80026508`, `func_80026864`, `func_8002716C`, … |
 | `S_func_8002E2DC_arg0` | 7 | 84 bytes | 0 | 7: `func_8002E2DC`, [func\_80031010](../src/code_80001088_text_2120_031C10/func_80031010.c "[[func_80031010]]"), `func_8003249C`, `func_8003E668`, [func\_8003E694](../src/code_8003D330/func_8003E694.c "[[func_8003E694]]"), … |
 | `S_alSynAllocVoice_arg1` | 6 | 28 bytes | 0 | 7: [alSynAllocVoice](../progress/src/alSynAllocVoice.c "[[alSynAllocVoice]]"), [alSynStopVoice](../progress/src/alSynStopVoice.c "[[alSynStopVoice]]"), [alSynStartVoice](../progress/src/alSynStartVoice.c "[[alSynStartVoice]]"), [alSynSetPitch](../progress/src/alSynSetPitch.c "[[alSynSetPitch]]"), [alSynSetVol](../progress/src/alSynSetVol.c "[[alSynSetVol]]"), … |
-| `S_func_80045EE8_arg0` | 5 | 88 bytes | 0 | 7: [func\_80045EE8](../src/code_8003D330/func_80045EE8.c "[[func_80045EE8]]"), [func\_80045F10](../src/code_8003D330/func_80045F10.c "[[func_80045F10]]"), [func\_80045F38](../src/code_8003D330/func_80045F38.c "[[func_80045F38]]"), `func_80045F50`, `func_80045F68`, … |
+| `S_func_80045EE8_arg0` | 5 | 88 bytes | 0 | 7: `func_80045EE8`, `func_80045F10`, [func\_80045F38](../src/code_8003D330/func_80045F38.c "[[func_80045F38]]"), `func_80045F50`, `func_80045F68`, … |
 | `S_func_80044CF4_arg0` | 2 | 16 bytes | 0 | 7: [func\_800443E0](../src/code_8003D330/func_800443E0.c "[[func_800443E0]]"), `func_80044CF4`, `func_80044F38`, `func_80044F70`, `func_8004507C`, … |
 | `S_func_80056C84_arg0` | 47 | 144 bytes | 0 | 6: `func_80056C84`, `func_80056C90`, `func_80056D98`, [func\_80056FE4](../src/code_80056C84/func_80056FE4.c "[[func_80056FE4]]"), `func_80057AD0`, … |
 | `S_func_800417A0_arg0` | 12 | 52 bytes | 0 | 6: `func_800416E0`, `func_800417A0`, `func_800417EC`, `func_8004188C`, `func_800418D0`, … |
@@ -105,7 +105,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_80069404_ret` | 5 | 20 bytes | 0 | 3: `func_80069404`, `func_800694E0`, `func_8006954C` |
 | `S_alSaveNew_arg0` | 5 | 28 bytes | 0 | 3: [alSaveNew](../progress/src/alSaveNew.c "[[alSaveNew]]"), [alSaveParam](../progress/src/alSaveParam.c "[[alSaveParam]]"), [alAudioFrame](../progress/src/alAudioFrame.c "[[alAudioFrame]]") |
 | `S_func_8001B998_arg0` | 4 | 16 bytes | 0 | 3: `func_8001B544`, `func_8001BA10`, `func_8001BBB4` |
-| `S_func_80039AF4_arg0` | 4 | 2,336 bytes | 0 | 3: `func_80028D60`, `func_80039AF4`, [func\_80039B14](../src/code_80001088_text_2120_03A714/func_80039B14.c "[[func_80039B14]]") |
+| `S_func_80039AF4_arg0` | 4 | 2,336 bytes | 0 | 3: `func_80028D60`, `func_80039AF4`, `func_80039B14` |
 | `S_func_800146E4_arg0` | 3 | 24 bytes | 0 | 3: `func_80014644`, `func_800146E4`, `func_80014758` |
 | `S_func_80007E38_arg1` | 3 | 12 bytes | 0 | 3: `func_80007E38`, `func_80017D10`, `func_80026A44` |
 | `S_func_80007CD0_arg2` | 3 | 12 bytes | 0 | 3: `func_80007E38`, `func_800361CC`, `func_80036494` |
@@ -130,7 +130,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8000AE60_ret` | 10 | 68 bytes | 0 | 2: `func_8000AE60`, `func_8003A624` |
 | `S__decodeChunk_arg0` | 10 | 40 bytes | 0 | 2: [alAdpcmPull](../progress/src/alAdpcmPull.c "[[alAdpcmPull]]"), [\_decodeChunk](../progress/src/_decodeChunk.c "[[_decodeChunk]]") |
 | `S_func_80043700_arg1` | 9 | 44 bytes | 0 | 2: `func_80043480`, `func_80043700` |
-| `S_func_8004A6F4_arg0` | 9 | 44 bytes | 0 | 2: `func_8004A640`, [func\_8004A6F4](../src/code_8003D330_048C7C/func_8004A6F4.c "[[func_8004A6F4]]") |
+| `S_func_8004A6F4_arg0` | 9 | 44 bytes | 0 | 2: `func_8004A640`, `func_8004A6F4` |
 | `S_func_800625D0_arg1` | 9 | 44 bytes | 0 | 2: `func_800625D0`, `func_80062850` |
 | `S_func_8001D4C0_arg0` | 7 | 36 bytes | 0 | 2: `func_8001D4C0`, `func_8003F07C` |
 | `S_osEPiStartDma_arg1` | 7 | 24 bytes | 0 | 2: `func_8006954C`, [osEPiStartDma](../progress/src/osEPiStartDma.c "[[osEPiStartDma]]") |
@@ -142,7 +142,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_80086A50` | 4 | 16 bytes | 0 | 2: `func_8000EBD0`, `func_80014338` |
 | `S_func_8000F034_arg0` | 4 | 16 bytes | 0 | 2: `func_8000F100`, `func_80017EF0` |
 | `S_func_800146E4_ret` | 4 | 16 bytes | 0 | 2: `func_800146E4`, `func_80014758` |
-| `S_func_8002DCF0_arg0` | 4 | 1,988 bytes | 0 | 2: [func\_8002DCF0](../src/code_80001088_text_2120_02E8F0/func_8002DCF0.c "[[func_8002DCF0]]"), `func_8002DD18` |
+| `S_func_8002DCF0_arg0` | 4 | 1,988 bytes | 0 | 2: `func_8002DCF0`, `func_8002DD18` |
 | `S_func_8002E88C_ret` | 4 | 1,884 bytes | 0 | 2: `func_8002E058`, `func_8002E88C` |
 | `S_D_8007E6B0` | 4 | 40 bytes | 0 | 2: `func_80029190`, `func_8002EDC4` |
 | `S_func_8003D468_ret` | 4 | 32 bytes | 0 | 2: `func_8003D468`, `func_8003D540` |
