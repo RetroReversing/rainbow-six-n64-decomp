@@ -9,7 +9,7 @@ The compiler and flags each function is built with today. Matched functions are 
 | Compiler | Flags | Functions | Matched |
 | --- | --- | --- | --- |
 | KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O2 -g` | 1,123: `func_80004E3C`, [func\_80004EB0](../src/code_80001088_text_2120_005AB0/func_80004EB0.c "[[func_80004EB0]]"), `func_80004ED8`, `func_80005038`, `func_80005090`, … | 1,123 |
-| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O2` | 800: `func_80004BF0`, [func\_80004E2C](../src/code_80001088_text_2120_005A2C/func_80004E2C.c "[[func_80004E2C]]"), [func\_80004E34](../src/code_80001088_text_2120_005A2C/func_80004E34.c "[[func_80004E34]]"), [func\_80004E88](../src/code_80001088_text_2120_005A88/func_80004E88.c "[[func_80004E88]]"), `func_800051F4`, … | 609 |
+| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O2` | 800: `func_80004BF0`, [func\_80004E2C](../src/code_80001088_text_2120_005A2C/func_80004E2C.c "[[func_80004E2C]]"), [func\_80004E34](../src/code_80001088_text_2120_005A2C/func_80004E34.c "[[func_80004E34]]"), `func_80004E88`, `func_800051F4`, … | 609 |
 | KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g` | 18: `func_8000F384`, `func_800144E0`, `func_80018EEC`, [func\_8001945C](../src/code_80001088_text_2120_01A05C/func_8001945C.c "[[func_8001945C]]"), `func_8001989C`, … | 18 |
 | KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O1` | 11: `func_8001A63C`, `func_8001E498`, `func_80025770`, `func_8006203C`, `func_8007A58C`, … | 11 |
 | SN64 GCC 2.7.2 (0001 + 0004 assembler) | `-G0 -mips3 -O2 -mgas -meb -mhard-float` | 10: `func_8000B12C`, `func_80012B0C`, `func_80012B70`, `func_80012BA0`, `func_8001800C`, … | 10 |
