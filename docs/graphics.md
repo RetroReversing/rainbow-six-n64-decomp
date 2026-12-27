@@ -35,7 +35,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x800546E8` | `func_800546E8` |  | Calls guMtxIdent, guOrtho | Matched C |
 | `0x80055668` | `func_80055668` |  | Calls guOrtho | Matched C |
 | `0x80056D98` | `func_80056D98` |  | Calls guMtxCatL, guMtxIdent, guOrtho and 3 more | Matched C |
-| `0x80070318` | [func\_80070318](../src/code_8005D740/func_80070318.c "[[func_80070318]]") |  | Calls __osViSwapContext | Matched C |
+| `0x80070318` | `func_80070318` |  | Calls __osViSwapContext | Matched C |
 
 ## Library functions
 

@@ -36,7 +36,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x80068A08` | `func_80068A08` |  | Calls alAuxBusNew, alEnvmixerNew, alEnvmixerParam and 9 more | Matched C |
 | `0x80068D68` | [func\_80068D68](../src/code_8005D740/func_80068D68.c "[[func_80068D68]]") |  | Calls alFxParamHdl, alFxPull, alHeapDBAlloc | Matched C |
 | `0x80069890` | `func_80069890` |  | Calls osAiSetFrequency | Matched C |
-| `0x800699C8` | [func\_800699C8](../src/code_8005D740/func_800699C8.c "[[func_800699C8]]") |  | Calls alAudioFrame | Matched C |
+| `0x800699C8` | `func_800699C8` |  | Calls alAudioFrame | Matched C |
 | `0x80069B50` | `func_80069B50` |  | Calls alHeapInit | Matched C |
 | `0x80069B9C` | `func_80069B9C` |  | Calls alHeapDBAlloc | Matched C |
 | `0x8006D580` | [\_pullSubFrame](../progress/src/_pullSubFrame.c "[[_pullSubFrame]]") |  | Calls _getRate | Matched C |
