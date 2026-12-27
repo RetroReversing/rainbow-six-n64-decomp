@@ -22,5 +22,5 @@ Every byte of the game file by what it holds, unknown parts included.
 | repeated bytes | 1,695 | 1,259,260 bytes | 1: `func_80022AAC` |
 | code | 1,982 | 476,916 bytes | 1,425: `func_80004BF0`, `func_80004E3C`, [func\_80004EB0](../src/code_80001088_text_2120_005AB0/func_80004EB0.c "[[func_80004EB0]]"), `func_80004ED8`, [func\_80005038](../src/code_80001088_text_2120_005C38/func_80005038.c "[[func_80005038]]"), … |
 | strings | 7 | 224,913 bytes | 1: `func_800160AC` |
-| data | 11 | 4,304 bytes | 5: `func_8000C66C`, `func_800160AC`, [func\_80016300](../src/code_80001088_text_2120_016F00/func_80016300.c "[[func_80016300]]"), [func\_800697B0](../src/code_8005D740/func_800697B0.c "[[func_800697B0]]"), `func_800699C8` |
+| data | 11 | 4,304 bytes | 5: `func_8000C66C`, `func_800160AC`, [func\_80016300](../src/code_80001088_text_2120_016F00/func_80016300.c "[[func_80016300]]"), `func_800697B0`, `func_800699C8` |
 | container | 5 | 80 bytes | 0 |
