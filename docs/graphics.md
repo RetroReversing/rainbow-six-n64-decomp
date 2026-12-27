@@ -31,10 +31,10 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x80014338` | [func\_80014338](../src/code_80001088_text_2120_014F38/func_80014338.c "[[func_80014338]]") |  | Calls osViSetMode, osViSetSpecialFeatures | Matched C |
 | `0x8001498C` | `func_8001498C` |  | Calls osViSetSpecialFeatures | Not matched yet |
 | `0x8004058C` | `func_8004058C` |  | Calls guOrtho | Matched C |
-| `0x80054170` | [func\_80054170](../src/code_8004D8B0/func_80054170.c "[[func_80054170]]") |  | Calls guMtxIdent, guOrtho | Matched C |
+| `0x80054170` | `func_80054170` |  | Calls guMtxIdent, guOrtho | Matched C |
 | `0x800546E8` | `func_800546E8` |  | Calls guMtxIdent, guOrtho | Matched C |
-| `0x80055668` | [func\_80055668](../src/code_8004D8B0/func_80055668.c "[[func_80055668]]") |  | Calls guOrtho | Matched C |
-| `0x80056D98` | [func\_80056D98](../src/code_80056C84/func_80056D98.c "[[func_80056D98]]") |  | Calls guMtxCatL, guMtxIdent, guOrtho and 3 more | Matched C |
+| `0x80055668` | `func_80055668` |  | Calls guOrtho | Matched C |
+| `0x80056D98` | `func_80056D98` |  | Calls guMtxCatL, guMtxIdent, guOrtho and 3 more | Matched C |
 | `0x80070318` | [func\_80070318](../src/code_8005D740/func_80070318.c "[[func_80070318]]") |  | Calls __osViSwapContext | Matched C |
 
 ## Library functions
