@@ -10,7 +10,7 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | --- | --- | --- | --- | --- | --- | --- |
 | `entry` | `0x00001000` | `0x80000400` | 80 bytes |  | 0 | 0 |
 | `main` | `0x00001050` | `0x80000450` | 3,128 bytes |  | 0 | 0 |
-| `code_80001088` | `0x00001C88` | `0x80001088` | 246,440 bytes |  | 976: `func_80004BF0`, [func\_80004E2C](../src/code_80001088_text_2120_005A2C/func_80004E2C.c "[[func_80004E2C]]"), [func\_80004E34](../src/code_80001088_text_2120_005A2C/func_80004E34.c "[[func_80004E34]]"), `func_80004E3C`, `func_80004E88`, … | 919 |
+| `code_80001088` | `0x00001C88` | `0x80001088` | 246,440 bytes |  | 976: `func_80004BF0`, `func_80004E2C`, `func_80004E34`, `func_80004E3C`, `func_80004E88`, … | 919 |
 | `code_8003D330` | `0x0003DF30` | `0x8003D330` | 66,936 bytes |  | 321: `func_8003D330`, `func_8003D468`, `func_8003D540`, `func_8003D5A4`, `func_8003D5DC`, … | 307 |
 | `code_8004D8B0` | `0x0004E4B0` | `0x8004D8B0` | 37,844 bytes |  | 134: `func_8004D8B0`, `func_8004D940`, `func_8004D9CC`, `func_8004DBE4`, `func_8004DC0C`, … | 123 |
 | `code_80056C84` | `0x00057884` | `0x80056C84` | 27,324 bytes |  | 64: `func_80056C84`, `func_80056C90`, `func_80056C9C`, [func\_80056CBC](../src/code_80056C84/func_80056CBC.c "[[func_80056CBC]]"), `func_80056CC4`, … | 54 |

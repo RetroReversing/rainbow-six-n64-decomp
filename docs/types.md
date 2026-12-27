@@ -28,7 +28,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_0007E310` | 39 | 64 bytes | 4 | 17: `func_80006270`, `func_800064C4`, `func_80006760`, `func_800069E4`, `func_80006CF0`, … |
 | `S_func_80024F20_arg0` | 26 | 113 bytes | 0 | 16: `func_8000A6DC`, `func_800233F0`, `func_80023788`, `func_80023C6C`, `func_8002486C`, … |
 | `S_func_8001C1CC_arg0` | 20 | 72 bytes | 1 | 16: `func_8001C1CC`, `func_8001C334`, `func_8001C6C8`, `func_8001C6EC`, `func_8001C704`, … |
-| `S_func_80007CD0_arg1` | 15 | 148 bytes | 0 | 15: `func_80007CD0`, `func_8000B230`, [func\_80039DA4](../src/code_80001088_text_2120_03A9A4/func_80039DA4.c "[[func_80039DA4]]"), `func_80039DB0`, `func_80039DDC`, … |
+| `S_func_80007CD0_arg1` | 15 | 148 bytes | 0 | 15: `func_80007CD0`, `func_8000B230`, `func_80039DA4`, `func_80039DB0`, `func_80039DDC`, … |
 | `S_func_8004A640_arg0` | 16 | 68 bytes | 0 | 14: `func_8004A788`, `func_8004AC38`, `func_80057DE0`, `func_80058018`, `func_80058064`, … |
 | `S_func_8003EA6C_arg0` | 4 | 88 bytes | 0 | 14: `func_8003EB28`, `func_8003EC00`, `func_8003EC48`, `func_8004A478`, `func_8004A788`, … |
 | `S_func_800689B0_arg0` | 19 | 76 bytes | 0 | 13: `func_80068A08`, `func_80068CD4`, `func_80068EB4`, `func_80069234`, `alFxParamHdl`, … |
