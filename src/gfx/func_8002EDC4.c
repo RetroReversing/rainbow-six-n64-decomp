@@ -58,7 +58,7 @@ extern void drawObjModel(Obj *, void *);
 extern void projectBoxToScreen(Box *, f32 *, f32);
 extern s32 aabbOverlapXY(f32 *, void *);
 extern Model *getObjPart(Obj *, s16);
-extern void *func_80014580(s32);
+extern void *allocMatrixSlots(s32);
 extern void floatMtxToFixed(f32 *, void *);
 extern void drawObjIfVisible(DrawObj *, s32);
 extern void updateActorVisibility(Obj *);
@@ -100,7 +100,7 @@ void drawActorModel(Obj *actor, void *camera) {
                 boneMtx = actor->mtxBuf;
             } else {
                 actor->mtxFrame = gFrameCount;
-                boneMtx = func_80014580(boneCount);
+                boneMtx = allocMatrixSlots(boneCount);
                 {
                     f32 (*dst)[4][4] = boneMtx;
                     Bone *b = model->bones;

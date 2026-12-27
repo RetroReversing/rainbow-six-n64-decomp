@@ -21,11 +21,11 @@ typedef struct Viewport {
 
 extern Obj *gCurObj;
 extern Viewport *gCurViewport;
-extern s32 D_800BDAF0;
+extern s32 gForceMaterialResync;
 extern Viewport gViewports[5];
 
-void func_800135EC(Viewport *vp);
-void func_80013CD4(Viewport *vp);
+void beginViewport(Viewport *vp);
+void emitRdpPipeSync(Viewport *vp);
 void emitViewportMatrixAndRunHooks(void *model, Viewport *vp, Obj *obj);
 void beginRenderFrame(void);
 void finishViewportRender(void);
@@ -38,9 +38,9 @@ void finishViewportRender(void);
     for (viewIndex = 0; viewIndex < 5; viewIndex++) {
         if (gViewports[viewIndex].flags & 1) {
             gCurViewport = &gViewports[viewIndex];
-            func_800135EC(gCurViewport);
+            beginViewport(gCurViewport);
             listNode = gCurViewport->list;
-            D_800BDAF0 = 1;
+            gForceMaterialResync = 1;
             while (listNode != NULL) {
                 gCurObj = listNode->obj;
                 if (gCurObj != NULL && (gCurObj->flags & 1) && gCurObj->model != NULL) {
@@ -48,7 +48,7 @@ void finishViewportRender(void);
                 }
                 listNode = listNode->next;
             }
-            func_80013CD4(gCurViewport);
+            emitRdpPipeSync(gCurViewport);
         }
     }
     finishViewportRender();

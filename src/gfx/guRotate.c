@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to guRotate in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to findFreePakSlot in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80067DEC in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -65,4 +65,3 @@ f32 sinRad(f32); f32 cosRad(f32);
     r[0][1] = xyOneMinusCos + (unitZ * sinA);
     guMtxF2L(r, m);
 }
-

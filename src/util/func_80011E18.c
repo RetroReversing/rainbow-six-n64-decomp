@@ -21,13 +21,13 @@ typedef struct {
 void drawDebugMenu(void);
 void drawDebugOverlay(void);
 void drawDebugStats(void);
-void func_800127B8(void);
-void func_800127D8(void);
+void updateDebugSoundTest(void);
+void drawMidiScoreMenuPage(void);
 void updateDebugCameras(void);
-void func_80012890(void);
+void updateOptionsAndLighting(void);
 void drawLevelDebugOverlay(void);
 void setFont(s32);
-void spriteSetScale(f32, f32);
+void setTextScale(f32, f32);
 void heapScan(s32);
 
 extern s32 gDebugPage;
@@ -58,7 +58,7 @@ extern StateE2 gWorld;
             }
         }
         setFont(menuFont);
-        spriteSetScale(1.0f, 1.0f);
+        setTextScale(1.0f, 1.0f);
         switch (gDebugPage) {
         case 0:
             break;
@@ -78,13 +78,13 @@ extern StateE2 gWorld;
             updateDebugCameras();
             break;
         case 6:
-            func_80012890();
+            updateOptionsAndLighting();
             break;
         case 7:
-            func_800127B8();
+            updateDebugSoundTest();
             break;
         case 8:
-            func_800127D8();
+            drawMidiScoreMenuPage();
             break;
         }
     }

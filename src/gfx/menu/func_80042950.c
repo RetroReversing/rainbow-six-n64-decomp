@@ -1,7 +1,7 @@
 #include "common_local_source_940597838905.h"
 
-extern s32 func_8004232C;
-extern s32 func_80042A2C;
+extern s32 invokeSlabCallback;
+extern s32 releaseKitSlotTexture;
 extern s32 drawKitSlot;
 void *createEffectTimer(void);
 void func_800425E8(void *, s16);
@@ -29,8 +29,8 @@ typedef struct {
     Obj *slot;
     u16 *ownCoords;
 
-    slot = slabAlloc(0x30, &func_8004232C);
-    slot->f0 = &func_80042A2C;
+    slot = slabAlloc(0x30, &invokeSlabCallback);
+    slot->f0 = &releaseKitSlotTexture;
     slot->f4 = &drawKitSlot;
     slot->fC = createEffectTimer();
     slot->f10 = 0;

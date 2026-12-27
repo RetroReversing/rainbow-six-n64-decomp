@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839242.h"
+
 s32 drawRectRgba(u32 x, s32 y, s32 w, s32 h, s32 red, s32 green, s32 blue, s32 alpha);
 
 /* Draws a hollow rectangle at x,y of size w,h with a border thickness of border, as four filled bars, in colour red,green,blue,alpha. The border is clamped to half of x and half of y, as the code does. */
@@ -32,4 +32,3 @@ void drawRectOutline(u32 x, s32 y, s32 w, s32 h, s32 border, s32 red, s32 green,
     drawRectRgba(x, innerY, border, innerH, red, green, blue, alpha);
     drawRectRgba((x + w) - border, innerY, border, innerH, red, green, blue, alpha);
 }
-

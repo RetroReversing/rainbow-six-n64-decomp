@@ -20,15 +20,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alSynNew(s32, M2C_UNK);                /* extern */
-M2C_UNK func_80069194(M2C_UNK);                     /* extern */
-extern s32 D_800860B0;
+M2C_UNK initSynthPoolHeader(M2C_UNK);                     /* extern */
+extern s32 gAudioOpen;
 extern s32 gAlSynth;
 
 /* Creates the audio synth on the first call only: keeps the synth block, runs the setup step, then initialises the synth with the config. */ void initAudioSynthPools(s32 synth, M2C_UNK config) {
-    if (D_800860B0 == 0) {
-        D_800860B0 = synth;
-        func_80069194(config);
-        gAlSynth = D_800860B0;
-        alSynNew(D_800860B0, config);
+    if (gAudioOpen == 0) {
+        gAudioOpen = synth;
+        initSynthPoolHeader(config);
+        gAlSynth = gAudioOpen;
+        alSynNew(gAudioOpen, config);
     }
 }

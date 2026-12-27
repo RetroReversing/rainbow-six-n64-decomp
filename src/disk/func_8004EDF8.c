@@ -6,7 +6,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-void func_8004EDD4(void);
+void advanceSceneLoad(void);
 M2C_UNK playSound(M2C_UNK);
 M2C_UNK preparePakSlots(u16, s32, s32, M2C_UNK *);
 M2C_UNK getPakSlotRepairId(s32);
@@ -50,7 +50,7 @@ extern M2C_UNK gRenderState;
     }
     return;
 case_0:
-    func_8004EDD4();
+    advanceSceneLoad();
     return;
 block_13:
     setSceneLoadState(&D_80089638, 0);

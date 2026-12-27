@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80045060(void); /* matched callee */
+void activateMenuScroll(void); /* matched callee */
 M2C_UNK playSound(M2C_UNK);                     /* extern */
 M2C_UNK setRgbaColor(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK unlinkSceneNode(s32, s32);                    /* extern */
@@ -35,7 +35,7 @@ extern M2C_UNK gRenderState;
             M2C_FIELD(&gRenderState, u8 *, 0x25496) = 0U;
         }
         setRgbaColor(M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25694), s32 *, 0xC), 0xFF, 0xFF, 0xFF, 0xFF);
-        func_80045060();
+        activateMenuScroll();
         setButtonSuppressed(0xE, 1);
         setButtonSuppressed(0xF, 1);
         setButtonSuppressed(0x10, 1);

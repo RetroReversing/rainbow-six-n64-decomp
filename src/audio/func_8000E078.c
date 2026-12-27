@@ -38,11 +38,11 @@ extern s32 gSwaySeed;
 extern Level *gCurLevel;
 extern f64 D_80087590;
 extern f64 D_80087598;
-extern Player *D_800C46FC;
+extern Player *gSparkPosPtr;
 extern s32 D_800E93E4;
 
 /* Plays footstep or ambient sounds for the player's current floor type, if the player's room was recently active. */ void updateFloorSound(void) {
-    Player *player = D_800C46FC;
+    Player *player = gSparkPosPtr;
     Floor *floor = player->floor;
     s32 snd;
     u8 roomIdx;

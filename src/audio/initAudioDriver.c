@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_8002B1FC in TOP GEAR RALLY 2 (matched), with its names changed by decompdecomp */
 /* identical to func_8019B36C in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to initAudioDriver in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -18,8 +18,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065494(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80065D84(s32, s32);                    /* extern */
+M2C_UNK setAudioLevel(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK setFallbackSoundBank(s32, s32);                    /* extern */
 M2C_UNK relocateVoiceBank(s32);                         /* extern */
 M2C_UNK initAudioEventQueue(s32);                         /* extern */
 M2C_UNK resetSeqChannel(s32);                         /* extern */
@@ -27,7 +27,7 @@ M2C_UNK func_800696E0(s32);                         /* extern */
 M2C_UNK initAudioSynth(void *, s32, M2C_UNK);        /* extern */
 M2C_UNK audioHeapInit(s32, s32);                    /* extern */
 s32 audioHeapAlloc(s32);                             /* extern */
-M2C_UNK func_80069BCC();                            /* extern */
+M2C_UNK getAudioHeapUsed();                            /* extern */
 M2C_UNK alSynAddPlayer(M2C_UNK *, s32 *);            /* extern */
 M2C_UNK alSynAllocVoice(M2C_UNK *, s32, s16 *);       /* extern */
 extern s32 osTvType;
@@ -91,7 +91,7 @@ extern M2C_UNK updateAudioVoices;
     if (fxTableA != 0) {
         fxTableB = M2C_FIELD(config, const s32 *, 0x1C);
         if (fxTableB != 0) {
-            func_80065D84(fxTableA, fxTableB);
+            setFallbackSoundBank(fxTableA, fxTableB);
         }
     }
     fxTableC = M2C_FIELD(config, const s32 *, 0x20);
@@ -103,7 +103,7 @@ extern M2C_UNK updateAudioVoices;
     D_800BB2A0 = 0;
     D_800BB294 = 2;
     initAudioSynth(config, audioUpdateRate, 2);
-    func_80065494(3, 0x7FFF);
+    setAudioLevel(3, 0x7FFF);
     nextBankHandle = 1;
     gRandState = 0x12345678;
     playerHandle = &D_800BB250;
@@ -129,5 +129,5 @@ extern M2C_UNK updateAudioVoices;
             voiceByteOffset += 0x13C;
         } while (voiceIndex < gAudioVoiceCount);
     }
-    func_80069BCC();
+    getAudioHeapUsed();
 }

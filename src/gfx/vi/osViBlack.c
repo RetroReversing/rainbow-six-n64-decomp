@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8007A910 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViBlack in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006D6C0 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
@@ -62,4 +62,3 @@ extern u16 *gViContext;
     }
     __osRestoreInt(savedInt);
 }
-

@@ -7,9 +7,9 @@ typedef struct { s32 objs[0x32]; s32 count; s32 padCC; } Team;
 typedef struct { u8 pad0[0x6440]; Team teams[1]; } GfxCtx;
 
 void replaceActorAction(s32, s32, s32);
-void func_8002E014(s32, Vec3f);
+void setVec3ValueIfValid(s32, Vec3f);
 s32 isActorAction(s32, s32);
-void func_80039034(void);
+void completeSequenceStep(void);
 extern GfxCtx gWorld;
 
 /* Moves each member of the team that is in action 0x36 to the order's sub position and counts it; returns 1 only if no member is in action 0x31 and at least one was counted. */ s32 commandTeamToSub(Arg0 *order, s32 team) {
@@ -24,7 +24,7 @@ extern GfxCtx gWorld;
             pos.y = order->sub->pos->y;
             pos.z = order->sub->pos->z;
             replaceActorAction(member, 0, 0);
-            func_8002E014(member, pos);
+            setVec3ValueIfValid(member, pos);
             order->count++;
         }
         if (isActorAction(member, 0x31)) {
@@ -35,7 +35,7 @@ extern GfxCtx gWorld;
         success = 0;
     }
     if (success) {
-        func_80039034();
+        completeSequenceStep();
     }
     return success;
 }

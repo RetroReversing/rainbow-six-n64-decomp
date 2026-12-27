@@ -14,14 +14,14 @@ extern s32 gCurObj;
 extern s32 updateDoorsAndZones;
 
 void updateTimers(void);
-void func_8000CAD8(s32);
+void fadeAndStopSound(s32);
 void resetWorldSlots(void);
 void resetSfxEmitters(void);
-void func_80013E74(s8, s8, s8, s8);
+void setDrawColor(s8, s8, s8, s8);
 s32 advanceRandom(void);
 void initLevelData(s32);
 void acquireTexture(s32);
-void func_8001C094(void *, s32);
+void registerCallback(void *, s32);
 void queueEvent(s32, s32);
 
 /* Starts a mission from the table, beginning the search at missionIdx and skipping empty entries.
@@ -34,10 +34,10 @@ void startMission(s32 missionIdx) {
     s32 cueId;
 
     idx = missionIdx;
-    func_8000CAD8(0);
+    fadeAndStopSound(0);
     resetWorldSlots();
     resetSfxEmitters();
-    func_80013E74(0, 0, 0, 1);
+    setDrawColor(0, 0, 0, 1);
     while (missionTable[idx].m0 == 0) {
         idx++;
         idx &= -(idx < 0xD);
@@ -47,9 +47,9 @@ void startMission(s32 missionIdx) {
     initLevelData(mission->m0);
     acquireTexture(((s32 *)gCurLevel)[2]);
     gCurMission->m4();
-    func_8001C094(&updateDoorsAndZones, 0);
-    func_8001C094(&updateTimers, 0);
-    func_8001C094(gCurMission->m8, 0);
+    registerCallback(&updateDoorsAndZones, 0);
+    registerCallback(&updateTimers, 0);
+    registerCallback(gCurMission->m8, 0);
     gCurObj = 0;
     cueRoll = advanceRandom() & 7;
     switch (cueRoll) {

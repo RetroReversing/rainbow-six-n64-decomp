@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838805.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 heapAlloc(s32);                             /* extern */
 M2C_UNK memSet(s32, M2C_UNK, s32);           /* extern */
-M2C_UNK func_8003D658();                            /* extern */
+M2C_UNK freeLevelEntryTable();                            /* extern */
 extern void *gCurLevel;
 extern s32 levelEntryTable;
 
@@ -36,11 +36,10 @@ void allocLevelEntryTable(void) {
 
     if ((((LevelInfo *) gCurLevel)->entryCount) != 0) {
         if (levelEntryTable != 0) {
-            func_8003D658();
+            freeLevelEntryTable();
         }
         table = heapAlloc((((LevelInfo *) gCurLevel)->entryCount) << 5);
         levelEntryTable = table;
         memSet(table, 0, (((LevelInfo *) gCurLevel)->entryCount) << 5);
     }
 }
-

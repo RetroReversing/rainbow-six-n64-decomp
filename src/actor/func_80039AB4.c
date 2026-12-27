@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838736.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 s32 getSlotActorIndex(s32);                             /* extern */
 
 /* Returns the actor index of the slot held by the actor's current entry, or 0 when that entry is empty. */
-s32 func_80039AB4(void *actor) {
+s32 getCurrentEntryActorIndex(void *actor) {
     s32 slot;
     s32 result;
 
@@ -31,4 +31,3 @@ s32 func_80039AB4(void *actor) {
     }
     return result;
 }
-

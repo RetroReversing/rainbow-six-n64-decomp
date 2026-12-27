@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80079890 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osStartThread in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006CCF0 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
@@ -90,4 +90,3 @@ void func_80075CA4(void);
 
     __osRestoreInt(savedIntMask);
 }
-

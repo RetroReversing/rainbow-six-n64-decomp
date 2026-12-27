@@ -10,7 +10,7 @@ void setSceneLoadState(void *, s32);
 Sub *getSelectionLink(void *);
 void showRepairResult(s32);
 void closeRepairResult(void);
-void func_8004E34C(void);
+void popDefaultSceneLoad(void);
 s32 playSound(s32);
 s32 preparePakSlots(u16, s32, s32, s32 *);
 s32 findFreePakSlot(s32 *, s32);
@@ -30,7 +30,7 @@ extern s32 gRepairResultObj;
 
     if (D_800B4A10 != 0) {
         if (applyPassword(buildNameBuffer(D_800B4A10)) & 0xFF) {
-            func_8004E34C();
+            popDefaultSceneLoad();
             return;
         }
         playSound(0x85);

@@ -16,11 +16,11 @@ typedef struct {
     Entry2C *unk724;
 } Actor;
 
-void func_8002E2B8(Actor *);
+void resetActorAlertState(Actor *);
 s32 stepActorAction(Actor *, s32, s32);
 s32 isObjectiveTargetDone(void);
 s32 findNearbyEntity(Actor *);
-s32 func_8003BDC4(Actor *);
+s32 isActorSubObjFlagSet(Actor *);
 s32 findEntryNearActor(Actor *);
 extern Global7E6A0 *gCurLevel;
 
@@ -30,27 +30,27 @@ extern Global7E6A0 *gCurLevel;
 
     if (isObjectiveTargetDone() != 0) {
         actor->unk2C4 = 3;
-        func_8002E2B8(actor);
+        resetActorAlertState(actor);
         stepActorAction(actor, 1, 0);
         return 1;
     }
     nearbyIdx = findNearbyEntity(actor);
     if (nearbyIdx != -1) {
         actor->unk2C4 = 6;
-        func_8002E2B8(actor);
+        resetActorAlertState(actor);
         stepActorAction(actor, 1, 0);
         return 1;
     }
-    if (func_8003BDC4(actor) != 0) {
+    if (isActorSubObjFlagSet(actor) != 0) {
         actor->unk2C4 = 1;
-        func_8002E2B8(actor);
+        resetActorAlertState(actor);
         stepActorAction(actor, 1, 0);
         return 1;
     }
     entryIdx = findEntryNearActor(actor);
     if (entryIdx != nearbyIdx) {
         actor->unk2C4 = 2;
-        func_8002E2B8(actor);
+        resetActorAlertState(actor);
         actor->unk724 = &gCurLevel->unk4C[entryIdx];
         stepActorAction(actor, 1, 0);
         return 1;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838821.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,4 +24,3 @@ void *heapAlloc(M2C_UNK);                       /* extern */
 /* Allocates a 0x34-byte list node and initialises it at the given position. */ void spawnListNodeAt(void *owner, f32 x, f32 y, f32 z) {
     initListNode(owner, heapAlloc(0x34), x, y, z);
 }
-

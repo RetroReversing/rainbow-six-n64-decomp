@@ -2,14 +2,14 @@
 
 typedef struct Node { s32 a; s32 b; struct Node *next; } Node;
 extern Node gWorld[0x401];
-extern Node *D_800E61F4;
+extern Node *blockPoolFreeList;
 extern s32 heapSize;
 extern s32 heapOutOfMemoryHook;
 extern void *heapFreeList;
 extern s32 heapAllocList;
 extern s32 heapBytesUsed;
 extern s32 heapBytesFree;
-extern s32 heapNodeCount;
+extern s32 blockPoolFreeCount;
 void pushHeapMode(s32);
 s32 hasExpansionRam(void);
 
@@ -20,13 +20,13 @@ void initHeap(s32 outOfMemoryHook) {
     for (i = 0; i < 0x400; i++) {
         gWorld[i].next = &gWorld[i + 1];
     }
-    D_800E61F4 = &gWorld[0];
+    blockPoolFreeList = &gWorld[0];
     gWorld[0x400].next = NULL;
     heapFreeList = NULL;
     heapAllocList = 0;
     heapBytesUsed = 0;
     heapBytesFree = 0;
-    heapNodeCount = 0x400;
+    blockPoolFreeCount = 0x400;
     heapOutOfMemoryHook = outOfMemoryHook;
     if (hasExpansionRam()) {
         heapSize = 0x800000;

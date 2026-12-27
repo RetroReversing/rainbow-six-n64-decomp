@@ -4,16 +4,16 @@ extern void *createEffectTimer(void);
 extern void func_800425E8(void *, s16);
 extern void *slabAlloc(s32, void *);
 extern s32 initSlotBuffer(s32, s32, s32, s32);
-extern s32 func_8004232C;
-extern s32 func_8004A73C;
-extern s32 func_8004A760;
+extern s32 invokeSlabCallback;
+extern s32 freeMatchSlotHeapBlock;
+extern s32 drawMatchPathNodes;
 
 /* Allocates a match slot from the slab, wires its callbacks, and sets up its 0x2000-byte heap buffer on the owner. */ s32 createMatchSlot(s32 heapOwner, s32 ownerId, void *owner) {
     void *slot;
 
-    slot = slabAlloc(0x2C, &func_8004232C);
-    *(s32 *)((s8 *)slot + 0) = (s32)&func_8004A73C;
-    *(s32 *)((s8 *)slot + 4) = (s32)&func_8004A760;
+    slot = slabAlloc(0x2C, &invokeSlabCallback);
+    *(s32 *)((s8 *)slot + 0) = (s32)&freeMatchSlotHeapBlock;
+    *(s32 *)((s8 *)slot + 4) = (s32)&drawMatchPathNodes;
     *(void **)((s8 *)slot + 0xC) = createEffectTimer();
     *(s32 *)((s8 *)slot + 0x10) = 0;
     *(s32 *)((s8 *)slot + 0x14) = 0;

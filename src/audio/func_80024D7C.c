@@ -24,7 +24,7 @@ typedef struct {
     Obj *obj;
 } Holder;
 
-void func_8000CC20(s32, s32);
+void releaseSoundVoices(s32, s32);
 s32 startSound(s32, s32, s32);
 void setSoundVolume(s32, s32);
 
@@ -54,7 +54,7 @@ extern s32 D_800E93E4;
             vol = (info->vol * D_800E93E4) >> 7;
             if (gFocusSoundHandle == 0 || info->id != gFocusSoundInfo->id) {
                 if (gFocusSoundHandle != 0) {
-                    func_8000CC20(gFocusSoundHandle, 0x78);
+                    releaseSoundVoices(gFocusSoundHandle, 0x78);
                 }
                 gFocusSoundHandle = startSound(info->id, vol, 0x80);
             } else if (info->vol != gFocusSoundInfo->vol) {

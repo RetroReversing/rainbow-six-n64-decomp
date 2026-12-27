@@ -1,6 +1,6 @@
 #include "common_local_source_940597838151.h"
 
-void func_80018650(f32 *, void *);
+void copyQuat(f32 *, void *);
 void quatMultiply(f32 *, void *, f32 *);
 
 /* Writes arg1 relative to the orientation arg2: the conjugate of arg2 is multiplied into arg1,
@@ -10,7 +10,7 @@ void quatRelativeTo(f32 *out, void *arg1, void *arg2) {
     f32 product[4];
     f32 squared[4];
 
-    func_80018650(quat, arg2);
+    copyQuat(quat, arg2);
     quat[0] = -quat[0];
     quat[1] = -quat[1];
     quat[2] = -quat[2];

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to guMtxCatL in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001E170 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80068860 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
@@ -42,4 +42,3 @@ M2C_UNK guMtxL2F(M2C_UNK *, s32);              /* extern */
     guMtxCatF(fltA, fltB, fltDst);
     guMtxF2L(fltDst, dst);
 }
-

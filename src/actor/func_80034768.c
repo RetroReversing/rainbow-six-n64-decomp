@@ -28,7 +28,7 @@ s32 updateItemBounceSequence(Actor *);
 s32 stepObjectiveProgress(Actor *);
 s32 updateTaskObjective(Actor *);
 s32 updateChargeMove(Actor *);
-void func_8003C4C8(Actor *);
+void updateActorLadderClimb(Actor *);
 s32 updateActorHoldTimer(Actor *);
 void updateActorFollowLeader(Actor *, s32);
 
@@ -41,7 +41,7 @@ extern f32 gFrameTime;
         updateActorFollowLeader(actor, mode);
         break;
     case 2:
-        func_8003C4C8(actor);
+        updateActorLadderClimb(actor);
         break;
     case 1:
         if (updateChargeMove(actor) != 0) {

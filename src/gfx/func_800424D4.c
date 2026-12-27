@@ -9,7 +9,7 @@ typedef struct {
     f32 m20;  /* 0x20 */
 } Obj;
 
-extern f32 func_80040860(void);
+extern f32 getCurrentTimeSec(void);
 extern f64 D_8008C510;
 
 /* Advances an animation tween's clock to the current time, stepping its loop count for each full duration passed. Returns 0 once maxLoops is reached, 1 while still looping. */
@@ -18,7 +18,7 @@ extern f64 D_8008C510;
     f32 elapsed;
     s32 ret = 1;
 
-    now = func_80040860();
+    now = getCurrentTimeSec();
     if (tween->m20 == 0.0) {
         tween->m20 = now;
     } else if (now < tween->m20) {

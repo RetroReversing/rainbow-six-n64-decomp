@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct RspTask {
     u32 type;
     u32 flags;
@@ -24,7 +24,7 @@ extern RspTask gSpTaskWork;
 void bcopy(void *, void *, s32);
 u32 osVirtualToPhysical(void *);
 void osWritebackDCache(void *, s32);
-void func_80076420(s32);
+void writeSpStatus(s32);
 s32 __osSpSetPc(u32);
 s32 __osSpRawStartDma(s32, u32, void *, u32);
 s32 osSpDeviceBusy(void);
@@ -66,7 +66,7 @@ void osSpTaskLoad(RspTask *inTask) {
         }
     }
     osWritebackDCache(task, 0x40);
-    func_80076420(0x2B00);
+    writeSpStatus(0x2B00);
     do {
     } while (__osSpSetPc(0x04001000) == -1);
     do {
@@ -76,4 +76,3 @@ void osSpTaskLoad(RspTask *inTask) {
     do {
     } while (__osSpRawStartDma(1, 0x04001000, (void *)task->boot, task->bootSize) == -1);
 }
-

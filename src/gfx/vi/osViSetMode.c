@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8007A3F0 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetMode in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006D620 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
@@ -32,4 +32,3 @@ extern void *gViContext;
   *((s32 *) (viContext + 0xC)) = (s32) (*((s32 *) (((char *) (*modeField)) + 4)));
   __osRestoreInt(savedIntState, currentMode);
 }
-

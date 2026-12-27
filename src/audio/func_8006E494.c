@@ -18,7 +18,7 @@ typedef struct AlFxBank {
     AlFxParam *params;
 } AlFxBank;
 
-extern u8 *D_800860B0;
+extern u8 *gAudioOpen;
 extern f64 D_8008F280;
 extern f64 D_8008F288;
 
@@ -49,7 +49,7 @@ s32 setFxParam(AlFxBank *bank, s32 paramId, s32 *src) {
         bank->params[paramId].vC = val;
         break;
     case 5:
-        bank->params[paramId].rate = (f32)((f64)((f32)val / 1000.0f) * 2.0 / (f64)*(s32 *)(D_800860B0 + 0x44));
+        bank->params[paramId].rate = (f32)((f64)((f32)val / 1000.0f) * 2.0 / (f64)*(s32 *)(gAudioOpen + 0x44));
         break;
     case 6: {
         f64 t = (f64)(f32)val / D_8008F280;

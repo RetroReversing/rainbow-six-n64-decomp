@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8002BAD8 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019BC48 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800CE428 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -45,4 +45,3 @@ extern u8 *gAudioVoices;
     }
     return matches;
 }
-

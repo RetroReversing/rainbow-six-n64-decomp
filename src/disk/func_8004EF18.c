@@ -7,11 +7,11 @@ typedef struct {
     void *childObj;
 } Obj;
 
-void func_80043A30(void *, void *);
+void pushObjEventNode(void *, void *);
 void objRemoveChild(void *, void *);
 void *findChildById(Obj *, s32);
 void *findNamedObj(char *, s32);
-void func_8004EDD4(void);
+void advanceSceneLoad(void);
 s32 savePakGame(void);
 
 extern u8 gPakRepairPending;
@@ -47,7 +47,7 @@ void setupPakErrorScreen(Obj *screen) {
     gPakRepairPending = 0;
     pakStatus = savePakGame();
     if (pakStatus == 0) {
-        func_8004EDD4();
+        advanceSceneLoad();
         return;
     }
     headingTxt = findNamedObj(D_8008DDC8, 0xC);
@@ -55,7 +55,7 @@ void setupPakErrorScreen(Obj *screen) {
     continueTxt = findNamedObj(D_8008DDE0, 0xC);
     continueCtl = findNamedObj(D_8008DDF0, 0xF);
     if (pakStatus != 1) {
-        func_80043A30(continueCtl, continueTxt);
+        pushObjEventNode(continueCtl, continueTxt);
     }
     screen->childObj = findChildById(screen, 1);
     if (pakStatus == 5) {

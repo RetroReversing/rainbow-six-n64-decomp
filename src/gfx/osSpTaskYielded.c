@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8007E130 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskYielded in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800248B0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -25,4 +25,3 @@ u32 readSpStatusReg();
   }
   return signal;
 }
-

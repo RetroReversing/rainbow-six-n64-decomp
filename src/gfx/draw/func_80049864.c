@@ -3,7 +3,7 @@
 s32 acquireTexture();
 s32 releaseTexture();
 s32 findFileTableOffset();
-s32 func_80048FF0();
+s32 parseLevelRouteDefs();
 s32 sprintf();
 extern char kDifficultyLetters[];
 extern char kLevelMarkerFormat[];
@@ -13,7 +13,7 @@ typedef struct {
 } Tag4;
 
 /* Loads the texture file for a level marker (LEVEL<level><difficulty letter>.DEF), binds it to
- * target through func_80048FF0, then releases the file. */
+ * target through parseLevelRouteDefs, then releases the file. */
 void bindLevelMarkerTexture(s32 target, s32 level, s32 difficulty)
 {
     char name[32];
@@ -26,7 +26,7 @@ void bindLevelMarkerTexture(s32 target, s32 level, s32 difficulty)
     fileOffset = findFileTableOffset(name);
     texHandle = acquireTexture(fileOffset);
     if (texHandle != 0) {
-        func_80048FF0(target, texHandle);
+        parseLevelRouteDefs(target, texHandle);
         releaseTexture(fileOffset);
     }
 }

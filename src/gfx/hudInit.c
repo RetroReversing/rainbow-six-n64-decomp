@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839232.h"
+
 typedef struct {
     u8 pad0[0x38];
     s32 unk38;
@@ -33,26 +33,26 @@ typedef struct {
 void rectCopy(void *, void *);
 void boundsAddPoint(void *, s32, s32, s32);
 s32 spriteCreate(s32);
-void spriteSetScale(f32, f32);
+void setTextScale(f32, f32);
 void setRenderMode(s32);
 void hudUpdateBars(void);
 void hudBarInit(Entry94 *);
-void hudBuildFloorGeometry(Entry94 *, s32);
+void buildFloorMapGeometry(Entry94 *, s32);
 s32 hudGetIndicatorValue(void);
-void func_8005A210(void);
-void func_80058BE0(void);
+void clearHudStateWords(void);
+void clearHudRenderFlags(void);
 void func_80056CBC(Entry94 *, f32);
 void func_80056CC4(Entry94 *, f32, f32);
 void func_80056CD0(Entry94 *, f32);
-void func_80056CD8(Entry94 *, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_80056D10(Entry94 *, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_80056D48(Entry94 *, s32, s32, s32, s32, s32, s32, s32, s32);
+void setHudObjColors(Entry94 *, s32, s32, s32, s32, s32, s32, s32, s32);
+void setHudElementStyle(Entry94 *, s32, s32, s32, s32, s32, s32, s32, s32);
+void setHudObjAltColors(Entry94 *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_80056D80(Entry94 *, s32, s32);
 void initSlotBuffer(Entry44 *, Entry94 *, s32, s32);
 
 extern Level *gCurLevel;
 extern s32 gHudFont;
-extern s32 D_80084C24;
+extern s32 gPasswordFont;
 extern s32 D_800899B0;
 extern s32 D_800899B8;
 extern s32 gHudMode;
@@ -77,12 +77,12 @@ void hudInit(void) {
         boundsAddPoint(gMenuRect, barRect->unk38, barRect->unk3C, barRect->unk40);
         boundsAddPoint(gMenuRect, barRect->unk44, barRect->unk48, barRect->unk4C);
     }
-    D_80084C24 = spriteCreate(D_800899B0);
-    spriteSetScale(1.0f, 1.0f);
+    gPasswordFont = spriteCreate(D_800899B0);
+    setTextScale(1.0f, 1.0f);
     gHudFont = spriteCreate(D_800899B8);
-    spriteSetScale(1.0f, 1.0f);
-    func_8005A210();
-    func_80058BE0();
+    setTextScale(1.0f, 1.0f);
+    clearHudStateWords();
+    clearHudRenderFlags();
     {
         s16 barCount = gSlotPool;
         if (barCount == 1) {
@@ -109,11 +109,11 @@ void hudInit(void) {
             func_80056CBC(bar, 20.0f);
             func_80056CC4(bar, 5.0f, 10.0f);
             func_80056CD0(bar, 6.0f);
-            func_80056CD8(bar, 0, 0, 0xFF, 0x30, 0xFF, 0, 0, 0x30);
-            func_80056D10(bar, 0xFF, 0xFF, 0xFF, 0x28, 0xFF, 0xFF, 0xFF, 0x28);
-            func_80056D48(bar, 0, 0xFF, 0, 0x80, 0xFF, 0, 0, 0x80);
+            setHudObjColors(bar, 0, 0, 0xFF, 0x30, 0xFF, 0, 0, 0x30);
+            setHudElementStyle(bar, 0xFF, 0xFF, 0xFF, 0x28, 0xFF, 0xFF, 0xFF, 0x28);
+            setHudObjAltColors(bar, 0, 0xFF, 0, 0x80, 0xFF, 0, 0, 0x80);
             func_80056D80(bar, 1, hudGetIndicatorValue() & 0xFF);
-            hudBuildFloorGeometry(bar, barSource->unk4);
+            buildFloorMapGeometry(bar, barSource->unk4);
             if ((gHudMode == 2 || gHudMode == 3)) {
                 initSlotBuffer(&hudPanels[i], bar, 0, 0);
             }
@@ -121,4 +121,3 @@ void hudInit(void) {
         hudUpdateBars();
     }
 }
-

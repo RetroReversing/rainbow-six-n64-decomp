@@ -1,7 +1,7 @@
 #include "common_local_source_940597838242.h"
 
 void vec3fCopy(void *, void *);
-void func_80018650(void *, void *);
+void copyQuat(void *, void *);
 void orAnimFlags(void *, s32);
 s32 animPostEvent(void *, s32);
 extern f64 D_80087D20;
@@ -16,7 +16,7 @@ extern f64 D_80087D20;
     *(f32 *)((char *)anim + 0x2C) = stepTime;
     switch (animType) {
     case 1:
-        func_80018650((char *)anim + 0x1C, *(void **)((char *)anim + 0x34));
+        copyQuat((char *)anim + 0x1C, *(void **)((char *)anim + 0x34));
         break;
     case 0:
     case 2:

@@ -18,8 +18,8 @@ typedef struct {
     s32 curSlot;
 } Actor;
 
-void func_8000DB94(void *);
-void func_800333EC(void *);
+void queueWeaponSlotEvent(void *);
+void startObjPart2FireAnim(void *);
 void runWeaponSlotAction(void *, void *, s32);
 u8 func_80039DA4(void *);
 s32 isWeaponReady(void *);
@@ -53,7 +53,7 @@ void updateWeaponSlot(Actor *actor, s32 triggerHeld) {
             }
             slot->active = 1;
         }
-        func_800333EC(actor);
+        startObjPart2FireAnim(actor);
         fireWeapon(slot->obj, actor, actor->pos714, actor);
         break;
     case 10:
@@ -75,7 +75,7 @@ void updateWeaponSlot(Actor *actor, s32 triggerHeld) {
             break;
         }
         slot->active = 1;
-        func_800333EC(actor);
+        startObjPart2FireAnim(actor);
         fireWeapon(slot->obj, actor, actor->pos714, actor);
         break;
     case 1:
@@ -109,7 +109,7 @@ void updateWeaponSlot(Actor *actor, s32 triggerHeld) {
             break;
         }
         slot->active = 1;
-        func_8000DB94(actor);
+        queueWeaponSlotEvent(actor);
         break;
     case 2:
     case 3:

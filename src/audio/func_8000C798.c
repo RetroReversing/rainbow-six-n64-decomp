@@ -34,8 +34,8 @@ extern void *acquireTexture(s32);
 extern void *lookupSampleData(s32);
 extern void resetSfxEmitters(void);
 extern void initAudioDriver(Cfg *);
-extern void func_80065D84(void *, void *);
-extern void func_80065DE8(void *);
+extern void setFallbackSoundBank(void *, void *);
+extern void setSeqFallbackBank(void *);
 extern void requestAudioState(s32);
 extern void relocateVoiceBank(void *);
 extern s32 func_80065FD0(void *);
@@ -114,14 +114,14 @@ extern u8 D_800EBD10[];
     gCurrentSoundClip = 0;
     gSfxMono = 0;
     for (i = 0; i < 4; i++) {
-        func_80065D84(D_800BEFA8[i].f4, D_800BEFA8[i].f0);
+        setFallbackSoundBank(D_800BEFA8[i].f4, D_800BEFA8[i].f0);
         relocateVoiceBank(D_800BEFA8[i].f8);
     }
     for (i = 0; i < 4; i++) {
         D_800BEFA8[i].fC = func_80065FD0(D_800BEFA8[i].f8);
     }
     func_80065FD8(D_800BEFA8[0].f8);
-    func_80065DE8(D_800BEFA8[0].f4);
+    setSeqFallbackBank(D_800BEFA8[0].f4);
     resetSfxEmitters();
     requestAudioState(1);
 }

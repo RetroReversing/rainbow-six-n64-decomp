@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839286.h"
+
 s32 rewindPathSegment();
 
 #define LD(p, o) (*(u8 **)((u8 *)(p) + (o)))
@@ -22,4 +22,3 @@ s32 rewindPathSegment();
         *(f32 *)((u8 *)agent + 0x30) = posY;
     }
 }
-

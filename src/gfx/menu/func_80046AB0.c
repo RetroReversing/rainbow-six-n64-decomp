@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839008.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,10 +21,9 @@ M2C_UNK createRotatingPreview(s32 *, s32);                  /* extern */
 s32 *readConfigValue(M2C_UNK);                        /* extern */
 
 /* Reads a preview name and object index from the config, then creates the rotating preview. */
-void func_80046AB0(void) {
+void createPreviewFromConfig(void) {
     s32 *name;
 
     name = readConfigValue(3);
     createRotatingPreview(name, *readConfigValue(1));
 }
-

@@ -20,13 +20,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK playSound(M2C_UNK);                     /* extern */
 M2C_UNK clampMenuScrollItem();                            /* extern */
-M2C_UNK func_80048F98(void *);                      /* extern */
+M2C_UNK updateObjBoundsFromId(void *);                      /* extern */
 M2C_UNK updateSelectionLabel();                            /* extern */
 extern M2C_UNK gRenderState;
 
 /* Variant of moveMenuSelection that checks the second selection limit (0x30) and updates the item bounds from twice its size. Plays the blocked sound 0x85 when it cannot move. */ void moveMenuSelectionAlt(void) {
     if (M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), s32 *, 0x28) != M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), s32 *, 0x30)) {
-        func_80048F98(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640));
+        updateObjBoundsFromId(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640));
         clampMenuScrollItem();
         updateSelectionLabel();
         return;

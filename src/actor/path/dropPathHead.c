@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839285.h"
+
 void popListHead(u8 *list);
 void backUpPathOffset(u8 *owner);
 
@@ -16,4 +16,3 @@ void dropPathHead(u8 *owner) {
     list = *(u8 **)(owner + 4);
     *(u8 **)(list + 0x4C) = *(u8 **)(list + 0x54);
 }
-

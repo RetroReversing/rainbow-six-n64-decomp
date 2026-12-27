@@ -2,7 +2,7 @@
 
 /* identical to osScAddClient in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osScAddClient in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001E7A8 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
+/* identical to copySlotWordsToShadow in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80071478 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80171038 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80179BD8 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */

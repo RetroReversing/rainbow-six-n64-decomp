@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838818.h"
+
 typedef struct Node {
     f32 x;
     f32 y;
@@ -39,8 +39,8 @@ typedef struct {
 
 void resetActorAlertState(Obj *);
 void clearWaypoints(Obj *);
-void func_8003E668(Obj *);
-void func_8003E694(Path *);
+void restartPathLoop(Obj *);
+void toggleActorFlag(Path *);
 void queueTeamStatusEvent(Obj *, s32);
 void setActorAction(Obj *, s32, s32);
 void replaceActorAction(Obj *, s32, s32);
@@ -57,7 +57,7 @@ void startActorPartAnims(Obj *);
     if (!path->reverse) {
         if (cur->next == NULL) {
             if (path->loop) {
-                func_8003E668(obj);
+                restartPathLoop(obj);
             } else {
                 startActorPartAnims(obj);
                 replaceActorAction(obj, 0, 0);
@@ -72,7 +72,7 @@ void startActorPartAnims(Obj *);
             return;
         }
         if (cur->prev == path->head) {
-            func_8003E694(path);
+            toggleActorFlag(path);
             path->target = path->cur->next;
         } else {
             if (cur->next != NULL || path->target != NULL) {
@@ -102,4 +102,3 @@ void startActorPartAnims(Obj *);
     waypoint.w = 1;
     pushWaypoint(obj, &waypoint);
 }
-

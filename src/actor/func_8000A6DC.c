@@ -81,7 +81,7 @@ extern f32 vec3fDistSq(Vec3f *, Vec3f *);
 extern f32 vec3Dot(Vec3f *, Vec3f *);
 extern void Vec3f_Sub(Vec3f *, Vec3f *, Vec3f *);
 extern void vec3fCopy(Vec3f *, Vec3f *);
-extern void func_8000F1E8(Vec3f *, Vec3f *);
+extern void negateVec3(Vec3f *, Vec3f *);
 extern f32 randomFloat(void);
 extern f32 randomCenteredFloat(void);
 extern s32 raycastLevelTri(Vec3f *, Vec3f *, Vec3f *);
@@ -190,7 +190,7 @@ extern Actor *gActorList[];
                                         dir.z = gl->normal.z;
                                         Vec3f_Sub(&diff, &pos, &grenade->pos);
                                         if (vec3Dot(&dir, &diff) < 0.0f) {
-                                            func_8000F1E8(&dir, &dir);
+                                            negateVec3(&dir, &dir);
                                         }
                                         p->vel.x = dir.x * 30.48 + randomCenteredFloat() * 2.54 * 3.0;
                                         p->vel.y = dir.y * 30.48 + randomCenteredFloat() * 2.54 * 3.0;

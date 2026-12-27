@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800255D8(void); /* matched callee */
+void clearLevelCounters(void); /* matched callee */
 M2C_UNK drawRenderSlot(M2C_UNK);                     /* extern */
 M2C_UNK func_80005448();                            /* extern */
 M2C_UNK drawItemSprites();                            /* extern */
 M2C_UNK setDebugCounter(M2C_UNK, M2C_UNK *, s16);     /* extern */
 M2C_UNK gfxSetScissor(s32);                         /* extern */
-M2C_UNK func_80023C6C(s16 *, M2C_UNK, s32);         /* extern */
+M2C_UNK traverseSectorPortals(s16 *, M2C_UNK, s32);         /* extern */
 M2C_UNK drawActorList();                            /* extern */
 M2C_UNK updateFocusSound();                            /* extern */
 M2C_UNK drawObjGroup(M2C_UNK);                     /* extern */
@@ -38,11 +38,11 @@ extern M2C_UNK D_8008A2E8;
     s16 *temp_s0;
 
     if ((gCurLevel != NULL) && !(*gCurLevel & 1)) {
-        func_800255D8();
+        clearLevelCounters();
         temp_s0 = M2C_FIELD(gCurObj, s16 **, 0x18);
         if (temp_s0 != NULL) {
             updateFocusSound();
-            func_80023C6C(temp_s0, 0, gCurViewport + 0x38);
+            traverseSectorPortals(temp_s0, 0, gCurViewport + 0x38);
             setDebugCounter(0xA, &D_8008A2E8, *temp_s0);
         }
         drawObjGroup(0);

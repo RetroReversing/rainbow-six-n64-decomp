@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001EEB4(u8 *, u8 *); /* matched callee */
+void copyBlock32(u8 *, u8 *); /* matched callee */
 M2C_UNK waitForPakReady();                            /* extern */
 M2C_UNK signalRumbleThread();                            /* extern */
-s32 func_8001EE3C(u8 *, u8 *);                      /* extern */
-s32 func_8001EE6C(u8 *);                            /* extern */
+s32 bytesEqual32(u8 *, u8 *);                      /* extern */
+s32 isZeroBlock32(u8 *);                            /* extern */
 s32 setupPakSlot(s32);                             /* extern */
 s32 osPfsInitPak(void *, void *, s32);              /* extern */
 extern M2C_UNK gRenderState;
@@ -55,7 +55,7 @@ extern M2C_UNK gRenderState;
         if (prevStatus == 2)
         {
             M2C_FIELD(slot, s32 *, 0x6C) = osPfsInitPak((char *)&gRenderState + 0x30540, slot + 4, slotIndex);
-            if (func_8001EE3C(slot + 0x70, slot + 0x10) == 0)
+            if (bytesEqual32(slot + 0x70, slot + 0x10) == 0)
             {
                 M2C_FIELD(slot, s32 *, 0x6C) = 2;
             }
@@ -63,20 +63,20 @@ extern M2C_UNK gRenderState;
         else
         {
             ctrlBuf = slot + 0x70;
-            if (((prevStatus != 0xA) & (prevStatus != 1)) && (func_8001EE6C(ctrlBuf) == 0))
+            if (((prevStatus != 0xA) & (prevStatus != 1)) && (isZeroBlock32(ctrlBuf) == 0))
             {
                 dataBuf = slot + 0x10;
-                if (func_8001EE3C(ctrlBuf, dataBuf) == 0)
+                if (bytesEqual32(ctrlBuf, dataBuf) == 0)
                 {
                     M2C_FIELD(slot, s32 *, 0x6C) = 2;
-                    func_8001EEB4(ctrlBuf, dataBuf);
+                    copyBlock32(ctrlBuf, dataBuf);
                 }
             }
         }
         finalStatus = M2C_FIELD(slot, s32 *, 0x6C);
         if (((finalStatus == 0) | (finalStatus == 2)) != 0)
         {
-            func_8001EEB4(slot + 0x70, slot + 0x10);
+            copyBlock32(slot + 0x70, slot + 0x10);
         }
         M2C_FIELD(slot, s8 *, 0) = (s8) (M2C_FIELD(slot, s32 *, 0x6C) == 0);
         signalRumbleThread();

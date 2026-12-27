@@ -27,8 +27,8 @@ typedef struct PosStreamObj {
     s16 dirty_z;
 } PosStreamObj;
 #define F(p,t,o) (*(t *)((u8 *)(p)+(o)))
-extern s16 D_80085F90[];extern u8 D_8008F120[],D_8008F124[];extern void *D_800860B0;
-extern void osAssertFail(void *,void *,s32);extern void func_8006F408(void *);extern void freePVoice(void *,void *);
+extern s16 D_80085F90[];extern u8 D_8008F120[],D_8008F124[];extern void *gAudioOpen;
+extern void osAssertFail(void *,void *,s32);extern void pushAudioFreeNode(void *);extern void freePVoice(void *,void *);
 extern void *_pullSubFrame(VRALEnv *,s16 *,s16 *,s32,s32,void *);extern f32 decayVolume(f32,s32,s16,u16);
 
 /* Mixes one audio frame of envelope state for an envmixer. Walks the env's control
@@ -137,7 +137,7 @@ void *alEnvmixerPull(VRALEnv *env, s16 *out, s32 count, s32 time, void *cmd)
         case 0:
             {
                 struct Voice { u8 pad[0xd8]; s32 offset; };
-                void *synth = D_800860B0;
+                void *synth = gAudioOpen;
                 voiceParam = env->ctrl;
                 ((struct Voice *)voiceParam->value)->offset = 0;
                 freePVoice(synth, (void *)voiceParam->value);
@@ -155,7 +155,7 @@ void *alEnvmixerPull(VRALEnv *env, s16 *out, s32 count, s32 time, void *cmd)
         if (!env->ctrl) {
             env->tail = 0;
         }
-        func_8006F408(doneParam);
+        pushAudioFreeNode(doneParam);
     }
     cmd = _pullSubFrame(env, &leftSample, &rightSample, count, time, cmd);
     if (env->delta > env->segEnd) {

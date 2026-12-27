@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osPfsFreeBlocks in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B34E0_code_800AE210 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006BD70 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
@@ -63,4 +63,3 @@ s32 __osPfsRWInode(void *arg0, u16 *arg1, s32 arg2, s32 arg3);
     *arg1 = freeBlocks << 8;
     return 0;
 }
-

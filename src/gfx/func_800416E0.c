@@ -3,12 +3,12 @@
 s32 createEffectTimer(void);
 void *slabAlloc(s32, void *);
 s32 resetTimedEffect(void *, s32);
-extern s32 func_80041780;
+extern s32 releaseTimedEffect;
 
 /* Allocates a 0x34-byte effect from the slab and fills in its fields, then resets its state through resetTimedEffect. Its meaning is inferred from the callers. */ void *createTimedEffect(f32 duration, s32 type, s32 param, s32 flags) {
     void *fx;
 
-    fx = slabAlloc(0x34, &func_80041780);
+    fx = slabAlloc(0x34, &releaseTimedEffect);
     *(s32 *)((s8 *)fx + 0x0) = 0;
     *(s32 *)((s8 *)fx + 0x4) = 0;
     *(s32 *)((s8 *)fx + 0xC) = createEffectTimer();

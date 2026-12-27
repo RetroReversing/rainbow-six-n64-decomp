@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8002BC00 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019BD70 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800658D0 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -37,4 +37,3 @@ s32 setOwnerVoiceValue(s32 ownerId, f32 baseValue) {
     }
     return matchCount;
 }
-

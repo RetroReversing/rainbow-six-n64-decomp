@@ -20,21 +20,21 @@ typedef struct {
     Vec4 *out;
 } Anim;
 
-void func_80018650(Vec4 *, Vec4 *);
+void copyQuat(Vec4 *, Vec4 *);
 void slerpQuat(Vec4 *, Vec4 *, Vec4 *, f32);
 void lerpQuat(Vec4 *, Vec4 *, Vec4 *, f32);
-f32 func_8001A958(Anim *, f32, s16);
+f32 animKeyBlendFactor(Anim *, f32, s16);
 
 /* Samples an animation's rotation keys at its current time: holds the nearest key outside the track, otherwise slerps (or lerps, when flags bit 8 is set) between the two keys around it. */ void animSampleRotation(Anim *anim) {
     Vec4 *out = anim->out;
     s16 idx = anim->idx;
 
     if (anim->times[idx + 1] < anim->time) {
-        func_80018650(out, &anim->keys[idx + 1]);
+        copyQuat(out, &anim->keys[idx + 1]);
     } else if (anim->time <= anim->times[idx]) {
-        func_80018650(out, &anim->keys[idx]);
+        copyQuat(out, &anim->keys[idx]);
     } else {
-        f32 t = func_8001A958(anim, anim->time, idx);
+        f32 t = animKeyBlendFactor(anim, anim->time, idx);
         Vec4 *k0 = &anim->keys[idx];
         Vec4 *k1 = &anim->keys[idx + 1];
         if (anim->flags & 8) {

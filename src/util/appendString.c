@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80069080 in SPACE INVADERS (matched), with its names changed by decompdecomp */
 /* identical to appendString in Ready to Rumble (matched), with its names changed by decompdecomp */
 /* identical to func_800A0980 in READY 2 RUMBLE (matched), with its names changed by decompdecomp */

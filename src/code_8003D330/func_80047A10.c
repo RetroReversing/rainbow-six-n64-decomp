@@ -22,7 +22,7 @@ typedef struct Obj {
 } Obj;
 
 s32 nodeListRemove(Node **, void *);
-s32 nodeListPush(Node **, void *);
+s32 nodeListPushFront(Node **, void *);
 s32 allocScriptEntry(s32, s32, s32, u8);
 u8 *addButtonListener(s32, s32, u8, u8);
 s32 readToken(void *, unsigned char *);
@@ -98,7 +98,7 @@ extern unsigned char gTokenBuf[];
                 }
             }
             p = addButtonListener(i, 0, isPressed, hasDelay);
-            nodeListPush(&list, p + 4);
+            nodeListPushFront(&list, p + 4);
         } else if (strCompare(TOK, D_800849A8) == 0) {
             char buf[0x20];
             readToken(SCANNER, TOK);
@@ -106,7 +106,7 @@ extern unsigned char gTokenBuf[];
             strcpy(buf, TOK);
             p = D_80084A58();
             menuAddEntry(buf, 0x12, p);
-            nodeListPush(&list, p + 4);
+            nodeListPushFront(&list, p + 4);
         } else {
             const unsigned char *tok;
             sel = 0;
@@ -131,10 +131,10 @@ extern unsigned char gTokenBuf[];
                     item = o->head;
                     do {
                         if (sel) {
-                            nodeListPush(&list, &item->m30);
+                            nodeListPushFront(&list, &item->m30);
                         }
                         if (foc) {
-                            nodeListPush(&list, &item->m34);
+                            nodeListPushFront(&list, &item->m34);
                         }
                         item = item->next;
                     } while (item != o->head);
@@ -142,10 +142,10 @@ extern unsigned char gTokenBuf[];
                 break;
             case 0xF:
                 if (sel) {
-                    nodeListPush(&list, &obj->m30);
+                    nodeListPushFront(&list, &obj->m30);
                 }
                 if (foc) {
-                    nodeListPush(&list, &obj->m34);
+                    nodeListPushFront(&list, &obj->m34);
                 }
                 break;
             }
@@ -161,7 +161,7 @@ extern unsigned char gTokenBuf[];
             b = readConfigValue(0);
             val = allocScriptEntry(a, b, readConfigValue(0), flag);
             for (cur = list; cur != NULL; cur = cur->next) {
-                nodeListPush(cur->val, (void *)val);
+                nodeListPushFront(cur->val, (void *)val);
             }
         }
     }

@@ -10,9 +10,9 @@ typedef struct {
 
 void osCreateMesgQueue(void *, void *, s32);
 void schedAddClient(s32, void *, void *);
-void func_80013E74(s8, s8, s8, s8);
-void func_80013E9C(s8, s8, s8, s8);
-void func_800140BC(s8, s8, s8, s8);
+void setDrawColor(s8, s8, s8, s8);
+void setPrimColor(s8, s8, s8, s8);
+void setAuxColor(s8, s8, s8, s8);
 void initGfxTask(Item *);
 
 extern Mtx D_8007E1E0;
@@ -20,7 +20,7 @@ extern s32 gDitherFilterWanted;
 extern s32 D_8007E2E8;
 extern s32 gLevelActive;
 extern Item D_800B1730[2];
-extern Mtx D_800BEFF8;
+extern Mtx gLastMaterial;
 extern s32 D_800BF6B8;
 extern s32 D_800C20AC;
 extern u8 gRenderMesgQueue[];
@@ -33,7 +33,7 @@ extern s32 gVideoWidth;
 extern s32 gViewportHeight;
 extern s32 gVideoHeight;
 extern s32 gFrameBufferCount;
-extern s32 D_800CCE6C;
+extern s32 gVideoMode;
 extern u8 gRenderMesgBuf[];
 
 /* Resets the render context: creates its message queue, sets up the buffer descriptors, and clears the display and viewport state. */ void initRenderContext(s32 renderCtx) {
@@ -43,18 +43,18 @@ extern u8 gRenderMesgBuf[];
     initGfxTask(&D_800B1730[1]);
     D_800BF6B8 = 0;
     D_800C20AC = 0;
-    func_80013E74(0, 0, 0, 1);
-    func_80013E9C(0, 0, 0, 0);
-    func_800140BC(0, 0, 0, 0);
+    setDrawColor(0, 0, 0, 1);
+    setPrimColor(0, 0, 0, 0);
+    setAuxColor(0, 0, 0, 0);
     gDitherFilterWanted = 1;
     gLevelActive = 1;
     D_8007E2E8 = 0;
-    D_800BEFF8 = D_8007E1E0;
+    gLastMaterial = D_8007E1E0;
     wipeRequested = 0;
     gFrameBufferBase = 0;
     gZBuffers = 0;
     gFrameBufferCount = 0;
-    D_800CCE6C = 0;
+    gVideoMode = 0;
     gViewportWidth = 0;
     gVideoWidth = 0;
     gViewportHeight = 0;

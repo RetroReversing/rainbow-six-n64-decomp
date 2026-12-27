@@ -17,7 +17,7 @@ void updateFrameTime(void);
 void profileStart(s32, void *);
 void pollPads(void);
 void updateReplayFrame(void);
-void func_8000D324(void);
+void clearWorldSlotWords(void);
 void runCallbackList(void);
 void renderViewports(void);
 void updateSoundSlots(void);
@@ -45,7 +45,7 @@ void gameMainLoop(void) {
         profileStart(0, D_80087DA4);
         pollPads();
         updateReplayFrame();
-        func_8000D324();
+        clearWorldSlotWords();
         if (gPaused == 0) {
             runCallbackList();
         }

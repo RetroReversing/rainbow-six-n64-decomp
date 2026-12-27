@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839287.h"
+
 s32 hudPanelEmitSegment();
 
 /* Moves the panel's trail cursor up to the track's current node, then restarts the trail at pos and emits the next segment. */ void hudPanelResetPath(u8 *panel, f32 *pos, s32 floorId) {
@@ -20,4 +20,3 @@ s32 hudPanelEmitSegment();
     *(s32 *)(panel + 0x3C) = floorId;
     hudPanelEmitSegment(panel, pos, floorId, track);
 }
-

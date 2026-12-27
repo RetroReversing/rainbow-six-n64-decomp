@@ -4,7 +4,7 @@ void *createEffectTimer(void);
 void func_800425E8(void *, s16);
 s16 *slabAlloc(s32, void *);
 s32 setTextFontEntry(void *, s32);
-extern s32 func_8004232C;
+extern s32 invokeSlabCallback;
 extern s32 func_80042FB0;
 extern s32 drawTextWidget;
 
@@ -12,7 +12,7 @@ extern s32 drawTextWidget;
     s16 *widget;
     s16 *emptyText;
 
-    widget = slabAlloc(0x38, &func_8004232C);
+    widget = slabAlloc(0x38, &invokeSlabCallback);
     *(s32 *)((u8 *)widget + 0x0) = (s32)&func_80042FB0;
     *(s32 *)((u8 *)widget + 0x4) = (s32)&drawTextWidget;
     *(s32 *)((u8 *)widget + 0xC) = (s32)createEffectTimer();

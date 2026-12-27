@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80087480 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in playVoiceClip in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct Entry {
@@ -55,4 +55,3 @@ s32 startSeqOnVoice(u8 *obj, s32 a, s32 b, s32 c, s32 d);
     gSeqDefaultBank = 0;
     return ret;
 }
-

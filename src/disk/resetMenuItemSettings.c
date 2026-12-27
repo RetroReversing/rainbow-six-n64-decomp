@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839342.h"
+
 s32 initSlotTeams();
 extern s32 D_80087DF0;
 extern char gRenderState[];
@@ -18,4 +18,3 @@ extern char gRenderState[];
     } while (offset >= 0);
     initSlotTeams(offset);
 }
-

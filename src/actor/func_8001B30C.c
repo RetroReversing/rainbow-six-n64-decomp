@@ -18,11 +18,11 @@ typedef struct {
 } Model;
 
 extern void freeNodeList(Node **);
-extern Node *func_8001A598(void);
+extern Node *allocModelObj(void);
 extern void func_8001A62C(Node **, Node *);
 extern void initModelPart(Node *, s16, s32, s16, void *, void *, void *);
 extern void pushHeapMode(s32);
-extern void func_8001E230(void);
+extern void popHeapMode(void);
 extern void *getTexTable(s32);
 
 typedef struct {
@@ -50,7 +50,7 @@ typedef struct {
     freeNodeList(nodeList);
     pushHeapMode(0x14);
     model = getTexTable(modelId);
-    func_8001E230();
+    popHeapMode();
     modelPart = (Part *)((u8 *)model + 8);
     for (i = 0; i < model->count; i++) {
         idPtr = boneIds;
@@ -61,7 +61,7 @@ typedef struct {
                 flags = modelPart->flags;
                 a = (u8 *)model + modelPart->off4;
                 b = (u8 *)model + modelPart->off8;
-                node = func_8001A598();
+                node = allocModelObj();
                 func_8001A62C(nodeList, node);
                 switch (flags & 0x7F) {
                     case 0:

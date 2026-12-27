@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839326.h"
+
 typedef struct {
     u8 pad0[8];
     u16 min;
@@ -140,4 +140,3 @@ extern Pad *gPadState[4];
     } while (1);
     return menu->cancel;
 }
-

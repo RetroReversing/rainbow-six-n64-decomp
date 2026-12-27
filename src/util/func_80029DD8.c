@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838482.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -22,9 +22,8 @@ M2C_UNK freeRenderBuffers();                            /* extern */
 extern M2C_UNK gRenderState;
 
 /* Frees the render buffers, then selects texture set texSet and looks up its table. */
-void func_80029DD8(s32 texSet) {
+void setRenderTexSet(s32 texSet) {
     freeRenderBuffers();
     M2C_FIELD(&gRenderState, s32 *, 0x3D89C) = texSet;
     M2C_FIELD(&gRenderState, s32 *, 0x3D8A0) = getTexTable(texSet);
 }
-

@@ -22,7 +22,7 @@ typedef struct {
 } Level;
 
 f32 vec3DistanceBetween(void *, void *);
-s16 func_80024F20(Portal *, s16);
+s16 getPortalNeighbor(Portal *, s16);
 
 extern Level *gCurLevel;
 extern f32 bestPathDist;
@@ -50,7 +50,7 @@ void searchPortalPath(void *fromPos, s32 arg1, s32 arg2, s32 arg3) {
         if ((portal->flags & 2) == 0) {
             pathDists[pathDepth] = vec3DistanceBetween(fromPos, portal->pos);
             pathPortals[pathDepth] = portal;
-            nextRoom = func_80024F20(portal, arg2);
+            nextRoom = getPortalNeighbor(portal, arg2);
             if (nextRoom != arg1) {
                 if (nextRoom == arg3) {
                     sum = 0.0f;

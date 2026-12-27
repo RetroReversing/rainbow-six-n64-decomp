@@ -3,9 +3,9 @@
 extern void *findNamedObj(void *name, s32 len);
 extern void *createMenuScroll(void *arg0, void *arg1, f32 arg2, s32 arg3);
 extern void setMenuScrollParams(void *arg0, void *arg1, f32 arg2, s32 arg3);
-extern void func_80043A30(void *arg0, void *arg1);
+extern void pushObjEventNode(void *arg0, void *arg1);
 extern void selectNextHudPanel(void);
-extern void func_8004AEBC(void *arg0);
+extern void commitEditorObjChange(void *arg0);
 
 extern char D_80084BF0[];
 extern char D_8008E828[];
@@ -63,17 +63,17 @@ extern Grp gTeamGroups[4];
     D_800B4C6C = createMenuScroll(D_800B4CC4, D_80084BF0, 1.0f, 0);
     setMenuScrollParams(D_800B4C70, D_800B4C70 + 0x34, 0.15f, 1);
 
-    func_80043A30(D_800B4CC8, gRectOverviewOutline);
+    pushObjEventNode(D_800B4CC8, gRectOverviewOutline);
     for (cfgIdx = 0; cfgIdx < 4; cfgIdx++) {
         if (gTeamGroups[cfgIdx].count > 0) {
-            func_80043A30(D_800B4CC8, hudPanelList[cfgIdx]);
+            pushObjEventNode(D_800B4CC8, hudPanelList[cfgIdx]);
         }
     }
-    func_80043A30(D_800B4CC8, gLandmarkSelect);
-    func_80043A30(D_800B4CC8, D_800B4C70);
-    func_80043A30(D_800B4CC8, D_800B4CC0);
+    pushObjEventNode(D_800B4CC8, gLandmarkSelect);
+    pushObjEventNode(D_800B4CC8, D_800B4C70);
+    pushObjEventNode(D_800B4CC8, D_800B4CC0);
 
     hudSelectedPanel = -1;
     selectNextHudPanel();
-    func_8004AEBC(hudPanelList[hudSelectedPanel]);
+    commitEditorObjChange(hudPanelList[hudSelectedPanel]);
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_8004232C;
+extern s32 invokeSlabCallback;
 extern s32 func_80042D40;
 extern s32 drawRotatingPreview;
 s32 createEffectTimer(void);
@@ -11,7 +11,7 @@ s16 *slabAlloc(s32, s32 *);
     s16 *preview;
     s16 *emptyName;
 
-    preview = slabAlloc(0x34, &func_8004232C);
+    preview = slabAlloc(0x34, &invokeSlabCallback);
     ((s32 *)preview)[0] = (s32)&func_80042D40;
     ((s32 *)preview)[1] = (s32)&drawRotatingPreview;
     ((s32 *)preview)[3] = createEffectTimer();

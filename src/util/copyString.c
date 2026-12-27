@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80060350 in Starshot (matched), with its names changed by decompdecomp */
 /* identical to func_800BC580 in Ready to Rumble (matched), with its names changed by decompdecomp */
 /* identical to func_800A0D70 in READY 2 RUMBLE (matched), with its names changed by decompdecomp */
@@ -63,4 +63,3 @@ bytes:
     n &= 3;
     goto bytes;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839227.h"
+
 typedef struct {
     u8 raw[0x44];
 } Slot44;
@@ -20,8 +20,8 @@ void loadDataFile(s32, void *);
 s32 createHudBar(void *, s16, s16, s16, s32);
 s32 createMarkerWidget(void *, s32);
 s32 createMatchSlot(void *, void *, s32);
-void func_8004A6F4(s32, void *, s32, s32);
-void func_8004A718(s32, void *);
+void setHudPanelMapFromObj(s32, void *, s32, s32);
+void setSlotPanelColor(s32, void *);
 void setRenderMode(s32);
 void updateHudMaps(void);
 
@@ -89,24 +89,24 @@ typedef struct {
 extern GameCfg gTeamGroups;
 
 extern u8 initEditorObjects[];
-extern u8 func_800527C0[];
-extern u8 func_800527E0[];
-extern u8 func_80052800[];
-extern u8 func_80052820[];
-extern u8 func_80052840[];
-extern u8 func_80052860[];
-extern u8 func_80052880[];
-extern u8 func_800528A0[];
-extern u8 func_800528C0[];
-extern u8 func_800528E0[];
-extern u8 func_80052900[];
-extern u8 func_80052920[];
-extern u8 func_80052940[];
-extern u8 func_80052960[];
+extern u8 resetLevelForMatch[];
+extern u8 syncSelectedPanelCursor[];
+extern u8 stepSelectedPanelRoute[];
+extern u8 refreshHudSelectionOnMatchInit[];
+extern u8 retractScrollOffsetsOnMatchInit[];
+extern u8 tickHudScroll[];
+extern u8 initRenderStageFinish[];
+extern u8 clearHudHighlightOnMatchInit[];
+extern u8 initSelectPrevHudPanel[];
+extern u8 selectNextHudPanelOnMatchInit[];
+extern u8 initRequestRenderStageFinish[];
+extern u8 clearHudHighlightIfSetOnMatchInit[];
+extern u8 initAdvanceSelectedHudPanel[];
+extern u8 advanceSelectedPanelTrackOnMatchInit[];
 extern u8 runHudChildRefresh[];
-extern u8 func_800529A0[];
-extern u8 func_800529C0[];
-extern u8 func_800529E0[];
+extern u8 playChildRefreshSoundOnMatchInit[];
+extern u8 initApplyPendingSelection[];
+extern u8 updateHudSelectionRequestsOnMatchInit[];
 
 /* Sets up match state for the selected map: loads the map, clears three global flags, and builds per-team state for each team that has members. */ /* Sets up the match for the selected map: loads the map, resets the player flags, and builds the per-team state for every team that has members. */ void initMatchState(void) {
     s32 teamIdx;
@@ -122,8 +122,8 @@ extern u8 func_800529E0[];
     for (teamIdx = 0; teamIdx < 4; teamIdx++) {
         if (gTeamGroups.teams[teamIdx].count > 0) {
             hudPanelList[teamIdx] = createMatchSlot(&D_800B4AC8[teamIdx], D_80084C0C, D_800B4C70);
-            func_8004A6F4(hudPanelList[teamIdx], gTeamGroups.teams[teamIdx].unk8, gTeamGroups.teams[teamIdx].unk60, gTeamGroups.teams[teamIdx].unk64);
-            func_8004A718(hudPanelList[teamIdx], &hudPanelColors[teamIdx]);
+            setHudPanelMapFromObj(hudPanelList[teamIdx], gTeamGroups.teams[teamIdx].unk8, gTeamGroups.teams[teamIdx].unk60, gTeamGroups.teams[teamIdx].unk64);
+            setSlotPanelColor(hudPanelList[teamIdx], &hudPanelColors[teamIdx]);
         }
     }
     setButtonSuppressed(14, 1);
@@ -174,24 +174,23 @@ extern u8 func_800529E0[];
     menuAddEntry(D_8008E9C8, 6, &D_80084C14);
     menuAddEntry(D_8008E9D4, 6, &gSelectIndexText);
     menuAddEntry(D_8008E9E4, 6, &gSelectCountText);
-    addMenuButton(D_8008E9F4, 0, func_800527E0);
-    addMenuButton(D_8008E9FC, 0, func_800527C0);
-    addMenuButton(D_8008EA04, 0, func_80052800);
-    addMenuButton(D_8008EA0C, 0, func_80052820);
-    addMenuButton(D_8008EA14, 0, func_80052840);
-    addMenuButton(D_8008EA1C, 0, func_80052860);
-    addMenuButton(D_8008EA24, 0, func_80052900);
-    addMenuButton(D_8008EA2C, 0, func_80052920);
-    addMenuButton(D_8008EA34, 0, func_80052940);
-    addMenuButton(D_8008EA3C, 0, func_80052960);
+    addMenuButton(D_8008E9F4, 0, syncSelectedPanelCursor);
+    addMenuButton(D_8008E9FC, 0, resetLevelForMatch);
+    addMenuButton(D_8008EA04, 0, stepSelectedPanelRoute);
+    addMenuButton(D_8008EA0C, 0, refreshHudSelectionOnMatchInit);
+    addMenuButton(D_8008EA14, 0, retractScrollOffsetsOnMatchInit);
+    addMenuButton(D_8008EA1C, 0, tickHudScroll);
+    addMenuButton(D_8008EA24, 0, initRequestRenderStageFinish);
+    addMenuButton(D_8008EA2C, 0, clearHudHighlightIfSetOnMatchInit);
+    addMenuButton(D_8008EA34, 0, initAdvanceSelectedHudPanel);
+    addMenuButton(D_8008EA3C, 0, advanceSelectedPanelTrackOnMatchInit);
     addMenuButton(D_8008EA44, 0, runHudChildRefresh);
-    addMenuButton(D_8008EA4C, 0, func_800529A0);
-    addMenuButton(D_8008EA54, 0, func_800529C0);
-    addMenuButton(D_8008EA5C, 0, func_800529E0);
-    addMenuButton(D_8008EA64, 0, func_80052880);
-    addMenuButton(D_8008EA6C, 0, func_800528A0);
-    addMenuButton(D_8008EA74, 0, func_800528C0);
-    addMenuButton(D_8008EA7C, 0, func_800528E0);
+    addMenuButton(D_8008EA4C, 0, playChildRefreshSoundOnMatchInit);
+    addMenuButton(D_8008EA54, 0, initApplyPendingSelection);
+    addMenuButton(D_8008EA5C, 0, updateHudSelectionRequestsOnMatchInit);
+    addMenuButton(D_8008EA64, 0, initRenderStageFinish);
+    addMenuButton(D_8008EA6C, 0, clearHudHighlightOnMatchInit);
+    addMenuButton(D_8008EA74, 0, initSelectPrevHudPanel);
+    addMenuButton(D_8008EA7C, 0, selectNextHudPanelOnMatchInit);
     addMenuButton(D_8008EA84, 0, initEditorObjects);
 }
-

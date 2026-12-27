@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839159.h"
+
 extern void menuAddEntry(void *, int, void *);
 extern void addMenuButton(void *, int, void *);
 extern void loadDataFile(int, void *);
@@ -85,4 +85,3 @@ extern void clearBrieferSlots(void);
     loadDataFile(D_8008966C, dataName);
     addMenuButton(D_8008E018, 0, clearBrieferSlots);
 }
-

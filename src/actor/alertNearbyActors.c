@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838814.h"
+
 typedef struct {
     f32 x;
     f32 y;
@@ -42,7 +42,7 @@ f32 cosDeg(f32);
 f32 atan2Deg(f32, f32);
 s32 randomUpTo(s32);
 s32 isPlayerTeamActor(Obj *);
-s32 func_8002DAB8(Obj *);
+s32 isNeutralTeamActor(Obj *);
 s32 isNonPlayerActorIdle(Obj *);
 void setActorAction(Obj *, s32, Vec3 *);
 void replaceActorAction(Obj *, s32, s32);
@@ -120,7 +120,7 @@ void alertNearbyActors(Obj *noiseSrc, Obj *origin, f32 loudness0, s32 mode) {
                 setActorAction(gActorList[i], 0x25, NULL);
             }
         } else if (src != NULL) {
-            if (func_8002DAB8(gActorList[i]) && func_8002DAB8(src)) {
+            if (isNeutralTeamActor(gActorList[i]) && isNeutralTeamActor(src)) {
                 target = src->target;
                 if (target != NULL && (target->flags & 1)) {
                     if (actorHasSightLine(gActorList[i], target, 0)) {
@@ -168,4 +168,3 @@ void alertNearbyActors(Obj *noiseSrc, Obj *origin, f32 loudness0, s32 mode) {
         }
     }
 }
-

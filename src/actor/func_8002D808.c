@@ -19,7 +19,7 @@ typedef struct {
     s32 m758;    /* 0x758 */
 } Obj;
 
-extern s32 func_8002DAB8(Obj *);
+extern s32 isNeutralTeamActor(Obj *);
 extern f32 vec3DistanceBetween(Obj *, Obj *);
 extern s32 pointInTriangle(Obj *, f32 *, f32 *, f32 *, f32 *);
 extern void rotatePointAboutActor(f32 *, Obj *, f32);
@@ -72,7 +72,7 @@ extern Obj *gActorList[];
         if ((~actor->m758 & 1) != 0) {
             continue;
         }
-        if (func_8002DAB8(actor) != 0) {
+        if (isNeutralTeamActor(actor) != 0) {
             continue;
         }
         if (vec3DistanceBetween(distFrom, actor) > 304.8) {

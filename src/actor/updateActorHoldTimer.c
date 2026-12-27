@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838808.h"
+
 typedef struct {
     u8 pad0[0x2C0];
     s32 state;
@@ -14,7 +14,7 @@ typedef struct {
 } Globals;
 
 void restartObjPartAnim(Actor *, s32, s32);
-void func_80019CC8(Actor *, s32, s32);
+void setObjPartWord28(Actor *, s32, s32);
 void setObjPartPairAnim(Actor *, s32);
 extern Globals gWorld;
 
@@ -22,7 +22,7 @@ extern Globals gWorld;
     switch (actor->state) {
         case 0:
             setObjPartPairAnim(actor, 0x4D001);
-            func_80019CC8(actor, 3, 0);
+            setObjPartWord28(actor, 3, 0);
             actor->state = 1;
             actor->max *= 300.0f;
         case 1:
@@ -41,4 +41,3 @@ extern Globals gWorld;
     }
     return 0;
 }
-

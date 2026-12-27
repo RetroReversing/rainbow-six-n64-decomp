@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839282.h"
+
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { f32 x; f32 y; f32 z; } Vec3f;
 typedef struct { u8 pad0[4]; s16 flag; u8 pad6[0xA]; } Vtx;
@@ -50,7 +50,7 @@ void func_80005448(void);
 void drawTexEntry3D(s32, Vec3f *, Vec3f *, Vec3f *);
 void gfxSetScissor(void *);
 void applyMaterialState(void *, s32);
-s32 mapObjGetFloorId(s32 *);
+s32 readMapObjFloorId(s32 *);
 void applyViewTransform(s32 *);
 f32 angleToNextMarker(Obj *, Node *, Vec3f *);
 
@@ -91,7 +91,7 @@ void drawMapPathNodes(Panel *panel, f32 alphaScale) {
     applyMaterialState(D_80084F20, 1);
     { Gfx *_g = gGfxPtr++; _g->w0 = 0xFA000000; _g->w1 = (panel->r << 24) | (panel->g << 16) | (panel->b << 8) | ((u32)(panel->a * alphaScale) & 0xFF); }
     for (i = panel->startIdx; i < panel->endIdx; i += 4, vtx += 4) {
-        if (vtx->flag & mapObjGetFloorId(panel->f0)) {
+        if (vtx->flag & readMapObjFloorId(panel->f0)) {
             { Gfx *_g = gGfxPtr++; _g->w0 = 0x01004008; _g->w1 = (u32)vtx; }
             { Gfx *_g = gGfxPtr++; _g->w0 = 0x07000204; _g->w1 = 0x00000406; }
         }
@@ -115,7 +115,7 @@ void drawMapPathNodes(Panel *panel, f32 alphaScale) {
             pos = &cur->pos;
             info = cur->info;
         }
-        if ((panel->f9 != 0 || node != panel->obj->cur) && inf->type == 2 && (inf->mask & mapObjGetFloorId(panel->f0))) {
+        if ((panel->f9 != 0 || node != panel->obj->cur) && inf->type == 2 && (inf->mask & readMapObjFloorId(panel->f0))) {
             icon = baseIcon + 4;
             if (node->f18 != 0) {
                 icon = baseIcon + 7;

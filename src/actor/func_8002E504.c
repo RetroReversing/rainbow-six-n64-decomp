@@ -31,7 +31,7 @@ Obj *allocObject(s32, void *);
 Part *getObjPart(Obj *, s32);
 void setObjPartTexture(Obj *, s32, void *);
 void setObjPartAnim(Obj *, s32, s32);
-void func_80019EA0(Obj *, s32, void *);
+void setObjPartWord3C(Obj *, s32, void *);
 void initItemMatrices(Data28 *, s32);
 void func_8002E988(void);
 
@@ -55,8 +55,8 @@ Obj *spawnRouteActor(s32 entryIndex, s32 unused, s32 routeParam) {
     actor->mA4 = 0;
     setObjPartTexture(actor, 2, D_80063820);
     setObjPartTexture(actor, 3, D_80063820);
-    func_80019EA0(actor, 2, D_80083C44);
-    func_80019EA0(actor, 3, D_80083C60);
+    setObjPartWord3C(actor, 2, D_80083C44);
+    setObjPartWord3C(actor, 3, D_80083C60);
     initItemMatrices(&partData, routeParam);
     getObjPart(actor, 2)->m40 = partData;
     getObjPart(actor, 3)->m40 = partData;

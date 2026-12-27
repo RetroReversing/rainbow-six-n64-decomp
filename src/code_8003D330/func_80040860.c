@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597838847.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,7 +20,6 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK gRenderState;
 
-f32 func_80040860(void) {
+f32 getCurrentTimeSec(void) {
     return M2C_FIELD(&gRenderState, f32 *, 0x24614);
 }
-

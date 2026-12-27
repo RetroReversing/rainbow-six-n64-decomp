@@ -23,7 +23,7 @@ void setTextColor(u8, u8, u8);
 void drawText(s32);
 void getTextEndPos(s32, f32 *, f32 *);
 SpriteInfo *getTexTable(s32);
-u8 func_8005A668(Obj *);
+u8 isItemChanged(Obj *);
 s32 getTextById(s32);
 
 extern s32 gHudFont;
@@ -40,7 +40,7 @@ extern s32 D_8008A120;
 extern s32 D_8008A124;
 
 /* Draws one HUD info row for obj at (rowX, rowY): an icon, the object's name centred to its
-   right (yellow while func_8005A668 reports it), and a secondary line below the name chosen by
+   right (yellow while isItemChanged reports it), and a secondary line below the name chosen by
    the object's type and sub-index. Everything is drawn at alpha (0..1). reserved is unused. */
 void drawObjInfoRow(Obj *obj, f32 rowX, f32 rowY, s32 reserved, f32 alpha) {
     f32 textW = 0.0f;
@@ -64,7 +64,7 @@ void drawObjInfoRow(Obj *obj, f32 rowX, f32 rowY, s32 reserved, f32 alpha) {
     halfW = (textW - rowX) / 2.0f;
     setTextPos(rowX - halfW, rowY);
     drawText(getTextById(*obj->m4));
-    if (func_8005A668(obj)) {
+    if (isItemChanged(obj)) {
         setTextColor(0xFF, 0xFF, 0);
     } else {
         setTextColor(0xFF, 0xFF, 0xFF);

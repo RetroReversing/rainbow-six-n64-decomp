@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 
 void stopSoundClip(s32); /* matched callee */
 void setSoundVolume(s32, s32); /* matched callee */
-s32 func_800654C0(s32); /* matched callee */
-void * func_80065DC0(void *); /* matched callee */
+s32 startSeqBankQueued(s32); /* matched callee */
+void * latchActiveVoice(void *); /* matched callee */
 s32 acquireTexture(s32);                             /* extern */
 extern s32 gSoundVoice;
 extern s32 gCurrentSoundClip;
@@ -43,8 +43,8 @@ void playSoundClip(s32 clipId, s32 volume) {
         if (gCurrentSoundClip != 0) {
             stopSoundClip(0);
         }
-        func_80065DC0(M2C_FIELD(&gRenderState, M2C_UNK **, 0x2F9B8));
-        voice = func_800654C0(handle);
+        latchActiveVoice(M2C_FIELD(&gRenderState, M2C_UNK **, 0x2F9B8));
+        voice = startSeqBankQueued(handle);
         gSoundVoice = voice;
         if (vol >= 0x100) {
             vol = 0xFF;

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void vec3fScale(void *, f32); /* matched callee */
-void Vec3f_Add(void *, void *, void *); /* matched callee */
+void vec3Add(void *, void *, void *); /* matched callee */
 void vec3fCopy(void *, void *); /* matched callee */
 /* Writes the two endpoints of a segment through an object's midpoint, each half-length out along its direction. */ void getSegmentEndpoints(void *obj, void *outStart, void *outEnd, f32 halfLength) {
     f32 negDir[3];
@@ -35,6 +35,6 @@ void vec3fCopy(void *, void *); /* matched callee */
     mid[0] = (M2C_FIELD(obj, f32 *, 0x14) + M2C_FIELD(obj, f32 *, 0x20)) / 2.0f;
     mid[1] = (M2C_FIELD(obj, f32 *, 0x18) + M2C_FIELD(obj, f32 *, 0x24)) / 2.0f;
     mid[2] = (M2C_FIELD(obj, f32 *, 0x1C) + M2C_FIELD(obj, f32 *, 0x28)) / 2.0f;
-    Vec3f_Add(outStart, mid, negDir);
-    Vec3f_Add(outEnd, mid, dir);
+    vec3Add(outStart, mid, negDir);
+    vec3Add(outEnd, mid, dir);
 }

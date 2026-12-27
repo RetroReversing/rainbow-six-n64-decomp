@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osCreateViManager in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800466B0 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001CF20 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -28,7 +28,7 @@ typedef struct { s32 active; OSThread *thread; OSMesgQueue *cmdQueue; OSMesgQueu
 extern void __osTimerServicesInit(void);
 extern void osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
 extern void osSetEventMesg(u32, OSMesgQueue *, OSMesg);
-extern OSPri func_80076050(OSThread *);
+extern OSPri getThreadPriority(OSThread *);
 extern void osSetThreadPri(OSThread *, OSPri);
 extern u32 __osDisableInt(void);
 extern void osCreateThread(OSThread *, OSId, void (*)(void *), void *, void *, OSPri);
@@ -62,7 +62,7 @@ static void viMgrMain(void *arg);
     osSetEventMesg(7, &viEventQueue, &viRetraceMsg);
     osSetEventMesg(3, &viEventQueue, &viCounterMsg);
     oldPri = -1;
-    myPri = func_80076050(0);
+    myPri = getThreadPriority(0);
     if (myPri < pri) {
         oldPri = myPri;
         osSetThreadPri(0, pri);
@@ -83,4 +83,3 @@ static void viMgrMain(void *arg);
         osSetThreadPri(0, oldPri);
     }
 }
-

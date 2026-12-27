@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void Vec3f_Add(void *, void *, void *); /* matched callee */
+void vec3Add(void *, void *, void *); /* matched callee */
 M2C_UNK copyMtxRotationTransposed(void *, void *);              /* extern */
 M2C_UNK mtxMultiply(void *, void *, void *);      /* extern */
 M2C_UNK mtxLookAt(void *, M2C_UNK *, M2C_UNK *, void *); /* extern */
@@ -46,8 +46,8 @@ M2C_UNK mtxLookAt(void *, M2C_UNK *, M2C_UNK *, void *); /* extern */
                 M2C_FIELD(camera, s32 *, 0x94) = (s32) (temp_v1 + 8);
             }
         }
-        Vec3f_Add(eye, camera + 0x15C, camera + 0x168);
-        Vec3f_Add(lookAt, camera, camera + 0x180);
+        vec3Add(eye, camera + 0x15C, camera + 0x168);
+        vec3Add(lookAt, camera, camera + 0x180);
         viewMtx = camera + 0x9C;
         mtxLookAt(viewMtx, lookAt, eye, camera + 0x174);
         mtxMultiply(viewMtx, viewMtx, camera + 0x11C);

@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8004605C(char *, int); /* matched callee */
-M2C_UNK func_80046008(s8 *, M2C_UNK *);             /* extern */
-M2C_UNK func_80046028(s8 *, M2C_UNK *);             /* extern */
+M2C_UNK setParserDelims(s8 *, M2C_UNK *);             /* extern */
+M2C_UNK setDataFileName(s8 *, M2C_UNK *);             /* extern */
 M2C_UNK initTextParser(s8 *, s32);                   /* extern */
-M2C_UNK func_80046128(s8 *);                        /* extern */
+M2C_UNK releaseDataFileTexture(s8 *);                        /* extern */
 M2C_UNK parseDataFileBlocks(M2C_UNK);                     /* extern */
 extern s8 dataFileBusy;
 extern M2C_UNK kParserDelims;
@@ -37,10 +37,10 @@ void loadDataFile(s32 fileId, M2C_UNK fileName) {
     parser = (char *)&gRenderState + 0x24AD0;
     dataFileBusy = 1;
     initTextParser(parser, fileId);
-    func_80046008(parser, &kParserDelims);
-    func_80046028(parser, &kParserSymbols);
+    setParserDelims(parser, &kParserDelims);
+    setDataFileName(parser, &kParserSymbols);
     func_8004605C(parser, 0x400);
     parseDataFileBlocks(fileName);
-    func_80046128(parser);
+    releaseDataFileTexture(parser);
     dataFileBusy = 0;
 }

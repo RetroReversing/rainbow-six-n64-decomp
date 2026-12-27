@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK playSound(M2C_UNK);                     /* extern */
 M2C_UNK setSceneLoadState(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_800612D0(s32);                         /* extern */
+M2C_UNK copyAcquiredSaveAndRelease(s32);                         /* extern */
 extern M2C_UNK D_8008963C;
 extern s32 D_80089980;
 extern M2C_UNK gRenderState;
@@ -30,6 +30,6 @@ extern M2C_UNK gRenderState;
         playSound(0x85);
         return;
     }
-    func_800612D0(D_80089980 + ((M2C_FIELD(&gRenderState, s16 *, 0x328E0) & 0x1FF) << 0x15));
+    copyAcquiredSaveAndRelease(D_80089980 + ((M2C_FIELD(&gRenderState, s16 *, 0x328E0) & 0x1FF) << 0x15));
     setSceneLoadState(&D_8008963C, 0);
 }

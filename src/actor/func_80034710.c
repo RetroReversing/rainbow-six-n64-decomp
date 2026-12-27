@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002E2B8(void *); /* matched callee */
-void func_80058EFC(s32); /* matched callee */
+void resetActorAlertState(void *); /* matched callee */
+void clearHudBarDirty(s32); /* matched callee */
 /* Ends an actor's move: if it is in a move state from 3 to 6, releases the move's slot at +0x764 first; then runs the shared cleanup and sets the state to 9. */ void finishActorMove(void *actor) {
     s32 moveState;
 
     moveState = M2C_FIELD(actor, s32 *, 0x2C4);
     if ((moveState < 7)) {
         if ((moveState >= 3)) {
-            func_80058EFC(M2C_FIELD(actor, s32 *, 0x764) - 1);
+            clearHudBarDirty(M2C_FIELD(actor, s32 *, 0x764) - 1);
         }
     }
-    func_8002E2B8(actor);
+    resetActorAlertState(actor);
     M2C_FIELD(actor, s32 *, 0x2C4) = 9;
 }

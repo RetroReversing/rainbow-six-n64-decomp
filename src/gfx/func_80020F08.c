@@ -7,13 +7,13 @@ typedef struct {
 } Res;
 
 extern s16 checkActorFlagBits(s32);
-extern s16 func_80029684(s32);
+extern s16 isPortBinding1Pressed(s32);
 extern s32 pollLevelState(s32);
 extern s32 getDoneActionHiFlags(void);
 extern void func_80019484(char *, s32);
-extern void func_8000CAA0(void);
+extern void resetAudioLevels(void);
 extern s32 playSound(s32);
-extern void func_800140E4(s32, s32, s32, s32);
+extern void setVideoConfig(s32, s32, s32, s32);
 extern void reallocRenderBuffers(s32);
 extern void initVideoMode(void);
 extern void clearFrameBuffer(void);
@@ -22,11 +22,11 @@ extern char *spawnTask(s32, s32, void *, s32, s32);
 extern void yieldCurrentTask(s32);
 extern void pollPads(void);
 extern void initControllerPaks(void);
-extern void func_800211F0(void);
+extern void setupLevelScene(void);
 extern void resetGameSubsystems(void);
 extern void releaseTexture(s32);
 extern void freeRenderBuffers(void);
-extern void func_8005A450(s32);
+extern void stampEntryAnimClock(s32);
 extern void runMenu(void *, s32);
 extern void runGameScene(s32);
 
@@ -50,12 +50,12 @@ extern s32 D_800EBD0C;
         while (gRdpPending != 0) {
         }
         clearFrameBuffer();
-        func_800140E4(2, 0x280, 0x1E0, 0);
+        setVideoConfig(2, 0x280, 0x1E0, 0);
         reallocRenderBuffers(0);
         clearFrameBuffer();
         yieldCurrentTask(2);
         initVideoMode();
-        func_8000CAA0();
+        resetAudioLevels();
         func_80019484(spawnTask(0x200, 0x5000, runGameScene, 0, 0x800), levelResult);
         waitForTaskById(0x200);
         pollPads();
@@ -64,7 +64,7 @@ extern s32 D_800EBD0C;
             releaseTexture(gCurLevel->m8);
             gCurLevel = NULL;
         }
-        func_800211F0();
+        setupLevelScene();
         while (1) {
             if (gHudMode == 4 && replayActive == 0) {
                 freeRenderBuffers();
@@ -97,8 +97,8 @@ extern s32 D_800EBD0C;
                 break;
             }
             for (barIndex = 0; barIndex < gSlotPool; barIndex++) {
-                if (func_80029684(barIndex)) {
-                    func_8005A450(barIndex);
+                if (isPortBinding1Pressed(barIndex)) {
+                    stampEntryAnimClock(barIndex);
                 }
             }
             yieldCurrentTask(1);

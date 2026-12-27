@@ -5,7 +5,7 @@ typedef s32 M2C_UNK;
 s32 createEffectTimer(void);
 void func_800425E8(void *, s16);
 s16 *slabAlloc(s32, void *);
-extern void func_8004232C(void);
+extern void invokeSlabCallback(void);
 extern void clearEventObjLists(void);
 extern void updateObjChildren(void);
 
@@ -13,7 +13,7 @@ extern void updateObjChildren(void);
     s16 *obj;
     s16 *newBlock;
 
-    obj = slabAlloc(0x40, func_8004232C);
+    obj = slabAlloc(0x40, invokeSlabCallback);
     M2C_FIELD(obj, void **, 0) = clearEventObjLists;
     M2C_FIELD(obj, void **, 4) = updateObjChildren;
     M2C_FIELD(obj, s32 *, 0xC) = createEffectTimer();

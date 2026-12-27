@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 nodeListRemove(s32 **, s32);
-s32 nodeListPush(s32 **, s32);
+s32 nodeListPushFront(s32 **, s32);
 s32 memSet(s32 **, s32, s32);
 s32 findPortalPath(s32, s32, s32, s32 *, s32, s32, s32, s32);
 s32 refineNodeItems(s32, s32, s32);
@@ -14,7 +14,7 @@ extern void *gCurLevel;
 
     pending = NULL;
     memSet(pathBuf, 0, ((s32 *) gCurLevel)[6]);
-    nodeListPush(&pending, startNode);
+    nodeListPushFront(&pending, startNode);
     result = findPortalPath(searchFlags, fromNode, toNode, pathBuf, maxSteps, 0, pending, 0);
     refineNodeItems(fromNode, entryIndex, exitIndex);
     if (pending != NULL) {
@@ -24,4 +24,3 @@ extern void *gCurLevel;
     }
     return result;
 }
-

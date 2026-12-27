@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern int gScreenWidth;
 extern int gScreenHeight;
 extern short D_800E856C;
 extern short D_800E856E;
-extern unsigned char D_800B3C40;
+extern unsigned char gMenuPendingFlag;
 void func_8000B7C0();
 void func_800135DC();
 void func_800135E4();
@@ -13,28 +13,28 @@ s32 setIdentityMtx();
 s32 mtxFixedToFloat();
 s8 *allocCamera();
 s32 allocNodePool();
-s32 func_800146C0();
+s32 freeHeapBlockIfSet();
 s32 insertFrameTask();
 s32 removeCallbackNode();
 s32 spawnTask();
-s32 func_800190F8();
+s32 cancelTaskListHead();
 s32 cancelTasksWithFlags();
 s32 destroyObject();
 s32 nodeListRemove();
-s32 nodeListPush();
+s32 nodeListPushFront();
 s32 spriteCreate();
 s32 releaseTextureSlot();
 s32 yieldCurrentTask();
 s32 heapScan();
 s32 func_8001E7E0();
 s32 updateSceneLoadScreen();
-s32 func_80040888();
+s32 resetSceneCallback();
 s32 loadScreen();
 s32 endCurrentScene();
 s32 resetSceneEntries();
-s32 func_80045E60();
+s32 restoreAllPoolSnapshots();
 s32 loadDataFile();
-s32 func_8004C044();
+s32 registerMenuEntries();
 s32 saveSlotTeamsDefault();
 s32 setupMissionSlots();
 void guOrtho(s32 *, f32, f32, f32, f32, f32, f32, f32);
@@ -60,7 +60,7 @@ extern s32 gameSceneTask;
     scene = createCameraObj(D_8008C37C, 0x1B8);
     temp_a1 = scene;
     listHead = 0;
-    nodeListPush(&listHead, temp_a1);
+    nodeListPushFront(&listHead, temp_a1);
     view = allocCamera(0, 0, gScreenWidth - 1, gScreenHeight - 1);
     func_800135E4(view, listHead);
     guOrtho(projMtx, 0.0f, (f32) gScreenWidth, (f32) -gScreenHeight, 0, -1.0f, 1.0f, 1.0f);
@@ -75,23 +75,23 @@ extern s32 gameSceneTask;
     spawnTask(0x201, 0x5000, &gameSceneTask, 0, 0x400);
     D_800E856C = (s16) gScreenWidth;
     D_800E856E = (s16) gScreenHeight;
-    func_8004C044();
+    registerMenuEntries();
     loadDataFile(D_80089604, 0);
     updateSceneLoadScreen(sceneArg);
-    D_800B3C40 = 1U;
+    gMenuPendingFlag = 1U;
     do {
         yieldCurrentTask(1);
         if (gSceneLoadState != NULL) {
             endCurrentScene();
             loadScreen(*gSceneLoadState);
         }
-    } while (D_800B3C40 != 0);
+    } while (gMenuPendingFlag != 0);
     cancelTasksWithFlags(0x201);
     endCurrentScene();
-    func_80040888();
-    func_80045E60();
+    resetSceneCallback();
+    restoreAllPoolSnapshots();
     removeCallbackNode(renderTask, &updateDebugOverlay, 0);
-    func_800146C0(renderTask);
+    freeHeapBlockIfSet(renderTask);
     nodeListRemove(&listHead, scene);
     destroyObject(scene);
     func_800135DC((s32 *) view);
@@ -99,6 +99,5 @@ extern s32 gameSceneTask;
     setupMissionSlots();
     saveSlotTeamsDefault();
     heapScan(9);
-    func_800190F8();
+    cancelTaskListHead();
 }
-

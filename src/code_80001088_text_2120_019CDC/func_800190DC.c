@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,4 +23,3 @@ extern M2C_UNK gRenderState;
 void func_800190DC(s32 arg0) {
     M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x30110), s32 *, 0x90) = arg0;
 }
-

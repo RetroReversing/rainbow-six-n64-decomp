@@ -6,14 +6,14 @@ extern s32 createEffectTimer(void);
 extern void func_800425E8(void *, s16);
 extern s32 D_8008C524;
 extern s32 D_8008C528;
-extern s32 func_8004232C;
+extern s32 invokeSlabCallback;
 extern s32 func_80042778;
 extern s32 drawBorderRect;
 
 /* Allocates a 0x28-byte ui_rect object from the slab, sets its callbacks and zeroes its state. ownerId must be nonzero. */ void *uiRectCreate(s32 ownerId) {
     s32 *obj;
 
-    obj = slabAlloc(0x28, &func_8004232C);
+    obj = slabAlloc(0x28, &invokeSlabCallback);
     ((s32 *)obj)[0] = (s32)&func_80042778;
     ((s32 *)obj)[1] = (s32)&drawBorderRect;
     ((s32 *)obj)[3] = createEffectTimer();

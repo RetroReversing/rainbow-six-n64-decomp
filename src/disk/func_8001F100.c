@@ -13,7 +13,7 @@ extern s16 gPakCompanyCode;
 extern s32 gPakGameCode;
 extern u8 gPakFileName[];
 extern u8 gPakMesgQueue[];
-void func_8001EE94(void *);
+void clearPakSlotHeader(void *);
 void initPakMesgQueuesOnce(void);
 void waitForPakReady(void);
 void signalRumbleThread(void);
@@ -32,7 +32,7 @@ void osPfsIsPlug(void *, u8 *);
     osPfsIsPlug(gPakMesgQueue, &gPakPresentMask);
     signalRumbleThread();
     for (i = 0; i < 4; i++) {
-        func_8001EE94(gPakCtrls[i].unk70);
+        clearPakSlotHeader(gPakCtrls[i].unk70);
         if ((gPakPresentMask >> i) & 1) {
             initPakSlot(i);
             err = gPakCtrls[i].unk6C;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839238.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 mapObjGetFloorId(void *);                          /* extern */
+s32 readMapObjFloorId(void *);                          /* extern */
 M2C_UNK mapObjGetScaledEdges(void *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern M2C_UNK gRenderState;
 
@@ -26,7 +26,6 @@ extern M2C_UNK gRenderState;
     void *mapObj;
 
     mapObj = (mapObjIndex * 0x94) + ((char *)&gRenderState + 0x256B8);
-    *floorIdOut = mapObjGetFloorId(mapObj);
+    *floorIdOut = readMapObjFloorId(mapObj);
     mapObjGetScaledEdges(mapObj, arg2, arg3, arg4, arg5);
 }
-

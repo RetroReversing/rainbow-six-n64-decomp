@@ -5,8 +5,8 @@ s32 setMapPointPos(s32, s32, s32);
 void *createTimedEffect(f32, s32, s32, s32);
 s32 restartTimedEffect(void *);
 s32 moveNodeToListHead(void *, void *);
-s32 func_80044F38(s32, s32);
-s32 func_80048D80(void *, f32, f32, s32 *, s32 *);
+s32 setMenuCursorPos(s32, s32);
+s32 mapObjToScreen(void *, f32, f32, s32 *, s32 *);
 /* Moves a map marker to a world position. With useTempObj it goes through a temporary object and centres the marker's rect on the cursor; otherwise it places the marker object and, if the point is on the map, steers the cursor to it. */
 void updateMapMarker(char *marker, f32 *worldPos, s32 useTempObj) {
     s32 mapX, mapY;
@@ -20,12 +20,12 @@ void updateMapMarker(char *marker, f32 *worldPos, s32 useTempObj) {
         restartTimedEffect(tempObj);
         centerX = *(s16 *)(marker + 0x4C) + (*(s16 *)(marker + 0x50) / 2);
         centerY = *(s16 *)(marker + 0x4E) + (*(s16 *)(marker + 0x52) / 2);
-        func_80044F38(centerX, centerY);
+        setMenuCursorPos(centerX, centerY);
         return;
     }
     setMapPointPos(*(s32 *)(marker + 0xC), (s32)worldPos[0], (s32)worldPos[1]);
     mapObjSetPos(*(void **)(marker + 0x24), *(s32 *)&worldPos[0], *(s32 *)&worldPos[1]);
-    if (func_80048D80(marker, worldPos[0], worldPos[1], &mapX, &mapY) & 0xFF) {
-        func_80044F38(mapX, mapY);
+    if (mapObjToScreen(marker, worldPos[0], worldPos[1], &mapX, &mapY) & 0xFF) {
+        setMenuCursorPos(mapX, mapY);
     }
 }

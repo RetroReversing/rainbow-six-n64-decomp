@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80078780 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osRecvMesg in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006C920 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045880 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001B950 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pushBoneMtxAbsolute in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80068BF0 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001DC80 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80070880 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */

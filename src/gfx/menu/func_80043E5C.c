@@ -3,7 +3,7 @@
 void *createEffectTimer(void);
 void func_800425E8(void *, s16);
 s16 *slabAlloc(s32, void *);
-extern s32 func_8004232C;
+extern s32 invokeSlabCallback;
 extern s32 func_80043F34;
 extern s32 updateLayoutChildren;
 
@@ -11,7 +11,7 @@ extern s32 updateLayoutChildren;
     s16 *node;
     s16 *defaultBuf;
 
-    node = slabAlloc(0x3C, &func_8004232C);
+    node = slabAlloc(0x3C, &invokeSlabCallback);
     *(s32 *)((u8 *)node + 0x0) = (s32)&func_80043F34;
     *(s32 *)((u8 *)node + 0x4) = (s32)&updateLayoutChildren;
     *(s32 *)((u8 *)node + 0xC) = (s32)createEffectTimer();

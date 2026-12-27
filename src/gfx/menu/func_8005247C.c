@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK clampMenuScrollItem();                            /* extern */
 M2C_UNK updateObjBounds(void *, s32);                 /* extern */
-M2C_UNK func_80048F98(void *);                      /* extern */
+M2C_UNK updateObjBoundsFromId(void *);                      /* extern */
 M2C_UNK updateSelectionLabel();                            /* extern */
 M2C_UNK clearHudHighlight();                            /* extern */
 extern M2C_UNK gRenderState;
@@ -28,7 +28,7 @@ extern M2C_UNK gRenderState;
 /* Clears the HUD highlight, refreshes the current panel's bounds (level-based or full), then updates the scroll item and selection label. */ void refreshHudSelection(void) {
     clearHudHighlight();
     if (M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), s32 *, 0x28) != M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), s32 *, 0x30)) {
-        func_80048F98(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640));
+        updateObjBoundsFromId(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640));
     } else {
         updateObjBounds(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25640), s32 *, 0x2C));
     }

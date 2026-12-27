@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839358.h"
+
 void refillLoadQueue(void);
 
 typedef struct {
@@ -60,4 +60,3 @@ extern u16 D_8008595C[][4];
         }
     }
 }
-

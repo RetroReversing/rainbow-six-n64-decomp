@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839007.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,10 +21,9 @@ extern f32 m2c_fbits;
 M2C_UNK createKitSlot(s32 *, s32);                  /* extern */
 s32 *readConfigValue(M2C_UNK);                        /* extern */
 
-/* Reads the coords block and texture id from the config stream, then creates a kit slot from them. */ void func_80046A70(void) {
+/* Reads the coords block and texture id from the config stream, then creates a kit slot from them. */ void createKitSlotFromConfig(void) {
     s32 *coords;
 
     coords = readConfigValue(3);
     createKitSlot(coords, *readConfigValue(1));
 }
-

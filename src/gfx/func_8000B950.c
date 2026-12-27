@@ -78,7 +78,7 @@ void updateCameraProjection(Cam *);
 void flagNearbyEntities(Obj *, Room *);
 s32 pushOutOfWalls(Room *, Vec3f *, Obj *);
 Hit *snapToFloor(Room *, Vec3f *, Obj *);
-s16 func_800296D4(s32);
+s16 isBinding2Held(s32);
 s16 getPadStickY(s32);
 f32 getCurrentEntryValue(Obj *);
 
@@ -176,7 +176,7 @@ extern f32 gFrameTime;
         if (step < 5.0) {
             step = 5.0f;
         }
-        if (func_800296D4(camIdx) != 0) {
+        if (isBinding2Held(camIdx) != 0) {
             if (chaser->m1A8 == 0) {
                 if (target != NULL) {
                     chaser->m1A8 = 1;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839167.h"
+
 typedef struct {
     s16 f0;
     s16 f2;
@@ -28,9 +28,9 @@ typedef struct {
 void menuAddEntry(char *, s32, s32);
 void addMenuButton(char *, s32, void *);
 void loadDataFile(s32, char *);
-void func_80050084(s32);
+void setRosterIndex(s32);
 void rebuildRosterLists(void);
-void func_800500AC(void);
+void setRosterIndexFromButton(void);
 void setRosterEntryLoaded(void);
 
 extern s32 D_80089668;
@@ -94,7 +94,7 @@ extern s16 missionIndex;
     loadDataFile(dataBank, D_8008E364);
     for (i = 0; i < 0x14; i++) {
         if (gSlotTeams[i].f2 != 2) {
-            func_80050084(i);
+            setRosterIndex(i);
             break;
         }
     }
@@ -106,7 +106,6 @@ extern s16 missionIndex;
     menuAddEntry(D_8008E3A8, 6, (s32)&rosterSpecObj);
     menuAddEntry(D_8008E3B4, 6, (s32)&rosterDobObj);
     addMenuButton(D_8008E3C0, 0, rebuildRosterLists);
-    addMenuButton(D_8008E3CC, 0, func_800500AC);
+    addMenuButton(D_8008E3CC, 0, setRosterIndexFromButton);
     addMenuButton(D_8008E3E0, 0, setRosterEntryLoaded);
 }
-

@@ -1,3 +1,3 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_80042778(void) {}

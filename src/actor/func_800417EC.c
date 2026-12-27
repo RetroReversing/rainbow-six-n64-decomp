@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK nodeListRemove(M2C_UNK *, void *);           /* extern */
-M2C_UNK nodeListPush(M2C_UNK *, void *);           /* extern */
+M2C_UNK nodeListPushFront(M2C_UNK *, void *);           /* extern */
 M2C_UNK waitForTimedEffect(void *);                      /* extern */
 extern M2C_UNK timedEffectList;
 
 /* Restarts a timed effect: zeroes its timer at 0x2C, moves it to the end of timedEffectList, and if flag bit 4 at 0x28 is set, calls waitForTimedEffect on it. */ void restartTimedEffect(void *effect) {
     M2C_FIELD(effect, s8 *, 0x2C) = 0;
     nodeListRemove(&timedEffectList, effect);
-    nodeListPush(&timedEffectList, effect);
+    nodeListPushFront(&timedEffectList, effect);
     if (M2C_FIELD(effect, s32 *, 0x28) & 4) {
         waitForTimedEffect(effect);
     }

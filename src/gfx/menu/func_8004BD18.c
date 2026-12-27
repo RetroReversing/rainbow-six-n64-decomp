@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839101.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,7 +21,7 @@ void *getSelectionLink();                              /* extern */
 M2C_UNK refreshObjChildAlt(s32);                         /* extern */
 
 /* Refreshes the child of the current selection's link, if the link has one. */
-void func_8004BD18(void) {
+void refreshSelectionChild(void) {
     void *link;
 
     link = getSelectionLink();
@@ -29,4 +29,3 @@ void func_8004BD18(void) {
         refreshObjChildAlt(*M2C_FIELD(link, s32 **, 0x24));
     }
 }
-

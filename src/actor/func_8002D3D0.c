@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK updateTeamActors();                            /* extern */
 M2C_UNK checkButtonSequence();                            /* extern */
 M2C_UNK tickSlotTimers();                            /* extern */
-M2C_UNK func_8003D5A4();                            /* extern */
+M2C_UNK spinLevelEntryCount();                            /* extern */
 extern s32 gActorAiEnabled;
 extern s32 gPaused;
 extern f32 gAiEnableTimer;
@@ -51,7 +51,7 @@ extern M2C_UNK gWorld;
     if (gPaused == 0) {
         gFrameParity = 1 - gFrameParity;
         tickSlotTimers();
-        func_8003D5A4();
+        spinLevelEntryCount();
         updateTeamActors();
     }
 }

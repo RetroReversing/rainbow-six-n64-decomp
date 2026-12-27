@@ -22,7 +22,7 @@ typedef struct {
 u32 getSaveSize(State *);
 void func_80063750(HashCtx *);
 void accumulateSaveChecksum(HashCtx *, State *, u32);
-u8 func_800637DC(void *, HashCtx *);
+u8 checksumMatches(void *, HashCtx *);
 void loadChannelStreams(State *, State *);
 
 /* Copies a save from src to dst only if its checksum verifies; dst keeps its own slot values. Returns 1 on copy, 0 if the checksum fails. */ s32 copySaveIfValid(State *src, State *dst) {
@@ -35,7 +35,7 @@ void loadChannelStreams(State *, State *);
     storedSum = (u8 *)src + saveSize - 8;
     func_80063750(&hash);
     accumulateSaveChecksum(&hash, src, saveSize - 8);
-    if (!func_800637DC(storedSum, &hash)) {
+    if (!checksumMatches(storedSum, &hash)) {
         return 0;
     }
     for (i = 0; i < 4; i++) {

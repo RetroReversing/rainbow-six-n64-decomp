@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_131790e2abecbd72ddde.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,7 +21,7 @@ extern s32 gMatrixPoolIndex;
 extern M2C_UNK gRenderState;
 
 /* Hands out count consecutive 64-byte matrix slots from the ring, wrapping back to the start when the ring is full. */
-void *func_80014580(s32 count) {
+void *allocMatrixSlots(s32 count) {
     s32 nextIndex;
     s32 byteOffset;
     void *poolBase;
@@ -38,4 +38,3 @@ void *func_80014580(s32 count) {
     }
     return slot;
 }
-

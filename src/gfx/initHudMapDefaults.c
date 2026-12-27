@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839363.h"
+
 extern unsigned int gRenderState[];
 s32 hasExpansionRam(void);
 void applyDisplayConfig(s32);
@@ -30,4 +30,3 @@ typedef struct Blk {
     *layout = *defaults;
     applyDisplayConfig(1);
 }
-

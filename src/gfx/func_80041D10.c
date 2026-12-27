@@ -1,7 +1,7 @@
 #include "common.h"
 
-f32 func_80040860(void);
-s32 func_80041BD4(s32);
+f32 getCurrentTimeSec(void);
+s32 invokeEffectCallback(s32);
 extern f64 D_8008C4F0;
 
 /* Advances an effect timer; when its lifetime has run out, frees its child nodes and returns 0, otherwise returns 1. */ s32 updateEffectTimer(void *timer) {
@@ -10,7 +10,7 @@ extern f64 D_8008C4F0;
     s32 alive;
     void *node;
 
-    now = func_80040860();
+    now = getCurrentTimeSec();
     elapsed = *(f32 *)((char *)timer + 8);
     if (now < elapsed) {
         *(f32 *)((char *)timer + 8) = (f32) ((f64) elapsed - D_8008C4F0);
@@ -19,7 +19,7 @@ extern f64 D_8008C4F0;
         node = *(void **)((char *)timer + 4);
         if (node != 0) {
             do {
-                func_80041BD4(*(s32 *)node);
+                invokeEffectCallback(*(s32 *)node);
                 node = *(void **)((char *)node + 4);
             } while (node != 0);
         }

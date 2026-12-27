@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839004.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,10 +21,9 @@ M2C_UNK createColoredSprite(s32, s32 *);                  /* extern */
 s32 *readConfigValue(M2C_UNK);                        /* extern */
 
 /* Reads a sprite id and an RGBA tint from the config, then creates the colored sprite. */
-void func_800469A4(void) {
+void createSpriteFromConfig(void) {
     s32 *spriteId;
 
     spriteId = readConfigValue(1);
     createColoredSprite(*spriteId, readConfigValue(5));
 }
-

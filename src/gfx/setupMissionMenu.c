@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839175.h"
+
 void menuAddEntry(void *, s32, void *);
 void addMenuButton(void *, s32, void *);
 void loadDataFile(s32, void *);
-void func_80050840(s16);
+void setMenuItemAndRefreshKit(s16);
 void initItemLoadout(void);
 
 extern s32 D_80089668;
@@ -52,7 +52,7 @@ extern s32 menuFieldIndex;
 extern s16 missionIndex;
 extern s16 D_800C1F1C;
 extern u8 moveRosterToOutList[];
-extern u8 func_80050868[];
+extern u8 setMenuItemFromButton[];
 extern u8 func_8005088C[];
 extern u8 adjustMenuField[];
 extern u8 fillMenuSlots[];
@@ -106,7 +106,7 @@ void setupMissionMenu(void) {
     D_800B4A7C = NULL;
     D_800B4A80 = NULL;
     menuFieldIndex = 0;
-    func_80050840(D_800C1F1C);
+    setMenuItemAndRefreshKit(D_800C1F1C);
     menuAddEntry(D_8008E574, 10, D_800B4A70);
     menuAddEntry(D_8008E584, 10, D_800B4A74);
     menuAddEntry(D_8008E594, 10, D_800B4A78);
@@ -118,9 +118,8 @@ void setupMissionMenu(void) {
     menuAddEntry(D_8008E5E8, 6, &D_800B4A90);
     menuAddEntry(D_8008E5F4, 6, &D_800B4A94);
     addMenuButton(D_8008E604, 0, moveRosterToOutList);
-    addMenuButton(D_8008E60C, 0, func_80050868);
+    addMenuButton(D_8008E60C, 0, setMenuItemFromButton);
     addMenuButton(D_8008E620, 0, func_8005088C);
     addMenuButton(D_8008E634, 0, adjustMenuField);
     addMenuButton(D_8008E644, 0, fillMenuSlots);
 }
-

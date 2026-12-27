@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK removeTimedEffect(void *);                      /* extern */
 s32 updateAnimTween(void *);                          /* extern */
-M2C_UNK func_80041CA8(s32);                         /* extern */
+M2C_UNK addEffectToList(s32);                         /* extern */
 extern void *timedEffectList;
 
 /* Steps every timed effect in timedEffectList; when an effect's tween has finished, frees it and releases its handle at +0x30. */ void updateTimedEffects(void) {
@@ -37,7 +37,7 @@ extern void *timedEffectList;
                 removeTimedEffect(effect);
                 handle = M2C_FIELD(effect, s32 *, 0x30);
                 if (handle != 0) {
-                    func_80041CA8(handle);
+                    addEffectToList(handle);
                     M2C_FIELD(effect, s32 *, 0x30) = 0;
                 }
             }

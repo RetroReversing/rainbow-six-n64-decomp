@@ -1,6 +1,6 @@
 #include "common_local_source_940597838300.h"
 
-void writeU8(s32);
+void writeBmpByte(s32);
 void writeU16LE(s32);
 void writeU32LE(s32);
 s32 heapAlloc(s32);
@@ -46,9 +46,9 @@ extern s32 bmpBuffer;
             r = (pixel >> 11) & 0x1F;
             g = (pixel >> 6) & 0x1F;
             b = (pixel >> 1) & 0x1F;
-            writeU8(b << 3);
-            writeU8(g << 3);
-            writeU8(r << 3);
+            writeBmpByte(b << 3);
+            writeBmpByte(g << 3);
+            writeBmpByte(r << 3);
         }
     }
     sprintf(fileName, screenshotNameFormat, screenshotIndex++);

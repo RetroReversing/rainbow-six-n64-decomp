@@ -7,8 +7,8 @@ void *slabAlloc(s32, void *);
 s32 bindLevelMarkerTexture(void *, s16, s16);
 s32 collectLevelMarkers(void *);
 extern s32 gRenderState;
-extern s32 func_8004232C;
-extern s32 func_80049B08;
+extern s32 invokeSlabCallback;
+extern s32 freeMarkerWidgetData;
 extern s32 drawWidgetMarkers;
 
 /* Creates a 0x38-byte marker widget for an owner. It stores the collect and draw callbacks, sets
@@ -17,8 +17,8 @@ extern s32 drawWidgetMarkers;
 s32 createMarkerWidget(s32 owner, s32 markerKind) {
     void *marker;
 
-    marker = slabAlloc(0x38, &func_8004232C);
-    *(s32 *)((s8 *)marker + 0) = (s32) &func_80049B08;
+    marker = slabAlloc(0x38, &invokeSlabCallback);
+    *(s32 *)((s8 *)marker + 0) = (s32) &freeMarkerWidgetData;
     *(s32 *)((s8 *)marker + 4) = (s32) &drawWidgetMarkers;
     *(s32 *)((s8 *)marker + 0xC) = createEffectTimer();
     *(s32 *)((s8 *)marker + 0x10) = 0;

@@ -10,12 +10,12 @@ typedef struct {
 } Obj;
 
 void setMapPointPos(void *, s16, s16);
-void func_80043A30(void *, void *);
+void pushObjEventNode(void *, void *);
 void objRemoveChild(void *, void *);
 void *findChildById(Obj *, s32);
 void *findNamedObj(char *, s32);
 Obj *createSlotList(s32, void *);
-void func_8004E34C(void);
+void popDefaultSceneLoad(void);
 s32 saveGameToPak(void);
 
 extern char kChooseListName[];
@@ -45,7 +45,7 @@ extern Obj *D_800B4A10;
 
     result = saveGameToPak();
     if (result == 0) {
-        func_8004E34C();
+        popDefaultSceneLoad();
         return;
     }
     headingText = findNamedObj(D_8008DB8C, 0xC);
@@ -58,7 +58,7 @@ extern Obj *D_800B4A10;
         headingText->f24 = findNamedObj(D_8008DBC4, 6);
         D_800B4A10 = createSlotList(0xC, findNamedObj(D_8008DBD4, 7));
         setMapPointPos(D_800B4A10->pC, 0x78, 0xC8);
-        func_80043A30(findNamedObj(D_8008DBE0, 0xF), D_800B4A10);
+        pushObjEventNode(findNamedObj(D_8008DBE0, 0xF), D_800B4A10);
     } else {
         chooseList = findNamedObj(kChooseListName, 0x10);
         ctlRepair = findNamedObj(D_8008DBEC, 0xF);

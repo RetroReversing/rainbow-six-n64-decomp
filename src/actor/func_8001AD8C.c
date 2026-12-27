@@ -22,7 +22,7 @@ typedef struct {
 void vec3fCopy(Vec3f *, Vec3f *);
 void vec3Lerp(Vec3f *, Vec3f *, Vec3f *, f32);
 void vec3SineLerp(Vec3f *, Vec3f *, Vec3f *, f32);
-f32 func_8001A958(Obj *, f32, s32);
+f32 animKeyBlendFactor(Obj *, f32, s32);
 
 /* Writes the position at the track's current time into out, interpolating between the two surrounding keyframes; clamps at the ends. */ void animSampleTrack(Obj *track) {
     s32 i = track->idx;
@@ -34,7 +34,7 @@ f32 func_8001A958(Obj *, f32, s32);
     } else if (t <= track->times[i]) {
         vec3fCopy(out, &track->vecs[i]);
     } else {
-        f32 blend = func_8001A958(track, t, i);
+        f32 blend = animKeyBlendFactor(track, t, i);
         Vec3f *keyA = &track->vecs[i];
         Vec3f *keyB = &track->vecs[i + 1];
         if (track->flags & 8) {

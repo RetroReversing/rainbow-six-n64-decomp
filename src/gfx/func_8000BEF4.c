@@ -23,9 +23,9 @@ typedef struct {
 
 extern void vec3fSet(Vec3f *, f32, f32, f32);
 extern void savePrevPosition(Obj *);
-extern void func_800196B4(Obj *, Vec3f *);
-extern void func_800196D8(Obj *, Vec3f *);
-extern void Vec3f_Add(Vec3f *, Vec3f *, Vec3f *);
+extern void addVec3InPlace(Obj *, Vec3f *);
+extern void subVec3InPlace(Obj *, Vec3f *);
+extern void vec3Add(Vec3f *, Vec3f *, Vec3f *);
 extern void Vec3f_Sub(Vec3f *, Vec3f *, Vec3f *);
 extern void vec3fCopy(Vec3f *, Vec3f *);
 extern f32 angleFromToXY(Vec3f *, Vec3f *);
@@ -73,19 +73,19 @@ void updateFreeCameraInput(Obj *cam, s32 camIdx) {
     sideDir.y *= speed;
     sideDir.z *= speed;
     if (getMaskedSlotFlagsB(camIdx)) {
-        func_800196B4(cam, &fwdDir);
-        Vec3f_Add(&cam->dst, &cam->dst, &fwdDir);
+        addVec3InPlace(cam, &fwdDir);
+        vec3Add(&cam->dst, &cam->dst, &fwdDir);
     }
     if (isCamAltActionHeld(camIdx)) {
-        func_800196D8(cam, &fwdDir);
+        subVec3InPlace(cam, &fwdDir);
         Vec3f_Sub(&cam->dst, &cam->dst, &fwdDir);
     }
     if (getMaskedSlotFlags(camIdx)) {
-        func_800196B4(cam, &sideDir);
-        Vec3f_Add(&cam->dst, &cam->dst, &sideDir);
+        addVec3InPlace(cam, &sideDir);
+        vec3Add(&cam->dst, &cam->dst, &sideDir);
     }
     if (isCamActionHeld(camIdx)) {
-        func_800196D8(cam, &sideDir);
+        subVec3InPlace(cam, &sideDir);
         Vec3f_Sub(&cam->dst, &cam->dst, &sideDir);
     }
     turnRate = getPadStickX(camIdx);

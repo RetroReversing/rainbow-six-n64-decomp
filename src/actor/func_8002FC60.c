@@ -6,12 +6,12 @@ typedef struct {
     f32 z;
 } Obj;
 
-s32 func_8002DAB8(Obj *);
+s32 isNeutralTeamActor(Obj *);
 void setActorAction(Obj *, s32, s32);
 s32 isActorAction(Obj *, s32);
 Obj *getActorGroupHead(Obj *);
 s32 isObjectiveTargetSettled(Obj *);
-s32 func_8003BDC4(Obj *);
+s32 isActorSubObjFlagSet(Obj *);
 s32 findEntryNearActor(Obj *);
 
 /* Chooses the actor's next action from its objective and group state; returns 1 when an action was set. */ s32 chooseActorAction(Obj *actor) {
@@ -21,7 +21,7 @@ s32 findEntryNearActor(Obj *);
         setActorAction(actor, 0x2A, 0);
         return 1;
     }
-    if (func_8003BDC4(actor)) {
+    if (isActorSubObjFlagSet(actor)) {
         if (isActorAction(actor, 4)) {
             groupHead = getActorGroupHead(actor);
             if (groupHead != NULL && groupHead != actor && actor->z + 60.96 < groupHead->z) {
@@ -33,7 +33,7 @@ s32 findEntryNearActor(Obj *);
             return 1;
         }
     }
-    if (findEntryNearActor(actor) >= 0 && func_8002DAB8(actor)) {
+    if (findEntryNearActor(actor) >= 0 && isNeutralTeamActor(actor)) {
         setActorAction(actor, 0x1B, 0);
         return 1;
     }

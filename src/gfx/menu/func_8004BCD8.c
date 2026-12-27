@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839100.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 void *getSelectionLink();                              /* extern */
 M2C_UNK refreshObjChild(s32);                         /* extern */
 
-/* Refreshes the object child of the current selection's link, when the link has one set (at +0x28). */ void func_8004BCD8(void) {
+/* Refreshes the object child of the current selection's link, when the link has one set (at +0x28). */ void refreshSelectedObjChild(void) {
     void *link;
 
     link = getSelectionLink();
@@ -29,4 +29,3 @@ M2C_UNK refreshObjChild(s32);                         /* extern */
         refreshObjChild(*M2C_FIELD(link, s32 **, 0x24));
     }
 }
-

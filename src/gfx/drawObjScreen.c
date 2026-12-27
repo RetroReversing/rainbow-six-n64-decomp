@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_784afda6b629d36696ab.h"
-#line 1 "func.c"
+#include "common_local_source_940597839249.h"
+
 typedef f32 Mtx[4][4];
 
 typedef struct {
@@ -60,4 +60,3 @@ void drawObjScreen(s32 objIndex, s32 x, s32 y, s32 rotX, s32 rotY, s32 rotZ, f32
     applyMaterialState(D_80084D90, 1);
     drawObjIfVisible(&gActorEntries[objIndex], 0);
 }
-
