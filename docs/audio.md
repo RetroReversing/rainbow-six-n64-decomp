@@ -29,7 +29,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x800651FC` | `func_800651FC` |  | Calls alSynAddPlayer, alSynAllocVoice | Matched C |
 | `0x8006627C` | `func_8006627C` |  | Calls alSynStopVoice | Matched C |
 | `0x80066574` | `func_80066574` |  | Calls alSynSetFXMix, alSynSetVol, alSynStopVoice | Matched C |
-| `0x80066ADC` | [func\_80066ADC](../src/code_8005D740/func_80066ADC.c "[[func_80066ADC]]") |  | Calls alSynStartVoice, alSynStopVoice | Matched C |
+| `0x80066ADC` | `func_80066ADC` |  | Calls alSynStartVoice, alSynStopVoice | Matched C |
 | `0x80066B68` | `func_80066B68` |  | Calls alSynSetPan, alSynSetVol | Matched C |
 | `0x80066CCC` | `func_80066CCC` |  | Calls alSynSetPitch | Matched C |
 | `0x80066E50` | `__MusIntProcessEnvelope` |  | Its name | Matched C |
