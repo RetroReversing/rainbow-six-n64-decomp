@@ -118,15 +118,15 @@ None recognised.
 | `0x8006EED0` | `alHeapDBAlloc` | `alHeapDBAlloc` | libultra C library | Allocates memory from an audio heap, recording the caller's file and line in debug builds. | Exact bytes |
 | `0x8006EF20` | `alCopy` | `alCopy` | libultra C library | Copies a number of bytes from one buffer to another; a simple audio library helper. | Exact bytes |
 | `0x8006F22C` | [alAudioFrame](../progress/src/alAudioFrame.c "[[alAudioFrame]]") | `alAudioFrame` | naudio | Builds the audio command list for one frame of output samples; the game calls it every audio frame and passes the list to the RSP. | Its name |
-| `0x8006F3DC` | [\_\_allocParam](../progress/src/__allocParam.c "[[__allocParam]]") | `__allocParam` | libultra | Takes a parameter-update record from the synthesizer's free list for scheduling voice changes. | Its name |
+| `0x8006F3DC` | `__allocParam` | `__allocParam` | libultra | Takes a parameter-update record from the synthesizer's free list for scheduling voice changes. | Its name |
 | `0x8006F420` | [\_collectPVoices](../progress/src/_collectPVoices.c "[[_collectPVoices]]") | `_collectPVoices` | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
 | `0x8006F474` | [\_freePVoice](../progress/src/_freePVoice.c "[[_freePVoice]]") | `_freePVoice` | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
 | `0x8006F4B4` | [\_timeToSamplesNoRound](../progress/src/_timeToSamplesNoRound.c "[[_timeToSamplesNoRound]]") | `_timeToSamplesNoRound` | naudio | Helper: converts microseconds to an output sample count without rounding. | Its name |
-| `0x8006F4FC` | [\_timeToSamples](../progress/src/_timeToSamples.c "[[_timeToSamples]]") | `_timeToSamples` | naudio | Helper: converts microseconds to an output sample count, rounded to the frame granularity. | Its name |
+| `0x8006F4FC` | `_timeToSamples` | `_timeToSamples` | naudio | Helper: converts microseconds to an output sample count, rounded to the frame granularity. | Its name |
 | `0x8006F548` | [\_\_nextSampleTime](../progress/src/__nextSampleTime.c "[[__nextSampleTime]]") | `__nextSampleTime` | libultra | Computes the sample time of the synthesizer's next client callback. | Its name |
 | `0x8006F600` | [alSynAddPlayer](../progress/src/alSynAddPlayer.c "[[alSynAddPlayer]]") | `alSynAddPlayer` | libultra | Adds a client player (sequence or sound player) to the synthesizer's list of players called each audio frame. | Its name |
 | `0x8006F650` | [alSynAllocVoice](../progress/src/alSynAllocVoice.c "[[alSynAllocVoice]]") | `alSynAllocVoice` | libultra | Allocates a physical voice for a player, stealing a lower-priority one if needed; returns true on success. | Its name |
-| `0x8006F778` | [\_allocatePVoice](../progress/src/_allocatePVoice.c "[[_allocatePVoice]]") | `_allocatePVoice` | naudio | Synthesizer helper: takes a physical voice from the free list (or steals a lower-priority one); returns success. | Its name |
+| `0x8006F778` | `_allocatePVoice` | `_allocatePVoice` | naudio | Synthesizer helper: takes a physical voice from the free list (or steals a lower-priority one); returns success. | Its name |
 | `0x8006F830` | [alSynStopVoice](../progress/src/alSynStopVoice.c "[[alSynStopVoice]]") | `alSynStopVoice` | libultra | Stops a synthesizer voice. | Its name |
 | `0x8006F8B0` | [alSynStartVoice](../progress/src/alSynStartVoice.c "[[alSynStartVoice]]") | `alSynStartVoice` | libultra | Starts a synthesizer voice playing a wavetable. | Its name |
 | `0x8006F950` | [alSynSetPitch](../progress/src/alSynSetPitch.c "[[alSynSetPitch]]") | `alSynSetPitch` | libultra | Sets the pitch ratio of a synthesizer voice. | Its name |
@@ -148,7 +148,7 @@ None recognised.
 | `0x80070BF0` | [osContGetQuery](../src/code_8005D740/osContGetQuery.c "[[osContGetQuery]]") | `osContGetQuery` | libultra | Reads the controller status results after osContStartQuery completes. | Its name |
 | `0x80070C10` | [osContStartReadData](../src/code_8005D740/osContStartReadData.c "[[osContStartReadData]]") | `osContStartReadData` | libultra | Starts reading controller button and stick data over the serial interface. | Its name |
 | `0x80070C98` | [osContGetReadData](../src/code_8005D740/osContGetReadData.c "[[osContGetReadData]]") | `osContGetReadData` | libultra | Reads the controller button and stick data after osContStartReadData completes. | Its name |
-| `0x80070D34` | [\_\_osPackReadData](../progress/src/__osPackReadData.c "[[__osPackReadData]]") | `__osPackReadData` | libultra | Builds the joybus command block to read controller buttons and sticks. | Its name |
+| `0x80070D34` | `__osPackReadData` | `__osPackReadData` | libultra | Builds the joybus command block to read controller buttons and sticks. | Its name |
 | `0x80071040` | [\_\_osPackRequestData](../progress/src/__osPackRequestData.c "[[__osPackRequestData]]") | `__osPackRequestData` | libultra | Builds the joybus command block to query controllers' status. | Its name |
 | `0x80071100` | `osPfsAllocateFile` | `osPfsAllocateFile` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Creates a Controller Pak note of the given company code, game code, name and size. | Exact bytes |
 | `0x80071490` | [\_\_osPfsDeclearPage](../progress/src/__osPfsDeclearPage.c "[[__osPfsDeclearPage]]") | `__osPfsDeclearPage` | libultra | Marks a Controller Pak file's pages free. | Its name |

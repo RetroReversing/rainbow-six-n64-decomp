@@ -85,10 +85,10 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8006F420` | [\_collectPVoices](../progress/src/_collectPVoices.c "[[_collectPVoices]]") | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
 | `0x8006F474` | [\_freePVoice](../progress/src/_freePVoice.c "[[_freePVoice]]") | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
 | `0x8006F4B4` | [\_timeToSamplesNoRound](../progress/src/_timeToSamplesNoRound.c "[[_timeToSamplesNoRound]]") | naudio | Helper: converts microseconds to an output sample count without rounding. | Its name |
-| `0x8006F4FC` | [\_timeToSamples](../progress/src/_timeToSamples.c "[[_timeToSamples]]") | naudio | Helper: converts microseconds to an output sample count, rounded to the frame granularity. | Its name |
+| `0x8006F4FC` | `_timeToSamples` | naudio | Helper: converts microseconds to an output sample count, rounded to the frame granularity. | Its name |
 | `0x8006F600` | [alSynAddPlayer](../progress/src/alSynAddPlayer.c "[[alSynAddPlayer]]") | libultra | Adds a client player (sequence or sound player) to the synthesizer's list of players called each audio frame. | Its name |
 | `0x8006F650` | [alSynAllocVoice](../progress/src/alSynAllocVoice.c "[[alSynAllocVoice]]") | libultra | Allocates a physical voice for a player, stealing a lower-priority one if needed; returns true on success. | Its name |
-| `0x8006F778` | [\_allocatePVoice](../progress/src/_allocatePVoice.c "[[_allocatePVoice]]") | naudio | Synthesizer helper: takes a physical voice from the free list (or steals a lower-priority one); returns success. | Its name |
+| `0x8006F778` | `_allocatePVoice` | naudio | Synthesizer helper: takes a physical voice from the free list (or steals a lower-priority one); returns success. | Its name |
 | `0x8006F830` | [alSynStopVoice](../progress/src/alSynStopVoice.c "[[alSynStopVoice]]") | libultra | Stops a synthesizer voice. | Its name |
 | `0x8006F8B0` | [alSynStartVoice](../progress/src/alSynStartVoice.c "[[alSynStartVoice]]") | libultra | Starts a synthesizer voice playing a wavetable. | Its name |
 | `0x8006F950` | [alSynSetPitch](../progress/src/alSynSetPitch.c "[[alSynSetPitch]]") | libultra | Sets the pitch ratio of a synthesizer voice. | Its name |
