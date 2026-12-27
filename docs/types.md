@@ -15,7 +15,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | Layout | Fields | At least | Read in two ways | Used by |
 | --- | --- | --- | --- | --- |
 | `S_D_800E2FB0` | 131 | 36,192 bytes | 3 | 258: `func_80005448`, `func_80005460`, `func_800055A4`, `func_80005964`, `func_80005D44`, … |
-| `S_func_80006D8C_arg3` | 157 | 2,404 bytes | 1 | 172: `func_80007CD0`, `func_800095D0`, `func_8000A6DC`, `func_8000B6A0`, [func\_8000B7C0](../src/code_80001088_text_2120_00C3C0/func_8000B7C0.c "[[func_8000B7C0]]"), … |
+| `S_func_80006D8C_arg3` | 157 | 2,404 bytes | 1 | 172: `func_80007CD0`, `func_800095D0`, `func_8000A6DC`, `func_8000B6A0`, `func_8000B7C0`, … |
 | `S_D_8007E6A0_0` | 26 | 108 bytes | 0 | 75: `func_80006D8C`, `func_800075E0`, `func_80008F30`, `func_8000A6DC`, `func_8000ACA0`, … |
 | `S_func_80005460_ret` | 38 | 152 bytes | 0 | 45: `func_80005460`, `func_800055A4`, `func_80005964`, `func_80005D44`, `func_80005DB4`, … |
 | `S_func_80066574_arg0` | 89 | 224 bytes | 0 | 32: `func_800651FC`, `func_800654F0`, `func_800658D8`, `func_800659A4`, `func_80065A24`, … |
