@@ -59,13 +59,13 @@ None recognised.
 | `0x8006A7F0` | [guScale](../src/gfx/draw/guScale.c "[[guScale]]") | `guScale` | libultra | Builds a fixed-point scale matrix. | Its name |
 | `0x8006AA10` | [guTranslateF](../progress/src/guTranslateF.c "[[guTranslateF]]") | `guTranslateF` | libultra | Builds a floating-point translation matrix. | Its name |
 | `0x8006AA64` | [guTranslate](../src/util/guTranslate.c "[[guTranslate]]") | `guTranslate` | libultra | Builds a fixed-point translation matrix. | Its name |
-| `0x8006AAE0` | [guRandom](../src/code_8005D740/guRandom.c "[[guRandom]]") | `guRandom` | libultra | Returns a pseudo-random 32-bit number. | Its name |
+| `0x8006AAE0` | [guRandom](../src/util/guRandom.c "[[guRandom]]") | `guRandom` | libultra | Returns a pseudo-random 32-bit number. | Its name |
 | `0x8006AB10` | `osGetCount` | `osGetCount` | libultra handwritten assembly |  | Exact bytes |
 | `0x8006AB20` | `osInvalDCache` | `osInvalDCache` | libultra handwritten assembly | Invalidates the data cache lines covering a memory range, discarding their contents, typically before reading DMA'd data. | Exact bytes |
 | `0x8006AC30` | `func_8006AC30` | `osSetIntMask` | libultra 2.0D |  | Exact bytes |
 | `0x8006ACD0` | `osWritebackDCache` | `osWritebackDCache` | libultra handwritten assembly | Writes dirty data cache lines covering a memory range back to RDRAM, typically before a DMA reads it. | Exact bytes |
 | `0x8006AD50` | `osWritebackDCacheAll` | `osWritebackDCacheAll` | libultra handwritten assembly | Writes the whole data cache back to RDRAM. | Exact bytes |
-| `0x8006AD80` | [osCreateMesgQueue](../src/code_8005D740/osCreateMesgQueue.c "[[osCreateMesgQueue]]") | `osCreateMesgQueue` | libultra | Initialises a message queue over a caller-supplied array of message slots, empty and with no waiting threads. | Its name |
+| `0x8006AD80` | [osCreateMesgQueue](../src/util/osCreateMesgQueue.c "[[osCreateMesgQueue]]") | `osCreateMesgQueue` | libultra | Initialises a message queue over a caller-supplied array of message slots, empty and with no waiting threads. | Its name |
 | `0x8006ADB0` | [osCreateThread](../src/disk/osCreateThread.c "[[osCreateThread]]") | `osCreateThread` | libultra | Initialises a thread control block with its entry point, argument, stack and priority, leaving it stopped until osStartThread. | Its name |
 | `0x8006AE80` | [osDestroyThread](../src/disk/osDestroyThread.c "[[osDestroyThread]]") | `osDestroyThread` | libultra | Removes a thread from all scheduler queues so it never runs again; destroying the current thread switches to another. | Its name |
 | `0x8006AF50` | `osGetTime` | `osGetTime` | LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413 | Returns the 64-bit system time in CPU count ticks since the clock was last set. | Exact bytes |
@@ -135,7 +135,7 @@ None recognised.
 | `0x8006FB30` | [alSynSetPan](../progress/src/alSynSetPan.c "[[alSynSetPan]]") | `alSynSetPan` | libultra | Sets the stereo pan of a synthesizer voice. | Its name |
 | `0x8006FC80` | [osAiSetFrequency](../src/audio/osAiSetFrequency.c "[[osAiSetFrequency]]") | `osAiSetFrequency` | libultra | Sets the audio DAC output frequency, returning the rate actually used. | Its name |
 | `0x8006FE50` | [osSpTaskLoad](../src/util/osSpTaskLoad.c "[[osSpTaskLoad]]") | `osSpTaskLoad` | libultra | Loads an RSP task's microcode and task structure into the RSP, ready to run. | Its name |
-| `0x8007005C` | [osSpTaskStartGo](../src/code_8005D740/osSpTaskStartGo.c "[[osSpTaskStartGo]]") | `osSpTaskStartGo` | libultra | Starts the RSP running the loaded task. | Its name |
+| `0x8007005C` | [osSpTaskStartGo](../src/util/osSpTaskStartGo.c "[[osSpTaskStartGo]]") | `osSpTaskStartGo` | libultra | Starts the RSP running the loaded task. | Its name |
 | `0x800700B0` | [osSpTaskYielded](../src/gfx/osSpTaskYielded.c "[[osSpTaskYielded]]") | `osSpTaskYielded` | libultra | Returns whether the RSP task yielded, marking the task so it can be resumed. | Its name |
 | `0x80070180` | [osCreateViManager](../src/gfx/vi/osCreateViManager.c "[[osCreateViManager]]") | `osCreateViManager` | libultra | Creates and starts the VI manager thread that handles retrace interrupts, framebuffer swaps and VI events. | Its name |
 | `0x800704B0` | [osViSetEvent](../src/gfx/vi/osViSetEvent.c "[[osViSetEvent]]") | `osViSetEvent` | libultra | Sets the message queue, message and retrace count the VI manager sends retrace notifications with. | Its name |
@@ -145,7 +145,7 @@ None recognised.
 | `0x80070720` | `__osViSwapContext` | `__osViSwapContext` | libultra 2.0D | Programs the video interface's registers from the next context at retrace. | Exact bytes |
 | `0x80070A10` | [osViBlack](../src/gfx/vi/osViBlack.c "[[osViBlack]]") | `osViBlack` | libultra | Blanks the screen (or restores it) from the next retrace. | Its name |
 | `0x80070B70` | [osContStartQuery](../src/disk/osContStartQuery.c "[[osContStartQuery]]") | `osContStartQuery` | libultra | Starts reading controller status over the serial interface. | Its name |
-| `0x80070BF0` | [osContGetQuery](../src/code_8005D740/osContGetQuery.c "[[osContGetQuery]]") | `osContGetQuery` | libultra | Reads the controller status results after osContStartQuery completes. | Its name |
+| `0x80070BF0` | [osContGetQuery](../src/util/input/osContGetQuery.c "[[osContGetQuery]]") | `osContGetQuery` | libultra | Reads the controller status results after osContStartQuery completes. | Its name |
 | `0x80070C10` | [osContStartReadData](../src/disk/osContStartReadData.c "[[osContStartReadData]]") | `osContStartReadData` | libultra | Starts reading controller button and stick data over the serial interface. | Its name |
 | `0x80070C98` | [osContGetReadData](../src/disk/osContGetReadData.c "[[osContGetReadData]]") | `osContGetReadData` | libultra | Reads the controller button and stick data after osContStartReadData completes. | Its name |
 | `0x80070D34` | `__osPackReadData` | `__osPackReadData` | libultra | Builds the joybus command block to read controller buttons and sticks. | Its name |
