@@ -32,7 +32,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x80066ADC` | [func\_80066ADC](../src/code_8005D740/func_80066ADC.c "[[func_80066ADC]]") |  | Calls alSynStartVoice, alSynStopVoice | Matched C |
 | `0x80066B68` | [func\_80066B68](../src/code_8005D740/func_80066B68.c "[[func_80066B68]]") |  | Calls alSynSetPan, alSynSetVol | Matched C |
 | `0x80066CCC` | [func\_80066CCC](../src/code_8005D740/func_80066CCC.c "[[func_80066CCC]]") |  | Calls alSynSetPitch | Matched C |
-| `0x80066E50` | [\_\_MusIntProcessEnvelope](../progress/src/__MusIntProcessEnvelope.c "[[__MusIntProcessEnvelope]]") |  | Its name | Matched C |
+| `0x80066E50` | `__MusIntProcessEnvelope` |  | Its name | Matched C |
 | `0x80068A08` | `func_80068A08` |  | Calls alAuxBusNew, alEnvmixerNew, alEnvmixerParam and 9 more | Matched C |
 | `0x80068D68` | [func\_80068D68](../src/code_8005D740/func_80068D68.c "[[func_80068D68]]") |  | Calls alFxParamHdl, alFxPull, alHeapDBAlloc | Matched C |
 | `0x80069890` | `func_80069890` |  | Calls osAiSetFrequency | Matched C |
@@ -67,7 +67,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8006DE20` | [alResamplePull](../progress/src/alResamplePull.c "[[alResamplePull]]") | naudio | Resampler pull: emits commands to resample a voice to its pitch. | Its name |
 | `0x8006E00C` | [alResampleParam](../progress/src/alResampleParam.c "[[alResampleParam]]") | naudio | Sets a parameter on a resampler, such as its pitch ratio. | Its name |
 | `0x8006E0D0` | [alFxPull](../progress/src/alFxPull.c "[[alFxPull]]") | naudio | Effects unit pull: emits commands to run the delay lines and filters and produce the wet output. | Its name |
-| `0x8006E494` | [alFxParamHdl](../progress/src/alFxParamHdl.c "[[alFxParamHdl]]") | naudio | Sets a parameter of one section of an effects unit, such as a delay or gain. | Its name |
+| `0x8006E494` | `alFxParamHdl` | naudio | Sets a parameter of one section of an effects unit, such as a delay or gain. | Its name |
 | `0x8006E684` | [\_loadOutputBuffer](../progress/src/_loadOutputBuffer.c "[[_loadOutputBuffer]]") | naudio | Effect helper: emits commands that load a delay tap into DMEM, resampling it when the tap is modulated. | Its name |
 | `0x8006E89C` | [\_loadBuffer](../progress/src/_loadBuffer.c "[[_loadBuffer]]") | naudio | Effect helper: emits commands that load a section of a delay line from RDRAM into DMEM, handling wraparound. | Its name |
 | `0x8006EA0C` | [\_saveBuffer](../progress/src/_saveBuffer.c "[[_saveBuffer]]") | naudio | Effect helper: emits commands that store DMEM samples back into a delay line, handling wraparound. | Its name |
