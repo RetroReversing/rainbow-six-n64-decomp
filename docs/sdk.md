@@ -194,7 +194,7 @@ None recognised.
 | `0x80074DC0` | [\_\_scTaskComplete](../progress/src/__scTaskComplete.c "[[__scTaskComplete]]") | `__scTaskComplete` | libultra | Scheduler helper: checks whether a task is fully done and, if so, sends its completion message; returns 1 if done. | Its name |
 | `0x80074E70` | [\_\_scAppendList](../progress/src/__scAppendList.c "[[__scAppendList]]") | `__scAppendList` | libultra | Scheduler helper: appends a task to the audio or graphics queue it belongs to. | Its name |
 | `0x80074F1C` | `__scExec` | `__scExec` | libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629 | Scheduler helper: starts a task on the RSP (and RDP, for graphics) and marks those units busy. | Exact bytes |
-| `0x80075050` | [\_\_scYield](../progress/src/__scYield.c "[[__scYield]]") | `__scYield` | libultra | Scheduler helper: asks the running graphics task on the RSP to yield so an audio task can run. | Its name |
+| `0x80075050` | `__scYield` | `__scYield` | libultra | Scheduler helper: asks the running graphics task on the RSP to yield so an audio task can run. | Its name |
 | `0x80075088` | [\_\_scSchedule](../progress/src/__scSchedule.c "[[__scSchedule]]") | `__scSchedule` | libultra | Scheduler helper: picks the next audio and graphics tasks that can run given which units are free. | Its name |
 | `0x800752A0` | `guMtxCatF` | `guMtxCatF` | libultra handwritten assembly | Multiplies two floating-point 4x4 matrices. | Exact bytes |
 | `0x8007537C` | `guMtxXFMF` | `guMtxXFMF` | libultra handwritten assembly | Transforms a point by a floating-point matrix. | Exact bytes |
