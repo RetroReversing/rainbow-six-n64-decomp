@@ -18,7 +18,7 @@ The compiler and flags each function is built with today. Matched functions are 
 | SN64 GCC 2.7.2 (0006) | `-G0 -mips3 -mgp32 -mfp32 -O2` | 2: [func\_800195A4](../src/code_80001088_text_2120_01A1A4/func_800195A4.c "[[func_800195A4]]"), [func\_80039F38](../src/code_80001088_text_2120_03AB38/func_80039F38.c "[[func_80039F38]]") | 2 |
 | KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2` | 2: [func\_800740E4](../src/code_8005D740/func_800740E4.c "[[func_800740E4]]"), [func\_800767B4](../src/code_8005D740/func_800767B4.c "[[func_800767B4]]") | 2 |
 | SN64 GCC 2.8.1 | `-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64` | 1: [Fmarker](../progress/src/Fmarker.c "[[Fmarker]]") | 1 |
-| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char` | 1: [func\_80073180](../progress/src/func_80073180.c "[[func_80073180]]") | 1 |
+| KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O3 -funsigned-char` | 1: `func_80073180` | 1 |
 
 ## Habits that rule a compiler out
 

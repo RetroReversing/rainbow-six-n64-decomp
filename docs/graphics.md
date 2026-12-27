@@ -29,7 +29,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8000E918` | [func\_8000E918](../src/code_80001088_text_2120_00F518/func_8000E918.c "[[func_8000E918]]") |  | Calls osViSwapBuffer | Matched C |
 | `0x8000EBD0` | [func\_8000EBD0](../src/code_80001088_text_2120_00F7D0/func_8000EBD0.c "[[func_8000EBD0]]") |  | Calls osViBlack, osViSetMode, osViSetSpecialFeatures and 1 more | Matched C |
 | `0x80014338` | [func\_80014338](../src/code_80001088_text_2120_014F38/func_80014338.c "[[func_80014338]]") |  | Calls osViSetMode, osViSetSpecialFeatures | Matched C |
-| `0x8001498C` | [func\_8001498C](../src/code_80001088_text_2120_01558C/func_8001498C.c "[[func_8001498C]]") |  | Calls osViSetSpecialFeatures | Not matched yet |
+| `0x8001498C` | `func_8001498C` |  | Calls osViSetSpecialFeatures | Not matched yet |
 | `0x8004058C` | [func\_8004058C](../src/code_8003D330/func_8004058C.c "[[func_8004058C]]") |  | Calls guOrtho | Matched C |
 | `0x80054170` | [func\_80054170](../src/code_8004D8B0/func_80054170.c "[[func_80054170]]") |  | Calls guMtxIdent, guOrtho | Matched C |
 | `0x800546E8` | [func\_800546E8](../src/code_8004D8B0/func_800546E8.c "[[func_800546E8]]") |  | Calls guMtxIdent, guOrtho | Matched C |
