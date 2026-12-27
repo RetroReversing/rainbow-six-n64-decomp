@@ -30,11 +30,11 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8006627C` | `func_8006627C` |  | Calls alSynStopVoice | Matched C |
 | `0x80066574` | `func_80066574` |  | Calls alSynSetFXMix, alSynSetVol, alSynStopVoice | Matched C |
 | `0x80066ADC` | [func\_80066ADC](../src/code_8005D740/func_80066ADC.c "[[func_80066ADC]]") |  | Calls alSynStartVoice, alSynStopVoice | Matched C |
-| `0x80066B68` | [func\_80066B68](../src/code_8005D740/func_80066B68.c "[[func_80066B68]]") |  | Calls alSynSetPan, alSynSetVol | Matched C |
+| `0x80066B68` | `func_80066B68` |  | Calls alSynSetPan, alSynSetVol | Matched C |
 | `0x80066CCC` | [func\_80066CCC](../src/code_8005D740/func_80066CCC.c "[[func_80066CCC]]") |  | Calls alSynSetPitch | Matched C |
 | `0x80066E50` | `__MusIntProcessEnvelope` |  | Its name | Matched C |
 | `0x80068A08` | `func_80068A08` |  | Calls alAuxBusNew, alEnvmixerNew, alEnvmixerParam and 9 more | Matched C |
-| `0x80068D68` | [func\_80068D68](../src/code_8005D740/func_80068D68.c "[[func_80068D68]]") |  | Calls alFxParamHdl, alFxPull, alHeapDBAlloc | Matched C |
+| `0x80068D68` | `func_80068D68` |  | Calls alFxParamHdl, alFxPull, alHeapDBAlloc | Matched C |
 | `0x80069890` | `func_80069890` |  | Calls osAiSetFrequency | Matched C |
 | `0x800699C8` | `func_800699C8` |  | Calls alAudioFrame | Matched C |
 | `0x80069B50` | `func_80069B50` |  | Calls alHeapInit | Matched C |

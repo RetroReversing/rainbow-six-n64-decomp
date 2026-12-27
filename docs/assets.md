@@ -18,7 +18,7 @@ Every byte of the game file by what it holds, unknown parts included.
 | Contents | Regions | Size | Used by |
 | --- | --- | --- | --- |
 | compressed | 1,657 | 8,585,338 bytes | 0 |
-| unknown | 179 | 6,226,405 bytes | 3: `func_80004BF0`, `func_8002E504`, [func\_80032788](../src/code_80001088_text_2120_033388/func_80032788.c "[[func_80032788]]") |
+| unknown | 179 | 6,226,405 bytes | 3: `func_80004BF0`, `func_8002E504`, `func_80032788` |
 | repeated bytes | 1,695 | 1,259,260 bytes | 1: `func_80022AAC` |
 | code | 1,982 | 476,916 bytes | 1,425: `func_80004BF0`, `func_80004E3C`, [func\_80004EB0](../src/code_80001088_text_2120_005AB0/func_80004EB0.c "[[func_80004EB0]]"), `func_80004ED8`, [func\_80005038](../src/code_80001088_text_2120_005C38/func_80005038.c "[[func_80005038]]"), … |
 | strings | 7 | 224,913 bytes | 1: `func_800160AC` |

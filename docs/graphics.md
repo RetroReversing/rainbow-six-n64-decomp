@@ -27,7 +27,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | --- | --- | --- | --- | --- |
 | `0x8000E3A0` | `func_8000E3A0` |  | Calls osViBlack, osViSetEvent, osViSetMode | Matched C |
 | `0x8000E918` | `func_8000E918` |  | Calls osViSwapBuffer | Matched C |
-| `0x8000EBD0` | [func\_8000EBD0](../src/code_80001088_text_2120_00F7D0/func_8000EBD0.c "[[func_8000EBD0]]") |  | Calls osViBlack, osViSetMode, osViSetSpecialFeatures and 1 more | Matched C |
+| `0x8000EBD0` | `func_8000EBD0` |  | Calls osViBlack, osViSetMode, osViSetSpecialFeatures and 1 more | Matched C |
 | `0x80014338` | `func_80014338` |  | Calls osViSetMode, osViSetSpecialFeatures | Matched C |
 | `0x8001498C` | `func_8001498C` |  | Calls osViSetSpecialFeatures | Not matched yet |
 | `0x8004058C` | `func_8004058C` |  | Calls guOrtho | Matched C |
