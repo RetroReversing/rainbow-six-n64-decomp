@@ -119,7 +119,7 @@ None recognised.
 | `0x8006EF20` | `alCopy` | `alCopy` | libultra C library | Copies a number of bytes from one buffer to another; a simple audio library helper. | Exact bytes |
 | `0x8006F22C` | [alAudioFrame](../progress/src/alAudioFrame.c "[[alAudioFrame]]") | `alAudioFrame` | naudio | Builds the audio command list for one frame of output samples; the game calls it every audio frame and passes the list to the RSP. | Its name |
 | `0x8006F3DC` | `__allocParam` | `__allocParam` | libultra | Takes a parameter-update record from the synthesizer's free list for scheduling voice changes. | Its name |
-| `0x8006F420` | [\_collectPVoices](../progress/src/_collectPVoices.c "[[_collectPVoices]]") | `_collectPVoices` | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
+| `0x8006F420` | `_collectPVoices` | `_collectPVoices` | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
 | `0x8006F474` | [\_freePVoice](../progress/src/_freePVoice.c "[[_freePVoice]]") | `_freePVoice` | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
 | `0x8006F4B4` | [\_timeToSamplesNoRound](../progress/src/_timeToSamplesNoRound.c "[[_timeToSamplesNoRound]]") | `_timeToSamplesNoRound` | naudio | Helper: converts microseconds to an output sample count without rounding. | Its name |
 | `0x8006F4FC` | `_timeToSamples` | `_timeToSamples` | naudio | Helper: converts microseconds to an output sample count, rounded to the frame granularity. | Its name |
@@ -190,7 +190,7 @@ None recognised.
 | `0x80074A7C` | [\_\_scHandleRetrace](../progress/src/__scHandleRetrace.c "[[__scHandleRetrace]]") | `__scHandleRetrace` | libultra | Scheduler handler for vertical retrace: pulls new tasks, starts work and notifies client threads of the retrace. | Its name |
 | `0x80074B7C` | [\_\_scHandleRSP](../progress/src/__scHandleRSP.c "[[__scHandleRSP]]") | `__scHandleRSP` | libultra | Scheduler handler for the RSP-done interrupt: completes or resumes yielded tasks and schedules the next. | Its name |
 | `0x80074C8C` | [\_\_scHandleRDP](../progress/src/__scHandleRDP.c "[[__scHandleRDP]]") | `__scHandleRDP` | libultra | Scheduler handler for the RDP-done interrupt: finishes the graphics task and schedules the next work. | Its name |
-| `0x80074D6C` | [\_\_scTaskReady](../progress/src/__scTaskReady.c "[[__scTaskReady]]") | `__scTaskReady` | libultra | Scheduler helper: returns whether a task's framebuffer is free so it can run (not still on screen). | Its name |
+| `0x80074D6C` | `__scTaskReady` | `__scTaskReady` | libultra | Scheduler helper: returns whether a task's framebuffer is free so it can run (not still on screen). | Its name |
 | `0x80074DC0` | [\_\_scTaskComplete](../progress/src/__scTaskComplete.c "[[__scTaskComplete]]") | `__scTaskComplete` | libultra | Scheduler helper: checks whether a task is fully done and, if so, sends its completion message; returns 1 if done. | Its name |
 | `0x80074E70` | [\_\_scAppendList](../progress/src/__scAppendList.c "[[__scAppendList]]") | `__scAppendList` | libultra | Scheduler helper: appends a task to the audio or graphics queue it belongs to. | Its name |
 | `0x80074F1C` | `__scExec` | `__scExec` | libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629 | Scheduler helper: starts a task on the RSP (and RDP, for graphics) and marks those units busy. | Exact bytes |
