@@ -25,7 +25,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 
 | Address | Function | What it does | Why it's here | Based on |
 | --- | --- | --- | --- | --- |
-| `0x8000C798` | [func\_8000C798](../src/code_80001088_text_2120_00D398/func_8000C798.c "[[func_8000C798]]") |  | Calls osAiSetFrequency | Matched C |
+| `0x8000C798` | `func_8000C798` |  | Calls osAiSetFrequency | Matched C |
 | `0x800651FC` | [func\_800651FC](../src/code_8005D740/func_800651FC.c "[[func_800651FC]]") |  | Calls alSynAddPlayer, alSynAllocVoice | Matched C |
 | `0x8006627C` | [func\_8006627C](../src/code_8005D740/func_8006627C.c "[[func_8006627C]]") |  | Calls alSynStopVoice | Matched C |
 | `0x80066574` | `func_80066574` |  | Calls alSynSetFXMix, alSynSetVol, alSynStopVoice | Matched C |
