@@ -65,7 +65,7 @@ extern s32 memberHasState4Slot(Obj *);
 extern s32 memberHasState5Slot(Obj *);
 extern s32 areTeamSlotsDone(void);
 extern s32 findNearbyEntity(Obj *);
-extern void func_8003BA00(void);
+extern void noopTaskHook(void);
 extern void initHudBar(s32, s32);
 extern void setHudBarValue(s32, f32);
 
@@ -172,7 +172,7 @@ extern f32 gFrameTime;
             agent->state = 5;
         case 5:
             if (gProxSlots[taskIdx]->type == 1) {
-                func_8003BA00();
+                noopTaskHook();
             }
             if (gProxSlots[taskIdx]->type == 1) {
                 queueEvent(0x2014, 5);

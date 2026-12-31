@@ -14,7 +14,7 @@ extern s32 gSelectionEntries;
 extern u8 *gNameCharMap;
 extern s32 D_80084B38;
 extern s32 invokeSlabCallback;
-extern s32 func_8004827C;
+extern s32 noopSlotListCallback;
 extern s32 updateHeldObjTree;
 
 /* Creates a list object holding count child nodes, each initialised from the shared tables, and attaches them
@@ -28,7 +28,7 @@ s16 *createSlotList(s32 count, s32 seed) {
     s32 pad[2];
 
     list = slabAlloc(0x44, &invokeSlabCallback);
-    *(s32 *)(list + 0) = (s32)&func_8004827C;
+    *(s32 *)(list + 0) = (s32)&noopSlotListCallback;
     *(s32 *)(list + 4) = (s32)&updateHeldObjTree;
     *(s32 *)(list + 0xC) = createEffectTimer();
     *(s32 *)(list + 0x10) = 0;

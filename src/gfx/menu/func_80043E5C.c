@@ -4,7 +4,7 @@ void *createEffectTimer(void);
 void resetAnimTween(void *, s16);
 s16 *slabAlloc(s32, void *);
 extern s32 invokeSlabCallback;
-extern s32 func_80043F34;
+extern s32 noopLayoutUpdate;
 extern s32 updateLayoutChildren;
 
 /* Allocates a layout node with default settings and the given value. Uses the caller's buffer, or a new zeroed 4-byte one if it is NULL. */ s16 *newLayoutNode(s16 *buffer, s32 value) {
@@ -12,7 +12,7 @@ extern s32 updateLayoutChildren;
     s16 *defaultBuf;
 
     node = slabAlloc(0x3C, &invokeSlabCallback);
-    *(s32 *)((u8 *)node + 0x0) = (s32)&func_80043F34;
+    *(s32 *)((u8 *)node + 0x0) = (s32)&noopLayoutUpdate;
     *(s32 *)((u8 *)node + 0x4) = (s32)&updateLayoutChildren;
     *(s32 *)((u8 *)node + 0xC) = (s32)createEffectTimer();
     *(s32 *)((u8 *)node + 0x10) = 0;

@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 invokeSlabCallback;
-extern s32 func_80042D40;
+extern s32 noopPreviewUpdate;
 extern s32 drawRotatingPreview;
 s32 createEffectTimer(void);
 void resetAnimTween(void *, s16);
@@ -12,7 +12,7 @@ s16 *slabAlloc(s32, s32 *);
     s16 *emptyName;
 
     preview = slabAlloc(0x34, &invokeSlabCallback);
-    ((s32 *)preview)[0] = (s32)&func_80042D40;
+    ((s32 *)preview)[0] = (s32)&noopPreviewUpdate;
     ((s32 *)preview)[1] = (s32)&drawRotatingPreview;
     ((s32 *)preview)[3] = createEffectTimer();
     ((s32 *)preview)[4] = 0;

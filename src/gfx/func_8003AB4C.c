@@ -27,7 +27,7 @@ s32 queueEffect(void *, s32, f32, s32);
 s32 setObjPartAnim(void *, s32, s32);
 s32 getObjPart2AnimKey(void *);
 s32 setObjPart2Anim(void *, s32);
-s32 func_80033460(void *);
+s32 noopPartAnimHook(void *);
 s32 getItemBounceFlag(s32);
 s32 updateSlotBest(s32, void *);
 s32 initHudBar(s32, s32);
@@ -52,7 +52,7 @@ extern f32 gFrameTime;
         }
         setObjPartAnim(obj, 2, 0x43010);
         obj->m938 = getObjPart2AnimKey(obj);
-        func_80033460(obj);
+        noopPartAnimHook(obj);
         effectId = getItemBounceFlag(obj->items[obj->idx].m0);
         if (effectId != 0) {
             queueEffect(obj, gBounceEffectType, 0.0f, effectId);

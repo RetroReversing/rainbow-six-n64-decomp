@@ -5,7 +5,7 @@ typedef struct { u8 data[0x44]; } S44;
 void releaseTextureSlot(s32 *);
 void freeSubBlock(void *);
 void freeObjHeapBlock(void *);
-void func_8005A234(void);
+void emptyHudViewHook(void);
 extern s32 *gHudFont;
 extern s32 *gPasswordFont;
 extern s32 gViewCount;
@@ -18,7 +18,7 @@ extern s32 gHudMode;
 
     releaseTextureSlot(gPasswordFont);
     releaseTextureSlot(gHudFont);
-    func_8005A234();
+    emptyHudViewHook();
     for (i = 0; i < gViewCount; i++) {
         freeSubBlock(&gHudMapObjs[i]);
         if (gHudMode == 2 || gHudMode == 3) {

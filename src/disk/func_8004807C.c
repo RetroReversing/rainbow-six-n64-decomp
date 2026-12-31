@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004605C(char *, int); /* matched callee */
+void setParserBlockSize(char *, int); /* matched callee */
 M2C_UNK setParserDelims(s8 *, M2C_UNK *);             /* extern */
 M2C_UNK setDataFileName(s8 *, M2C_UNK *);             /* extern */
 M2C_UNK initTextParser(s8 *, s32);                   /* extern */
@@ -39,7 +39,7 @@ void loadDataFile(s32 fileId, M2C_UNK fileName) {
     initTextParser(parser, fileId);
     setParserDelims(parser, &kParserDelims);
     setDataFileName(parser, &kParserSymbols);
-    func_8004605C(parser, 0x400);
+    setParserBlockSize(parser, 0x400);
     parseDataFileBlocks(fileName);
     releaseDataFileTexture(parser);
     dataFileBusy = 0;

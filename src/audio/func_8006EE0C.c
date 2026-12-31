@@ -37,12 +37,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006F5F0();                            /* extern */
+M2C_UNK clearAudioHandle();                            /* extern */
 extern s32 gAudioOpen;
 
-/* Closes the audio system if it is open: calls the teardown helper func_8006F5F0 and clears gAudioOpen. */ void alClose(void) {
+/* Closes the audio system if it is open: calls the teardown helper clearAudioHandle and clears gAudioOpen. */ void alClose(void) {
     if (gAudioOpen != 0) {
-        func_8006F5F0();
+        clearAudioHandle();
         gAudioOpen = 0;
     }
 }

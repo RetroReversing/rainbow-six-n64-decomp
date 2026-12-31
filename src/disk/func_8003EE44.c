@@ -25,7 +25,7 @@ typedef struct {
 
 void *heapAlloc(s32);
 void heapFree(void *);
-void writeFile(s32, void *, s32, s32);
+void writeFileStub(s32, void *, s32, s32);
 
 /* Saves the entry list: writes the header (with the save marker set and the entry count filled in) followed by each entry's raw 0x34-byte record into one heap buffer, then hands the buffer to the save writer. Returns 1 on success, 0 if the buffer could not be allocated. */
 s32 saveEntryList(s32 slot, Obj *list) {
@@ -53,7 +53,7 @@ s32 saveEntryList(s32 slot, Obj *list) {
         *(EntryRaw *)dst = *(EntryRaw *)cur;
         dst += 0x34;
     }
-    writeFile(slot, buf, size, 1);
+    writeFileStub(slot, buf, size, 1);
     heapFree(buf);
     return 1;
 }

@@ -20,9 +20,9 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK *gSceneHandler;
 extern s32 gSceneHandlerArg;
-extern M2C_UNK func_80040130;
+extern M2C_UNK emptySceneHandler;
 
 /* Points gSceneHandler at an empty no-op function and clears gSceneHandlerArg. Called when a scene starts or ends. */ void resetSceneCallback(void) {
-    gSceneHandler = &func_80040130;
+    gSceneHandler = &emptySceneHandler;
     gSceneHandlerArg = 0;
 }

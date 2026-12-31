@@ -1,0 +1,12 @@
+name: RAINBOW SIX
+platform: n64
+versions:
+- name: original
+  fullname: RAINBOW SIX
+  sha1: f785674c670c01e31c77b3034525d43fd6703b9a
+  paths:
+    target: baserom.z64
+    build_dir: build
+    asm: asm
+    nonmatchings: asm/nonmatchings
+    compiled_target: build/game.z64

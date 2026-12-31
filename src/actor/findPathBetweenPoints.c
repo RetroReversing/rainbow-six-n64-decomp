@@ -18,7 +18,7 @@ void appendNodeToList(Node **, Node *);
 void collectRegionCrossings(Node **, void *, void *, s32, s32);
 void extendSegmentEnds(Vec3 *, Vec3 *, void *);
 void pruneNodeShortcuts(Node **, s32, s32);
-void func_8005FB44(Node **, s32, s32);
+void noopPathStepHook(Node **, s32, s32);
 s32 concatNodeLists(Node **, Node *, Node *, s32);
 u8 isSegmentClear(Vec3 *, void *, s32, s32);
 
@@ -99,7 +99,7 @@ extern u8 gRenderState[];
                     ret = concatNodeLists(outPath, pathA, pathB, allowDirect != 0);
                     if (!allowDirect) {
                         pruneNodeShortcuts(outPath, arg3, arg4);
-                        func_8005FB44(outPath, arg3, arg4);
+                        noopPathStepHook(outPath, arg3, arg4);
                     }
                     nodeListRemove(outPath, startVec);
                     goto done;

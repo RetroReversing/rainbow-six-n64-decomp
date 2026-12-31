@@ -28,7 +28,7 @@ s32 *findObjectiveTarget(Obj *);
 s32 getObjPart2AnimKey(Obj *);
 void setObjPart2Anim(Obj *, s32);
 void startActorPartAnims(Obj *);
-void func_80033460(Obj *);
+void noopPartAnimHook(Obj *);
 s32 memberHasState3Slot(Obj *);
 void blinkObjectiveTarget(Obj *);
 void initHudBar(s32, s32);
@@ -55,7 +55,7 @@ extern GameData gWorld;
             }
             obj->f938 = getObjPart2AnimKey(obj);
             startActorPartAnims(obj);
-            func_80033460(obj);
+            noopPartAnimHook(obj);
             if ((*flags & 0x200) && D_80083F24 == 0) {
                 setObjPartAnim(obj, 2, 0x40015);
                 obj->state = 1;

@@ -38,7 +38,7 @@ extern void setFallbackSoundBank(void *, void *);
 extern void setSeqFallbackBank(void *);
 extern void requestAudioState(s32);
 extern void relocateVoiceBank(void *);
-extern s32 func_80065FD0(void *);
+extern s32 getVoiceBankField4(void *);
 extern void setCurrentVoiceBank(void *);
 extern void setAudioFuncTable(void *);
 
@@ -118,7 +118,7 @@ extern u8 D_800EBD10[];
         relocateVoiceBank(D_800BEFA8[i].f8);
     }
     for (i = 0; i < 4; i++) {
-        D_800BEFA8[i].fC = func_80065FD0(D_800BEFA8[i].f8);
+        D_800BEFA8[i].fC = getVoiceBankField4(D_800BEFA8[i].f8);
     }
     setCurrentVoiceBank(D_800BEFA8[0].f8);
     setSeqFallbackBank(D_800BEFA8[0].f4);

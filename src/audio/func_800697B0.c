@@ -30,7 +30,7 @@ typedef struct ScTask {
     void *msg;
 } ScTask;
 typedef struct { u64 *data; u32 size; u64 *ucode; u64 *ucode_data; } Arg;
-s32 *func_80074970(s32);
+s32 *getSchedCmdQueue(s32);
 s32 osRecvMesg(s32 *, void *, s32);
 s32 osSendMesg(s32 *, void *, s32);
 extern u8 gRspBootCodeEnd[];
@@ -63,6 +63,6 @@ extern u8 D_80000444[];
     rspTask.t.output_buff_size = 0;
     rspTask.t.yield_data_ptr = 0;
     rspTask.t.yield_data_size = 0;
-    osSendMesg(func_80074970(gAudioSched), &rspTask, 1);
+    osSendMesg(getSchedCmdQueue(gAudioSched), &rspTask, 1);
     osRecvMesg((s32 *)(gAudioSchedClient + 0x30), 0, 1);
 }

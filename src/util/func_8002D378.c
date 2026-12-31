@@ -43,8 +43,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80032EB0();                            /* extern */
+M2C_UNK emptyFrameStub();                            /* extern */
 
-/* Frame hook with no work: calls the empty stub func_80032EB0. */ void noopFrameUpdate(void) {
-    func_80032EB0();
+/* Frame hook with no work: calls the empty stub emptyFrameStub. */ void noopFrameUpdate(void) {
+    emptyFrameStub();
 }

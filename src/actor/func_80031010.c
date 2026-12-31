@@ -137,7 +137,7 @@ s32 updateLookAroundTurn(Actor *);
 void updateActorIdleLook(Actor *);
 void updateActorPatrol(Actor *);
 s32 updateLookAround(Actor *);
-void func_8003843C(Actor *);
+void emptyActorAction(Actor *);
 void updateSentryTurn(Actor *);
 void updateLookSweep(Actor *);
 void updateGuardSweep(Actor *);
@@ -385,7 +385,7 @@ void setActorPathWaypoint(Actor *);
     }
     case 0xA:
         replaceActorActionIfFlagged(arg0);
-        func_8003843C(arg0);
+        emptyActorAction(arg0);
         break;
     case 0xB:
         replaceActorActionIfFlagged(arg0);
