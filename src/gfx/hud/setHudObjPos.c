@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,3 +25,4 @@ void setHudObjPos(void *obj, s32 x, s32 y) {
     M2C_FIELD(obj, s32 *, 0x4C) = x;
     M2C_FIELD(obj, s32 *, 0x50) = y;
 }
+

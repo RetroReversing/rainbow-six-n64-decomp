@@ -1,5 +1,5 @@
-#include "common_local_source_940597839361.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     s16 active;
     u8 pad2[0x66];
@@ -47,3 +47,4 @@ extern s16 D_800C46E2;
         }
     }
 }
+

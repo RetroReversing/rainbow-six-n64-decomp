@@ -1,5 +1,5 @@
-#include "common_local_source_940597839354.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 void removeSlotFromTeam(s32, s32);
 
 typedef struct {
@@ -39,3 +39,4 @@ void unassignSlot(s32 slotIdx) {
         removeSlotFromTeam(gSlotTeams.slots[slotIdx].teamIdx, slotIdx);
     }
 }
+

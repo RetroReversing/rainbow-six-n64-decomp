@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 /* identical to func_8002BEC0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019C030 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800CE810 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ extern s32 D_800BB294;
     __repair_frame.f10 = 2;
     ringBufferPush(&__repair_frame);
 }
+

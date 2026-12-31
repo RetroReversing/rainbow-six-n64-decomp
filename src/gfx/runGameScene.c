@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 extern int gScreenWidth;
 extern int gScreenHeight;
 extern short D_800E856C;
@@ -101,3 +101,4 @@ extern s32 gameSceneTask;
     heapScan(9);
     cancelTaskListHead();
 }
+

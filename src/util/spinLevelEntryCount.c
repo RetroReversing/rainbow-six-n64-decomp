@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 extern u8 *gCurLevel;
 
 /* Reads the level's entry count at +0x48 and runs an empty counting loop up to it (no visible effect; a timing delay). */

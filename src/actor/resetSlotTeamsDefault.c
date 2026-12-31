@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 /* identical to saveSlotTeamsDefault (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 data[0x2CC / 4];
@@ -11,3 +11,4 @@ extern BigStruct gDefaultSlotTeams;
 /* Resets gSlotTeams to the default team layout held in gDefaultSlotTeams. */ void resetSlotTeamsDefault(void) {
     gSlotTeams = gDefaultSlotTeams;
 }
+

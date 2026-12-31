@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 typedef struct VoiceChannel {
     u8 pad0[0x44];
     s32 ownerId;

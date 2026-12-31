@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8006BD80_code_8006BD80 in Toy Story 2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8002E7C4 in CruisnExotica (matched), with its names changed by decompdecomp */
 /* draft from the matched look-alike func_8002D294 (100% similar), tried by autopilot */
@@ -18,3 +18,4 @@ extern s32 gHudStateWords;
         p -= 4;
     } while (i >= 0);
 }
+

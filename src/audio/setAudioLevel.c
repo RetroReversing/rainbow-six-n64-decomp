@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 /* identical to func_8006D07C in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D588_code_8006BD80 in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004BDD8 in Wetrix (local match library) (matched), with its names changed by decompdecomp */
@@ -18,3 +18,4 @@ extern s16 D_800BB27E;
         D_800BB27E = level;
     }
 }
+

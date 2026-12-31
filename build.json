@@ -18,8 +18,6 @@
  "compiler_ranges": [],
  "function_compilers": {
   "404540:2147885116": {
-   "vram": 2147885116,
-   "function": "clearRenderSlotTable",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -27,7 +25,10 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147885116,
+   "function": "clearRenderSlotTable"
   },
   "272400:2147752976": {
    "vram": 2147752976,
@@ -43,8 +44,6 @@
    ]
   },
   "504204:2147984780": {
-   "function": "parseDecimal",
-   "vram": 2147984780,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -52,7 +51,10 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147984780,
+   "function": "parseDecimal"
   },
   "478436:2147959012": {
    "function": "acquirePiAccess",
@@ -447,8 +449,6 @@
    ]
   },
   "505136:2147985712": {
-   "function": "strcpy",
-   "vram": 2147985712,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -456,7 +456,10 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147985712,
+   "function": "strcpy"
   },
   "431400:2147911976": {
    "function": "skipActorScriptCmd",
@@ -474,8 +477,6 @@
    ]
   },
   "504864:2147985440": {
-   "function": "strCompare",
-   "vram": 2147985440,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -483,7 +484,10 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147985440,
+   "function": "strCompare"
   },
   "314008:2147794584": {
    "function": "resetMenuAndRenderSlots",
@@ -512,8 +516,6 @@
    ]
   },
   "504688:2147985264": {
-   "function": "appendString",
-   "vram": 2147985264,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -521,11 +523,12 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147985264,
+   "function": "appendString"
   },
   "505344:2147985920": {
-   "function": "strcasecmp",
-   "vram": 2147985920,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -533,7 +536,10 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147985920,
+   "function": "strcasecmp"
   },
   "504368:2147984944": {
    "function": "compareMemory",
@@ -548,8 +554,6 @@
    ]
   },
   "505840:2147986416": {
-   "function": "copyString",
-   "vram": 2147986416,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -557,11 +561,12 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147986416,
+   "function": "copyString"
   },
   "505488:2147986064": {
-   "function": "strncmp",
-   "vram": 2147986064,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -570,7 +575,10 @@
     "-mfp32",
     "-O1",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147986064,
+   "function": "strncmp"
   },
   "269392:2147749968": {
    "function": "parseTokenFloat",
@@ -1434,8 +1442,6 @@
    ]
   },
   "358796:2147839372": {
-   "vram": 2147839372,
-   "function": "readMapObjFloorId",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1444,7 +1450,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147839372,
+   "function": "readMapObjFloorId"
   },
   "240200:2147720776": {
    "vram": 2147720776,
@@ -1668,8 +1677,6 @@
    ]
   },
   "362660:2147843236": {
-   "vram": 2147843236,
-   "function": "setRenderMode",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1678,7 +1685,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147843236,
+   "function": "setRenderMode"
   },
   "240048:2147720624": {
    "vram": 2147720624,
@@ -2045,8 +2055,6 @@
    ]
   },
   "358556:2147839132": {
-   "vram": 2147839132,
-   "function": "mapObjSetAngle",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -2055,7 +2063,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147839132,
+   "function": "mapObjSetAngle"
   },
   "289800:2147770376": {
    "vram": 2147770376,
@@ -2383,8 +2394,6 @@
    ]
   },
   "353700:2147834276": {
-   "vram": 2147834276,
-   "function": "freeSubBlock",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -2393,7 +2402,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147834276,
+   "function": "freeSubBlock"
   },
   "58816:2147539392": {
    "vram": 2147539392,
@@ -2409,8 +2421,6 @@
    ]
   },
   "364476:2147845052": {
-   "vram": 2147845052,
-   "function": "freeObjHeapBlock",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -2419,7 +2429,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147845052,
+   "function": "freeObjHeapBlock"
   },
   "116580:2147597156": {
    "vram": 2147597156,
@@ -2929,8 +2942,6 @@
    ]
   },
   "254552:2147735128": {
-   "vram": 2147735128,
-   "function": "freeLevelEntryTable",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -2939,7 +2950,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147735128,
+   "function": "freeLevelEntryTable"
   },
   "290736:2147771312": {
    "vram": 2147771312,
@@ -3384,8 +3398,6 @@
    ]
   },
   "405904:2147886480": {
-   "vram": 2147886480,
-   "function": "getTextById",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -3394,7 +3406,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147886480,
+   "function": "getTextById"
   },
   "174552:2147655128": {
    "vram": 2147655128,
@@ -3514,8 +3529,6 @@
    ]
   },
   "399388:2147879964": {
-   "vram": 2147879964,
-   "function": "buildPasswordFromSave",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -3524,11 +3537,12 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147879964,
+   "function": "buildPasswordFromSave"
   },
   "401104:2147881680": {
-   "vram": 2147881680,
-   "function": "copyAcquiredSaveAndRelease",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -3537,7 +3551,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147881680,
+   "function": "copyAcquiredSaveAndRelease"
   },
   "105128:2147585704": {
    "vram": 2147585704,
@@ -3904,8 +3921,6 @@
    ]
   },
   "327968:2147808544": {
-   "vram": 2147808544,
-   "function": "registerLoadScreenButtons",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -3914,7 +3929,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147808544,
+   "function": "registerLoadScreenButtons"
   },
   "23100:2147503676": {
    "vram": 2147503676,
@@ -4294,8 +4312,6 @@
    ]
   },
   "325772:2147806348": {
-   "vram": 2147806348,
-   "function": "registerSaveMenuButtons",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -4304,11 +4320,12 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147806348,
+   "function": "registerSaveMenuButtons"
   },
   "323048:2147803624": {
-   "vram": 2147803624,
-   "function": "initRepairMenuButtons",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -4317,11 +4334,12 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147803624,
+   "function": "initRepairMenuButtons"
   },
   "326996:2147807572": {
-   "vram": 2147807572,
-   "function": "initSaveErrorMenuButtons",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -4330,11 +4348,12 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147807572,
+   "function": "initSaveErrorMenuButtons"
   },
   "327568:2147808144": {
-   "vram": 2147808144,
-   "function": "registerMissionMenuButtons",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -4343,7 +4362,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147808144,
+   "function": "registerMissionMenuButtons"
   },
   "372880:2147853456": {
    "vram": 2147853456,
@@ -4879,8 +4901,6 @@
    ]
   },
   "364188:2147844764": {
-   "vram": 2147844764,
-   "function": "initSlotBuffer",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -4889,7 +4909,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147844764,
+   "function": "initSlotBuffer"
   },
   "340092:2147820668": {
    "vram": 2147820668,
@@ -5256,8 +5279,6 @@
    ]
   },
   "366156:2147846732": {
-   "vram": 2147846732,
-   "function": "dropPathHead",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -5266,7 +5287,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147846732,
+   "function": "dropPathHead"
   },
   "96752:2147577328": {
    "vram": 2147577328,
@@ -5373,8 +5397,6 @@
    ]
   },
   "254428:2147735004": {
-   "vram": 2147735004,
-   "function": "allocLevelEntryTable",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -5383,7 +5405,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147735004,
+   "function": "allocLevelEntryTable"
   },
   "266048:2147746624": {
    "vram": 2147746624,
@@ -5841,8 +5866,6 @@
    ]
   },
   "346856:2147827432": {
-   "vram": 2147827432,
-   "function": "queryHudMapObj",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -5851,7 +5874,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147827432,
+   "function": "queryHudMapObj"
   },
   "155092:2147635668": {
    "vram": 2147635668,
@@ -6010,8 +6036,6 @@
    ]
   },
   "324520:2147805096": {
-   "vram": 2147805096,
-   "function": "initSaveMenuButtons",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -6020,7 +6044,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147805096,
+   "function": "initSaveMenuButtons"
   },
   "311992:2147792568": {
    "vram": 2147792568,
@@ -6361,8 +6388,6 @@
    ]
   },
   "362676:2147843252": {
-   "vram": 2147843252,
-   "function": "mapObjGetScaledEdges",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -6371,7 +6396,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147843252,
+   "function": "mapObjGetScaledEdges"
   },
   "158992:2147639568": {
    "vram": 2147639568,
@@ -6426,8 +6454,6 @@
    ]
   },
   "348192:2147828768": {
-   "vram": 2147828768,
-   "function": "drawRectOutline",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -6436,7 +6462,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147828768,
+   "function": "drawRectOutline"
   },
   "182800:2147663376": {
    "vram": 2147663376,
@@ -6452,8 +6481,6 @@
    ]
   },
   "264476:2147745052": {
-   "vram": 2147745052,
-   "function": "getActionName",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -6462,7 +6489,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147745052,
+   "function": "getActionName"
   },
   "67524:2147548100": {
    "vram": 2147548100,
@@ -6556,8 +6586,6 @@
    ]
   },
   "259400:2147739976": {
-   "vram": 2147739976,
-   "function": "spawnListNodeAt",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -6566,7 +6594,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147739976,
+   "function": "spawnListNodeAt"
   },
   "336776:2147817352": {
    "vram": 2147817352,
@@ -6856,8 +6887,6 @@
    ]
   },
   "372816:2147853392": {
-   "vram": 2147853392,
-   "function": "stampEntryAnimClock",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -6866,7 +6895,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147853392,
+   "function": "stampEntryAnimClock"
   },
   "127128:2147607704": {
    "vram": 2147607704,
@@ -7014,8 +7046,6 @@
    ]
   },
   "367232:2147847808": {
-   "vram": 2147847808,
-   "function": "setHudBarValue",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -7024,7 +7054,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147847808,
+   "function": "setHudBarValue"
   },
   "338372:2147818948": {
    "function": "advanceSelectedPanelTrack",
@@ -7241,8 +7274,6 @@
    ]
   },
   "366432:2147847008": {
-   "vram": 2147847008,
-   "function": "hudPanelResetPath",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -7251,11 +7282,12 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147847008,
+   "function": "hudPanelResetPath"
   },
   "366272:2147846848": {
-   "vram": 2147846848,
-   "function": "setAgentWaypoint",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -7264,11 +7296,12 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147846848,
+   "function": "setAgentWaypoint"
   },
   "353536:2147834112": {
-   "vram": 2147834112,
-   "function": "hudBarInit",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -7277,7 +7310,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147834112,
+   "function": "hudBarInit"
   },
   "275152:2147755728": {
    "vram": 2147755728,
@@ -7346,8 +7382,6 @@
    ]
   },
   "335872:2147816448": {
-   "vram": 2147816448,
-   "function": "setupLocationScreen",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -7356,7 +7390,10 @@
     "-mfp32",
     "-O1",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147816448,
+   "function": "setupLocationScreen"
   },
   "294520:2147775096": {
    "vram": 2147775096,
@@ -7491,8 +7528,6 @@
    ]
   },
   "353736:2147834312": {
-   "vram": 2147834312,
-   "function": "setHudMapObjRect",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -7501,7 +7536,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147834312,
+   "function": "setHudMapObjRect"
   },
   "372960:2147853536": {
    "vram": 2147853536,
@@ -7517,8 +7555,6 @@
    ]
   },
   "365912:2147846488": {
-   "vram": 2147846488,
-   "function": "appendPendingPathSteps",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -7527,7 +7563,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147846488,
+   "function": "appendPendingPathSteps"
   },
   "153472:2147634048": {
    "vram": 2147634048,
@@ -7672,8 +7711,6 @@
    ]
   },
   "399452:2147880028": {
-   "vram": 2147880028,
-   "function": "applyPassword",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -7682,7 +7719,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147880028,
+   "function": "applyPassword"
   },
   "58736:2147539312": {
    "vram": 2147539312,
@@ -7711,8 +7751,6 @@
    ]
   },
   "348572:2147829148": {
-   "vram": 2147829148,
-   "function": "drawRectFill",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -7721,7 +7759,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147829148,
+   "function": "drawRectFill"
   },
   "23608:2147504184": {
    "vram": 2147504184,
@@ -7815,8 +7856,6 @@
    ]
   },
   "398720:2147879296": {
-   "vram": 2147879296,
-   "function": "resetMenuItemSettings",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -7825,7 +7864,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147879296,
+   "function": "resetMenuItemSettings"
   },
   "108636:2147589212": {
    "vram": 2147589212,
@@ -7854,8 +7896,6 @@
    ]
   },
   "398608:2147879184": {
-   "vram": 2147879184,
-   "function": "allocRenderSlotBuffers",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -7864,7 +7904,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147879184,
+   "function": "allocRenderSlotBuffers"
   },
   "260336:2147740912": {
    "vram": 2147740912,
@@ -8387,8 +8430,6 @@
    ]
   },
   "259156:2147739732": {
-   "vram": 2147739732,
-   "function": "setActorPathWaypoint",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -8397,7 +8438,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147739732,
+   "function": "setActorPathWaypoint"
   },
   "34256:2147514832": {
    "vram": 2147514832,
@@ -8595,8 +8639,6 @@
    ]
   },
   "256516:2147737092": {
-   "vram": 2147737092,
-   "function": "updateSquadLeaderState",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -8605,7 +8647,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147737092,
+   "function": "updateSquadLeaderState"
   },
   "208556:2147689132": {
    "vram": 2147689132,
@@ -9129,8 +9174,6 @@
    ]
   },
   "398296:2147878872": {
-   "vram": 2147878872,
-   "function": "findPortalRoute",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -9139,7 +9182,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147878872,
+   "function": "findPortalRoute"
   },
   "270752:2147751328": {
    "vram": 2147751328,
@@ -9155,8 +9201,6 @@
    ]
   },
   "365596:2147846172": {
-   "vram": 2147846172,
-   "function": "appendPathStep",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -9165,7 +9209,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147846172,
+   "function": "appendPathStep"
   },
   "409832:2147890408": {
    "vram": 2147890408,
@@ -9285,8 +9332,6 @@
    ]
   },
   "256656:2147737232": {
-   "vram": 2147737232,
-   "function": "isActorIdle",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -9295,7 +9340,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147737232,
+   "function": "isActorIdle"
   },
   "241848:2147722424": {
    "vram": 2147722424,
@@ -9403,8 +9451,6 @@
    ]
   },
   "266636:2147747212": {
-   "vram": 2147747212,
-   "function": "runGameScene",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -9413,7 +9459,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147747212,
+   "function": "runGameScene"
   },
   "229256:2147709832": {
    "vram": 2147709832,
@@ -9882,8 +9931,6 @@
    ]
   },
   "328224:2147808800": {
-   "vram": 2147808800,
-   "function": "setupLocationMenuAlt",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -9892,11 +9939,12 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147808800,
+   "function": "setupLocationMenuAlt"
   },
   "329436:2147810012": {
-   "function": "setupLocationMenu",
-   "vram": 2147810012,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -9905,7 +9953,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147810012,
+   "function": "setupLocationMenu"
   },
   "60080:2147540656": {
    "vram": 2147540656,
@@ -10532,8 +10583,6 @@
    ]
   },
   "364288:2147844864": {
-   "vram": 2147844864,
-   "function": "hudPanelSetMap",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -10542,7 +10591,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147844864,
+   "function": "hudPanelSetMap"
   },
   "280704:2147761280": {
    "vram": 2147761280,
@@ -11376,8 +11428,6 @@
    ]
   },
   "254932:2147735508": {
-   "vram": 2147735508,
-   "function": "updateActorHoldTimer",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -11386,7 +11436,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147735508,
+   "function": "updateActorHoldTimer"
   },
   "119848:2147600424": {
    "vram": 2147600424,
@@ -11857,8 +11910,6 @@
    ]
   },
   "345056:2147825632": {
-   "vram": 2147825632,
-   "function": "resetHudViews",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -11867,7 +11918,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147825632,
+   "function": "resetHudViews"
   },
   "236824:2147717400": {
    "vram": 2147717400,
@@ -12377,8 +12431,6 @@
    ]
   },
   "258736:2147739312": {
-   "vram": 2147739312,
-   "function": "advancePathNode",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -12387,7 +12439,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147739312,
+   "function": "advancePathNode"
   },
   "137588:2147618164": {
    "vram": 2147618164,
@@ -12728,8 +12783,6 @@
    ]
   },
   "401604:2147882180": {
-   "vram": 2147882180,
-   "function": "removeSlotFromTeam",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -12738,7 +12791,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147882180,
+   "function": "removeSlotFromTeam"
   },
   "385856:2147866432": {
    "vram": 2147866432,
@@ -12767,8 +12823,6 @@
    ]
   },
   "255872:2147736448": {
-   "vram": 2147736448,
-   "function": "updateActorFollowLeader",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -12777,11 +12831,12 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147736448,
+   "function": "updateActorFollowLeader"
   },
   "254608:2147735184": {
-   "vram": 2147735184,
-   "function": "updateActorTurnToTarget",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -12790,11 +12845,12 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147735184,
+   "function": "updateActorTurnToTarget"
   },
   "401236:2147881812": {
-   "vram": 2147881812,
-   "function": "unassignSlot",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -12803,7 +12859,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147881812,
+   "function": "unassignSlot"
   },
   "231688:2147712264": {
    "vram": 2147712264,
@@ -13105,8 +13164,6 @@
    ]
   },
   "392076:2147872652": {
-   "vram": 2147872652,
-   "function": "drawCurrentMenu",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -13115,7 +13172,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147872652,
+   "function": "drawCurrentMenu"
   },
   "334944:2147815520": {
    "vram": 2147815520,
@@ -13352,8 +13412,6 @@
    ]
   },
   "396656:2147877232": {
-   "vram": 2147877232,
-   "function": "isSegmentClear",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -13362,7 +13420,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147877232,
+   "function": "isSegmentClear"
   },
   "42008:2147522584": {
    "vram": 2147522584,
@@ -13417,8 +13478,6 @@
    ]
   },
   "404276:2147884852": {
-   "vram": 2147884852,
-   "function": "setupMissionSlots",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -13427,7 +13486,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147884852,
+   "function": "setupMissionSlots"
   },
   "247504:2147728080": {
    "vram": 2147728080,
@@ -13495,8 +13557,6 @@
    ]
   },
   "253744:2147734320": {
-   "vram": 2147734320,
-   "function": "findEntryNearActor",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -13505,7 +13565,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147734320,
+   "function": "findEntryNearActor"
   },
   "84224:2147564800": {
    "vram": 2147564800,
@@ -13664,8 +13727,6 @@
    ]
   },
   "404608:2147885184": {
-   "vram": 2147885184,
-   "function": "initHudMapDefaults",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -13674,7 +13735,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147885184,
+   "function": "initHudMapDefaults"
   },
   "134284:2147614860": {
    "vram": 2147614860,
@@ -13833,8 +13897,6 @@
    ]
   },
   "398824:2147879400": {
-   "vram": 2147879400,
-   "function": "initSlotTeams",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -13843,7 +13905,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147879400,
+   "function": "initSlotTeams"
   },
   "55992:2147536568": {
    "vram": 2147536568,
@@ -13950,8 +14015,6 @@
    ]
   },
   "372284:2147852860": {
-   "vram": 2147852860,
-   "function": "drawHudStatusPanels",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -13960,7 +14023,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147852860,
+   "function": "drawHudStatusPanels"
   },
   "273312:2147753888": {
    "vram": 2147753888,
@@ -14106,8 +14172,6 @@
    ]
   },
   "352872:2147833448": {
-   "vram": 2147833448,
-   "function": "drawObjScreen",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -14116,7 +14180,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147833448,
+   "function": "drawObjScreen"
   },
   "329872:2147810448": {
    "vram": 2147810448,
@@ -14223,8 +14290,6 @@
    ]
   },
   "362360:2147842936": {
-   "vram": 2147842936,
-   "function": "mapWorldToScreen",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -14233,7 +14298,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147842936,
+   "function": "mapWorldToScreen"
   },
   "173956:2147654532": {
    "vram": 2147654532,
@@ -14379,8 +14447,6 @@
    ]
   },
   "358808:2147839384": {
-   "vram": 2147839384,
-   "function": "applyViewTransform",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -14389,7 +14455,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147839384,
+   "function": "applyViewTransform"
   },
   "340192:2147820768": {
    "vram": 2147820768,
@@ -14405,8 +14474,6 @@
    ]
   },
   "344192:2147824768": {
-   "vram": 2147824768,
-   "function": "hudInit",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -14415,7 +14482,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147824768,
+   "function": "hudInit"
   },
   "238792:2147719368": {
    "vram": 2147719368,
@@ -14431,8 +14501,6 @@
    ]
   },
   "392440:2147873016": {
-   "vram": 2147873016,
-   "function": "runMenu",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -14441,7 +14509,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147873016,
+   "function": "runMenu"
   },
   "265560:2147746136": {
    "vram": 2147746136,
@@ -14730,8 +14801,6 @@
    ]
   },
   "403592:2147884168": {
-   "vram": 2147884168,
-   "function": "updateHudMaps",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -14740,7 +14809,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147884168,
+   "function": "updateHudMaps"
   },
   "296464:2147777040": {
    "vram": 2147777040,
@@ -15016,8 +15088,6 @@
    ]
   },
   "257004:2147737580": {
-   "vram": 2147737580,
-   "function": "alertNearbyActors",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15026,7 +15096,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147737580,
+   "function": "alertNearbyActors"
   },
   "181784:2147662360": {
    "vram": 2147662360,
@@ -15068,8 +15141,6 @@
    ]
   },
   "345240:2147825816": {
-   "vram": 2147825816,
-   "function": "drawHudFrame",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15078,11 +15149,12 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147825816,
+   "function": "drawHudFrame"
   },
   "399528:2147880104": {
-   "vram": 2147880104,
-   "function": "checkSaveFileSpace",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15091,7 +15163,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147880104,
+   "function": "checkSaveFileSpace"
   },
   "370272:2147850848": {
    "vram": 2147850848,
@@ -15120,8 +15195,6 @@
    ]
   },
   "400032:2147880608": {
-   "vram": 2147880608,
-   "function": "savePakGame",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15130,7 +15203,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147880608,
+   "function": "savePakGame"
   },
   "255184:2147735760": {
    "vram": 2147735760,
@@ -15393,8 +15469,6 @@
    ]
   },
   "402248:2147882824": {
-   "vram": 2147882824,
-   "function": "initItemLoadout",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15403,7 +15477,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147882824,
+   "function": "initItemLoadout"
   },
   "197200:2147677776": {
    "vram": 2147677776,
@@ -15419,8 +15496,6 @@
    ]
   },
   "400528:2147881104": {
-   "vram": 2147881104,
-   "function": "saveGameToPak",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15429,7 +15504,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147881104,
+   "function": "saveGameToPak"
   },
   "286632:2147767208": {
    "vram": 2147767208,
@@ -15497,8 +15575,6 @@
    ]
   },
   "331172:2147811748": {
-   "vram": 2147811748,
-   "function": "initMissionMenu",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15507,7 +15583,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147811748,
+   "function": "initMissionMenu"
   },
   "157724:2147638300": {
    "vram": 2147638300,
@@ -15536,8 +15615,6 @@
    ]
   },
   "334104:2147814680": {
-   "vram": 2147814680,
-   "function": "setupMissionMenu",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15546,7 +15623,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147814680,
+   "function": "setupMissionMenu"
   },
   "320972:2147801548": {
    "vram": 2147801548,
@@ -15588,8 +15668,6 @@
    ]
   },
   "321548:2147802124": {
-   "vram": 2147802124,
-   "function": "setupPakScreen",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15598,7 +15676,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147802124,
+   "function": "setupPakScreen"
   },
   "308104:2147788680": {
    "vram": 2147788680,
@@ -15627,8 +15708,6 @@
    ]
   },
   "397232:2147877808": {
-   "vram": 2147877808,
-   "function": "findPathBetweenPoints",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15637,11 +15716,12 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147877808,
+   "function": "findPathBetweenPoints"
   },
   "364512:2147845088": {
-   "vram": 2147845088,
-   "function": "drawMapPathNodes",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15650,7 +15730,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147845088,
+   "function": "drawMapPathNodes"
   },
   "343304:2147823880": {
    "vram": 2147823880,
@@ -15666,8 +15749,6 @@
    ]
   },
   "341504:2147822080": {
-   "vram": 2147822080,
-   "function": "initMatchState",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15676,7 +15757,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147822080,
+   "function": "initMatchState"
   },
   "180560:2147661136": {
    "vram": 2147661136,
@@ -15718,8 +15802,6 @@
    ]
   },
   "366596:2147847172": {
-   "vram": 2147847172,
-   "function": "initHudBar",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15728,7 +15810,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147847172,
+   "function": "initHudBar"
   },
   "408204:2147888780": {
    "vram": 2147888780,
@@ -15926,8 +16011,6 @@
    ]
   },
   "359396:2147839972": {
-   "vram": 2147839972,
-   "function": "drawSegmentedHudBar",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15936,7 +16019,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147839972,
+   "function": "drawSegmentedHudBar"
   },
   "82412:2147562988": {
    "vram": 2147562988,
@@ -15952,8 +16038,6 @@
    ]
   },
   "367412:2147847988": {
-   "vram": 2147847988,
-   "function": "drawHudBars",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15962,7 +16046,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147847988,
+   "function": "drawHudBars"
   },
   "149612:2147630188": {
    "vram": 2147630188,
@@ -15991,8 +16078,6 @@
    ]
   },
   "353980:2147834556": {
-   "vram": 2147834556,
-   "function": "buildFloorMapGeometry",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16001,7 +16086,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147834556,
+   "function": "buildFloorMapGeometry"
   },
   "29536:2147510112": {
    "vram": 2147510112,
@@ -16290,8 +16378,6 @@
    ]
   },
   "349736:2147830312": {
-   "vram": 2147830312,
-   "function": "drawTextureRect",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16300,7 +16386,10 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20,
+   "vram": 2147830312,
+   "function": "drawTextureRect"
   },
   "410460:2147891036": {
    "vram": 2147891036,
@@ -16392,6 +16481,1163 @@
     "-O2",
     "-g"
    ]
+  },
+  "254372:2147734948": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147734948,
+   "function": "spinLevelEntryCount"
+  },
+  "258708:2147739284": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147739284,
+   "function": "toggleActorFlag"
+  },
+  "358532:2147839108": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147839108,
+   "function": "mapObjSetPos"
+  },
+  "358544:2147839120": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147839120,
+   "function": "setHudMapObjScale"
+  },
+  "358588:2147839164": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147839164,
+   "function": "setHudObjField48"
+  },
+  "358596:2147839172": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147839172,
+   "function": "setHudObjPos"
+  },
+  "358608:2147839184": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147839184,
+   "function": "setHudObjField54"
+  },
+  "358616:2147839192": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147839192,
+   "function": "setHudObjColors"
+  },
+  "358672:2147839248": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147839248,
+   "function": "setHudElementStyle"
+  },
+  "358728:2147839304": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147839304,
+   "function": "setHudObjAltColors"
+  },
+  "358784:2147839360": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147839360,
+   "function": "setHudObjFlags"
+  },
+  "362192:2147842768": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147842768,
+   "function": "mapScreenToWorld"
+  },
+  "364440:2147845016": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147845016,
+   "function": "hudPanelSetColor"
+  },
+  "366560:2147847136": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147847136,
+   "function": "clearHudRenderFlags"
+  },
+  "367356:2147847932": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147847932,
+   "function": "clearHudBarDirty"
+  },
+  "372240:2147852816": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147852816,
+   "function": "clearHudStateWords"
+  },
+  "372276:2147852852": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147852852,
+   "function": "emptyHudViewHook"
+  },
+  "399204:2147879780": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147879780,
+   "function": "saveSlotTeamsDefault"
+  },
+  "399296:2147879872": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147879872,
+   "function": "resetSlotTeamsDefault"
+  },
+  "401168:2147881744": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147881744,
+   "function": "queueLoadSlot"
+  },
+  "401464:2147882040": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147882040,
+   "function": "assignSlotToGroup"
+  },
+  "410648:2147891224": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147891224,
+   "function": "writeFileStub"
+  },
+  "417276:2147897852": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147897852,
+   "function": "initAudioDriver"
+  },
+  "417940:2147898516": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147898516,
+   "function": "setAudioLevel"
+  },
+  "417984:2147898560": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147898560,
+   "function": "startSeqBankQueued"
+  },
+  "418624:2147899200": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147899200,
+   "function": "startSeqWithVoiceBank"
+  },
+  "418752:2147899328": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147899328,
+   "function": "playBankVoice"
+  },
+  "419032:2147899608": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147899608,
+   "function": "fadeVoiceChannelsByType"
+  },
+  "419364:2147899940": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147899940,
+   "function": "releaseVoicesForOwner"
+  },
+  "419544:2147900120": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147900120,
+   "function": "isSoundActive"
+  },
+  "419632:2147900208": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147900208,
+   "function": "setVoiceParamByOwner"
+  },
+  "419728:2147900304": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147900304,
+   "function": "setVoiceChannelsByOwner"
+  },
+  "419840:2147900416": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147900416,
+   "function": "setOwnerVoiceValue"
+  },
+  "419952:2147900528": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147900528,
+   "function": "setVoiceVolumeBySound"
+  },
+  "420092:2147900668": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147900668,
+   "function": "setSoundVoicesVolume"
+  },
+  "420228:2147900804": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147900804,
+   "function": "setFallbackSoundBank"
+  },
+  "420288:2147900864": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147900864,
+   "function": "latchActiveVoice"
+  },
+  "420328:2147900904": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147900904,
+   "function": "setSeqFallbackBank"
+  },
+  "420544:2147901120": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147901120,
+   "function": "queueAudioValueCommand"
+  },
+  "420592:2147901168": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147901168,
+   "function": "requestAudioState"
+  },
+  "420684:2147901260": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147901260,
+   "function": "relocateVoiceBank"
+  },
+  "420816:2147901392": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147901392,
+   "function": "getVoiceBankField4"
+  },
+  "420824:2147901400": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147901400,
+   "function": "setCurrentVoiceBank"
+  },
+  "420836:2147901412": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147901412,
+   "function": "setPendingSoundBank"
+  },
+  "420876:2147901452": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147901452,
+   "function": "setAudioFuncTable"
+  },
+  "421108:2147901684": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147901684,
+   "function": "func_800660F4"
+  },
+  "436576:2147917152": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147917152,
+   "function": "cosRad"
+  },
+  "437552:2147918128": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147918128,
+   "function": "guMtxCatL"
+  },
+  "438112:2147918688": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147918688,
+   "function": "guOrtho"
+  },
+  "438796:2147919372": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147919372,
+   "function": "guRotate"
+  },
+  "439280:2147919856": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147919856,
+   "function": "guScale"
+  },
+  "439408:2147919984": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147919984,
+   "function": "sinRad"
+  },
+  "439908:2147920484": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147920484,
+   "function": "guTranslate"
+  },
+  "440032:2147920608": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147920608,
+   "function": "guRandom"
+  },
+  "440704:2147921280": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147921280,
+   "function": "osCreateMesgQueue"
+  },
+  "440752:2147921328": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147921328,
+   "function": "osCreateThread"
+  },
+  "440960:2147921536": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147921536,
+   "function": "osDestroyThread"
+  },
+  "441312:2147921888": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147921888,
+   "function": "osInitialize"
+  },
+  "441840:2147922416": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147922416,
+   "function": "osRecvMesg"
+  },
+  "442144:2147922720": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147922720,
+   "function": "osSendMesg"
+  },
+  "442544:2147923120": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147923120,
+   "function": "osSetThreadPri"
+  },
+  "442752:2147923328": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147923328,
+   "function": "osStartThread"
+  },
+  "444064:2147924640": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147924640,
+   "function": "osVirtualToPhysical"
+  },
+  "444160:2147924736": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147924736,
+   "function": "osAssertFail"
+  },
+  "460928:2147941504": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147941504,
+   "function": "osAiSetFrequency"
+  },
+  "461392:2147941968": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147941968,
+   "function": "osSpTaskLoad"
+  },
+  "461916:2147942492": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147942492,
+   "function": "osSpTaskStartGo"
+  },
+  "461968:2147942544": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147942544,
+   "function": "spSetYieldBit"
+  },
+  "462000:2147942576": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147942576,
+   "function": "osSpTaskYielded"
+  },
+  "462080:2147942656": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147942656,
+   "function": "readViCounter"
+  },
+  "462144:2147942720": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147942720,
+   "function": "readViCounterAlt"
+  },
+  "462208:2147942784": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147942784,
+   "function": "osCreateViManager"
+  },
+  "463024:2147943600": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147943600,
+   "function": "osViSetEvent"
+  },
+  "463120:2147943696": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147943696,
+   "function": "osViSetMode"
+  },
+  "463200:2147943776": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147943776,
+   "function": "osViSetSpecialFeatures"
+  },
+  "463568:2147944144": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147944144,
+   "function": "osViSwapBuffer"
+  },
+  "464400:2147944976": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147944976,
+   "function": "osViBlack"
+  },
+  "464752:2147945328": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147945328,
+   "function": "osContStartQuery"
+  },
+  "464880:2147945456": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147945456,
+   "function": "osContGetQuery"
+  },
+  "464912:2147945488": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147945488,
+   "function": "osContStartReadData"
+  },
+  "465048:2147945624": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147945624,
+   "function": "osContGetReadData"
+  },
+  "471664:2147952240": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147952240,
+   "function": "osPfsFreeBlocks"
+  },
+  "473600:2147954176": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147954176,
+   "function": "readPakEntry"
+  },
+  "474048:2147954624": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147954624,
+   "function": "readPakEntryAlt"
+  },
+  "478592:2147959168": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147959168,
+   "function": "osPiStartDma"
+  },
+  "479872:2147960448": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147960448,
+   "function": "sprintf"
+  },
+  "480016:2147960592": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147960592,
+   "function": "assertFail"
+  },
+  "504176:2147984752": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147984752,
+   "function": "parseFloatToken"
+  },
+  "506112:2147986688": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147986688,
+   "function": "toUpperChar"
   }
  },
  "gp": 0,
@@ -16450,6 +17696,256 @@
    "rom_start": 555552,
    "rom_end": 555568,
    "vram": 2148036128
+  },
+  {
+   "rom_start": 573912,
+   "rom_end": 573920,
+   "vram": 2148054488
+  },
+  {
+   "rom_start": 573920,
+   "rom_end": 573928,
+   "vram": 2148054496
+  },
+  {
+   "rom_start": 573936,
+   "rom_end": 573944,
+   "vram": 2148054512
+  },
+  {
+   "rom_start": 573968,
+   "rom_end": 573992,
+   "vram": 2148054544
+  },
+  {
+   "rom_start": 574000,
+   "rom_end": 574008,
+   "vram": 2148054576
+  },
+  {
+   "rom_start": 574008,
+   "rom_end": 574016,
+   "vram": 2148054584
+  },
+  {
+   "rom_start": 574016,
+   "rom_end": 574024,
+   "vram": 2148054592
+  },
+  {
+   "rom_start": 574024,
+   "rom_end": 574032,
+   "vram": 2148054600
+  },
+  {
+   "rom_start": 577072,
+   "rom_end": 577308,
+   "vram": 2148057648
+  },
+  {
+   "rom_start": 584744,
+   "rom_end": 584792,
+   "vram": 2148065320
+  },
+  {
+   "rom_start": 585176,
+   "rom_end": 585224,
+   "vram": 2148065752
+  },
+  {
+   "rom_start": 585720,
+   "rom_end": 585768,
+   "vram": 2148066296
+  },
+  {
+   "rom_start": 586328,
+   "rom_end": 586376,
+   "vram": 2148066904
+  },
+  {
+   "rom_start": 586696,
+   "rom_end": 586744,
+   "vram": 2148067272
+  },
+  {
+   "rom_start": 587416,
+   "rom_end": 587464,
+   "vram": 2148067992
+  },
+  {
+   "rom_start": 587552,
+   "rom_end": 587560,
+   "vram": 2148068128
+  },
+  {
+   "rom_start": 587560,
+   "rom_end": 587568,
+   "vram": 2148068136
+  },
+  {
+   "rom_start": 587616,
+   "rom_end": 587624,
+   "vram": 2148068192
+  },
+  {
+   "rom_start": 587624,
+   "rom_end": 587632,
+   "vram": 2148068200
+  },
+  {
+   "rom_start": 587632,
+   "rom_end": 587640,
+   "vram": 2148068208
+  },
+  {
+   "rom_start": 587640,
+   "rom_end": 587648,
+   "vram": 2148068216
+  },
+  {
+   "rom_start": 588000,
+   "rom_end": 588008,
+   "vram": 2148068576
+  },
+  {
+   "rom_start": 588712,
+   "rom_end": 588720,
+   "vram": 2148069288
+  },
+  {
+   "rom_start": 588720,
+   "rom_end": 588728,
+   "vram": 2148069296
+  },
+  {
+   "rom_start": 588728,
+   "rom_end": 588736,
+   "vram": 2148069304
+  },
+  {
+   "rom_start": 588736,
+   "rom_end": 588744,
+   "vram": 2148069312
+  },
+  {
+   "rom_start": 588744,
+   "rom_end": 588752,
+   "vram": 2148069320
+  },
+  {
+   "rom_start": 588752,
+   "rom_end": 588760,
+   "vram": 2148069328
+  },
+  {
+   "rom_start": 588760,
+   "rom_end": 588768,
+   "vram": 2148069336
+  },
+  {
+   "rom_start": 588768,
+   "rom_end": 588772,
+   "vram": 2148069344
+  },
+  {
+   "rom_start": 588776,
+   "rom_end": 588784,
+   "vram": 2148069352
+  },
+  {
+   "rom_start": 588784,
+   "rom_end": 588792,
+   "vram": 2148069360
+  },
+  {
+   "rom_start": 588808,
+   "rom_end": 588816,
+   "vram": 2148069384
+  },
+  {
+   "rom_start": 588816,
+   "rom_end": 588824,
+   "vram": 2148069392
+  },
+  {
+   "rom_start": 588824,
+   "rom_end": 588832,
+   "vram": 2148069400
+  },
+  {
+   "rom_start": 588832,
+   "rom_end": 588840,
+   "vram": 2148069408
+  },
+  {
+   "rom_start": 588840,
+   "rom_end": 588848,
+   "vram": 2148069416
+  },
+  {
+   "rom_start": 588848,
+   "rom_end": 588856,
+   "vram": 2148069424
+  },
+  {
+   "rom_start": 588856,
+   "rom_end": 588864,
+   "vram": 2148069432
+  },
+  {
+   "rom_start": 588864,
+   "rom_end": 588868,
+   "vram": 2148069440
+  },
+  {
+   "rom_start": 588872,
+   "rom_end": 588880,
+   "vram": 2148069448
+  },
+  {
+   "rom_start": 588880,
+   "rom_end": 588888,
+   "vram": 2148069456
+  },
+  {
+   "rom_start": 589568,
+   "rom_end": 589576,
+   "vram": 2148070144
+  },
+  {
+   "rom_start": 552144,
+   "rom_end": 552148,
+   "vram": 2148032720
+  },
+  {
+   "rom_start": 552148,
+   "rom_end": 552152,
+   "vram": 2148032724
+  },
+  {
+   "rom_start": 552152,
+   "rom_end": 552156,
+   "vram": 2148032728
+  },
+  {
+   "rom_start": 552156,
+   "rom_end": 552160,
+   "vram": 2148032732
+  },
+  {
+   "rom_start": 552160,
+   "rom_end": 552164,
+   "vram": 2148032736
+  },
+  {
+   "rom_start": 552164,
+   "rom_end": 552168,
+   "vram": 2148032740
+  },
+  {
+   "rom_start": 552168,
+   "rom_end": 552172,
+   "vram": 2148032744
   }
  ],
  "assembly": [
@@ -43807,7 +45303,536 @@
   "D_A4600000": 2757754880,
   "D_A4600010": 2757754896,
   "D_A4800000": 2759852032,
-  "D_A4800018": 2759852056
+  "D_A4800018": 2759852056,
+  "entrypoint": 2147484672,
+  "gRspBootCode": 2147484752,
+  "gRspBootCodeEnd": 2147484960,
+  "D_80000680": 2147485312,
+  "func_80001088": 2147487880,
+  "func_8000121C": 2147488284,
+  "func_80001224": 2147488292,
+  "func_80001258": 2147488344,
+  "D_80001318": 2147488536,
+  "D_80001340": 2147488576,
+  "D_8000151C": 2147489052,
+  "func_8001D840": 2147604544,
+  "func_8001D904": 2147604740,
+  "func_80022470": 2147624048,
+  "func_80022538": 2147624248,
+  "func_800226EC": 2147624684,
+  "func_800227C4": 2147624900,
+  "func_800227F8": 2147624952,
+  "func_80022834": 2147625012,
+  "func_80022858": 2147625048,
+  "func_800229D8": 2147625432,
+  "func_80022A00": 2147625472,
+  "func_80022AAC": 2147625644,
+  "findEntryNearActor": 2147734320,
+  "spinLevelEntryCount": 2147734948,
+  "allocLevelEntryTable": 2147735004,
+  "freeLevelEntryTable": 2147735128,
+  "updateActorTurnToTarget": 2147735184,
+  "updateActorHoldTimer": 2147735508,
+  "updateActorFollowLeader": 2147736448,
+  "updateSquadLeaderState": 2147737092,
+  "isActorIdle": 2147737232,
+  "alertNearbyActors": 2147737580,
+  "toggleActorFlag": 2147739284,
+  "advancePathNode": 2147739312,
+  "setActorPathWaypoint": 2147739732,
+  "spawnListNodeAt": 2147739976,
+  "func_8003ED64": 2147741028,
+  "getActionName": 2147745052,
+  "runGameScene": 2147747212,
+  "func_80043528": 2147759400,
+  "setupPakScreen": 2147802124,
+  "initRepairMenuButtons": 2147803624,
+  "initSaveMenuButtons": 2147805096,
+  "registerSaveMenuButtons": 2147806348,
+  "initSaveErrorMenuButtons": 2147807572,
+  "registerMissionMenuButtons": 2147808144,
+  "registerLoadScreenButtons": 2147808544,
+  "setupLocationMenuAlt": 2147808800,
+  "setupLocationMenu": 2147810012,
+  "initMissionMenu": 2147811748,
+  "setupMissionMenu": 2147814680,
+  "setupLocationScreen": 2147816448,
+  "initMatchState": 2147822080,
+  "hudInit": 2147824768,
+  "resetHudViews": 2147825632,
+  "drawHudFrame": 2147825816,
+  "queryHudMapObj": 2147827432,
+  "drawRectOutline": 2147828768,
+  "drawRectFill": 2147829148,
+  "drawTextureRect": 2147830312,
+  "drawObjScreen": 2147833448,
+  "hudBarInit": 2147834112,
+  "freeSubBlock": 2147834276,
+  "setHudMapObjRect": 2147834312,
+  "buildFloorMapGeometry": 2147834556,
+  "mapObjSetPos": 2147839108,
+  "setHudMapObjScale": 2147839120,
+  "mapObjSetAngle": 2147839132,
+  "setHudObjField48": 2147839164,
+  "setHudObjPos": 2147839172,
+  "setHudObjField54": 2147839184,
+  "setHudObjColors": 2147839192,
+  "setHudElementStyle": 2147839248,
+  "setHudObjAltColors": 2147839304,
+  "setHudObjFlags": 2147839360,
+  "readMapObjFloorId": 2147839372,
+  "applyViewTransform": 2147839384,
+  "drawSegmentedHudBar": 2147839972,
+  "mapScreenToWorld": 2147842768,
+  "mapWorldToScreen": 2147842936,
+  "setRenderMode": 2147843236,
+  "mapObjGetScaledEdges": 2147843252,
+  "initSlotBuffer": 2147844764,
+  "hudPanelSetMap": 2147844864,
+  "hudPanelSetColor": 2147845016,
+  "freeObjHeapBlock": 2147845052,
+  "drawMapPathNodes": 2147845088,
+  "appendPathStep": 2147846172,
+  "appendPendingPathSteps": 2147846488,
+  "dropPathHead": 2147846732,
+  "setAgentWaypoint": 2147846848,
+  "hudPanelResetPath": 2147847008,
+  "clearHudRenderFlags": 2147847136,
+  "initHudBar": 2147847172,
+  "setHudBarValue": 2147847808,
+  "clearHudBarDirty": 2147847932,
+  "drawHudBars": 2147847988,
+  "clearHudStateWords": 2147852816,
+  "emptyHudViewHook": 2147852852,
+  "drawHudStatusPanels": 2147852860,
+  "stampEntryAnimClock": 2147853392,
+  "drawCurrentMenu": 2147872652,
+  "runMenu": 2147873016,
+  "isSegmentClear": 2147877232,
+  "findPathBetweenPoints": 2147877808,
+  "findPortalRoute": 2147878872,
+  "allocRenderSlotBuffers": 2147879184,
+  "resetMenuItemSettings": 2147879296,
+  "initSlotTeams": 2147879400,
+  "saveSlotTeamsDefault": 2147879780,
+  "resetSlotTeamsDefault": 2147879872,
+  "buildPasswordFromSave": 2147879964,
+  "applyPassword": 2147880028,
+  "checkSaveFileSpace": 2147880104,
+  "savePakGame": 2147880608,
+  "saveGameToPak": 2147881104,
+  "copyAcquiredSaveAndRelease": 2147881680,
+  "queueLoadSlot": 2147881744,
+  "unassignSlot": 2147881812,
+  "assignSlotToGroup": 2147882040,
+  "removeSlotFromTeam": 2147882180,
+  "initItemLoadout": 2147882824,
+  "updateHudMaps": 2147884168,
+  "setupMissionSlots": 2147884852,
+  "clearRenderSlotTable": 2147885116,
+  "initHudMapDefaults": 2147885184,
+  "getTextById": 2147886480,
+  "writeFileStub": 2147891224,
+  "initAudioDriver": 2147897852,
+  "setAudioLevel": 2147898516,
+  "startSeqBankQueued": 2147898560,
+  "startSeqWithVoiceBank": 2147899200,
+  "playBankVoice": 2147899328,
+  "fadeVoiceChannelsByType": 2147899608,
+  "releaseVoicesForOwner": 2147899940,
+  "isSoundActive": 2147900120,
+  "setVoiceParamByOwner": 2147900208,
+  "setVoiceChannelsByOwner": 2147900304,
+  "setOwnerVoiceValue": 2147900416,
+  "setVoiceVolumeBySound": 2147900528,
+  "setSoundVoicesVolume": 2147900668,
+  "setFallbackSoundBank": 2147900804,
+  "latchActiveVoice": 2147900864,
+  "setSeqFallbackBank": 2147900904,
+  "queueAudioValueCommand": 2147901120,
+  "requestAudioState": 2147901168,
+  "relocateVoiceBank": 2147901260,
+  "getVoiceBankField4": 2147901392,
+  "setCurrentVoiceBank": 2147901400,
+  "setPendingSoundBank": 2147901412,
+  "setAudioFuncTable": 2147901452,
+  "func_800660F4": 2147901684,
+  "sqrtf": 2147917136,
+  "cosRad": 2147917152,
+  "guMtxIdent": 2147917888,
+  "guMtxCatL": 2147918128,
+  "guOrtho": 2147918688,
+  "guRotate": 2147919372,
+  "guScale": 2147919856,
+  "sinRad": 2147919984,
+  "guTranslate": 2147920484,
+  "guRandom": 2147920608,
+  "osGetCount": 2147920656,
+  "osInvalDCache": 2147920672,
+  "osSetIntMask": 2147920944,
+  "osWritebackDCache": 2147921104,
+  "osWritebackDCacheAll": 2147921232,
+  "osCreateMesgQueue": 2147921280,
+  "osCreateThread": 2147921328,
+  "osDestroyThread": 2147921536,
+  "osGetTime": 2147921744,
+  "osInitialize": 2147921888,
+  "osRecvMesg": 2147922416,
+  "osSendMesg": 2147922720,
+  "osSetEventMesg": 2147923024,
+  "osSetThreadPri": 2147923120,
+  "osStartThread": 2147923328,
+  "osStopThread": 2147923616,
+  "osVirtualToPhysical": 2147924640,
+  "osAssertFail": 2147924736,
+  "osAiSetFrequency": 2147941504,
+  "osSpTaskLoad": 2147941968,
+  "osSpTaskStartGo": 2147942492,
+  "spSetYieldBit": 2147942544,
+  "osSpTaskYielded": 2147942576,
+  "readViCounter": 2147942656,
+  "readViCounterAlt": 2147942720,
+  "osCreateViManager": 2147942784,
+  "osViSetEvent": 2147943600,
+  "osViSetMode": 2147943696,
+  "osViSetSpecialFeatures": 2147943776,
+  "osViSwapBuffer": 2147944144,
+  "osViBlack": 2147944976,
+  "osContStartQuery": 2147945328,
+  "osContGetQuery": 2147945456,
+  "osContStartReadData": 2147945488,
+  "osContGetReadData": 2147945624,
+  "contReadStatus": 2147945968,
+  "osPfsAllocateFile": 2147946752,
+  "osPfsDeleteFile": 2147948272,
+  "osPfsReadWriteFile": 2147949456,
+  "osPfsFileState": 2147950528,
+  "osPfsFindFile": 2147951104,
+  "osPfsIsPlug": 2147951504,
+  "osPfsFreeBlocks": 2147952240,
+  "osPfsNumFiles": 2147952512,
+  "osPfsInitPak": 2147952768,
+  "osPfsRepairId": 2147953232,
+  "readPakEntry": 2147954176,
+  "readPakEntryAlt": 2147954624,
+  "pfsInitPak": 2147955072,
+  "osCreatePiManager": 2147956464,
+  "osCartRomInit": 2147957488,
+  "osPiStartDma": 2147959168,
+  "strlen": 2147960360,
+  "sprintf": 2147960448,
+  "assertFail": 2147960592,
+  "func_80075A54": 2147965524,
+  "func_80075CA4": 2147966116,
+  "parseFloatToken": 2147984752,
+  "parseDecimal": 2147984780,
+  "appendString": 2147985264,
+  "strCompare": 2147985440,
+  "strcpy": 2147985712,
+  "strcasecmp": 2147985920,
+  "strncmp": 2147986064,
+  "copyString": 2147986416,
+  "toUpperChar": 2147986688,
+  "func_8007AD30": 2147986736,
+  "func_8007ADD8": 2147986904,
+  "func_8007AED4": 2147987156,
+  "func_8007AFA0": 2147987360,
+  "func_8007B110": 2147987728,
+  "func_8007B130": 2147987760,
+  "func_8007B170": 2147987824,
+  "func_8007B290": 2147988112,
+  "func_8007B390": 2147988368,
+  "func_8007B480": 2147988608,
+  "gRenderState": 2148070960,
+  "gBootThreadStack": 2148071472,
+  "gViModeActive": 2148079152,
+  "menuRepeatFrames": 2148079232,
+  "gViMode": 2148079328,
+  "gGfxPool": 2148079408,
+  "sIoMsgBuf": 2148210664,
+  "gPadThread": 2148210696,
+  "sPadThreadStack": 2148211136,
+  "gPadMesgQueue": 2148219328,
+  "sPadMsgBuf": 2148219352,
+  "gPakReadyQueue": 2148219384,
+  "gPakCompanyCode": 2148219408,
+  "gPakGameCode": 2148219412,
+  "gPakFileName": 2148219416,
+  "gFocusPoint": 2148219504,
+  "gMenuPendingFlag": 2148219968,
+  "debugTimeSec": 2148219972,
+  "gStrtodHasDigits": 2148219984,
+  "gButtonListHeads": 2148220000,
+  "gButtonSuppressed": 2148220080,
+  "gIdleActive": 2148220099,
+  "gIdleStartTime": 2148220100,
+  "gCheats": 2148220104,
+  "gPools": 2148220144,
+  "gPoolSnapshots": 2148221168,
+  "gConfigParser": 2148221184,
+  "gTokenBuf": 2148221280,
+  "gActiveMenuSound": 2148222336,
+  "gPakFiles": 2148222352,
+  "gPakNames": 2148222864,
+  "gPakExts": 2148223136,
+  "gPakBlockTexts": 2148223216,
+  "gFreeBlocksText": 2148223280,
+  "gFreeBlocks": 2148223284,
+  "gPakNameValues": 2148223288,
+  "gPakExtValues": 2148223352,
+  "gPakBlockValues": 2148223416,
+  "gFreeBlocksValue": 2148223480,
+  "gPakDeleteArmed": 2148223484,
+  "gRepairDialogNode": 2148223488,
+  "gRepairResultObj": 2148223508,
+  "gSaveMenuObj": 2148223520,
+  "gPakRepairPending": 2148223536,
+  "repairResultObj": 2148223540,
+  "rosterKitA": 2148223552,
+  "rosterKitB": 2148223556,
+  "rosterNameObj": 2148223560,
+  "rosterIdObj": 2148223564,
+  "rosterNatObj": 2148223568,
+  "rosterSpecObj": 2148223572,
+  "rosterDobObj": 2148223576,
+  "rosterIndex": 2148223580,
+  "gRosterListIn": 2148223584,
+  "gRosterListOut": 2148223588,
+  "menuItemIndex": 2148223640,
+  "menuFieldIndex": 2148223644,
+  "gTeamPools": 2148223648,
+  "hudSelectedPanel": 2148223680,
+  "hudNavLocked": 2148223686,
+  "gLandmarkSelect": 2148224116,
+  "hudPanelList": 2148224120,
+  "gGoCodeList": 2148224160,
+  "gModeList": 2148224164,
+  "gWaypointEditList": 2148224168,
+  "gLandmarkTypeList": 2148224172,
+  "gCtlWaypointEdit": 2148224176,
+  "gCtlLandmarkInfo": 2148224180,
+  "gCtlContextMenu": 2148224184,
+  "gRectOverviewOutline": 2148224188,
+  "gFrameSeconds": 2148224224,
+  "gViewCount": 2148224228,
+  "gHudMapObjs": 2148224232,
+  "hudPanels": 2148224528,
+  "gHudBars": 2148224688,
+  "gHudStateWords": 2148224788,
+  "gPathNodePool": 2148224816,
+  "gPathNodeNext": 2148249392,
+  "gDefaultSlotTeams": 2148249408,
+  "savedSlotValid": 2148250124,
+  "savedSlotData": 2148250128,
+  "gAudioVoiceCount": 2148250212,
+  "synVoiceBuf": 2148250216,
+  "gAudioVoices": 2148250220,
+  "gDynVoices": 2148250224,
+  "audioUpdateRate": 2148250228,
+  "audioFrameUsec": 2148250232,
+  "nextBankHandle": 2148250240,
+  "gRandState": 2148250244,
+  "gSeqDefaultBank": 2148250248,
+  "gSeqFallbackBank": 2148250252,
+  "gCurrentVoiceBank": 2148250264,
+  "gPendingVoiceBank": 2148250268,
+  "gAudioQueueHead": 2148250276,
+  "gAudioQueueCount": 2148250280,
+  "gAudioQueueCap": 2148250284,
+  "gAudioQueueBuf": 2148250288,
+  "gDmaCacheHead": 2148250304,
+  "gDmaCacheFree": 2148250308,
+  "gDmaBlocks": 2148250312,
+  "gDmaIoMesgs": 2148250316,
+  "gDmaMsgBuf": 2148250320,
+  "gDmaBlockSize": 2148250324,
+  "gDmaMsgIndex": 2148250328,
+  "gDmaQueue": 2148250336,
+  "gCartPiHandle": 2148250360,
+  "gAudioSched": 2148250368,
+  "gAudioSchedClient": 2148250372,
+  "gAudioThread": 2148250384,
+  "gAudioThreadStack": 2148250816,
+  "gAudFrameBufs": 2148250820,
+  "gAudCmdList": 2148250824,
+  "gAudioHeap": 2148250832,
+  "gAudioBufferSize": 2148250848,
+  "gAudioBufferPayloadSize": 2148250852,
+  "gAudioPercentBytes": 2148250860,
+  "gSpTaskWork": 2148250864,
+  "gViRetraceCountdown": 2148250928,
+  "piAccessMsgBuf": 2148260128,
+  "gContMesgBuf": 2148260144,
+  "gForceMaterialResync": 2148260592,
+  "gQueuedSoundHandle": 2148260596,
+  "gCamViews": 2148260600,
+  "gPakCtrls": 2148260616,
+  "gPfs": 2148260620,
+  "gViLastCount": 2148261192,
+  "gFocusSoundInfo": 2148261196,
+  "gSpareHeapBlock": 2148261232,
+  "gProxSlots": 2148261240,
+  "profileTags": 2148261280,
+  "gTexScrollSlots": 2148261344,
+  "gSoundQueueTail": 2148261348,
+  "gCartRomHandle": 2148265888,
+  "gAudioBanks": 2148265908,
+  "gLastMaterial": 2148265976,
+  "gSampleIndex": 2148267708,
+  "gCombinedMtxF": 2148267712,
+  "gContPif": 2148267776,
+  "gTaskList": 2148267840,
+  "gGravity": 2148267844,
+  "heapBytesUsed": 2148268896,
+  "heapAllocList": 2148268904,
+  "gTexScrollObjs": 2148268908,
+  "gPakMesgQueue": 2148268912,
+  "gBoxActors": 2148277136,
+  "gFilesOpen": 2148277224,
+  "gRspTask": 2148277240,
+  "gSlotTeams": 2148277336,
+  "menuItemSettings": 2148277338,
+  "gTeamGroups": 2148277616,
+  "hudMaps": 2148277624,
+  "missionIndex": 2148278032,
+  "gSlotPool": 2148278036,
+  "gRosterSlots": 2148278042,
+  "gPiMsgBuffer": 2148278056,
+  "gAltPiHandle": 2148278088,
+  "gViRetraceTotal": 2148278092,
+  "gTexScrollSlots2": 2148278136,
+  "gBounceEffectType": 2148278140,
+  "bestPathDist": 2148278440,
+  "gDebugObj": 2148278448,
+  "gSpinState": 2148278464,
+  "gPadProfileForPort": 2148286672,
+  "gProfileStartTicks": 2148286688,
+  "gAuxColorR": 2148286820,
+  "gAuxColorG": 2148286821,
+  "gAuxColorB": 2148286822,
+  "gAuxColorA": 2148286823,
+  "gSpritePool": 2148286832,
+  "heapModeStack": 2148287984,
+  "gItemNextSlot": 2148288016,
+  "gLensFlare": 2148288024,
+  "gActorPool": 2148288092,
+  "gFocusSoundHandle": 2148288096,
+  "gNodeLists": 2148288104,
+  "gTrisDrawn": 2148288172,
+  "heapFreeList": 2148288176,
+  "pathDists": 2148288184,
+  "gHudMapLayout": 2148288208,
+  "gCamViewCount": 2148288240,
+  "gContChannelCount": 2148288244,
+  "gItemCount": 2148288248,
+  "gSparkPosPtr": 2148288252,
+  "gViCountAccum": 2148288256,
+  "gHitStats": 2148288272,
+  "gActiveCallbackSlots": 2148288504,
+  "gActorList": 2148288512,
+  "pathDepth": 2148288752,
+  "gNodeFreeList": 2148288756,
+  "gSoundQueueHead": 2148288764,
+  "blockPoolFreeCount": 2148288768,
+  "gFrameTimeUs": 2148288776,
+  "piAccessQueue": 2148321616,
+  "profileActive": 2148321640,
+  "gBoneMtxStack": 2148321664,
+  "gCurMission": 2148321728,
+  "gObjEntryTable": 2148321740,
+  "heapBytesFree": 2148321744,
+  "gFreeEffectNodes": 2148321748,
+  "gMenuRect": 2148321752,
+  "gPakPresentMask": 2148321780,
+  "gRenderMesgQueue": 2148321784,
+  "gDrawColorR": 2148321808,
+  "gDrawColorG": 2148321809,
+  "gDrawColorB": 2148321810,
+  "gDrawColorA": 2148321811,
+  "gViewports": 2148321816,
+  "pathRoomIds": 2148322776,
+  "gLastBlendColor": 2148322848,
+  "gSpawnBoxMinX": 2148322856,
+  "gSpawnBoxMinY": 2148322860,
+  "gSpawnBoxMaxX": 2148322868,
+  "gSpawnBoxMaxY": 2148322872,
+  "wipeRequested": 2148322880,
+  "gDisp": 2148322892,
+  "gZBuffers": 2148322896,
+  "gFrameBufferBase": 2148322900,
+  "gViewportWidth": 2148322904,
+  "gVideoWidth": 2148322908,
+  "gViewportHeight": 2148322912,
+  "gVideoHeight": 2148322916,
+  "gFrameBufferCount": 2148322920,
+  "gVideoMode": 2148322924,
+  "gVideoFlags": 2148322928,
+  "gFrameBufferStride": 2148322932,
+  "gPadStates": 2148322960,
+  "replayActive": 2148323016,
+  "gReplay": 2148323024,
+  "rspDoneQueue": 2148323056,
+  "gPfsReqState": 2148323080,
+  "gTaskCount": 2148405008,
+  "gMainTask": 2148405016,
+  "gScreenWidth": 2148405020,
+  "gPakSlots": 2148405024,
+  "gObjPool": 2148405088,
+  "gHeli": 2148405092,
+  "gIoMesgQueue": 2148405128,
+  "gTimerLastCount": 2148405152,
+  "gDmaFlags": 2148405156,
+  "gWorld": 2148413360,
+  "gFixedObjs": 2148425648,
+  "gRenderMesgBuf": 2148425656,
+  "bestPath": 2148425664,
+  "gProfileMaxUs": 2148425688,
+  "gScreenHeight": 2148425756,
+  "gRawPads": 2148425760,
+  "gPadState": 2148425904,
+  "gDebugPad": 2148425912,
+  "gSoundQueue": 2148425920,
+  "pathPortals": 2148426128,
+  "gScreenScaleY": 2148426148,
+  "gAudioSynth": 2148426152,
+  "blockPoolFreeList": 2148426228,
+  "gFrameTime": 2148426232,
+  "bmpBufferPos": 2148434464,
+  "gObjsDrawn": 2148434468,
+  "bestPathLen": 2148434472,
+  "gInitThread": 2148434480,
+  "heapSize": 2148434916,
+  "gLoadedPalette": 2148435176,
+  "heapOutOfMemoryHook": 2148435312,
+  "gMergedPads": 2148435336,
+  "gObjGroupCounts": 2148435360,
+  "gAlSynth": 2148435368,
+  "gFxBuffers": 2148435384,
+  "gBootOsThread": 2148435416,
+  "gSwayEffects": 2148435848,
+  "gRspYieldBuffer": 2148435872,
+  "gContPifRam": 2148438944,
+  "gPfsPifFlag": 2148439004,
+  "gFreeModelObjs": 2148439008,
+  "gTeamLists": 2148439024,
+  "gHudMode": 2148440336,
+  "gContMesgQueue": 2148440344,
+  "sfxEmitters": 2148440368,
+  "gRspDramStack": 2148441136,
+  "gObjGroups": 2148442160,
+  "bmpBuffer": 2148445236,
+  "gGfxPtr": 2148445356,
+  "gEnvColor": 2148445364,
+  "gPlayer": 2148445368,
+  "gPrimColorRed": 2148445372,
+  "gPrimColorGreen": 2148445373,
+  "gPrimColorBlue": 2148445374,
+  "gPrimColorAlpha": 2148445375,
+  "gPiCmdQueue": 2148445376,
+  "gFreeCallbackSlots": 2148445400,
+  "gRspOutputBuffer": 2148445408,
+  "gContQueue": 2148449504,
+  "gDebrisObj": 2148449544
  },
  "tools": {
   "gcc-2.7.2-kmc": {

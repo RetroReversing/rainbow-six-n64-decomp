@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 extern char gCharTypeTable[];
 
 /* Parses an optionally signed decimal integer at str. Skips leading
@@ -34,3 +34,4 @@ s32 parseDecimal(u8 *str) {
     }
     return value;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 /* identical to func_8002BC70 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8019BDE0 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800CE5C0 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
@@ -48,3 +48,4 @@ s32 setVoiceVolumeBySound(s32 soundId, s32 volume)
     }
     return count;
 }
+

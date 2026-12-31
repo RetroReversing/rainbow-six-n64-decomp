@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 /* identical to strcasecmp in Rayman 2 (matched), with its names changed by decompdecomp */
 /* identical to strcasecmp in NFL BLITZ (matched), with its names changed by decompdecomp */
 /* identical to strcasecmp in blitz2k (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ loop_1:
     }
     return diff;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 /* identical to func_80077188 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContGetReadData in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006E208 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
@@ -50,3 +50,4 @@ extern u8 gContChannelCount;
         pad->stick_y = rawPad.stick_y;
     }
 }
+

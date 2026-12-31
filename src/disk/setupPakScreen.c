@@ -1,4 +1,5 @@
-#include "common_local_source_940597839124.h"
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 
 typedef struct {
     u32 file_size;
@@ -85,3 +86,4 @@ extern u8 gPakMesgQueue[];
     addMenuButton(keyDeleteGameNote, 0, onDeleteSlotPressed);
     addMenuButton(keyDeleteCancel, 0, cancelDeleteDialog);
 }
+

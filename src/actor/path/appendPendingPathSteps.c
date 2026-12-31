@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 
 M2C_UNK nodeListRemove(s32 **, s32);
@@ -24,3 +24,4 @@ M2C_UNK appendPathStep(s32, s32, M2C_UNK, M2C_UNK, s32, s32);
         appendPathStep(queue, step, roomId, mask, link, flags);
     }
 }
+

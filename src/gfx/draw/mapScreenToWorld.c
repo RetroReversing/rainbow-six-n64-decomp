@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x1C];
     f32 x0;
@@ -30,3 +30,4 @@ typedef struct {
     dy /= view->sy;
     *worldY = view->oy + dy;
 }
+

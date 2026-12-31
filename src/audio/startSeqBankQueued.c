@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 /* identical to func_8002B4C0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000F1B0 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801613B4 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ s32 startSeqBank();                                /* extern */
     queueAudioCommand(bankHandle);
     return bankHandle;
 }
+

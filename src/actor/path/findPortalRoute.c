@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 s32 nodeListRemove(s32 **, s32);
 s32 nodeListPushFront(s32 **, s32);
 s32 memSet(s32 **, s32, s32);
@@ -24,3 +24,4 @@ extern void *gCurLevel;
     }
     return result;
 }
+

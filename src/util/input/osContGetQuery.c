@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 /* identical to osContGetQuery in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80025060 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006AE50 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -19,3 +19,4 @@ s32 contParseStatus(s32 *, s32);
 
     contParseStatus(&scratchStatus, (s32)queryBuf);
 }
+

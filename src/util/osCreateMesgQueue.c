@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 /* identical to func_80078610 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateMesgQueue in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006C790 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
@@ -65,3 +65,4 @@ extern M2C_UNK D_80085DD0;
     M2C_FIELD(mq, s32 *, 0x10) = msgCount;
     M2C_FIELD(mq, s32 *, 0x14) = msgBuf;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_6c882d177c06d973fed3.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f32 m2c_fbits;
 /* Returns the word at offset 0x4 of a voice bank. initAudio stores it in the bank table entry. */ s32 getVoiceBankField4(void *voiceBank) {
     return M2C_FIELD(voiceBank, s32 *, 4);
 }
+

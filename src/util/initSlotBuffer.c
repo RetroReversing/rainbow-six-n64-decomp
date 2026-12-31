@@ -1,5 +1,5 @@
-#include "common_local_source_940597839278.h"
-
+#include "decompdecomp_sync_784afda6b629d36696ab.h"
+#line 1 "func.c"
 typedef struct {
     s32 id;
     s32 pad4;
@@ -19,3 +19,4 @@ void initSlotBuffer(SlotRecord *slot, s32 id, s8 flagA, s8 flagB) {
     slot->flagB = flagB;
     slot->pad4 = 0;
 }
+
