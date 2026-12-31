@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798676636.07783,
- "revision": 3883,
+ "saved_at": 1798682541.497653,
+ "revision": 3886,
  "title": "RAINBOW SIX",
  "platform": "n64",
  "game": {
@@ -61618,7 +61618,7 @@
    "vram": 2147920944,
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -61688,7 +61688,7 @@
    "name": "osGetTime",
    "vram": 2147921744,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -61721,7 +61721,7 @@
    "name": "osSetEventMesg",
    "vram": 2147923024,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -61750,7 +61750,7 @@
    "name": "osStopThread",
    "vram": 2147923616,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -61783,7 +61783,7 @@
    "name": "__osTimerServicesInit",
    "vram": 2147923872,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -61812,7 +61812,7 @@
    "name": "alFxNew",
    "vram": 2147924916,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -62013,7 +62013,7 @@
    "name": "__osViSwapContext",
    "vram": 2147944224,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -62038,7 +62038,7 @@
    "name": "osPfsAllocateFile",
    "vram": 2147946752,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -62071,7 +62071,7 @@
    "name": "osPfsDeleteFile",
    "vram": 2147948272,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -62104,7 +62104,7 @@
    "name": "__osPfsReleasePages",
    "vram": 2147948828,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -62129,7 +62129,7 @@
    "name": "osPfsReadWriteFile",
    "vram": 2147949456,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -62154,7 +62154,7 @@
    "name": "osPfsFileState",
    "vram": 2147950528,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -62187,7 +62187,7 @@
    "name": "osPfsFindFile",
    "vram": 2147951104,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -62220,7 +62220,7 @@
    "name": "osPfsIsPlug",
    "vram": 2147951504,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -62249,7 +62249,7 @@
    "name": "__osPfsRequestData",
    "vram": 2147951884,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -62274,7 +62274,7 @@
    "name": "osPfsNumFiles",
    "vram": 2147952512,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -62307,7 +62307,7 @@
    "name": "osPfsInitPak",
    "vram": 2147952768,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -62332,7 +62332,7 @@
    "name": "osPfsRepairId",
    "vram": 2147953232,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -62365,7 +62365,7 @@
    "name": "osCreatePiManager",
    "vram": 2147956464,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -62398,7 +62398,7 @@
    "name": "osCartRomInit",
    "vram": 2147957488,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -62517,7 +62517,7 @@
    "name": "__scExec",
    "vram": 2147962652,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -62607,7 +62607,7 @@
    "vram": 2147965764,
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -62889,7 +62889,7 @@
    "name": "osDpSetNextBuffer",
    "vram": 2147967824,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -62962,7 +62962,7 @@
    "name": "__osContRamRead",
    "vram": 2147969280,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -62995,7 +62995,7 @@
    "name": "__osPackRamReadData",
    "vram": 2147969844,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -63020,7 +63020,7 @@
    "name": "__osContRamWrite",
    "vram": 2147970256,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -63053,7 +63053,7 @@
    "name": "__osPackRamWriteData",
    "vram": 2147970800,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -63126,7 +63126,7 @@
    "name": "__osRepairPackId",
    "vram": 2147971340,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -63155,7 +63155,7 @@
    "name": "__osCheckPackId",
    "vram": 2147972076,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -63184,7 +63184,7 @@
    "name": "__osGetId",
    "vram": 2147972432,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -63213,7 +63213,7 @@
    "name": "__osPfsRWInode",
    "vram": 2147973108,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -63242,7 +63242,7 @@
    "name": "osPfsChecker",
    "vram": 2147973920,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -63271,7 +63271,7 @@
    "name": "__osLeoResume",
    "vram": 2147978204,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -63304,7 +63304,7 @@
    "name": "_Printf",
    "vram": 2147978384,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -63329,7 +63329,7 @@
    "name": "_Putfld",
    "vram": 2147979776,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -63354,7 +63354,7 @@
    "name": "_Litob",
    "vram": 2147981024,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -63379,7 +63379,7 @@
    "name": "_Ldtob",
    "vram": 2147981616,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -63404,7 +63404,7 @@
    "name": "_Ldunscale",
    "vram": 2147982704,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -63437,7 +63437,7 @@
    "name": "_Genld",
    "vram": 2147982856,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -63486,7 +63486,7 @@
    "name": "lldiv",
    "vram": 2147984436,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [

@@ -14,598 +14,427 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 
 | Layout | Fields | At least | Read in two ways | Used by |
 | --- | --- | --- | --- | --- |
-| `S_D_800E2FB0` | 131 | 36,192 bytes | 3 | 258: `func_80005448`, `func_80005460`, `func_800055A4`, `func_80005964`, `func_80005D44`, … |
-| `S_func_80006D8C_arg3` | 157 | 2,404 bytes | 1 | 172: `func_80007CD0`, `func_800095D0`, `func_8000A6DC`, `func_8000B6A0`, `func_8000B7C0`, … |
-| `S_D_8007E6A0_0` | 26 | 108 bytes | 0 | 75: `func_80006D8C`, `func_800075E0`, `func_80008F30`, `func_8000A6DC`, `func_8000ACA0`, … |
-| `S_func_80005460_ret` | 38 | 152 bytes | 0 | 45: `func_80005460`, `func_800055A4`, `func_80005964`, `func_80005D44`, `func_80005DB4`, … |
-| `S_func_80066574_arg0` | 89 | 224 bytes | 0 | 32: `func_800651FC`, `func_800654F0`, `func_800658D8`, `func_800659A4`, `func_80065A24`, … |
-| `S_func_8003E9C4_arg1` | 11 | 44 bytes | 0 | 25: `func_8002E058`, `func_8003E9C4`, `func_8003EB28`, `func_8003EC00`, `func_8003EC48`, … |
-| `S_func_8001A688_arg0` | 15 | 68 bytes | 0 | 22: `func_8001A688`, `func_8001A70C`, `func_8001A760`, `func_8001A7AC`, `func_8001A7F8`, … |
-| `S_func_80044E98_arg0` | 10 | 84 bytes | 0 | 21: `func_800443E0`, `func_80044FB8`, `func_80044FF8`, `func_800451D8`, `func_80048D30`, … |
-| `S_func_800133C0_arg0` | 23 | 188 bytes | 0 | 20: `func_8000B12C`, `func_80012480`, `func_800133C0`, `func_800135D0`, `func_800135DC`, … |
-| `S_func_800083E0_arg0` | 24 | 164 bytes | 0 | 19: `func_80006D8C`, `func_800083E0`, `func_8000A6DC`, `func_8000ACA0`, `func_8000AE24`, … |
-| `S_func_80024F4C_arg1` | 17 | 92 bytes | 0 | 19: `func_8000779C`, `func_8000E078`, `func_80011FC8`, `func_80012480`, `func_800233F0`, … |
-| `S_D_0007E310` | 39 | 64 bytes | 4 | 17: `func_80006270`, `func_800064C4`, `func_80006760`, `func_800069E4`, `func_80006CF0`, … |
-| `S_func_80024F20_arg0` | 26 | 113 bytes | 0 | 16: `func_8000A6DC`, `func_800233F0`, `func_80023788`, `func_80023C6C`, `func_8002486C`, … |
-| `S_func_8001C1CC_arg0` | 20 | 72 bytes | 1 | 16: `func_8001C1CC`, `func_8001C334`, `func_8001C6C8`, `func_8001C6EC`, `func_8001C704`, … |
-| `S_func_80007CD0_arg1` | 15 | 148 bytes | 0 | 15: `func_80007CD0`, `func_8000B230`, `func_80039DA4`, `func_80039DB0`, `func_80039DDC`, … |
-| `S_func_8004A640_arg0` | 16 | 68 bytes | 0 | 14: `func_8004A788`, `func_8004AC38`, `func_80057DE0`, `func_80058018`, `func_80058064`, … |
-| `S_func_8003EA6C_arg0` | 4 | 88 bytes | 0 | 14: `func_8003EB28`, `func_8003EC00`, `func_8003EC48`, `func_8004A478`, `func_8004A788`, … |
-| `S_func_800689B0_arg0` | 19 | 76 bytes | 0 | 13: `func_80068A08`, `func_80068CD4`, `func_80068EB4`, `func_80069234`, `alFxParamHdl`, … |
-| `S_D_80085DE0_0` | 60 | 432 bytes | 0 | 12: [osDestroyThread](../src/disk/osDestroyThread.c "[[osDestroyThread]]"), [osRecvMesg](../src/util/osRecvMesg.c "[[osRecvMesg]]"), [osSendMesg](../src/util/osSendMesg.c "[[osSendMesg]]"), [osSetThreadPri](../src/actor/osSetThreadPri.c "[[osSetThreadPri]]"), [osStartThread](../src/util/osStartThread.c "[[osStartThread]]"), … |
-| `S_func_80018DC4_ret` | 9 | 160 bytes | 0 | 12: `func_80018DC4`, `func_80018E38`, `func_80018E70`, `func_80018F6C`, `func_800190DC`, … |
-| `S_func_80024528_arg1` | 2 | 8 bytes | 0 | 12: `func_800233F0`, `func_80024528`, `func_8002469C`, `func_8002FB84`, `func_80048440`, … |
-| `S_func_80008E14_arg0` | 17 | 2,336 bytes | 0 | 11: `func_80004E88`, `func_80008E14`, `func_8000DDC0`, `func_8000DF18`, `func_8000E00C`, … |
-| `S_func_80044CF4_ret` | 10 | 40 bytes | 0 | 11: `func_800443E0`, `func_80044CF4`, `func_80044E98`, `func_80044F38`, `func_80044F70`, … |
-| `S_func_80017018_arg0` | 11 | 44 bytes | 0 | 10: `func_80017018`, `func_80023788`, `func_8002D194`, `func_80038F44`, `func_80048440`, … |
-| `S_D_80086EA0` | 11 | 48 bytes | 0 | 10: `func_80070100`, `func_80070140`, `func_80070318`, [osViSetEvent](../src/gfx/vi/osViSetEvent.c "[[osViSetEvent]]"), [osViSetMode](../src/gfx/vi/osViSetMode.c "[[osViSetMode]]"), … |
-| `S_func_80025BB0_ret` | 3 | 12 bytes | 0 | 10: `func_80006D8C`, `func_800075E0`, `func_80025BB0`, `func_80025C1C`, `func_8002623C`, … |
-| `S_func_8004A6F4_arg3` | 3 | 12 bytes | 0 | 10: `func_8004A478`, `func_8004A788`, `func_8004AC38`, `func_8004AEF0`, `func_80058128`, … |
-| `S_func_8000F288_arg0` | 4 | 16 bytes | 0 | 9: `func_8000F288`, `func_8000F2E0`, `func_800180B0`, `func_800184C0`, `func_80018650`, … |
-| `S_func_80048440_arg0` | 38 | 114 bytes | 0 | 8: `func_800559C8`, `func_80056CBC`, `func_80056CC4`, `func_80056CD0`, `func_80056CD8`, … |
-| `S_func_80041780_arg0` | 14 | 64 bytes | 0 | 8: `func_80041854`, `func_800418D8`, `func_80041AB4`, `func_80042350`, `func_800424D4`, … |
-| `S_osPfsInitPak_arg1` | 13 | 102 bytes | 0 | 8: `osPfsInitPak`, `osPfsRepairId`, `__osRepairPackId`, `__osCheckPackId`, `__osGetId`, … |
-| `S_func_8001A5C0_arg0` | 11 | 68 bytes | 0 | 8: `func_8001A4E0`, `func_8001A598`, `func_8001A5C0`, `func_8001A5D8`, `func_8001A62C`, … |
-| `S_func_8003BAD0_ret` | 9 | 27 bytes | 0 | 8: `func_8003A7A0`, `func_8003A7F0`, `func_8003A840`, `func_8003B004`, `func_8003B750`, … |
-| `S___scMain_arg0` | 9 | 644 bytes | 0 | 8: `__scMain`, [\_\_scHandleRetrace](../progress/src/__scHandleRetrace.c "[[__scHandleRetrace]]"), [\_\_scHandleRSP](../progress/src/__scHandleRSP.c "[[__scHandleRSP]]"), [\_\_scHandleRDP](../progress/src/__scHandleRDP.c "[[__scHandleRDP]]"), [\_\_scAppendList](../progress/src/__scAppendList.c "[[__scAppendList]]"), … |
-| `S_osPfsAllocateFile_arg0` | 8 | 102 bytes | 0 | 8: `osPfsAllocateFile`, [\_\_osPfsDeclearPage](../progress/src/__osPfsDeclearPage.c "[[__osPfsDeclearPage]]"), [\_\_osClearPage](../progress/src/__osClearPage.c "[[__osClearPage]]"), `osPfsDeleteFile`, `__osPfsReleasePages`, … |
-| `S_D_80085064` | 3 | 3 bytes | 0 | 8: `func_8005A680`, `func_8005A800`, `func_8005AA3C`, `func_8005ACB4`, `func_8005B230`, … |
-| `S_func_80041364_arg0` | 2 | 12 bytes | 0 | 8: `func_80041364`, `func_80041454`, `func_800443E0`, `func_80044FB8`, `func_80044FF8`, … |
-| `S_func_8005A520_arg0` | 10 | 32 bytes | 0 | 7: `func_8005A520`, `func_8005A5C4`, `func_8005A668`, `func_8005BB00`, `func_8005E644`, … |
+| `S_handleBulletImpact_arg3` | 157 | 2,404 bytes | 1 | 183: [advanceRenderTimer](../progress/src/advanceRenderTimer.c "[[advanceRenderTimer]]"), [applyHitDamage](../progress/src/applyHitDamage.c "[[applyHitDamage]]"), [spawnSparkAt](../progress/src/spawnSparkAt.c "[[spawnSparkAt]]"), [spawnDebugParticle](../progress/src/spawnDebugParticle.c "[[spawnDebugParticle]]"), [explodeGrenade](../progress/src/explodeGrenade.c "[[explodeGrenade]]"), … |
+| `S_gCurLevel_0` | 26 | 108 bytes | 0 | 75: [handleBulletImpact](../progress/src/handleBulletImpact.c "[[handleBulletImpact]]"), [addGroundDecal](../progress/src/addGroundDecal.c "[[addGroundDecal]]"), [updateDebrisParticle](../progress/src/updateDebrisParticle.c "[[updateDebrisParticle]]"), [explodeGrenade](../progress/src/explodeGrenade.c "[[explodeGrenade]]"), [applyActorMotionToLevelEntry](../progress/src/applyActorMotionToLevelEntry.c "[[applyActorMotionToLevelEntry]]"), … |
+| `S_gGfxPool` | 38 | 152 bytes | 0 | 46: [loadTexPalette](../progress/src/loadTexPalette.c "[[loadTexPalette]]"), [loadTexImage](../progress/src/loadTexImage.c "[[loadTexImage]]"), [drawTexEntry](../progress/src/drawTexEntry.c "[[drawTexEntry]]"), [drawTexEntryTinted](../progress/src/drawTexEntryTinted.c "[[drawTexEntryTinted]]"), [drawTexEntryRange](../progress/src/drawTexEntryRange.c "[[drawTexEntryRange]]"), … |
+| `S_seqChannelPlayNote_arg0` | 89 | 224 bytes | 0 | 32: [initAudioDriver](../src/audio/initAudioDriver.c "[[initAudioDriver]]"), [runSeqUntilMarker](../progress/src/runSeqUntilMarker.c "[[runSeqUntilMarker]]"), [fadeVoiceChannelsByType](../src/audio/fadeVoiceChannelsByType.c "[[fadeVoiceChannelsByType]]"), [countActiveVoicesMasked](../progress/src/countActiveVoicesMasked.c "[[countActiveVoicesMasked]]"), [releaseVoicesForOwner](../src/audio/releaseVoicesForOwner.c "[[releaseVoicesForOwner]]"), … |
+| `S_findPointFlagMask_arg0` | 11 | 44 bytes | 0 | 31: [findPointFlagMask](../progress/src/findPointFlagMask.c "[[findPointFlagMask]]"), [spawnAiActor](../progress/src/spawnAiActor.c "[[spawnAiActor]]"), [initListNode](../progress/src/initListNode.c "[[initListNode]]"), [appendLinkedNode](../progress/src/appendLinkedNode.c "[[appendLinkedNode]]"), [releaseOwnerNode](../progress/src/releaseOwnerNode.c "[[releaseOwnerNode]]"), … |
+| `S_gViewports` | 28 | 188 bytes | 0 | 26: [updateFlashMarker](../progress/src/updateFlashMarker.c "[[updateFlashMarker]]"), [drawDebugOverlay](../progress/src/drawDebugOverlay.c "[[drawDebugOverlay]]"), [allocCamera](../progress/src/allocCamera.c "[[allocCamera]]"), [setCameraWordAtA4](../progress/src/setCameraWordAtA4.c "[[setCameraWordAtA4]]"), [setViewportRect](../progress/src/setViewportRect.c "[[setViewportRect]]"), … |
+| `S_gTeamLists` | 5 | 620 bytes | 0 | 26: [spawnTeamActors](../progress/src/spawnTeamActors.c "[[spawnTeamActors]]"), [groupHasState3Member](../progress/src/groupHasState3Member.c "[[groupHasState3Member]]"), [groupHasState4Member](../progress/src/groupHasState4Member.c "[[groupHasState4Member]]"), [teamHasState5Member](../progress/src/teamHasState5Member.c "[[teamHasState5Member]]"), [allTeamInSpawnBox](../progress/src/allTeamInSpawnBox.c "[[allTeamInSpawnBox]]"), … |
+| `S_gAudioSynth` | 19 | 76 bytes | 0 | 23: [alSynNew](../progress/src/alSynNew.c "[[alSynNew]]"), [allocSynFx](../progress/src/allocSynFx.c "[[allocSynFx]]"), [loadSynFxParams](../progress/src/loadSynFxParams.c "[[loadSynFxParams]]"), [startSynFx](../progress/src/startSynFx.c "[[startSynFx]]"), [setFxParam](../progress/src/setFxParam.c "[[setFxParam]]"), … |
+| `S_setMenuScrollParams_arg0` | 17 | 84 bytes | 0 | 22: [runMenuScrollTask](../progress/src/runMenuScrollTask.c "[[runMenuScrollTask]]"), [setMenuScrollPos](../progress/src/setMenuScrollPos.c "[[setMenuScrollPos]]"), [getMenuScrollTargetPos](../progress/src/getMenuScrollTargetPos.c "[[getMenuScrollTargetPos]]"), [clampMenuScrollItem](../progress/src/clampMenuScrollItem.c "[[clampMenuScrollItem]]"), [createHudBar](../progress/src/createHudBar.c "[[createHudBar]]"), … |
+| `S_animSetPlaybackChain_arg0` | 15 | 68 bytes | 0 | 22: [animSetPlaybackChain](../progress/src/animSetPlaybackChain.c "[[animSetPlaybackChain]]"), [setAnimSpeedChain](../progress/src/setAnimSpeedChain.c "[[setAnimSpeedChain]]"), [orAnimFlagsChain](../progress/src/orAnimFlagsChain.c "[[orAnimFlagsChain]]"), [animPostEventChain](../progress/src/animPostEventChain.c "[[animPostEventChain]]"), [animAdvanceChain](../progress/src/animAdvanceChain.c "[[animAdvanceChain]]"), … |
+| `S_gPadStates` | 6 | 12 bytes | 0 | 22: [updateSoundTestMenu](../progress/src/updateSoundTestMenu.c "[[updateSoundTestMenu]]"), [drawMidiScoreMenu](../progress/src/drawMidiScoreMenu.c "[[drawMidiScoreMenu]]"), [getMaskedSlotFlagsC](../progress/src/getMaskedSlotFlagsC.c "[[getMaskedSlotFlagsC]]"), [getMaskedSlotFlagsAlt](../progress/src/getMaskedSlotFlagsAlt.c "[[getMaskedSlotFlagsAlt]]"), [isPortActionHeld](../progress/src/isPortActionHeld.c "[[isPortActionHeld]]"), … |
+| `S_gPfs` | 13 | 102 bytes | 0 | 21: `osPfsAllocateFile`, [\_\_osPfsDeclearPage](../progress/src/__osPfsDeclearPage.c "[[__osPfsDeclearPage]]"), [\_\_osClearPage](../progress/src/__osClearPage.c "[[__osClearPage]]"), `osPfsDeleteFile`, `__osPfsReleasePages`, … |
+| `S_D_0007E310` | 40 | 64 bytes | 5 | 20: [drawTexEntry3D](../progress/src/drawTexEntry3D.c "[[drawTexEntry3D]]"), [drawTexQuad](../progress/src/drawTexQuad.c "[[drawTexQuad]]"), [drawObjTexQuad](../progress/src/drawObjTexQuad.c "[[drawObjTexQuad]]"), [drawTexEntryQuad](../progress/src/drawTexEntryQuad.c "[[drawTexEntryQuad]]"), [resetItemTable](../progress/src/resetItemTable.c "[[resetItemTable]]"), … |
+| `S_hudMaps` | 5 | 418 bytes | 0 | 20: [spawnAiActor](../progress/src/spawnAiActor.c "[[spawnAiActor]]"), [initListNode](../progress/src/initListNode.c "[[initListNode]]"), [appendLinkedNode](../progress/src/appendLinkedNode.c "[[appendLinkedNode]]"), [releaseOwnerNode](../progress/src/releaseOwnerNode.c "[[releaseOwnerNode]]"), [popListHead](../progress/src/popListHead.c "[[popListHead]]"), … |
+| `S_shatterGlassPane_arg0` | 24 | 164 bytes | 0 | 19: [handleBulletImpact](../progress/src/handleBulletImpact.c "[[handleBulletImpact]]"), [shatterGlassPane](../progress/src/shatterGlassPane.c "[[shatterGlassPane]]"), [explodeGrenade](../progress/src/explodeGrenade.c "[[explodeGrenade]]"), [applyActorMotionToLevelEntry](../progress/src/applyActorMotionToLevelEntry.c "[[applyActorMotionToLevelEntry]]"), [setEntryFlagBit2](../progress/src/setEntryFlagBit2.c "[[setEntryFlagBit2]]"), … |
+| `S_D_800B4AC8` | 20 | 68 bytes | 0 | 19: [buildAgentPathTo](../progress/src/buildAgentPathTo.c "[[buildAgentPathTo]]"), [advanceMapRoute](../progress/src/advanceMapRoute.c "[[advanceMapRoute]]"), [setObjMapFlag](../progress/src/setObjMapFlag.c "[[setObjMapFlag]]"), [setHudPanelSelection](../progress/src/setHudPanelSelection.c "[[setHudPanelSelection]]"), [buildLineQuad](../progress/src/buildLineQuad.c "[[buildLineQuad]]"), … |
+| `S_flagNearbyEntities_arg1` | 17 | 92 bytes | 0 | 19: [drawItemSprites](../progress/src/drawItemSprites.c "[[drawItemSprites]]"), [updateFloorSound](../progress/src/updateFloorSound.c "[[updateFloorSound]]"), [drawDebugMenu](../progress/src/drawDebugMenu.c "[[drawDebugMenu]]"), [drawDebugOverlay](../progress/src/drawDebugOverlay.c "[[drawDebugOverlay]]"), [initLevelData](../progress/src/initLevelData.c "[[initLevelData]]"), … |
+| `S_D_800B4BD8` | 52 | 148 bytes | 0 | 18: [freeSubBlock](../src/actor/freeSubBlock.c "[[freeSubBlock]]"), [setHudMapObjRect](../src/gfx/setHudMapObjRect.c "[[setHudMapObjRect]]"), [buildFloorMapGeometry](../src/gfx/buildFloorMapGeometry.c "[[buildFloorMapGeometry]]"), [mapObjSetPos](../src/gfx/hud/mapObjSetPos.c "[[mapObjSetPos]]"), [setHudMapObjScale](../src/gfx/hud/setHudMapObjScale.c "[[setHudMapObjScale]]"), … |
+| `S_gSpritePool` | 21 | 72 bytes | 1 | 18: [setFont](../progress/src/setFont.c "[[setFont]]"), [setTextStateAndScissor](../progress/src/setTextStateAndScissor.c "[[setTextStateAndScissor]]"), [spriteCreate](../progress/src/spriteCreate.c "[[spriteCreate]]"), [releaseTextureSlot](../progress/src/releaseTextureSlot.c "[[releaseTextureSlot]]"), [setTextPos](../progress/src/setTextPos.c "[[setTextPos]]"), … |
+| `S_gSlotPool` | 4 | 10 bytes | 0 | 17: [runLevelLoop](../progress/src/runLevelLoop.c "[[runLevelLoop]]"), [setupLevelScene](../progress/src/setupLevelScene.c "[[setupLevelScene]]"), [getWaitListCount](../progress/src/getWaitListCount.c "[[getWaitListCount]]"), [spawnTeamActors](../progress/src/spawnTeamActors.c "[[spawnTeamActors]]"), [tryReassignActor](../progress/src/tryReassignActor.c "[[tryReassignActor]]"), … |
+| `S_getPortalNeighbor_arg0` | 26 | 113 bytes | 0 | 16: [explodeGrenade](../progress/src/explodeGrenade.c "[[explodeGrenade]]"), [initLevelData](../progress/src/initLevelData.c "[[initLevelData]]"), [updateDoorsAndZones](../progress/src/updateDoorsAndZones.c "[[updateDoorsAndZones]]"), [traverseSectorPortals](../progress/src/traverseSectorPortals.c "[[traverseSectorPortals]]"), [findNearestLevelObj](../progress/src/findNearestLevelObj.c "[[findNearestLevelObj]]"), … |
+| `S_applyHitDamage_arg1` | 15 | 148 bytes | 0 | 15: [applyHitDamage](../progress/src/applyHitDamage.c "[[applyHitDamage]]"), [spawnWeaponEffects](../progress/src/spawnWeaponEffects.c "[[spawnWeaponEffects]]"), [getWeaponObjState](../progress/src/getWeaponObjState.c "[[getWeaponObjState]]"), [getSlotBestValue](../progress/src/getSlotBestValue.c "[[getSlotBestValue]]"), [getWeaponFireRate](../progress/src/getWeaponFireRate.c "[[getWeaponFireRate]]"), … |
+| `S_createMenuScroll_ret` | 10 | 40 bytes | 0 | 13: [runMenuScrollTask](../progress/src/runMenuScrollTask.c "[[runMenuScrollTask]]"), [createMenuScroll](../progress/src/createMenuScroll.c "[[createMenuScroll]]"), [setMenuScrollParams](../progress/src/setMenuScrollParams.c "[[setMenuScrollParams]]"), [setMenuCursorPos](../progress/src/setMenuCursorPos.c "[[setMenuCursorPos]]"), [getMenuScrollPos](../progress/src/getMenuScrollPos.c "[[getMenuScrollPos]]"), … |
+| `S_gWorld` | 3 | 12 bytes | 0 | 13: [initHeap](../progress/src/initHeap.c "[[initHeap]]"), [blockPoolAlloc](../progress/src/blockPoolAlloc.c "[[blockPoolAlloc]]"), [blockPoolFree](../progress/src/blockPoolFree.c "[[blockPoolFree]]"), [heapAddFreeRegion](../progress/src/heapAddFreeRegion.c "[[heapAddFreeRegion]]"), [heapAllocAt](../progress/src/heapAllocAt.c "[[heapAllocAt]]"), … |
+| `S_gRunningThread_0` | 60 | 432 bytes | 0 | 12: [osDestroyThread](../src/disk/osDestroyThread.c "[[osDestroyThread]]"), [osRecvMesg](../src/util/osRecvMesg.c "[[osRecvMesg]]"), [osSendMesg](../src/util/osSendMesg.c "[[osSendMesg]]"), [osSetThreadPri](../src/actor/osSetThreadPri.c "[[osSetThreadPri]]"), [osStartThread](../src/util/osStartThread.c "[[osStartThread]]"), … |
+| `S_taskListNextReady_ret` | 11 | 160 bytes | 0 | 12: [taskListNextReady](../progress/src/taskListNextReady.c "[[taskListNextReady]]"), [findTaskById](../progress/src/findTaskById.c "[[findTaskById]]"), [countTasksById](../progress/src/countTasksById.c "[[countTasksById]]"), [spawnTask](../progress/src/spawnTask.c "[[spawnTask]]"), [setActiveObjectValue](../progress/src/setActiveObjectValue.c "[[setActiveObjectValue]]"), … |
+| `S_findRoomAtPoint_arg1` | 2 | 8 bytes | 0 | 12: [initLevelData](../progress/src/initLevelData.c "[[initLevelData]]"), [findRoomAtPoint](../progress/src/findRoomAtPoint.c "[[findRoomAtPoint]]"), [findPointFlagMask](../progress/src/findPointFlagMask.c "[[findPointFlagMask]]"), [tryBuildObstacleRoute](../progress/src/tryBuildObstacleRoute.c "[[tryBuildObstacleRoute]]"), [createHudBar](../progress/src/createHudBar.c "[[createHudBar]]"), … |
+| `S_setHudPanelMapFromObj_arg3` | 3 | 12 bytes | 0 | 11: [applyAgentPathLink](../progress/src/applyAgentPathLink.c "[[applyAgentPathLink]]"), [buildAgentPathTo](../progress/src/buildAgentPathTo.c "[[buildAgentPathTo]]"), [advanceMapRoute](../progress/src/advanceMapRoute.c "[[advanceMapRoute]]"), [refreshObjMapMarker](../progress/src/refreshObjMapMarker.c "[[refreshObjMapMarker]]"), [hudPanelBuildLines](../progress/src/hudPanelBuildLines.c "[[hudPanelBuildLines]]"), … |
+| `S_pointInBoxXY_arg0` | 11 | 44 bytes | 0 | 10: [pointInBoxXY](../progress/src/pointInBoxXY.c "[[pointInBoxXY]]"), [updateDoorsAndZones](../progress/src/updateDoorsAndZones.c "[[updateDoorsAndZones]]"), [initTeamSpawn](../progress/src/initTeamSpawn.c "[[initTeamSpawn]]"), [processLevelTriggers](../progress/src/processLevelTriggers.c "[[processLevelTriggers]]"), [createHudBar](../progress/src/createHudBar.c "[[createHudBar]]"), … |
+| `S_viContextBuffer` | 11 | 48 bytes | 0 | 10: [readViCounter](../src/gfx/vi/readViCounter.c "[[readViCounter]]"), [readViCounterAlt](../src/gfx/vi/readViCounterAlt.c "[[readViCounterAlt]]"), [viMgrMain](../progress/src/viMgrMain.c "[[viMgrMain]]"), [osViSetEvent](../src/gfx/vi/osViSetEvent.c "[[osViSetEvent]]"), [osViSetMode](../src/gfx/vi/osViSetMode.c "[[osViSetMode]]"), … |
+| `S_getSurfaceNormal_ret` | 3 | 12 bytes | 0 | 10: [handleBulletImpact](../progress/src/handleBulletImpact.c "[[handleBulletImpact]]"), [addGroundDecal](../progress/src/addGroundDecal.c "[[addGroundDecal]]"), [getSurfaceNormal](../progress/src/getSurfaceNormal.c "[[getSurfaceNormal]]"), [findFloorTri](../progress/src/findFloorTri.c "[[findFloorTri]]"), [raycastLevelWall](../progress/src/raycastLevelWall.c "[[raycastLevelWall]]"), … |
+| `S_gRosterSlots` | 3 | 10 bytes | 0 | 10: [rebuildRosterLists](../progress/src/rebuildRosterLists.c "[[rebuildRosterLists]]"), [moveRosterToOutList](../progress/src/moveRosterToOutList.c "[[moveRosterToOutList]]"), [assignRosterSlots](../progress/src/assignRosterSlots.c "[[assignRosterSlots]]"), [hudGetIndicatorValue](../progress/src/hudGetIndicatorValue.c "[[hudGetIndicatorValue]]"), [drawDebriefPanel](../progress/src/drawDebriefPanel.c "[[drawDebriefPanel]]"), … |
+| `S_gViewportWidth` | 2 | 12 bytes | 0 | 10: [setViewportRect](../progress/src/setViewportRect.c "[[setViewportRect]]"), [beginViewport](../progress/src/beginViewport.c "[[beginViewport]]"), [initRenderContext](../progress/src/initRenderContext.c "[[initRenderContext]]"), [reallocRenderBuffers](../progress/src/reallocRenderBuffers.c "[[reallocRenderBuffers]]"), [beginRenderFrame](../progress/src/beginRenderFrame.c "[[beginRenderFrame]]"), … |
+| `S_parseLevelRouteDefs_arg0` | 12 | 53 bytes | 0 | 9: [parseLevelRouteDefs](../progress/src/parseLevelRouteDefs.c "[[parseLevelRouteDefs]]"), [collectLevelMarkers](../progress/src/collectLevelMarkers.c "[[collectLevelMarkers]]"), [createMarkerWidget](../progress/src/createMarkerWidget.c "[[createMarkerWidget]]"), [setWidgetSelected](../progress/src/setWidgetSelected.c "[[setWidgetSelected]]"), [stepSelectionCounter](../progress/src/stepSelectionCounter.c "[[stepSelectionCounter]]"), … |
+| `S_gFrameBufferBase` | 5 | 36 bytes | 0 | 9: [haltGameDisplay](../progress/src/haltGameDisplay.c "[[haltGameDisplay]]"), [beginViewport](../progress/src/beginViewport.c "[[beginViewport]]"), [initRenderContext](../progress/src/initRenderContext.c "[[initRenderContext]]"), [reallocRenderBuffers](../progress/src/reallocRenderBuffers.c "[[reallocRenderBuffers]]"), [clearFrameBuffer](../progress/src/clearFrameBuffer.c "[[clearFrameBuffer]]"), … |
+| `S_vec3Lerp_arg0` | 4 | 16 bytes | 0 | 9: [vec3Lerp](../progress/src/vec3Lerp.c "[[vec3Lerp]]"), [vec3SineLerp](../progress/src/vec3SineLerp.c "[[vec3SineLerp]]"), [quatToMtx](../progress/src/quatToMtx.c "[[quatToMtx]]"), [quatNormalize](../progress/src/quatNormalize.c "[[quatNormalize]]"), [copyQuat](../progress/src/copyQuat.c "[[copyQuat]]"), … |
+| `S_gProxSlots` | 2 | 40 bytes | 0 | 9: [areType1SlotsSettled](../progress/src/areType1SlotsSettled.c "[[areType1SlotsSettled]]"), [areType4SlotsSettled](../progress/src/areType4SlotsSettled.c "[[areType4SlotsSettled]]"), [areTeamSlotsDone](../progress/src/areTeamSlotsDone.c "[[areTeamSlotsDone]]"), [updateTaskObjective](../progress/src/updateTaskObjective.c "[[updateTaskObjective]]"), [findNearbyActiveSlot](../progress/src/findNearbyActiveSlot.c "[[findNearbyActiveSlot]]"), … |
+| `S_releaseTimedEffect_arg0` | 14 | 64 bytes | 0 | 8: [removeTimedEffect](../progress/src/removeTimedEffect.c "[[removeTimedEffect]]"), [updateAnimTween](../progress/src/updateAnimTween.c "[[updateAnimTween]]"), [updateTimedEffects](../progress/src/updateTimedEffects.c "[[updateTimedEffects]]"), [updateObjTree](../progress/src/updateObjTree.c "[[updateObjTree]]"), [advanceAnimTimer](../progress/src/advanceAnimTimer.c "[[advanceAnimTimer]]"), … |
+| `S_freeNode_arg0` | 11 | 68 bytes | 0 | 8: [initNodeFreeList](../progress/src/initNodeFreeList.c "[[initNodeFreeList]]"), [allocModelObj](../progress/src/allocModelObj.c "[[allocModelObj]]"), [freeNode](../progress/src/freeNode.c "[[freeNode]]"), [freeNodeList](../progress/src/freeNodeList.c "[[freeNodeList]]"), [animPushToChain](../progress/src/animPushToChain.c "[[animPushToChain]]"), … |
+| `S_addTriggerZone_ret` | 9 | 27 bytes | 0 | 8: [areType1SlotsSettled](../progress/src/areType1SlotsSettled.c "[[areType1SlotsSettled]]"), [areType4SlotsSettled](../progress/src/areType4SlotsSettled.c "[[areType4SlotsSettled]]"), [areTeamSlotsDone](../progress/src/areTeamSlotsDone.c "[[areTeamSlotsDone]]"), [updateTaskObjective](../progress/src/updateTaskObjective.c "[[updateTaskObjective]]"), [findNearbyActiveSlot](../progress/src/findNearbyActiveSlot.c "[[findNearbyActiveSlot]]"), … |
+| `S_schedulerThreadMain_arg0` | 9 | 644 bytes | 0 | 8: [schedulerThreadMain](../progress/src/schedulerThreadMain.c "[[schedulerThreadMain]]"), [\_\_scHandleRetrace](../progress/src/__scHandleRetrace.c "[[__scHandleRetrace]]"), [\_\_scHandleRSP](../progress/src/__scHandleRSP.c "[[__scHandleRSP]]"), [\_\_scHandleRDP](../progress/src/__scHandleRDP.c "[[__scHandleRDP]]"), [\_\_scAppendList](../progress/src/__scAppendList.c "[[__scAppendList]]"), … |
+| `S_gContPifRam` | 6 | 41 bytes | 2 | 8: `__osPfsRequestData`, [\_\_osPfsGetOneChannelData](../progress/src/__osPfsGetOneChannelData.c "[[__osPfsGetOneChannelData]]"), [readPakEntry](../src/disk/readPakEntry.c "[[readPakEntry]]"), [readPakEntryAlt](../src/disk/readPakEntryAlt.c "[[readPakEntryAlt]]"), `__osContRamRead`, … |
+| `S_snapActorToFloor_ret` | 4 | 32 bytes | 0 | 8: [playBounceEffect](../progress/src/playBounceEffect.c "[[playBounceEffect]]"), [updateFloorSound](../progress/src/updateFloorSound.c "[[updateFloorSound]]"), [drawLevelDebugOverlay](../progress/src/drawLevelDebugOverlay.c "[[drawLevelDebugOverlay]]"), [tryBuildObstacleRoute](../progress/src/tryBuildObstacleRoute.c "[[tryBuildObstacleRoute]]"), [updateActorSurface](../progress/src/updateActorSurface.c "[[updateActorSurface]]"), … |
+| `S_gLabelColorR` | 3 | 3 bytes | 0 | 8: [drawLocalizedLabel](../progress/src/drawLocalizedLabel.c "[[drawLocalizedLabel]]"), [drawValueRow](../progress/src/drawValueRow.c "[[drawValueRow]]"), [drawOptionRow](../progress/src/drawOptionRow.c "[[drawOptionRow]]"), [drawSlider](../progress/src/drawSlider.c "[[drawSlider]]"), [drawNumberLabel](../progress/src/drawNumberLabel.c "[[drawNumberLabel]]"), … |
+| `S_setMapPointPos_arg0` | 2 | 12 bytes | 0 | 8: [setMapPointPos](../progress/src/setMapPointPos.c "[[setMapPointPos]]"), [setObjVec2](../progress/src/setObjVec2.c "[[setObjVec2]]"), [runMenuScrollTask](../progress/src/runMenuScrollTask.c "[[runMenuScrollTask]]"), [setMenuScrollPos](../progress/src/setMenuScrollPos.c "[[setMenuScrollPos]]"), [getMenuScrollTargetPos](../progress/src/getMenuScrollTargetPos.c "[[getMenuScrollTargetPos]]"), … |
+| `S_playSoundAndRefreshChild_arg0` | 12 | 53 bytes | 0 | 7: [createSlotList](../progress/src/createSlotList.c "[[createSlotList]]"), [playSoundAndRefreshChild](../progress/src/playSoundAndRefreshChild.c "[[playSoundAndRefreshChild]]"), [playSoundAndAdvanceChild](../progress/src/playSoundAndAdvanceChild.c "[[playSoundAndAdvanceChild]]"), [selectPrevEntry](../progress/src/selectPrevEntry.c "[[selectPrevEntry]]"), [stepSelectionIndex](../progress/src/stepSelectionIndex.c "[[stepSelectionIndex]]"), … |
+| `S_sliderIncrement_arg0` | 10 | 32 bytes | 0 | 7: [sliderIncrement](../progress/src/sliderIncrement.c "[[sliderIncrement]]"), [sliderDecrement](../progress/src/sliderDecrement.c "[[sliderDecrement]]"), [isItemChanged](../progress/src/isItemChanged.c "[[isItemChanged]]"), [drawObjInfoRow](../progress/src/drawObjInfoRow.c "[[drawObjInfoRow]]"), [isSlotAvailable](../progress/src/isSlotAvailable.c "[[isSlotAvailable]]"), … |
 | `S___scTaskComplete_arg1` | 9 | 88 bytes | 0 | 7: [\_\_scHandleRSP](../progress/src/__scHandleRSP.c "[[__scHandleRSP]]"), [\_\_scHandleRDP](../progress/src/__scHandleRDP.c "[[__scHandleRDP]]"), [\_\_scTaskComplete](../progress/src/__scTaskComplete.c "[[__scTaskComplete]]"), [\_\_scAppendList](../progress/src/__scAppendList.c "[[__scAppendList]]"), `__scExec`, … |
-| `S_func_80026508_ret` | 8 | 16 bytes | 0 | 7: `func_80025C1C`, `func_8002623C`, `func_80026508`, `func_80026864`, `func_8002716C`, … |
-| `S_func_8002E2DC_arg0` | 7 | 84 bytes | 0 | 7: `func_8002E2DC`, `func_80031010`, `func_8003249C`, `func_8003E668`, `func_8003E694`, … |
+| `S_raycastLevelTri_ret` | 8 | 16 bytes | 0 | 7: [findFloorTri](../progress/src/findFloorTri.c "[[findFloorTri]]"), [raycastLevelWall](../progress/src/raycastLevelWall.c "[[raycastLevelWall]]"), [raycastLevelTri](../progress/src/raycastLevelTri.c "[[raycastLevelTri]]"), [raycastLevelDown](../progress/src/raycastLevelDown.c "[[raycastLevelDown]]"), [findTriBelow](../progress/src/findTriBelow.c "[[findTriBelow]]"), … |
+| `S_freeObjBaseTexture_arg0` | 7 | 84 bytes | 0 | 7: [freeObjBaseTexture](../progress/src/freeObjBaseTexture.c "[[freeObjBaseTexture]]"), [runActorAction](../progress/src/runActorAction.c "[[runActorAction]]"), [placeTeamMember](../progress/src/placeTeamMember.c "[[placeTeamMember]]"), [restartPathLoop](../progress/src/restartPathLoop.c "[[restartPathLoop]]"), [toggleActorFlag](../src/actor/toggleActorFlag.c "[[toggleActorFlag]]"), … |
 | `S_alSynAllocVoice_arg1` | 6 | 28 bytes | 0 | 7: [alSynAllocVoice](../progress/src/alSynAllocVoice.c "[[alSynAllocVoice]]"), [alSynStopVoice](../progress/src/alSynStopVoice.c "[[alSynStopVoice]]"), [alSynStartVoice](../progress/src/alSynStartVoice.c "[[alSynStartVoice]]"), [alSynSetPitch](../progress/src/alSynSetPitch.c "[[alSynSetPitch]]"), [alSynSetVol](../progress/src/alSynSetVol.c "[[alSynSetVol]]"), … |
-| `S_func_80045EE8_arg0` | 5 | 88 bytes | 0 | 7: `func_80045EE8`, `func_80045F10`, `func_80045F38`, `func_80045F50`, `func_80045F68`, … |
-| `S_func_80044CF4_arg0` | 2 | 16 bytes | 0 | 7: `func_800443E0`, `func_80044CF4`, `func_80044F38`, `func_80044F70`, `func_8004507C`, … |
-| `S_func_80056C84_arg0` | 47 | 144 bytes | 0 | 6: `func_80056C84`, `func_80056C90`, `func_80056D98`, `func_80056FE4`, `func_80057AD0`, … |
-| `S_func_800417A0_arg0` | 12 | 52 bytes | 0 | 6: `func_800416E0`, `func_800417A0`, `func_800417EC`, `func_8004188C`, `func_800418D0`, … |
-| `S_func_800220E0_ret` | 7 | 40 bytes | 0 | 6: `func_80021EB0`, `func_80021EF4`, `func_80021F50`, `func_800220E0`, `func_8002217C`, … |
-| `S_func_80049E2C_arg0` | 5 | 53 bytes | 0 | 6: `func_80049E2C`, `func_80049E5C`, `func_80049EA4`, `func_80049EF0`, `func_80049F54`, … |
-| `S_func_8002FD54_ret` | 3 | 32 bytes | 0 | 6: `func_800128C0`, `func_8002FB84`, `func_8002FD98`, `func_8003BD38`, `func_80052F68`, … |
-| `S_D_80085528` | 19 | 52 bytes | 0 | 5: `func_8005A490`, `func_8005A4E0`, `func_8005EF8C`, `func_8005F0F8`, `func_8005F3D4` |
-| `S_osEPiRawStartDma_arg0` | 18 | 96 bytes | 0 | 5: [osEPiRawStartDma](../progress/src/osEPiRawStartDma.c "[[osEPiRawStartDma]]"), `func_80078320`, `func_800784B0`, [\_\_osLeoInterrupt](../progress/src/__osLeoInterrupt.c "[[__osLeoInterrupt]]"), [\_\_osLeoAbnormalResume](../progress/src/__osLeoAbnormalResume.c "[[__osLeoAbnormalResume]]") |
-| `S_func_80042A64_arg0` | 11 | 48 bytes | 0 | 5: `func_80042950`, `func_80042A64`, `func_80042B90`, `func_80042C34`, `func_8004FDF8` |
-| `S_func_8003E668_ret` | 10 | 40 bytes | 0 | 5: `func_80031010`, `func_8003249C`, `func_8003E668`, `func_8003E6B0`, `func_8003E854` |
-| `S_func_8006F408_arg0` | 10 | 28 bytes | 0 | 5: `func_80068A08`, [alEnvmixerPull](../progress/src/alEnvmixerPull.c "[[alEnvmixerPull]]"), `func_8006EF60`, `__allocParam`, `func_8006F408` |
-| `S_func_80054A28_arg0` | 6 | 16 bytes | 0 | 5: `func_80042950`, `func_80042A64`, `func_80042B90`, `func_80042C34`, `func_80054A28` |
-| `S_func_800482A8_arg0` | 3 | 53 bytes | 0 | 5: `func_800482A8`, `func_800482E0`, `func_80048318`, `func_80048378`, `func_800483DC` |
-| `S_func_80041364_ret` | 2 | 4 bytes | 0 | 5: `func_80041364`, `func_800443E0`, `func_80044FB8`, `func_80044FF8`, `func_800451D8` |
+| `S_isSeparatorChar_arg0` | 5 | 88 bytes | 0 | 7: [isSeparatorChar](../progress/src/isSeparatorChar.c "[[isSeparatorChar]]"), [isDelimiterChar](../progress/src/isDelimiterChar.c "[[isDelimiterChar]]"), [isTextParserAtEnd](../progress/src/isTextParserAtEnd.c "[[isTextParserAtEnd]]"), [atTerminator](../progress/src/atTerminator.c "[[atTerminator]]"), [skipToTerminator](../progress/src/skipToTerminator.c "[[skipToTerminator]]"), … |
+| `S_gCamViews` | 2 | 8 bytes | 0 | 7: [updateDebugCameras](../progress/src/updateDebugCameras.c "[[updateDebugCameras]]"), [setupLevelScene](../progress/src/setupLevelScene.c "[[setupLevelScene]]"), [updateFlareOcclusion](../progress/src/updateFlareOcclusion.c "[[updateFlareOcclusion]]"), [hudInit](../src/gfx/hudInit.c "[[hudInit]]"), [hudUpdateBars](../progress/src/hudUpdateBars.c "[[hudUpdateBars]]"), … |
+| `S_createMenuScroll_arg0` | 2 | 16 bytes | 0 | 7: [runMenuScrollTask](../progress/src/runMenuScrollTask.c "[[runMenuScrollTask]]"), [createMenuScroll](../progress/src/createMenuScroll.c "[[createMenuScroll]]"), [setMenuCursorPos](../progress/src/setMenuCursorPos.c "[[setMenuCursorPos]]"), [getMenuScrollPos](../progress/src/getMenuScrollPos.c "[[getMenuScrollPos]]"), [clampMenuScrollPos](../progress/src/clampMenuScrollPos.c "[[clampMenuScrollPos]]"), … |
+| `S_gHudMapLayout` | 2 | 30 bytes | 0 | 7: [hudInit](../src/gfx/hudInit.c "[[hudInit]]"), [drawHudFrame](../src/gfx/drawHudFrame.c "[[drawHudFrame]]"), [hudUpdateBars](../progress/src/hudUpdateBars.c "[[hudUpdateBars]]"), [setupMissionSlots](../src/disk/setupMissionSlots.c "[[setupMissionSlots]]"), [initHudMapDefaults](../src/gfx/initHudMapDefaults.c "[[initHudMapDefaults]]"), … |
+| `S_resetTimedEffect_arg0` | 12 | 52 bytes | 0 | 6: [createTimedEffect](../progress/src/createTimedEffect.c "[[createTimedEffect]]"), [resetTimedEffect](../progress/src/resetTimedEffect.c "[[resetTimedEffect]]"), [restartTimedEffect](../progress/src/restartTimedEffect.c "[[restartTimedEffect]]"), [waitForTimedEffect](../progress/src/waitForTimedEffect.c "[[waitForTimedEffect]]"), [setTimedEffectTime](../progress/src/setTimedEffectTime.c "[[setTimedEffectTime]]"), … |
+| `S_releaseTexture_ret` | 7 | 40 bytes | 0 | 6: [getAssetLastUse](../progress/src/getAssetLastUse.c "[[getAssetLastUse]]"), [acquireTexture](../progress/src/acquireTexture.c "[[acquireTexture]]"), [getTexTable](../progress/src/getTexTable.c "[[getTexTable]]"), [releaseTexture](../progress/src/releaseTexture.c "[[releaseTexture]]"), [lookupSampleData](../progress/src/lookupSampleData.c "[[lookupSampleData]]"), … |
+| `S_gPakSlots` | 2 | 8 bytes | 0 | 6: [updateRumble](../progress/src/updateRumble.c "[[updateRumble]]"), [applyVoiceCommand](../progress/src/applyVoiceCommand.c "[[applyVoiceCommand]]"), [pollRumblePak](../progress/src/pollRumblePak.c "[[pollRumblePak]]"), [initRumblePaks](../progress/src/initRumblePaks.c "[[initRumblePaks]]"), [initControllerPaks](../progress/src/initControllerPaks.c "[[initControllerPaks]]"), … |
+| `S_doneActionFlags` | 2 | 4 bytes | 0 | 6: [pollLevelState](../progress/src/pollLevelState.c "[[pollLevelState]]"), [setDoneActionFlags](../progress/src/setDoneActionFlags.c "[[setDoneActionFlags]]"), [markActionDone](../progress/src/markActionDone.c "[[markActionDone]]"), [getDoneActionFlagsLow](../progress/src/getDoneActionFlagsLow.c "[[getDoneActionFlagsLow]]"), [getDoneActionHiFlags](../progress/src/getDoneActionHiFlags.c "[[getDoneActionHiFlags]]"), … |
+| `S_gSlotTeams` | 24 | 700 bytes | 3 | 5: [updateKitLoadout](../progress/src/updateKitLoadout.c "[[updateKitLoadout]]"), [saveSlotTeamsDefault](../src/actor/saveSlotTeamsDefault.c "[[saveSlotTeamsDefault]]"), [resetSlotTeamsDefault](../src/actor/resetSlotTeamsDefault.c "[[resetSlotTeamsDefault]]"), [unpackPackedFlags](../progress/src/unpackPackedFlags.c "[[unpackPackedFlags]]"), [unpackFlagBitfields](../progress/src/unpackFlagBitfields.c "[[unpackFlagBitfields]]") |
+| `S_D_80085528` | 19 | 52 bytes | 0 | 5: [menuSelectNext](../progress/src/menuSelectNext.c "[[menuSelectNext]]"), [menuSelectPrev](../progress/src/menuSelectPrev.c "[[menuSelectPrev]]"), [drawCurrentMenu](../src/gfx/drawCurrentMenu.c "[[drawCurrentMenu]]"), [runMenu](../src/actor/runMenu.c "[[runMenu]]"), [initMenu](../progress/src/initMenu.c "[[initMenu]]") |
+| `S_osEPiRawStartDma_arg0` | 18 | 96 bytes | 0 | 5: [osEPiRawStartDma](../progress/src/osEPiRawStartDma.c "[[osEPiRawStartDma]]"), [osEpiRawReadWord](../progress/src/osEpiRawReadWord.c "[[osEpiRawReadWord]]"), [piAccessDevice](../progress/src/piAccessDevice.c "[[piAccessDevice]]"), [\_\_osLeoInterrupt](../progress/src/__osLeoInterrupt.c "[[__osLeoInterrupt]]"), [\_\_osLeoAbnormalResume](../progress/src/__osLeoAbnormalResume.c "[[__osLeoAbnormalResume]]") |
+| `S_gViModes` | 14 | 60 bytes | 0 | 5: [haltGameDisplay](../progress/src/haltGameDisplay.c "[[haltGameDisplay]]"), [osViSetMode](../src/gfx/vi/osViSetMode.c "[[osViSetMode]]"), [osViSetSpecialFeatures](../src/gfx/vi/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]"), `__osViSwapContext`, [osViInit](../progress/src/osViInit.c "[[osViInit]]") |
+| `S_drawKitSlot_arg0` | 11 | 48 bytes | 0 | 5: [createKitSlot](../progress/src/createKitSlot.c "[[createKitSlot]]"), [drawKitSlot](../progress/src/drawKitSlot.c "[[drawKitSlot]]"), [updateKitSlot](../progress/src/updateKitSlot.c "[[updateKitSlot]]"), [skipKitSlotEntries](../progress/src/skipKitSlotEntries.c "[[skipKitSlotEntries]]"), [updateRosterDisplay](../progress/src/updateRosterDisplay.c "[[updateRosterDisplay]]") |
+| `S_restartPathLoop_ret` | 10 | 40 bytes | 0 | 5: [runActorAction](../progress/src/runActorAction.c "[[runActorAction]]"), [placeTeamMember](../progress/src/placeTeamMember.c "[[placeTeamMember]]"), [restartPathLoop](../progress/src/restartPathLoop.c "[[restartPathLoop]]"), [advancePathNode](../src/actor/advancePathNode.c "[[advancePathNode]]"), [setActorPathWaypoint](../src/actor/path/setActorPathWaypoint.c "[[setActorPathWaypoint]]") |
+| `S_pushAudioFreeNode_arg0` | 10 | 28 bytes | 0 | 5: [alSynNew](../progress/src/alSynNew.c "[[alSynNew]]"), [alEnvmixerPull](../progress/src/alEnvmixerPull.c "[[alEnvmixerPull]]"), [alSynNewAlt](../progress/src/alSynNewAlt.c "[[alSynNewAlt]]"), [allocSynParam](../progress/src/allocSynParam.c "[[allocSynParam]]"), [pushAudioFreeNode](../progress/src/pushAudioFreeNode.c "[[pushAudioFreeNode]]") |
+| `S_sfxEmitters` | 9 | 32 bytes | 0 | 5: [resetSfxEmitters](../progress/src/resetSfxEmitters.c "[[resetSfxEmitters]]"), [updateSoundSlots](../progress/src/updateSoundSlots.c "[[updateSoundSlots]]"), [updateSfxEmitterPans](../progress/src/updateSfxEmitterPans.c "[[updateSfxEmitterPans]]"), [queueEffect](../progress/src/queueEffect.c "[[queueEffect]]"), [stopWorldSoundSlot](../progress/src/stopWorldSoundSlot.c "[[stopWorldSoundSlot]]") |
+| `S_setHudPanelMapFromObj_arg0` | 9 | 44 bytes | 0 | 5: [createMatchSlot](../progress/src/createMatchSlot.c "[[createMatchSlot]]"), [setHudPanelMapFromObj](../progress/src/setHudPanelMapFromObj.c "[[setHudPanelMapFromObj]]"), [setSlotPanelColor](../progress/src/setSlotPanelColor.c "[[setSlotPanelColor]]"), [setObjMapFlag](../progress/src/setObjMapFlag.c "[[setObjMapFlag]]"), [setHudPanelSelection](../progress/src/setHudPanelSelection.c "[[setHudPanelSelection]]") |
+| `S_drawTextureRect_arg0` | 6 | 16 bytes | 0 | 5: [createKitSlot](../progress/src/createKitSlot.c "[[createKitSlot]]"), [drawKitSlot](../progress/src/drawKitSlot.c "[[drawKitSlot]]"), [updateKitSlot](../progress/src/updateKitSlot.c "[[updateKitSlot]]"), [skipKitSlotEntries](../progress/src/skipKitSlotEntries.c "[[skipKitSlotEntries]]"), [drawTextureRect](../src/gfx/draw/drawTextureRect.c "[[drawTextureRect]]") |
+| `S_gMenuRect` | 6 | 24 bytes | 0 | 5: [rectCopy](../progress/src/rectCopy.c "[[rectCopy]]"), [boundsAddPoint](../progress/src/boundsAddPoint.c "[[boundsAddPoint]]"), [drawTeamStatusHud](../progress/src/drawTeamStatusHud.c "[[drawTeamStatusHud]]"), [drawDebriefPanel](../progress/src/drawDebriefPanel.c "[[drawDebriefPanel]]"), [drawCurrentMenu](../src/gfx/drawCurrentMenu.c "[[drawCurrentMenu]]") |
+| `S_relocateVoiceBank_arg0` | 6 | 32 bytes | 0 | 5: [startSeqWithVoiceBank](../src/audio/startSeqWithVoiceBank.c "[[startSeqWithVoiceBank]]"), [playBankVoice](../src/audio/playBankVoice.c "[[playBankVoice]]"), [relocateVoiceBank](../src/audio/relocateVoiceBank.c "[[relocateVoiceBank]]"), [initBankVoice](../progress/src/initBankVoice.c "[[initBankVoice]]"), [startSeqOnVoice](../progress/src/startSeqOnVoice.c "[[startSeqOnVoice]]") |
+| `S_D_800C1D72` | 2 | 4 bytes | 0 | 5: [spawnTeamActors](../progress/src/spawnTeamActors.c "[[spawnTeamActors]]"), [drawTeamStatusHud](../progress/src/drawTeamStatusHud.c "[[drawTeamStatusHud]]"), [initSlotTeams](../src/disk/initSlotTeams.c "[[initSlotTeams]]"), [assignSlotToGroup](../src/disk/assignSlotToGroup.c "[[assignSlotToGroup]]"), [removeSlotFromTeam](../src/actor/removeSlotFromTeam.c "[[removeSlotFromTeam]]") |
+| `S_setMapPointPos_ret` | 2 | 4 bytes | 0 | 5: [setMapPointPos](../progress/src/setMapPointPos.c "[[setMapPointPos]]"), [runMenuScrollTask](../progress/src/runMenuScrollTask.c "[[runMenuScrollTask]]"), [setMenuScrollPos](../progress/src/setMenuScrollPos.c "[[setMenuScrollPos]]"), [getMenuScrollTargetPos](../progress/src/getMenuScrollTargetPos.c "[[getMenuScrollTargetPos]]"), [clampMenuScrollItem](../progress/src/clampMenuScrollItem.c "[[clampMenuScrollItem]]") |
+| `S_gCombinedMtxF` | 16 | 64 bytes | 0 | 4: [mtxMultiplyF](../progress/src/mtxMultiplyF.c "[[mtxMultiplyF]]"), [worldToScreen](../progress/src/worldToScreen.c "[[worldToScreen]]"), [classifyBoxFrustum](../progress/src/classifyBoxFrustum.c "[[classifyBoxFrustum]]"), [projectBoxToScreen](../progress/src/projectBoxToScreen.c "[[projectBoxToScreen]]") |
 | `S__Putfld_arg0` | 15 | 53 bytes | 1 | 4: `_Putfld`, `_Litob`, `_Ldtob`, `_Genld` |
-| `S_func_8001B998_arg2` | 13 | 456 bytes | 0 | 4: `func_8001B544`, `func_8001BBB4`, `func_80026A44`, `func_8002E990` |
-| `S_D_800860F0` | 13 | 60 bytes | 0 | 4: [osViSetMode](../src/gfx/vi/osViSetMode.c "[[osViSetMode]]"), [osViSetSpecialFeatures](../src/gfx/vi/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]"), `__osViSwapContext`, `__osViInit` |
-| `S_func_80019A40_arg0` | 11 | 1,980 bytes | 0 | 4: `func_80004BF0`, `func_80019A40`, `func_8002E058`, `func_8002E504` |
-| `S_func_8005C284_arg0` | 10 | 52 bytes | 0 | 4: `func_8005C284`, `func_8005D740`, `func_8005D998`, `func_8005E40C` |
-| `S_func_80067AA8_arg0` | 10 | 178 bytes | 0 | 4: `func_800657C0`, `func_800678A8`, `func_80067AA8`, `func_80067B58` |
-| `S_func_8004A364_arg0` | 8 | 44 bytes | 0 | 4: `func_8003C4C8`, `func_8003D330`, `func_8004A238`, `func_8004A364` |
-| `S___osInsertTimer_arg0` | 8 | 32 bytes | 0 | 4: `__osTimerServicesInit`, `func_8006B7F4`, [\_\_osInsertTimer](../progress/src/__osInsertTimer.c "[[__osInsertTimer]]"), [osSetTimer](../progress/src/osSetTimer.c "[[osSetTimer]]") |
-| `S_D_800871A0` | 7 | 64 bytes | 0 | 4: `func_80014DF0`, `func_800159C0`, `func_80023B9C`, `func_80028420` |
+| `S_updateBonePose_arg2` | 13 | 456 bytes | 0 | 4: [findClosestAnimFrame](../progress/src/findClosestAnimFrame.c "[[findClosestAnimFrame]]"), [walkBoneHierarchy](../progress/src/walkBoneHierarchy.c "[[walkBoneHierarchy]]"), [raycastActors](../progress/src/raycastActors.c "[[raycastActors]]"), [updateObjSkeleton](../progress/src/updateObjSkeleton.c "[[updateObjSkeleton]]") |
+| `S_pushFreeEffectNode_arg0` | 12 | 68 bytes | 0 | 4: [initNodePool](../progress/src/initNodePool.c "[[initNodePool]]"), [popFreeEffectNode](../progress/src/popFreeEffectNode.c "[[popFreeEffectNode]]"), [pushFreeEffectNode](../progress/src/pushFreeEffectNode.c "[[pushFreeEffectNode]]"), [allocEffect](../progress/src/allocEffect.c "[[allocEffect]]") |
+| `S_setObjPartTexture_arg0` | 11 | 1,980 bytes | 0 | 4: [spawnMarkerActor](../progress/src/spawnMarkerActor.c "[[spawnMarkerActor]]"), [setObjPartTexture](../progress/src/setObjPartTexture.c "[[setObjPartTexture]]"), [spawnAiActor](../progress/src/spawnAiActor.c "[[spawnAiActor]]"), [spawnRouteActor](../progress/src/spawnRouteActor.c "[[spawnRouteActor]]") |
+| `S_drawMenuItems_arg0` | 10 | 52 bytes | 0 | 4: [drawMenuItems](../progress/src/drawMenuItems.c "[[drawMenuItems]]"), [updateHudPanel](../progress/src/updateHudPanel.c "[[updateHudPanel]]"), [updateMenuPanel](../progress/src/updateMenuPanel.c "[[updateMenuPanel]]"), [tickHudPanel](../progress/src/tickHudPanel.c "[[tickHudPanel]]") |
+| `S_initBankVoice_arg0` | 10 | 178 bytes | 0 | 4: [playBankVoice](../src/audio/playBankVoice.c "[[playBankVoice]]"), [allocSeqVoice](../progress/src/allocSeqVoice.c "[[allocSeqVoice]]"), [initBankVoice](../progress/src/initBankVoice.c "[[initBankVoice]]"), [startSeqOnVoice](../progress/src/startSeqOnVoice.c "[[startSeqOnVoice]]") |
+| `S_getSegmentEndpoints_arg0` | 8 | 44 bytes | 0 | 4: [updateActorLadderClimb](../progress/src/updateActorLadderClimb.c "[[updateActorLadderClimb]]"), [findEntryNearActor](../src/actor/findEntryNearActor.c "[[findEntryNearActor]]"), [findNearestElem](../progress/src/findNearestElem.c "[[findNearestElem]]"), [getSegmentEndpoints](../progress/src/getSegmentEndpoints.c "[[getSegmentEndpoints]]") |
+| `S___osInsertTimer_arg0` | 8 | 32 bytes | 0 | 4: `__osTimerServicesInit`, [osTimerInterrupt](../progress/src/osTimerInterrupt.c "[[osTimerInterrupt]]"), [\_\_osInsertTimer](../progress/src/__osInsertTimer.c "[[__osInsertTimer]]"), [osSetTimer](../progress/src/osSetTimer.c "[[osSetTimer]]") |
+| `S_D_800871A0` | 7 | 64 bytes | 0 | 4: [drawWithObjMaterial](../progress/src/drawWithObjMaterial.c "[[drawWithObjMaterial]]"), [updateViewportProjection](../progress/src/updateViewportProjection.c "[[updateViewportProjection]]"), [updateLevelSlotMatrix](../progress/src/updateLevelSlotMatrix.c "[[updateLevelSlotMatrix]]"), [fadeSurfaceMeshes](../progress/src/fadeSurfaceMeshes.c "[[fadeSurfaceMeshes]]") |
+| `S_updateDmaCache_ret` | 6 | 24 bytes | 0 | 4: [initDmaPool](../progress/src/initDmaPool.c "[[initDmaPool]]"), [updateDmaCache](../progress/src/updateDmaCache.c "[[updateDmaCache]]"), [romToRamAddr](../progress/src/romToRamAddr.c "[[romToRamAddr]]"), [dmaCacheGet](../progress/src/dmaCacheGet.c "[[dmaCacheGet]]") |
 | `S_alFxPull_arg0` | 6 | 37 bytes | 0 | 4: [alFxPull](../progress/src/alFxPull.c "[[alFxPull]]"), [\_loadOutputBuffer](../progress/src/_loadOutputBuffer.c "[[_loadOutputBuffer]]"), [\_loadBuffer](../progress/src/_loadBuffer.c "[[_loadBuffer]]"), [\_saveBuffer](../progress/src/_saveBuffer.c "[[_saveBuffer]]") |
-| `S_func_80024528_arg0` | 5 | 36 bytes | 0 | 4: `func_80024528`, `func_8002F98C`, `func_800300EC`, `func_800357E4` |
-| `S_func_80006D8C_arg1` | 3 | 12 bytes | 0 | 4: `func_80006D8C`, `func_800083E0`, `func_8003A20C`, `func_8003DFEC` |
-| `S_func_8001BFD0_ret` | 3 | 12 bytes | 0 | 4: `func_8001BFD0`, `func_8001C094`, `func_8001C0D4`, `func_8001C148` |
-| `S_func_80067AA8_arg1` | 3 | 32 bytes | 0 | 4: `func_80065740`, `func_800657C0`, `func_80067AA8`, `func_80067B58` |
-| `S_func_8001A958_ret` | 2 | 8 bytes | 0 | 4: `func_8001A958`, `func_8001A988`, `func_8001AD8C`, `func_8001AF04` |
-| `S_func_80044F38_ret` | 2 | 4 bytes | 0 | 4: `func_800443E0`, `func_80044F38`, `func_80044F70`, `func_8004507C` |
-| `S_func_8004A478_arg3` | 2 | 16 bytes | 0 | 4: `func_8004A478`, `func_8004A788`, `func_8005F83C`, `func_80060170` |
-| `S_func_80043AEC_arg0` | 16 | 64 bytes | 0 | 3: `func_80043890`, `func_80043AEC`, `func_80048110` |
-| `S_D_8008F630` | 14 | 8,436 bytes | 0 | 3: `func_8000EBD0`, `func_800118A0`, `func_80014338` |
-| `S_func_8003ED64_ret` | 13 | 128 bytes | 0 | 3: `func_8002C664`, `func_8003ED64`, `func_80048FF0` |
-| `S_func_8000B230_arg0` | 12 | 2,336 bytes | 0 | 3: `func_8000B230`, `func_800398C8`, `func_8003A20C` |
-| `S_func_80048FF0_arg0` | 12 | 53 bytes | 0 | 3: `func_80048FF0`, `func_800498F4`, `func_80049A40` |
-| `S_func_80029E18_ret` | 11 | 818 bytes | 0 | 3: `func_80029B84`, `func_80029E18`, `func_80029E30` |
-| `S__loadOutputBuffer_arg1` | 11 | 40 bytes | 0 | 3: [alFxPull](../progress/src/alFxPull.c "[[alFxPull]]"), [\_loadOutputBuffer](../progress/src/_loadOutputBuffer.c "[[_loadOutputBuffer]]"), `_doModFunc` |
-| `S_func_800678A8_arg0` | 8 | 44 bytes | 0 | 3: `func_80066574`, `func_800678A8`, `func_80067D00` |
-| `S_alAuxBusNew_arg0` | 8 | 69 bytes | 0 | 3: `func_80068EB4`, [alAuxBusNew](../progress/src/alAuxBusNew.c "[[alAuxBusNew]]"), `func_8006CF2C` |
-| `S_func_800689B0_arg1` | 7 | 36 bytes | 0 | 3: `func_80068A08`, `func_80068D68`, `func_80069194` |
-| `S_func_80016510_arg1` | 6 | 24 bytes | 0 | 3: `func_80016D0C`, `func_80016F08`, `func_80023C6C` |
-| `S_func_80044014_arg0` | 5 | 60 bytes | 0 | 3: `func_80044014`, `func_80044034`, `func_8004733C` |
-| `S_func_8002469C_arg0` | 5 | 20 bytes | 0 | 3: `func_8002469C`, `func_80048FF0`, `func_800498F4` |
-| `S_func_80058398_arg0` | 5 | 14 bytes | 0 | 3: `func_8004AD34`, `func_80051810`, `func_80058398` |
-| `S_func_80069404_ret` | 5 | 20 bytes | 0 | 3: `func_80069404`, `func_800694E0`, `func_8006954C` |
+| `S_findRoomAtPoint_arg0` | 5 | 36 bytes | 0 | 4: [findRoomAtPoint](../progress/src/findRoomAtPoint.c "[[findRoomAtPoint]]"), [buildPathAroundObstacles](../progress/src/buildPathAroundObstacles.c "[[buildPathAroundObstacles]]"), [updateNodeApproach](../progress/src/updateNodeApproach.c "[[updateNodeApproach]]"), [updateActorPathState](../progress/src/updateActorPathState.c "[[updateActorPathState]]") |
+| `S_missionTable` | 4 | 16 bytes | 0 | 4: [startMission](../progress/src/startMission.c "[[startMission]]"), [activateLevel](../progress/src/activateLevel.c "[[activateLevel]]"), [initMatchState](../src/gfx/initMatchState.c "[[initMatchState]]"), [updateHudMaps](../src/gfx/updateHudMaps.c "[[updateHudMaps]]") |
+| `S_gLensFlare` | 4 | 52 bytes | 0 | 4: [clearRenderStateWord](../progress/src/clearRenderStateWord.c "[[clearRenderStateWord]]"), [initRenderOrigin](../progress/src/initRenderOrigin.c "[[initRenderOrigin]]"), [updateFlareOcclusion](../progress/src/updateFlareOcclusion.c "[[updateFlareOcclusion]]"), [drawLensFlare](../progress/src/drawLensFlare.c "[[drawLensFlare]]") |
+| `S_handleBulletImpact_arg1` | 3 | 12 bytes | 0 | 4: [handleBulletImpact](../progress/src/handleBulletImpact.c "[[handleBulletImpact]]"), [shatterGlassPane](../progress/src/shatterGlassPane.c "[[shatterGlassPane]]"), [fireWeapon](../progress/src/fireWeapon.c "[[fireWeapon]]"), [alertNearbyActors](../src/actor/alertNearbyActors.c "[[alertNearbyActors]]") |
+| `S_resetNodePool_ret` | 3 | 12 bytes | 0 | 4: [resetNodePool](../progress/src/resetNodePool.c "[[resetNodePool]]"), [registerCallback](../progress/src/registerCallback.c "[[registerCallback]]"), [releaseCallbackSlot](../progress/src/releaseCallbackSlot.c "[[releaseCallbackSlot]]"), [runCallbackList](../progress/src/runCallbackList.c "[[runCallbackList]]") |
+| `S_D_800B3A40` | 2 | 20 bytes | 0 | 4: [applyHitDamage](../progress/src/applyHitDamage.c "[[applyHitDamage]]"), [fireHitscan](../progress/src/fireHitscan.c "[[fireHitscan]]"), [updateProjectile](../progress/src/updateProjectile.c "[[updateProjectile]]"), [raycastActors](../progress/src/raycastActors.c "[[raycastActors]]") |
+| `S_animKeyBlendFactor_ret` | 2 | 8 bytes | 0 | 4: [animKeyBlendFactor](../progress/src/animKeyBlendFactor.c "[[animKeyBlendFactor]]"), [animSyncKeyframe](../progress/src/animSyncKeyframe.c "[[animSyncKeyframe]]"), [animSampleTrack](../progress/src/animSampleTrack.c "[[animSampleTrack]]"), [animSampleRotation](../progress/src/animSampleRotation.c "[[animSampleRotation]]") |
+| `S_setMenuCursorPos_ret` | 2 | 4 bytes | 0 | 4: [runMenuScrollTask](../progress/src/runMenuScrollTask.c "[[runMenuScrollTask]]"), [setMenuCursorPos](../progress/src/setMenuCursorPos.c "[[setMenuCursorPos]]"), [getMenuScrollPos](../progress/src/getMenuScrollPos.c "[[getMenuScrollPos]]"), [clampMenuScrollPos](../progress/src/clampMenuScrollPos.c "[[clampMenuScrollPos]]") |
+| `S_applyAgentPathLink_arg3` | 2 | 16 bytes | 0 | 4: [applyAgentPathLink](../progress/src/applyAgentPathLink.c "[[applyAgentPathLink]]"), [buildAgentPathTo](../progress/src/buildAgentPathTo.c "[[buildAgentPathTo]]"), [collectRegionCrossings](../progress/src/collectRegionCrossings.c "[[collectRegionCrossings]]"), [isSegmentClear](../src/actor/isSegmentClear.c "[[isSegmentClear]]") |
+| `S_mergeEventMaxBounds_arg0` | 16 | 64 bytes | 0 | 3: [createEventObj](../progress/src/createEventObj.c "[[createEventObj]]"), [mergeEventMaxBounds](../progress/src/mergeEventMaxBounds.c "[[mergeEventMaxBounds]]"), [createSlotList](../progress/src/createSlotList.c "[[createSlotList]]") |
+| `S_newLayoutNode_ret` | 16 | 60 bytes | 0 | 3: [newLayoutNode](../progress/src/newLayoutNode.c "[[newLayoutNode]]"), [parseLayoutBlock](../progress/src/parseLayoutBlock.c "[[parseLayoutBlock]]"), [buildNameBuffer](../progress/src/buildNameBuffer.c "[[buildNameBuffer]]") |
+| `S_func_8003ED64_ret` | 13 | 128 bytes | 0 | 3: [parseLevelDefText](../progress/src/parseLevelDefText.c "[[parseLevelDefText]]"), `func_8003ED64`, [parseLevelRouteDefs](../progress/src/parseLevelRouteDefs.c "[[parseLevelRouteDefs]]") |
+| `S_spawnWeaponEffects_arg0` | 12 | 2,336 bytes | 0 | 3: [spawnWeaponEffects](../progress/src/spawnWeaponEffects.c "[[spawnWeaponEffects]]"), [updateWeaponSlot](../progress/src/updateWeaponSlot.c "[[updateWeaponSlot]]"), [fireWeapon](../progress/src/fireWeapon.c "[[fireWeapon]]") |
+| `S_setRenderTexSet_ret` | 11 | 818 bytes | 0 | 3: [recordReplayFrame](../progress/src/recordReplayFrame.c "[[recordReplayFrame]]"), [clearRenderObjWord4](../progress/src/clearRenderObjWord4.c "[[clearRenderObjWord4]]"), [playReplayFrame](../progress/src/playReplayFrame.c "[[playReplayFrame]]") |
+| `S__loadOutputBuffer_arg1` | 11 | 40 bytes | 0 | 3: [alFxPull](../progress/src/alFxPull.c "[[alFxPull]]"), [\_loadOutputBuffer](../progress/src/_loadOutputBuffer.c "[[_loadOutputBuffer]]"), [updateModLfo](../progress/src/updateModLfo.c "[[updateModLfo]]") |
+| `S_gConfigParser` | 9 | 88 bytes | 0 | 3: [setParserBlockSize](../progress/src/setParserBlockSize.c "[[setParserBlockSize]]"), [initTextParser](../progress/src/initTextParser.c "[[initTextParser]]"), [releaseDataFileTexture](../progress/src/releaseDataFileTexture.c "[[releaseDataFileTexture]]") |
+| `S_allocSeqVoice_arg0` | 8 | 44 bytes | 0 | 3: [seqChannelPlayNote](../progress/src/seqChannelPlayNote.c "[[seqChannelPlayNote]]"), [allocSeqVoice](../progress/src/allocSeqVoice.c "[[allocSeqVoice]]"), [startSeqBank](../progress/src/startSeqBank.c "[[startSeqBank]]") |
+| `S_alAuxBusNew_arg0` | 8 | 69 bytes | 0 | 3: [loadSynFxParams](../progress/src/loadSynFxParams.c "[[loadSynFxParams]]"), [alAuxBusNew](../progress/src/alAuxBusNew.c "[[alAuxBusNew]]"), [alSynCommandAppend](../progress/src/alSynCommandAppend.c "[[alSynCommandAppend]]") |
+| `S_initAudioSynthPools_arg1` | 7 | 36 bytes | 0 | 3: [alSynNew](../progress/src/alSynNew.c "[[alSynNew]]"), [allocFxBuffers](../progress/src/allocFxBuffers.c "[[allocFxBuffers]]"), [initSynthPoolHeader](../progress/src/initSynthPoolHeader.c "[[initSynthPoolHeader]]") |
+| `S_D_800BF040` | 6 | 1,656 bytes | 0 | 3: [initScheduler](../progress/src/initScheduler.c "[[initScheduler]]"), [schedRemoveClient](../progress/src/schedRemoveClient.c "[[schedRemoveClient]]"), [schedulerThread](../progress/src/schedulerThread.c "[[schedulerThread]]") |
+| `S_isBoxInView_arg1` | 6 | 24 bytes | 0 | 3: [rectCopy](../progress/src/rectCopy.c "[[rectCopy]]"), [aabbOverlapXY](../progress/src/aabbOverlapXY.c "[[aabbOverlapXY]]"), [traverseSectorPortals](../progress/src/traverseSectorPortals.c "[[traverseSectorPortals]]") |
+| `S_setSpacing_arg0` | 5 | 60 bytes | 0 | 3: [setSpacing](../progress/src/setSpacing.c "[[setSpacing]]"), [setMaxLength](../progress/src/setMaxLength.c "[[setMaxLength]]"), [applyConfigKeyword](../progress/src/applyConfigKeyword.c "[[applyConfigKeyword]]") |
 | `S_alSaveNew_arg0` | 5 | 28 bytes | 0 | 3: [alSaveNew](../progress/src/alSaveNew.c "[[alSaveNew]]"), [alSaveParam](../progress/src/alSaveParam.c "[[alSaveParam]]"), [alAudioFrame](../progress/src/alAudioFrame.c "[[alAudioFrame]]") |
-| `S_func_8001B998_arg0` | 4 | 16 bytes | 0 | 3: `func_8001B544`, `func_8001BA10`, `func_8001BBB4` |
-| `S_func_80039AF4_arg0` | 4 | 2,336 bytes | 0 | 3: `func_80028D60`, `func_80039AF4`, `func_80039B14` |
-| `S_func_800146E4_arg0` | 3 | 24 bytes | 0 | 3: `func_80014644`, `func_800146E4`, `func_80014758` |
-| `S_func_80007E38_arg1` | 3 | 12 bytes | 0 | 3: `func_80007E38`, `func_80017D10`, `func_80026A44` |
-| `S_func_80007CD0_arg2` | 3 | 12 bytes | 0 | 3: `func_80007E38`, `func_800361CC`, `func_80036494` |
-| `S_func_800412AC_arg0` | 3 | 12 bytes | 0 | 3: `func_800412AC`, `func_80041FA0`, `func_80042350` |
-| `S_func_80042950_arg0` | 2 | 4 bytes | 0 | 3: `func_80042950`, `func_80042A64`, `func_80042B90` |
-| `S_D_80084B38` | 2 | 4 bytes | 0 | 3: `func_80042ED0`, `func_80043890`, `func_80043AEC` |
-| `S_func_80041454_ret` | 2 | 8 bytes | 0 | 3: `func_80041454`, `func_800522C4`, `func_80052348` |
-| `S_D_80085BC8` | 2 | 8 bytes | 0 | 3: `func_80068EB4`, `func_800691AC`, `func_800691F0` |
-| `S_func_80035BE8_arg1` | 42 | 2,392 bytes | 0 | 2: `func_80035BE8`, `func_8003BD70` |
-| `S_func_80035BE8_arg0` | 40 | 2,392 bytes | 0 | 2: `func_80035BE8`, `func_8003BD70` |
+| `S_updateBonePose_arg0` | 4 | 16 bytes | 0 | 3: [findClosestAnimFrame](../progress/src/findClosestAnimFrame.c "[[findClosestAnimFrame]]"), [resetBoneMatrices](../progress/src/resetBoneMatrices.c "[[resetBoneMatrices]]"), [walkBoneHierarchy](../progress/src/walkBoneHierarchy.c "[[walkBoneHierarchy]]") |
+| `S_isCurrentSlotIdle_arg0` | 4 | 2,336 bytes | 0 | 3: [updateTargetReticle](../progress/src/updateTargetReticle.c "[[updateTargetReticle]]"), [isCurrentSlotIdle](../progress/src/isCurrentSlotIdle.c "[[isCurrentSlotIdle]]"), [isCurrentSlotReady](../progress/src/isCurrentSlotReady.c "[[isCurrentSlotReady]]") |
+| `S_insertFrameTask_arg0` | 3 | 24 bytes | 0 | 3: [allocNodePool](../progress/src/allocNodePool.c "[[allocNodePool]]"), [insertFrameTask](../progress/src/insertFrameTask.c "[[insertFrameTask]]"), [removeCallbackNode](../progress/src/removeCallbackNode.c "[[removeCallbackNode]]") |
+| `S_fireHitscan_arg1` | 3 | 12 bytes | 0 | 3: [fireHitscan](../progress/src/fireHitscan.c "[[fireHitscan]]"), [closestPointOnSegment](../progress/src/closestPointOnSegment.c "[[closestPointOnSegment]]"), [raycastActors](../progress/src/raycastActors.c "[[raycastActors]]") |
+| `S_applyHitDamage_arg2` | 3 | 12 bytes | 0 | 3: [fireHitscan](../progress/src/fireHitscan.c "[[fireHitscan]]"), [actorHitReact](../progress/src/actorHitReact.c "[[actorHitReact]]"), [steerActorAroundObstacles](../progress/src/steerActorAroundObstacles.c "[[steerActorAroundObstacles]]") |
+| `S_tblCopy_arg0` | 3 | 12 bytes | 0 | 3: [tblCopy](../progress/src/tblCopy.c "[[tblCopy]]"), [blendTables](../progress/src/blendTables.c "[[blendTables]]"), [updateObjTree](../progress/src/updateObjTree.c "[[updateObjTree]]") |
+| `S_resizeNodePool_ret` | 2 | 8 bytes | 0 | 3: [buildNodeFreeList](../progress/src/buildNodeFreeList.c "[[buildNodeFreeList]]"), [nodeListRemove](../progress/src/nodeListRemove.c "[[nodeListRemove]]"), [nodeListPushFront](../progress/src/nodeListPushFront.c "[[nodeListPushFront]]") |
+| `S_createKitSlot_arg0` | 2 | 4 bytes | 0 | 3: [createKitSlot](../progress/src/createKitSlot.c "[[createKitSlot]]"), [drawKitSlot](../progress/src/drawKitSlot.c "[[drawKitSlot]]"), [updateKitSlot](../progress/src/updateKitSlot.c "[[updateKitSlot]]") |
+| `S_D_80084B38` | 2 | 4 bytes | 0 | 3: [createTextWidget](../progress/src/createTextWidget.c "[[createTextWidget]]"), [createEventObj](../progress/src/createEventObj.c "[[createEventObj]]"), [mergeEventMaxBounds](../progress/src/mergeEventMaxBounds.c "[[mergeEventMaxBounds]]") |
+| `S_setMenuScrollParams_arg0_8` | 2 | 4 bytes | 0 | 3: [runMenuScrollTask](../progress/src/runMenuScrollTask.c "[[runMenuScrollTask]]"), [clampMenuScrollItem](../progress/src/clampMenuScrollItem.c "[[clampMenuScrollItem]]"), [createHudBar](../progress/src/createHudBar.c "[[createHudBar]]") |
+| `S_setObjVec2_ret` | 2 | 8 bytes | 0 | 3: [setObjVec2](../progress/src/setObjVec2.c "[[setObjVec2]]"), [tickScrollOffsets](../progress/src/tickScrollOffsets.c "[[tickScrollOffsets]]"), [retractScrollOffsets](../progress/src/retractScrollOffsets.c "[[retractScrollOffsets]]") |
+| `S_D_80085BC8` | 2 | 8 bytes | 0 | 3: [loadSynFxParams](../progress/src/loadSynFxParams.c "[[loadSynFxParams]]"), [getMaxSynFxSize](../progress/src/getMaxSynFxSize.c "[[getMaxSynFxSize]]"), [getMaxSynFxBufferSize](../progress/src/getMaxSynFxBufferSize.c "[[getMaxSynFxBufferSize]]") |
+| `S_gViCountAccum` | 2 | 8 bytes | 0 | 3: `osGetTime`, `__osTimerServicesInit`, [viMgrMain](../progress/src/viMgrMain.c "[[viMgrMain]]") |
+| `S_D_800BB250` | 2 | 20 bytes | 0 | 3: [initAudioDriver](../src/audio/initAudioDriver.c "[[initAudioDriver]]"), [findNextVoice](../progress/src/findNextVoice.c "[[findNextVoice]]"), [alSynAddPlayer](../progress/src/alSynAddPlayer.c "[[alSynAddPlayer]]") |
+| `S_gObjEntryTable_0` | 50 | 6,532 bytes | 0 | 2: [initObjEntryTable](../progress/src/initObjEntryTable.c "[[initObjEntryTable]]"), [updateLevelObjects](../progress/src/updateLevelObjects.c "[[updateLevelObjects]]") |
+| `S_transferActorState_arg1` | 42 | 2,392 bytes | 0 | 2: [transferActorState](../progress/src/transferActorState.c "[[transferActorState]]"), [copyActorStateMapped](../progress/src/copyActorStateMapped.c "[[copyActorStateMapped]]") |
+| `S_transferActorState_arg0` | 40 | 2,392 bytes | 0 | 2: [transferActorState](../progress/src/transferActorState.c "[[transferActorState]]"), [copyActorStateMapped](../progress/src/copyActorStateMapped.c "[[copyActorStateMapped]]") |
+| `S_D_800B1730` | 21 | 88 bytes | 0 | 2: [submitRenderTask](../progress/src/submitRenderTask.c "[[submitRenderTask]]"), [initGfxTask](../progress/src/initGfxTask.c "[[initGfxTask]]") |
 | `S_alEnvmixerPull_arg0` | 21 | 76 bytes | 0 | 2: [alEnvmixerPull](../progress/src/alEnvmixerPull.c "[[alEnvmixerPull]]"), [\_pullSubFrame](../progress/src/_pullSubFrame.c "[[_pullSubFrame]]") |
 | `S_osCreateThread_arg0` | 18 | 304 bytes | 0 | 2: [osCreateThread](../src/disk/osCreateThread.c "[[osCreateThread]]"), [osDestroyThread](../src/disk/osDestroyThread.c "[[osDestroyThread]]") |
-| `S_func_800651FC_arg0` | 17 | 68 bytes | 0 | 2: `func_800651FC`, `func_80069890` |
-| `S_func_80043E5C_ret` | 16 | 60 bytes | 0 | 2: `func_80043E5C`, `func_80046E88` |
-| `S_func_800091F0_ret` | 14 | 64 bytes | 0 | 2: `func_800091F0`, `func_8000A4D0` |
+| `S_initAudioDriver_arg0` | 17 | 68 bytes | 0 | 2: [initAudioDriver](../src/audio/initAudioDriver.c "[[initAudioDriver]]"), [initAudioSynth](../progress/src/initAudioSynth.c "[[initAudioSynth]]") |
+| `S_spawnTrailEffect_ret` | 14 | 64 bytes | 0 | 2: [spawnTrailEffect](../progress/src/spawnTrailEffect.c "[[spawnTrailEffect]]"), [detonateGrenade](../progress/src/detonateGrenade.c "[[detonateGrenade]]") |
 | `S_alAdpcmPull_arg0` | 13 | 72 bytes | 0 | 2: [alAdpcmPull](../progress/src/alAdpcmPull.c "[[alAdpcmPull]]"), [\_decodeChunk](../progress/src/_decodeChunk.c "[[_decodeChunk]]") |
-| `S_func_800051F4_ret` | 12 | 68 bytes | 0 | 2: `func_800051F4`, `func_80005230` |
-| `S_func_8000F384_arg2` | 12 | 60 bytes | 0 | 2: `func_8000F384`, `func_8000F430` |
-| `S_func_80048110_ret` | 12 | 53 bytes | 0 | 2: `func_80048110`, `func_8004E588` |
-| `S_func_8002E74C_ret` | 11 | 1,920 bytes | 0 | 2: `func_8002E058`, `func_8002E74C` |
-| `S_func_8000A150_ret` | 10 | 68 bytes | 0 | 2: `func_8000A150`, `func_8003A4B8` |
-| `S_func_8000AE60_ret` | 10 | 68 bytes | 0 | 2: `func_8000AE60`, `func_8003A624` |
+| `S_vec3fTransformByMtx_arg2` | 12 | 60 bytes | 0 | 2: [vec3fTransformByMtx](../progress/src/vec3fTransformByMtx.c "[[vec3fTransformByMtx]]"), [vec3fAddMtxTranslation](../progress/src/vec3fAddMtxTranslation.c "[[vec3fAddMtxTranslation]]") |
+| `S_spawnWideActor_ret` | 11 | 1,920 bytes | 0 | 2: [spawnAiActor](../progress/src/spawnAiActor.c "[[spawnAiActor]]"), [spawnWideActor](../progress/src/spawnWideActor.c "[[spawnWideActor]]") |
+| `S_spawnGrenade_ret` | 10 | 68 bytes | 0 | 2: [spawnGrenade](../progress/src/spawnGrenade.c "[[spawnGrenade]]"), [throwGrenade](../progress/src/throwGrenade.c "[[throwGrenade]]") |
+| `S_spawnAimLaser_ret` | 10 | 68 bytes | 0 | 2: [spawnAimLaser](../progress/src/spawnAimLaser.c "[[spawnAimLaser]]"), [updateAimLaser](../progress/src/updateAimLaser.c "[[updateAimLaser]]") |
+| `S_rosterSkillLevels` | 10 | 362 bytes | 0 | 2: [initTeamActorStats](../progress/src/initTeamActorStats.c "[[initTeamActorStats]]"), [updateRosterDisplay](../progress/src/updateRosterDisplay.c "[[updateRosterDisplay]]") |
 | `S__decodeChunk_arg0` | 10 | 40 bytes | 0 | 2: [alAdpcmPull](../progress/src/alAdpcmPull.c "[[alAdpcmPull]]"), [\_decodeChunk](../progress/src/_decodeChunk.c "[[_decodeChunk]]") |
-| `S_func_80043700_arg1` | 9 | 44 bytes | 0 | 2: `func_80043480`, `func_80043700` |
-| `S_func_8004A6F4_arg0` | 9 | 44 bytes | 0 | 2: `func_8004A640`, `func_8004A6F4` |
-| `S_func_800625D0_arg1` | 9 | 44 bytes | 0 | 2: `func_800625D0`, `func_80062850` |
-| `S_func_8001D4C0_arg0` | 7 | 36 bytes | 0 | 2: `func_8001D4C0`, `func_8003F07C` |
-| `S_osEPiStartDma_arg1` | 7 | 24 bytes | 0 | 2: `func_8006954C`, [osEPiStartDma](../progress/src/osEPiStartDma.c "[[osEPiStartDma]]") |
-| `S_alFxNew_arg1` | 7 | 36 bytes | 0 | 2: `alFxNew`, `func_8006EF60` |
-| `S_func_80016CD0_arg0` | 6 | 24 bytes | 0 | 2: `func_80016CD0`, `func_80016DF0` |
-| `S_func_80023C6C_arg0` | 5 | 28 bytes | 0 | 2: `func_80023C6C`, `func_80024374` |
-| `S_func_8000E6F4_arg0` | 4 | 1,656 bytes | 0 | 2: `func_8000E6F4`, `func_8000E918` |
-| `S_D_80086190` | 4 | 16 bytes | 0 | 2: `func_8000EBD0`, `func_80014338` |
-| `S_D_80086A50` | 4 | 16 bytes | 0 | 2: `func_8000EBD0`, `func_80014338` |
-| `S_func_8000F034_arg0` | 4 | 16 bytes | 0 | 2: `func_8000F100`, `func_80017EF0` |
-| `S_func_800146E4_ret` | 4 | 16 bytes | 0 | 2: `func_800146E4`, `func_80014758` |
-| `S_func_8002DCF0_arg0` | 4 | 1,988 bytes | 0 | 2: `func_8002DCF0`, `func_8002DD18` |
-| `S_func_8002E88C_ret` | 4 | 1,884 bytes | 0 | 2: `func_8002E058`, `func_8002E88C` |
-| `S_D_8007E6B0` | 4 | 40 bytes | 0 | 2: `func_80029190`, `func_8002EDC4` |
-| `S_func_8003D468_ret` | 4 | 32 bytes | 0 | 2: `func_8003D468`, `func_8003D540` |
-| `S_func_8003E948_arg0` | 4 | 88 bytes | 0 | 2: `func_8002E058`, `func_8003E9C4` |
-| `S_func_80042674_arg1` | 4 | 45 bytes | 0 | 2: `func_80042350`, `func_80042674` |
-| `S_D_80084BF0` | 4 | 20 bytes | 0 | 2: `func_800443E0`, `func_8004507C` |
-| `S_func_80044E98_arg1` | 4 | 20 bytes | 0 | 2: `func_800443E0`, `func_800451D8` |
-| `S_D_80084C30` | 4 | 4 bytes | 0 | 2: `func_80051810`, `func_80058398` |
-| `S_alSynAllocVoice_arg0` | 4 | 32 bytes | 0 | 2: [alSynAllocVoice](../progress/src/alSynAllocVoice.c "[[alSynAllocVoice]]"), `_allocatePVoice` |
-| `S_func_8000F384_arg0` | 3 | 12 bytes | 0 | 2: `func_8000F384`, `func_8000F430` |
-| `S_func_80017D10_arg2` | 3 | 12 bytes | 0 | 2: `func_80017D10`, `func_80026A44` |
-| `S_func_8002623C_arg0` | 3 | 12 bytes | 0 | 2: `func_8002623C`, `func_8002796C` |
-| `S_func_80030DC8_arg1` | 3 | 16 bytes | 0 | 2: `func_800308D0`, `func_80030DC8` |
-| `S_func_800340B8_arg0` | 3 | 1,788 bytes | 0 | 2: `func_800340B8`, `func_800342B4` |
-| `S_func_80039EF8_arg0` | 3 | 84 bytes | 0 | 2: `func_80039EF8`, `func_80039F38` |
-| `S_func_80043C80_arg0` | 3 | 50 bytes | 0 | 2: `func_80043C80`, `func_80044054` |
-| `S_func_80043CE4_arg0` | 3 | 50 bytes | 0 | 2: `func_80043CE4`, `func_800440C8` |
-| `S_func_800581B8_arg1` | 3 | 36 bytes | 0 | 2: `func_800581B8`, `func_800583E0` |
-| `S_alMainBusNew_arg0` | 3 | 32 bytes | 0 | 2: [alMainBusNew](../progress/src/alMainBusNew.c "[[alMainBusNew]]"), `func_8006DDF0` |
+| `S_createAttachedWidget_arg1` | 9 | 44 bytes | 0 | 2: [createBasicWidget](../progress/src/createBasicWidget.c "[[createBasicWidget]]"), [createAttachedWidget](../progress/src/createAttachedWidget.c "[[createAttachedWidget]]") |
+| `S_packEntry_arg1` | 9 | 44 bytes | 0 | 2: [packEntry](../progress/src/packEntry.c "[[packEntry]]"), [writeEntryBlock](../progress/src/writeEntryBlock.c "[[writeEntryBlock]]") |
+| `S_swapWordInPlace_arg0` | 7 | 36 bytes | 0 | 2: [swapWordInPlace](../progress/src/swapWordInPlace.c "[[swapWordInPlace]]"), [byteSwapNodeList](../progress/src/byteSwapNodeList.c "[[byteSwapNodeList]]") |
+| `S_osEPiStartDma_arg1` | 7 | 24 bytes | 0 | 2: [dmaCacheGet](../progress/src/dmaCacheGet.c "[[dmaCacheGet]]"), [osEPiStartDma](../progress/src/osEPiStartDma.c "[[osEPiStartDma]]") |
+| `S_alFxNew_arg1` | 7 | 36 bytes | 0 | 2: `alFxNew`, [alSynNewAlt](../progress/src/alSynNewAlt.c "[[alSynNewAlt]]") |
+| `S_resetAabb_arg0` | 6 | 24 bytes | 0 | 2: [resetAabb](../progress/src/resetAabb.c "[[resetAabb]]"), [boundsAddPoint2d](../progress/src/boundsAddPoint2d.c "[[boundsAddPoint2d]]") |
+| `S_traverseSectorPortals_arg0` | 5 | 28 bytes | 0 | 2: [traverseSectorPortals](../progress/src/traverseSectorPortals.c "[[traverseSectorPortals]]"), [drawLevelFrame](../progress/src/drawLevelFrame.c "[[drawLevelFrame]]") |
+| `S_setFallbackSoundBank_arg0` | 5 | 48 bytes | 0 | 2: [setSeqFallbackBank](../src/audio/setSeqFallbackBank.c "[[setSeqFallbackBank]]"), [relocateSoundBank](../progress/src/relocateSoundBank.c "[[relocateSoundBank]]") |
+| `S_gPakFiles` | 5 | 15 bytes | 0 | 2: [setupPakScreen](../src/disk/setupPakScreen.c "[[setupPakScreen]]"), `osPfsFileState` |
+| `S_gViModeNtscTemplate` | 4 | 16 bytes | 0 | 2: [haltGameDisplay](../progress/src/haltGameDisplay.c "[[haltGameDisplay]]"), [initVideoMode](../progress/src/initVideoMode.c "[[initVideoMode]]") |
+| `S_gViModeMpalTemplate` | 4 | 16 bytes | 0 | 2: [haltGameDisplay](../progress/src/haltGameDisplay.c "[[haltGameDisplay]]"), [initVideoMode](../progress/src/initVideoMode.c "[[initVideoMode]]") |
+| `S_computeTriangleNormal_arg0` | 4 | 16 bytes | 0 | 2: [vec3Cross](../progress/src/vec3Cross.c "[[vec3Cross]]"), [planeFromTriangle](../progress/src/planeFromTriangle.c "[[planeFromTriangle]]") |
+| `S_gLastMaterial` | 4 | 16 bytes | 0 | 2: [initRenderContext](../progress/src/initRenderContext.c "[[initRenderContext]]"), [applyMaterialState](../progress/src/applyMaterialState.c "[[applyMaterialState]]") |
+| `S_insertFrameTask_ret` | 4 | 16 bytes | 0 | 2: [insertFrameTask](../progress/src/insertFrameTask.c "[[insertFrameTask]]"), [removeCallbackNode](../progress/src/removeCallbackNode.c "[[removeCallbackNode]]") |
+| `S_gEnvColor` | 4 | 4 bytes | 1 | 2: [beginRenderFrame](../progress/src/beginRenderFrame.c "[[beginRenderFrame]]"), [applyMaterialState](../progress/src/applyMaterialState.c "[[applyMaterialState]]") |
+| `S_walkActionQueue_arg0` | 4 | 1,988 bytes | 0 | 2: [walkActionQueue](../progress/src/walkActionQueue.c "[[walkActionQueue]]"), [setActorAction](../progress/src/setActorAction.c "[[setActorAction]]") |
+| `S_spawnSmallActor_ret` | 4 | 1,884 bytes | 0 | 2: [spawnAiActor](../progress/src/spawnAiActor.c "[[spawnAiActor]]"), [spawnSmallActor](../progress/src/spawnSmallActor.c "[[spawnSmallActor]]") |
+| `S_gActorEntries` | 4 | 40 bytes | 0 | 2: [sweepStaleAssets](../progress/src/sweepStaleAssets.c "[[sweepStaleAssets]]"), [drawActorModel](../progress/src/drawActorModel.c "[[drawActorModel]]") |
+| `S_removeFromLadderGroup_ret` | 4 | 32 bytes | 0 | 2: [removeFromLadderGroup](../progress/src/removeFromLadderGroup.c "[[removeFromLadderGroup]]"), [addLevelEntryItem](../progress/src/addLevelEntryItem.c "[[addLevelEntryItem]]") |
+| `S_objDetachChild_arg1` | 4 | 45 bytes | 0 | 2: [updateObjTree](../progress/src/updateObjTree.c "[[updateObjTree]]"), [objDetachChild](../progress/src/objDetachChild.c "[[objDetachChild]]") |
+| `S_D_80084BF0` | 4 | 20 bytes | 0 | 2: [runMenuScrollTask](../progress/src/runMenuScrollTask.c "[[runMenuScrollTask]]"), [clampMenuScrollPos](../progress/src/clampMenuScrollPos.c "[[clampMenuScrollPos]]") |
+| `S_setMenuScrollParams_arg1` | 4 | 20 bytes | 0 | 2: [runMenuScrollTask](../progress/src/runMenuScrollTask.c "[[runMenuScrollTask]]"), [clampMenuScrollItem](../progress/src/clampMenuScrollItem.c "[[clampMenuScrollItem]]") |
+| `S_hudPanelColors` | 4 | 4 bytes | 0 | 2: [setHudPanelSelection](../progress/src/setHudPanelSelection.c "[[setHudPanelSelection]]"), [hudPanelSetColor](../src/gfx/hud/hudPanelSetColor.c "[[hudPanelSetColor]]") |
+| `S_gDefaultSlotTeams` | 4 | 16 bytes | 0 | 2: [saveSlotTeamsDefault](../src/actor/saveSlotTeamsDefault.c "[[saveSlotTeamsDefault]]"), [resetSlotTeamsDefault](../src/actor/resetSlotTeamsDefault.c "[[resetSlotTeamsDefault]]") |
+| `S_D_800E85C0` | 4 | 16 bytes | 0 | 2: [allocFxBuffers](../progress/src/allocFxBuffers.c "[[allocFxBuffers]]"), [loadSynFxParams](../progress/src/loadSynFxParams.c "[[loadSynFxParams]]") |
+| `S_gAudioHeap` | 4 | 16 bytes | 0 | 2: [getAudioHeapUsed](../progress/src/getAudioHeapUsed.c "[[getAudioHeapUsed]]"), [alHeapInit](../progress/src/alHeapInit.c "[[alHeapInit]]") |
+| `S_vec3fTransformByMtx_arg0` | 3 | 12 bytes | 0 | 2: [vec3fTransformByMtx](../progress/src/vec3fTransformByMtx.c "[[vec3fTransformByMtx]]"), [vec3fAddMtxTranslation](../progress/src/vec3fAddMtxTranslation.c "[[vec3fAddMtxTranslation]]") |
+| `S_gPakCtrls` | 3 | 112 bytes | 0 | 2: [setupPakSlot](../progress/src/setupPakSlot.c "[[setupPakSlot]]"), [initPakSlot](../progress/src/initPakSlot.c "[[initPakSlot]]") |
+| `S_gObjGroups` | 3 | 12 bytes | 0 | 2: [drawObjGroup](../progress/src/drawObjGroup.c "[[drawObjGroup]]"), [addObjGroupEntry](../progress/src/addObjGroupEntry.c "[[addObjGroupEntry]]") |
+| `S_closestPointOnSegment_arg2` | 3 | 12 bytes | 0 | 2: [closestPointOnSegment](../progress/src/closestPointOnSegment.c "[[closestPointOnSegment]]"), [raycastActors](../progress/src/raycastActors.c "[[raycastActors]]") |
+| `S_raycastLevelWall_arg0` | 3 | 12 bytes | 0 | 2: [raycastLevelWall](../progress/src/raycastLevelWall.c "[[raycastLevelWall]]"), [pushOutOfWalls](../progress/src/pushOutOfWalls.c "[[pushOutOfWalls]]") |
+| `S_isPointInActorReach_arg1` | 3 | 16 bytes | 0 | 2: [steerActorToWaypoint](../progress/src/steerActorToWaypoint.c "[[steerActorToWaypoint]]"), [isPointInActorReach](../progress/src/isPointInActorReach.c "[[isPointInActorReach]]") |
+| `S_copyActorPosToScratch_arg0` | 3 | 1,788 bytes | 0 | 2: [copyActorPosToScratch](../progress/src/copyActorPosToScratch.c "[[copyActorPosToScratch]]"), [pursueTeamTarget](../progress/src/pursueTeamTarget.c "[[pursueTeamTarget]]") |
+| `S_fillWeaponSlots_arg0` | 3 | 84 bytes | 0 | 2: [fillWeaponSlots](../progress/src/fillWeaponSlots.c "[[fillWeaponSlots]]"), [adjustWeaponSlotCount](../progress/src/adjustWeaponSlotCount.c "[[adjustWeaponSlotCount]]") |
+| `S_stepObjChildBack_arg0` | 3 | 50 bytes | 0 | 2: [stepObjChildBack](../progress/src/stepObjChildBack.c "[[stepObjChildBack]]"), [refreshObjChild](../progress/src/refreshObjChild.c "[[refreshObjChild]]") |
+| `S_advanceChildCursor_arg0` | 3 | 50 bytes | 0 | 2: [advanceChildCursor](../progress/src/advanceChildCursor.c "[[advanceChildCursor]]"), [refreshObjChildAlt](../progress/src/refreshObjChildAlt.c "[[refreshObjChildAlt]]") |
+| `S_alMainBusNew_arg0` | 3 | 32 bytes | 0 | 2: [alMainBusNew](../progress/src/alMainBusNew.c "[[alMainBusNew]]"), [synCommandAppend](../progress/src/synCommandAppend.c "[[synCommandAppend]]") |
 | `S_alUnlink_arg0` | 3 | 220 bytes | 0 | 2: [alEnvmixerPull](../progress/src/alEnvmixerPull.c "[[alEnvmixerPull]]"), `alUnlink` |
+| `S_gContPif` | 3 | 64 bytes | 0 | 2: [packContReadData](../progress/src/packContReadData.c "[[packContReadData]]"), [\_\_osPackRequestData](../progress/src/__osPackRequestData.c "[[__osPackRequestData]]") |
 | `S__Putfld_ret` | 3 | 3 bytes | 0 | 2: `_Putfld`, `_Ldtob` |
-| `S_func_80007CD0_arg0` | 2 | 20 bytes | 0 | 2: `func_80007CD0`, `func_80007E38` |
-| `S_func_8002858C_arg1` | 2 | 132 bytes | 0 | 2: `func_8002858C`, `func_8002A98C` |
-| `S_func_800412AC_ret` | 2 | 8 bytes | 0 | 2: `func_800412AC`, `func_80041FA0` |
-| `S_func_8004A478_arg0` | 2 | 44 bytes | 0 | 2: `func_8004A478`, `func_8004A788` |
-| `S_func_800581B8_arg0` | 2 | 88 bytes | 0 | 2: `func_800581B8`, `func_800583E0` |
-| `S_func_8006319C_arg0` | 2 | 8 bytes | 0 | 2: `func_8006319C`, `func_80063630` |
-| `S__timeToSamples_arg0` | 2 | 72 bytes | 0 | 2: `_timeToSamples`, [alSynSetVol](../progress/src/alSynSetVol.c "[[alSynSetVol]]") |
-| `S_func_80014F64_arg0` | 35 | 52 bytes | 0 | 1: `func_80014F64` |
-| `S_func_8001306C_arg0` | 31 | 168 bytes | 0 | 1: `func_8001306C` |
-| `S_func_8006776C_arg0` | 30 | 212 bytes | 0 | 1: `func_8006776C` |
+| `S_gProfileStartTicks` | 2 | 8 bytes | 0 | 2: [resetProfileSlots](../progress/src/resetProfileSlots.c "[[resetProfileSlots]]"), [profileStart](../progress/src/profileStart.c "[[profileStart]]") |
+| `S_gVideoFlags` | 2 | 8 bytes | 0 | 2: [setVideoConfig](../progress/src/setVideoConfig.c "[[setVideoConfig]]"), [reallocRenderBuffers](../progress/src/reallocRenderBuffers.c "[[reallocRenderBuffers]]") |
+| `S_gLastFrameOsTime` | 2 | 8 bytes | 0 | 2: [initFrameTiming](../progress/src/initFrameTiming.c "[[initFrameTiming]]"), [updateFrameTime](../progress/src/updateFrameTime.c "[[updateFrameTime]]") |
+| `S_D_800C46D2` | 2 | 8 bytes | 0 | 2: [setupLevelScene](../progress/src/setupLevelScene.c "[[setupLevelScene]]"), [initHudMapDefaults](../src/gfx/initHudMapDefaults.c "[[initHudMapDefaults]]") |
+| `S_D_800EBD20` | 2 | 132 bytes | 0 | 2: [scrollTexCoordsU](../progress/src/scrollTexCoordsU.c "[[scrollTexCoordsU]]"), [updateFixedObjScroll](../progress/src/updateFixedObjScroll.c "[[updateFixedObjScroll]]") |
+| `S_tblCopy_ret` | 2 | 8 bytes | 0 | 2: [tblCopy](../progress/src/tblCopy.c "[[tblCopy]]"), [blendTables](../progress/src/blendTables.c "[[blendTables]]") |
+| `S_applyAgentPathLink_arg0` | 2 | 44 bytes | 0 | 2: [applyAgentPathLink](../progress/src/applyAgentPathLink.c "[[applyAgentPathLink]]"), [buildAgentPathTo](../progress/src/buildAgentPathTo.c "[[buildAgentPathTo]]") |
+| `S_D_800C1F1C` | 2 | 4 bytes | 0 | 2: [setupMissionMenu](../src/gfx/setupMissionMenu.c "[[setupMissionMenu]]"), [unassignSlot](../src/disk/unassignSlot.c "[[unassignSlot]]") |
+| `S_unpackFlagBitfields_arg0` | 2 | 8 bytes | 0 | 2: [unpackFlagBitfields](../progress/src/unpackFlagBitfields.c "[[unpackFlagBitfields]]"), [isValidPassword](../progress/src/isValidPassword.c "[[isValidPassword]]") |
+| `S_gAudFrameBufs_0` | 2 | 8 bytes | 0 | 2: [initAudioSynth](../progress/src/initAudioSynth.c "[[initAudioSynth]]"), [audioThreadMain](../progress/src/audioThreadMain.c "[[audioThreadMain]]") |
+| `S_applyMaterialState_arg0` | 35 | 52 bytes | 0 | 1: [applyMaterialState](../progress/src/applyMaterialState.c "[[applyMaterialState]]") |
+| `S_updateCameraProjection_arg0` | 31 | 168 bytes | 0 | 1: [updateCameraProjection](../progress/src/updateCameraProjection.c "[[updateCameraProjection]]") |
+| `S_resetSeqChannel_arg0` | 30 | 212 bytes | 0 | 1: [resetSeqChannel](../progress/src/resetSeqChannel.c "[[resetSeqChannel]]") |
+| `S_gHeli_0` | 25 | 1,056 bytes | 0 | 1: [updateHeliRotors](../progress/src/updateHeliRotors.c "[[updateHeliRotors]]") |
 | `S_func_8001D904_arg0` | 24 | 120 bytes | 0 | 1: `func_8001D904` |
-| `S_func_80033D04_arg0` | 19 | 1,808 bytes | 0 | 1: `func_80033D04` |
-| `S_type175` | 18 | 62 bytes | 0 | 1: `func_8000873C` |
-| `S_func_80009B04_arg0` | 18 | 84 bytes | 0 | 1: `func_80009B04` |
-| `S_type344` | 18 | 76 bytes | 0 | 1: `func_8000B230` |
-| `S_func_80033A50_arg0` | 18 | 1,760 bytes | 0 | 1: `func_80033A50` |
-| `S_func_80062E8C_arg1` | 18 | 700 bytes | 0 | 1: `func_80062E8C` |
-| `S_func_8006319C_arg1` | 18 | 700 bytes | 0 | 1: `func_8006319C` |
+| `S_initSegmentRow_arg0` | 19 | 1,808 bytes | 0 | 1: [initSegmentRow](../progress/src/initSegmentRow.c "[[initSegmentRow]]") |
+| `S_type203` | 18 | 62 bytes | 0 | 1: [spawnGlassShard](../progress/src/spawnGlassShard.c "[[spawnGlassShard]]") |
+| `S_swayObjUpdate_arg0` | 18 | 84 bytes | 0 | 1: [swayObjUpdate](../progress/src/swayObjUpdate.c "[[swayObjUpdate]]") |
+| `S_type374` | 18 | 76 bytes | 0 | 1: [spawnWeaponEffects](../progress/src/spawnWeaponEffects.c "[[spawnWeaponEffects]]") |
+| `S_pushHistoryIfMoved_arg0` | 18 | 1,760 bytes | 0 | 1: [pushHistoryIfMoved](../progress/src/pushHistoryIfMoved.c "[[pushHistoryIfMoved]]") |
 | `S_alEnvmixerNew_arg0` | 18 | 76 bytes | 0 | 1: [alEnvmixerNew](../progress/src/alEnvmixerNew.c "[[alEnvmixerNew]]") |
-| `S_type234` | 17 | 64 bytes | 0 | 1: `func_800095D0` |
-| `S_func_80033BA4_arg0` | 17 | 1,428 bytes | 0 | 1: `func_80033BA4` |
-| `S_func_8003F200_arg0` | 17 | 72 bytes | 0 | 1: `func_8003F200` |
-| `S_func_80048440_ret` | 17 | 84 bytes | 0 | 1: `func_80048440` |
-| `S_func_800684D0_arg0` | 17 | 300 bytes | 0 | 1: `func_800684D0` |
-| `S_type245` | 16 | 84 bytes | 0 | 1: `func_80009A10` |
-| `S_func_8000F558_arg0` | 16 | 64 bytes | 0 | 1: `func_8000F558` |
+| `S_type263` | 17 | 64 bytes | 0 | 1: [spawnDebugParticle](../progress/src/spawnDebugParticle.c "[[spawnDebugParticle]]") |
+| `S_updatePositionHistory_arg0` | 17 | 1,428 bytes | 0 | 1: [updatePositionHistory](../progress/src/updatePositionHistory.c "[[updatePositionHistory]]") |
+| `S_byteSwapHeader_arg0` | 17 | 72 bytes | 0 | 1: [byteSwapHeader](../progress/src/byteSwapHeader.c "[[byteSwapHeader]]") |
+| `S_popStateEntry_arg0` | 17 | 300 bytes | 0 | 1: [popStateEntry](../progress/src/popStateEntry.c "[[popStateEntry]]") |
+| `S_type274` | 16 | 84 bytes | 0 | 1: [spawnSwayEffect](../progress/src/spawnSwayEffect.c "[[spawnSwayEffect]]") |
+| `S_setMatrixScale_arg0` | 16 | 64 bytes | 0 | 1: [setMatrixScale](../progress/src/setMatrixScale.c "[[setMatrixScale]]") |
 | `S_setIdentityMtx_arg0` | 16 | 64 bytes | 0 | 1: [setIdentityMtx](../progress/src/setIdentityMtx.c "[[setIdentityMtx]]") |
-| `S_func_8000F8D8_arg1` | 16 | 64 bytes | 0 | 1: `func_8000F8D8` |
-| `S_func_8000F8D8_arg0` | 16 | 64 bytes | 0 | 1: `func_8000F8D8` |
-| `S_func_8000F9A8_arg0` | 16 | 64 bytes | 0 | 1: `func_8000F9A8` |
-| `S_func_8000FBC4_arg0` | 16 | 64 bytes | 0 | 1: `func_8000FBC4` |
-| `S_func_80010008_arg0` | 16 | 64 bytes | 0 | 1: `func_80010008` |
-| `S_func_800101E4_arg1` | 16 | 64 bytes | 0 | 1: `func_800101E4` |
-| `S_func_800101E4_arg2` | 16 | 64 bytes | 0 | 1: `func_800101E4` |
-| `S_func_800101E4_arg0` | 16 | 64 bytes | 0 | 1: `func_800101E4` |
-| `S_func_800105E8_arg0` | 16 | 64 bytes | 0 | 1: `func_800105E8` |
-| `S_func_80010768_arg0` | 16 | 64 bytes | 0 | 1: `func_80010768` |
-| `S_func_800108E8_arg0` | 16 | 64 bytes | 0 | 1: `func_800108E8` |
-| `S_func_80010A68_arg0` | 16 | 64 bytes | 0 | 1: `func_80010A68` |
-| `S_func_80010BD8_arg0` | 16 | 64 bytes | 0 | 1: `func_80010BD8` |
-| `S_func_80010F50_arg0` | 16 | 64 bytes | 0 | 1: `func_80010F50` |
-| `S_func_80011150_arg0` | 16 | 64 bytes | 0 | 1: `func_80011150` |
-| `S_func_80016300_arg0` | 16 | 80 bytes | 0 | 1: `func_80016300` |
-| `S_func_800180B0_arg0` | 16 | 64 bytes | 0 | 1: `func_800180B0` |
-| `S_func_8001BA10_arg1` | 16 | 92 bytes | 0 | 1: `func_8001BA10` |
-| `S_func_800583E0_arg0` | 16 | 68 bytes | 0 | 1: `func_800583E0` |
-| `S_type95` | 15 | 68 bytes | 0 | 1: `func_80006D8C` |
-| `S_func_8000F63C_arg0` | 15 | 60 bytes | 0 | 1: `func_8000F63C` |
-| `S_func_80068464_arg0` | 15 | 300 bytes | 0 | 1: `func_80068464` |
-| `S_type90` | 14 | 68 bytes | 0 | 1: `func_80006D8C` |
-| `S_type121` | 14 | 68 bytes | 0 | 1: `func_80007A50` |
-| `S_func_80009408_arg0` | 14 | 64 bytes | 0 | 1: `func_80009408` |
-| `S_func_80009818_arg0` | 14 | 64 bytes | 0 | 1: `func_80009818` |
-| `S_func_80007A50_arg0` | 13 | 72 bytes | 0 | 1: `func_80007A50` |
-| `S_func_800089A4_arg0` | 13 | 62 bytes | 0 | 1: `func_800089A4` |
-| `S_type183` | 13 | 68 bytes | 0 | 1: `func_80008B10` |
-| `S_func_80009354_arg0` | 13 | 64 bytes | 0 | 1: `func_80009354` |
-| `S_func_80055ABC_arg0` | 13 | 148 bytes | 0 | 1: `func_80055ABC` |
-| `S_func_80060C1C_arg0` | 13 | 13 bytes | 0 | 1: `func_800634E8` |
-| `S_type87` | 12 | 44 bytes | 0 | 1: `func_80006D8C` |
-| `S_func_8000F804_arg1` | 12 | 60 bytes | 0 | 1: `func_8000F804` |
-| `S_func_8000F804_arg0` | 12 | 60 bytes | 0 | 1: `func_8000F804` |
-| `S_func_80060C5C_arg0` | 12 | 12 bytes | 0 | 1: `func_800632B8` |
+| `S_mtxCopy_arg1` | 16 | 64 bytes | 0 | 1: [mtxCopy](../progress/src/mtxCopy.c "[[mtxCopy]]") |
+| `S_mtxCopy_arg0` | 16 | 64 bytes | 0 | 1: [mtxCopy](../progress/src/mtxCopy.c "[[mtxCopy]]") |
+| `S_mtxMultiplyCopy_arg0` | 16 | 64 bytes | 0 | 1: [mtxMultiplyCopy](../progress/src/mtxMultiplyCopy.c "[[mtxMultiplyCopy]]") |
+| `S_mtxMultiply_arg0` | 16 | 64 bytes | 0 | 1: [mtxMultiply](../progress/src/mtxMultiply.c "[[mtxMultiply]]") |
+| `S_mtxMultiply3x3_arg0` | 16 | 64 bytes | 0 | 1: [mtxMultiply3x3](../progress/src/mtxMultiply3x3.c "[[mtxMultiply3x3]]") |
+| `S_mtxMultiplyF_arg1` | 16 | 64 bytes | 0 | 1: [mtxMultiplyF](../progress/src/mtxMultiplyF.c "[[mtxMultiplyF]]") |
+| `S_mtxMultiplyF_arg2` | 16 | 64 bytes | 0 | 1: [mtxMultiplyF](../progress/src/mtxMultiplyF.c "[[mtxMultiplyF]]") |
+| `S_setRotationX_arg0` | 16 | 64 bytes | 0 | 1: [setRotationX](../progress/src/setRotationX.c "[[setRotationX]]") |
+| `S_setRotationY_arg0` | 16 | 64 bytes | 0 | 1: [setRotationY](../progress/src/setRotationY.c "[[setRotationY]]") |
+| `S_setRotationZ_arg0` | 16 | 64 bytes | 0 | 1: [setRotationZ](../progress/src/setRotationZ.c "[[setRotationZ]]") |
+| `S_buildEulerMatrix_arg0` | 16 | 64 bytes | 0 | 1: [buildEulerMatrix](../progress/src/buildEulerMatrix.c "[[buildEulerMatrix]]") |
+| `S_buildRotationMatrixDeg_arg0` | 16 | 64 bytes | 0 | 1: [buildRotationMatrixDeg](../progress/src/buildRotationMatrixDeg.c "[[buildRotationMatrixDeg]]") |
+| `S_mtxLookAt_arg0` | 16 | 64 bytes | 0 | 1: [mtxLookAt](../progress/src/mtxLookAt.c "[[mtxLookAt]]") |
+| `S_buildBasisMatrix_arg0` | 16 | 64 bytes | 0 | 1: [buildBasisMatrix](../progress/src/buildBasisMatrix.c "[[buildBasisMatrix]]") |
+| `S_quatToMtx_arg0` | 16 | 64 bytes | 0 | 1: [quatToMtx](../progress/src/quatToMtx.c "[[quatToMtx]]") |
+| `S_resetBoneMatrices_arg1` | 16 | 92 bytes | 0 | 1: [resetBoneMatrices](../progress/src/resetBoneMatrices.c "[[resetBoneMatrices]]") |
+| `S_type121` | 15 | 68 bytes | 0 | 1: [handleBulletImpact](../progress/src/handleBulletImpact.c "[[handleBulletImpact]]") |
+| `S_scaleMatrixAxes_arg0` | 15 | 60 bytes | 0 | 1: [scaleMatrixAxes](../progress/src/scaleMatrixAxes.c "[[scaleMatrixAxes]]") |
+| `S_pushSeqCallFrame_arg0` | 15 | 300 bytes | 0 | 1: [pushSeqCallFrame](../progress/src/pushSeqCallFrame.c "[[pushSeqCallFrame]]") |
+| `S_type116` | 14 | 68 bytes | 0 | 1: [handleBulletImpact](../progress/src/handleBulletImpact.c "[[handleBulletImpact]]") |
+| `S_type147` | 14 | 68 bytes | 0 | 1: [particleSpawnChildren](../progress/src/particleSpawnChildren.c "[[particleSpawnChildren]]") |
+| `S_emitTriangleGfx_arg0` | 14 | 64 bytes | 0 | 1: [emitTriangleGfx](../progress/src/emitTriangleGfx.c "[[emitTriangleGfx]]") |
+| `S_drawColoredTriangle_arg0` | 14 | 64 bytes | 0 | 1: [drawColoredTriangle](../progress/src/drawColoredTriangle.c "[[drawColoredTriangle]]") |
+| `S_particleSpawnChildren_arg0` | 13 | 72 bytes | 0 | 1: [particleSpawnChildren](../progress/src/particleSpawnChildren.c "[[particleSpawnChildren]]") |
+| `S_drawGlassShard_arg0` | 13 | 62 bytes | 0 | 1: [drawGlassShard](../progress/src/drawGlassShard.c "[[drawGlassShard]]") |
+| `S_type211` | 13 | 68 bytes | 0 | 1: [spawnSparkEffect](../progress/src/spawnSparkEffect.c "[[spawnSparkEffect]]") |
+| `S_updateTrailEffect_arg0` | 13 | 64 bytes | 0 | 1: [updateTrailEffect](../progress/src/updateTrailEffect.c "[[updateTrailEffect]]") |
+| `S_buildPasswordFromSave_arg0` | 13 | 13 bytes | 0 | 1: [encodePasswordChars](../progress/src/encodePasswordChars.c "[[encodePasswordChars]]") |
+| `S_type113` | 12 | 44 bytes | 0 | 1: [handleBulletImpact](../progress/src/handleBulletImpact.c "[[handleBulletImpact]]") |
+| `S_invertRigidMtx_arg1` | 12 | 60 bytes | 0 | 1: [invertRigidMtx](../progress/src/invertRigidMtx.c "[[invertRigidMtx]]") |
+| `S_invertRigidMtx_arg0` | 12 | 60 bytes | 0 | 1: [invertRigidMtx](../progress/src/invertRigidMtx.c "[[invertRigidMtx]]") |
+| `S_applyPassword_arg0` | 12 | 12 bytes | 0 | 1: [decodePasswordChars](../progress/src/decodePasswordChars.c "[[decodePasswordChars]]") |
 | `S_guMtxXFMF_arg0` | 12 | 60 bytes | 0 | 1: `guMtxXFMF` |
-| `S_func_80008100_arg0` | 11 | 68 bytes | 0 | 1: `func_80008100` |
-| `S_func_800082BC_arg0` | 11 | 68 bytes | 0 | 1: `func_800082BC` |
-| `S_type262` | 11 | 76 bytes | 0 | 1: `func_80009F70` |
-| `S_func_8000A044_arg0` | 11 | 76 bytes | 0 | 1: `func_8000A044` |
-| `S_type287` | 11 | 56 bytes | 0 | 1: `func_8000A4D0` |
-| `S_type330` | 11 | 44 bytes | 0 | 1: `func_8000AF88` |
-| `S_func_80019A40_arg0_78` | 11 | 108 bytes | 0 | 1: `func_80019A40` |
-| `S_type2161` | 11 | 56 bytes | 0 | 1: `func_8002B22C` |
-| `S_func_80042C80_ret` | 11 | 52 bytes | 0 | 1: `func_80042C80` |
-| `S_func_80043700_ret` | 11 | 49 bytes | 0 | 1: `func_80043700` |
-| `S_func_8006803C_arg0` | 11 | 201 bytes | 0 | 1: `func_8006803C` |
-| `S_D_800E2FB0_5608` | 11 | 40 bytes | 0 | 1: `func_80068EB4` |
+| `S_updateParticle_arg0` | 11 | 68 bytes | 0 | 1: [updateParticle](../progress/src/updateParticle.c "[[updateParticle]]") |
+| `S_advanceParticleMotion_arg0` | 11 | 68 bytes | 0 | 1: [advanceParticleMotion](../progress/src/advanceParticleMotion.c "[[advanceParticleMotion]]") |
+| `S_type291` | 11 | 76 bytes | 0 | 1: [spawnScanLine](../progress/src/spawnScanLine.c "[[spawnScanLine]]") |
+| `S_updateScanLine_arg0` | 11 | 76 bytes | 0 | 1: [updateScanLine](../progress/src/updateScanLine.c "[[updateScanLine]]") |
+| `S_type316` | 11 | 56 bytes | 0 | 1: [detonateGrenade](../progress/src/detonateGrenade.c "[[detonateGrenade]]") |
+| `S_type360` | 11 | 44 bytes | 0 | 1: [spawnBounceEffect](../progress/src/spawnBounceEffect.c "[[spawnBounceEffect]]") |
+| `S_setObjPartTexture_arg0_78` | 11 | 108 bytes | 0 | 1: [setObjPartTexture](../progress/src/setObjPartTexture.c "[[setObjPartTexture]]") |
+| `S_type2556` | 11 | 56 bytes | 0 | 1: [updateHeliRotors](../progress/src/updateHeliRotors.c "[[updateHeliRotors]]") |
+| `S_createRotatingPreview_ret` | 11 | 52 bytes | 0 | 1: [createRotatingPreview](../progress/src/createRotatingPreview.c "[[createRotatingPreview]]") |
+| `S_createAttachedWidget_ret` | 11 | 49 bytes | 0 | 1: [createAttachedWidget](../progress/src/createAttachedWidget.c "[[createAttachedWidget]]") |
+| `S_readSeqEnvelope_arg0` | 11 | 201 bytes | 0 | 1: [readSeqEnvelope](../progress/src/readSeqEnvelope.c "[[readSeqEnvelope]]") |
+| `S_gFxBuffers_0` | 11 | 40 bytes | 0 | 1: [loadSynFxParams](../progress/src/loadSynFxParams.c "[[loadSynFxParams]]") |
 | `S_alFxNew_arg0_20` | 11 | 40 bytes | 0 | 1: `alFxNew` |
 | `S___osRepairPackId_arg2` | 11 | 32 bytes | 0 | 1: `__osRepairPackId` |
-| `S_func_80004ED8_arg0` | 10 | 180 bytes | 0 | 1: `func_80004ED8` |
-| `S_func_800079D0_ret` | 10 | 56 bytes | 0 | 1: `func_800079D0` |
-| `S_func_80007BE0_arg0` | 10 | 68 bytes | 0 | 1: `func_80007BE0` |
-| `S_func_80008F30_arg0` | 10 | 68 bytes | 0 | 1: `func_80008F30` |
-| `S_func_800092B8_ret` | 10 | 64 bytes | 0 | 1: `func_800092B8` |
-| `S_func_80009738_arg0` | 10 | 56 bytes | 0 | 1: `func_80009738` |
-| `S_type305` | 10 | 56 bytes | 0 | 1: `func_8000A6DC` |
-| `S_type342` | 10 | 76 bytes | 0 | 1: `func_8000B230` |
-| `S_func_80018F6C_ret` | 10 | 156 bytes | 0 | 1: `func_80018F6C` |
-| `S_type1275` | 10 | 56 bytes | 0 | 1: `func_80019B90` |
-| `S_func_80042ED0_ret` | 10 | 52 bytes | 0 | 1: `func_80042ED0` |
-| `S_func_8005E6D4_arg0` | 10 | 52 bytes | 0 | 1: `func_8005E6D4` |
+| `S_getActorPartPos_arg0` | 10 | 180 bytes | 0 | 1: [getActorPartPos](../progress/src/getActorPartPos.c "[[getActorPartPos]]") |
+| `S_spawnParticle_ret` | 10 | 56 bytes | 0 | 1: [spawnParticle](../progress/src/spawnParticle.c "[[spawnParticle]]") |
+| `S_particleStep_arg0` | 10 | 68 bytes | 0 | 1: [particleStep](../progress/src/particleStep.c "[[particleStep]]") |
+| `S_updateDebrisParticle_arg0` | 10 | 68 bytes | 0 | 1: [updateDebrisParticle](../progress/src/updateDebrisParticle.c "[[updateDebrisParticle]]") |
+| `S_spawnTrailSegment_ret` | 10 | 64 bytes | 0 | 1: [spawnTrailSegment](../progress/src/spawnTrailSegment.c "[[spawnTrailSegment]]") |
+| `S_updateDebugParticle_arg0` | 10 | 56 bytes | 0 | 1: [updateDebugParticle](../progress/src/updateDebugParticle.c "[[updateDebugParticle]]") |
+| `S_type335` | 10 | 56 bytes | 0 | 1: [explodeGrenade](../progress/src/explodeGrenade.c "[[explodeGrenade]]") |
+| `S_type372` | 10 | 76 bytes | 0 | 1: [spawnWeaponEffects](../progress/src/spawnWeaponEffects.c "[[spawnWeaponEffects]]") |
+| `S_type1539` | 10 | 56 bytes | 0 | 1: [setObjPartAnim](../progress/src/setObjPartAnim.c "[[setObjPartAnim]]") |
+| `S_createTextWidget_ret` | 10 | 52 bytes | 0 | 1: [createTextWidget](../progress/src/createTextWidget.c "[[createTextWidget]]") |
+| `S_drawSquadSelectScreen_arg0` | 10 | 52 bytes | 0 | 1: [drawSquadSelectScreen](../progress/src/drawSquadSelectScreen.c "[[drawSquadSelectScreen]]") |
 | `S_osCreateScheduler_arg0` | 10 | 640 bytes | 0 | 1: [osCreateScheduler](../progress/src/osCreateScheduler.c "[[osCreateScheduler]]") |
-| `S_func_80008C84_arg0` | 9 | 68 bytes | 0 | 1: `func_80008C84` |
-| `S_func_800090D0_ret` | 9 | 32 bytes | 0 | 1: `func_800090D0` |
-| `S_func_8000F5A8_arg0` | 9 | 44 bytes | 0 | 1: `func_8000F5A8` |
-| `S_func_8000F7B8_arg1` | 9 | 44 bytes | 0 | 1: `func_8000F7B8` |
-| `S_func_8000F7B8_arg0` | 9 | 44 bytes | 0 | 1: `func_8000F7B8` |
-| `S_func_8000F95C_arg1` | 9 | 44 bytes | 0 | 1: `func_8000F95C` |
-| `S_func_8000F95C_arg0` | 9 | 44 bytes | 0 | 1: `func_8000F95C` |
-| `S_func_80010008_arg1` | 9 | 44 bytes | 0 | 1: `func_80010008` |
-| `S_func_80010008_arg2` | 9 | 44 bytes | 0 | 1: `func_80010008` |
-| `S_func_800181E0_arg0` | 9 | 44 bytes | 0 | 1: `func_800181E0` |
-| `S_func_800426D0_ret` | 9 | 40 bytes | 0 | 1: `func_800426D0` |
-| `S_func_80046064_arg0` | 9 | 88 bytes | 0 | 1: `func_80046064` |
-| `S_func_8005DC6C_arg0` | 9 | 52 bytes | 0 | 1: `func_8005DC6C` |
+| `S_updateSparkParticle_arg0` | 9 | 68 bytes | 0 | 1: [updateSparkParticle](../progress/src/updateSparkParticle.c "[[updateSparkParticle]]") |
+| `S_spawnWhiteEffect_ret` | 9 | 32 bytes | 0 | 1: [spawnWhiteEffect](../progress/src/spawnWhiteEffect.c "[[spawnWhiteEffect]]") |
+| `S_mtxScale_arg0` | 9 | 44 bytes | 0 | 1: [mtxScale](../progress/src/mtxScale.c "[[mtxScale]]") |
+| `S_copyMtxRotationTransposed_arg1` | 9 | 44 bytes | 0 | 1: [copyMtxRotationTransposed](../progress/src/copyMtxRotationTransposed.c "[[copyMtxRotationTransposed]]") |
+| `S_copyMtxRotationTransposed_arg0` | 9 | 44 bytes | 0 | 1: [copyMtxRotationTransposed](../progress/src/copyMtxRotationTransposed.c "[[copyMtxRotationTransposed]]") |
+| `S_copyMotionVectors_arg1` | 9 | 44 bytes | 0 | 1: [copyMotionVectors](../progress/src/copyMotionVectors.c "[[copyMotionVectors]]") |
+| `S_copyMotionVectors_arg0` | 9 | 44 bytes | 0 | 1: [copyMotionVectors](../progress/src/copyMotionVectors.c "[[copyMotionVectors]]") |
+| `S_mtxMultiply3x3_arg1` | 9 | 44 bytes | 0 | 1: [mtxMultiply3x3](../progress/src/mtxMultiply3x3.c "[[mtxMultiply3x3]]") |
+| `S_mtxMultiply3x3_arg2` | 9 | 44 bytes | 0 | 1: [mtxMultiply3x3](../progress/src/mtxMultiply3x3.c "[[mtxMultiply3x3]]") |
+| `S_mtxToQuat_arg0` | 9 | 44 bytes | 0 | 1: [mtxToQuat](../progress/src/mtxToQuat.c "[[mtxToQuat]]") |
+| `S_uiRectCreate_ret` | 9 | 40 bytes | 0 | 1: [uiRectCreate](../progress/src/uiRectCreate.c "[[uiRectCreate]]") |
+| `S_drawPadBindingPanel_arg0` | 9 | 52 bytes | 0 | 1: [drawPadBindingPanel](../progress/src/drawPadBindingPanel.c "[[drawPadBindingPanel]]") |
 | `S_guRotateF_arg0` | 9 | 44 bytes | 0 | 1: [guRotateF](../progress/src/guRotateF.c "[[guRotateF]]") |
 | `S_alLoadParam_arg0` | 9 | 72 bytes | 0 | 1: [alLoadParam](../progress/src/alLoadParam.c "[[alLoadParam]]") |
 | `S_bcopy_arg0` | 9 | 32 bytes | 0 | 1: `bcopy` |
 | `S_bcopy_arg1` | 9 | 32 bytes | 0 | 1: `bcopy` |
-| `S_type1270` | 8 | 52 bytes | 0 | 1: `func_80019B14` |
-| `S_func_8002E2B8_arg0` | 8 | 2,368 bytes | 0 | 1: `func_8002E2B8` |
-| `S_func_80039F7C_arg0` | 8 | 2,152 bytes | 0 | 1: `func_80039F7C` |
-| `S_type3273` | 8 | 104 bytes | 0 | 1: `func_8003EE44` |
-| `S_func_80040C70_arg0` | 8 | 8 bytes | 0 | 1: `func_80040C70` |
-| `S_func_80043D4C_arg0` | 8 | 60 bytes | 0 | 1: `func_80043D4C` |
-| `S_func_80048840_arg0` | 8 | 76 bytes | 0 | 1: `func_80048840` |
+| `S_type1534` | 8 | 52 bytes | 0 | 1: [setObjPartTexId](../progress/src/setObjPartTexId.c "[[setObjPartTexId]]") |
+| `S_resetActorAlertState_arg0` | 8 | 2,368 bytes | 0 | 1: [resetActorAlertState](../progress/src/resetActorAlertState.c "[[resetActorAlertState]]") |
+| `S_loadWeaponRecords_arg0` | 8 | 2,152 bytes | 0 | 1: [loadWeaponRecords](../progress/src/loadWeaponRecords.c "[[loadWeaponRecords]]") |
+| `S_type3700` | 8 | 104 bytes | 0 | 1: [saveEntryList](../progress/src/saveEntryList.c "[[saveEntryList]]") |
+| `S_strToDouble_arg0` | 8 | 8 bytes | 0 | 1: [strToDouble](../progress/src/strToDouble.c "[[strToDouble]]") |
+| `S_layoutWidgetChain_arg0` | 8 | 60 bytes | 0 | 1: [layoutWidgetChain](../progress/src/layoutWidgetChain.c "[[layoutWidgetChain]]") |
+| `S_updateObjBounds_arg0` | 8 | 76 bytes | 0 | 1: [updateObjBounds](../progress/src/updateObjBounds.c "[[updateObjBounds]]") |
 | `S_alResampleNew_arg0` | 8 | 52 bytes | 0 | 1: [alResampleNew](../progress/src/alResampleNew.c "[[alResampleNew]]") |
 | `S_alRaw16Pull_arg0` | 8 | 72 bytes | 0 | 1: [alRaw16Pull](../progress/src/alRaw16Pull.c "[[alRaw16Pull]]") |
-| `S_osPfsReadWriteFile_arg0` | 8 | 102 bytes | 0 | 1: `osPfsReadWriteFile` |
-| `S_osPfsFileState_arg0` | 8 | 102 bytes | 0 | 1: `osPfsFileState` |
-| `S_func_80007FB4_arg0` | 7 | 68 bytes | 0 | 1: `func_80007FB4` |
-| `S_type201` | 7 | 44 bytes | 0 | 1: `func_80008E14` |
-| `S_func_8000A1B4_arg0` | 7 | 68 bytes | 0 | 1: `func_8000A1B4` |
-| `S_type308` | 7 | 68 bytes | 0 | 1: `func_8000A6DC` |
-| `S_func_8000B514_arg0` | 7 | 68 bytes | 0 | 1: `func_8000B514` |
-| `S_func_800135EC_arg0` | 7 | 150 bytes | 0 | 1: `func_800135EC` |
-| `S_func_8001B064_arg0` | 7 | 28 bytes | 0 | 1: `func_8001B064` |
-| `S_type1400` | 7 | 20 bytes | 0 | 1: `func_8001B18C` |
-| `S_type1402` | 7 | 20 bytes | 0 | 1: `func_8001B30C` |
-| `S_func_800305C4_arg0` | 7 | 1,820 bytes | 0 | 1: `func_800305C4` |
-| `S_func_80062850_arg1` | 7 | 96 bytes | 0 | 1: `func_80062850` |
-| `S_func_8006803C_arg1` | 7 | 7 bytes | 0 | 1: `func_8006803C` |
-| `S_func_80068648_arg0` | 7 | 166 bytes | 0 | 1: `func_80068648` |
+| `S_updateProjectile_arg0` | 7 | 68 bytes | 0 | 1: [updateProjectile](../progress/src/updateProjectile.c "[[updateProjectile]]") |
+| `S_type229` | 7 | 44 bytes | 0 | 1: [spawnSparkAt](../progress/src/spawnSparkAt.c "[[spawnSparkAt]]") |
+| `S_updateBounceMotion_arg0` | 7 | 68 bytes | 0 | 1: [updateBounceMotion](../progress/src/updateBounceMotion.c "[[updateBounceMotion]]") |
+| `S_type338` | 7 | 68 bytes | 0 | 1: [explodeGrenade](../progress/src/explodeGrenade.c "[[explodeGrenade]]") |
+| `S_stepEffectParticle_arg0` | 7 | 68 bytes | 0 | 1: [stepEffectParticle](../progress/src/stepEffectParticle.c "[[stepEffectParticle]]") |
+| `S_initItemMatrices_arg0` | 7 | 28 bytes | 0 | 1: [initItemMatrices](../progress/src/initItemMatrices.c "[[initItemMatrices]]") |
+| `S_type1671` | 7 | 20 bytes | 0 | 1: [loadModelParts](../progress/src/loadModelParts.c "[[loadModelParts]]") |
+| `S_type1673` | 7 | 20 bytes | 0 | 1: [attachModelParts](../progress/src/attachModelParts.c "[[attachModelParts]]") |
+| `S_turnActorToYaw_arg0` | 7 | 1,820 bytes | 0 | 1: [turnActorToYaw](../progress/src/turnActorToYaw.c "[[turnActorToYaw]]") |
+| `S_writeEntryBlock_arg1` | 7 | 96 bytes | 0 | 1: [writeEntryBlock](../progress/src/writeEntryBlock.c "[[writeEntryBlock]]") |
+| `S_readSeqEnvelope_arg1` | 7 | 7 bytes | 0 | 1: [readSeqEnvelope](../progress/src/readSeqEnvelope.c "[[readSeqEnvelope]]") |
+| `S_readPackedObjPosition_arg0` | 7 | 166 bytes | 0 | 1: [readPackedObjPosition](../progress/src/readPackedObjPosition.c "[[readPackedObjPosition]]") |
 | `S_guOrthoF_arg0` | 7 | 64 bytes | 0 | 1: [guOrthoF](../progress/src/guOrthoF.c "[[guOrthoF]]") |
 | `S_alFxNew_arg0` | 7 | 44 bytes | 0 | 1: `alFxNew` |
-| `S_type6018` | 7 | 48 bytes | 0 | 1: `alFxNew` |
+| `S_type6778` | 7 | 48 bytes | 0 | 1: `alFxNew` |
 | `S_alResamplePull_arg0` | 7 | 40 bytes | 0 | 1: [alResamplePull](../progress/src/alResamplePull.c "[[alResamplePull]]") |
-| `S_osPiStartDma_arg0` | 7 | 24 bytes | 0 | 1: [osPiStartDma](../src/disk/osPiStartDma.c "[[osPiStartDma]]") |
-| `S_type40` | 6 | 8 bytes | 0 | 1: `func_80005964` |
-| `S_type43` | 6 | 8 bytes | 0 | 1: `func_80005DB4` |
-| `S_func_8000A42C_arg0` | 6 | 56 bytes | 0 | 1: `func_8000A42C` |
-| `S_func_8000AEE4_arg0` | 6 | 56 bytes | 0 | 1: `func_8000AEE4` |
-| `S_func_8000B40C_arg0` | 6 | 76 bytes | 0 | 1: `func_8000B40C` |
-| `S_func_8000E3A0_arg0` | 6 | 1,656 bytes | 0 | 1: `func_8000E3A0` |
-| `S_func_80010678_arg0` | 6 | 44 bytes | 0 | 1: `func_80010678` |
-| `S_func_800107F8_arg0` | 6 | 44 bytes | 0 | 1: `func_800107F8` |
-| `S_func_80010978_arg0` | 6 | 28 bytes | 0 | 1: `func_80010978` |
-| `S_func_80016554_arg0` | 6 | 24 bytes | 0 | 1: `func_80016554` |
-| `S_func_80016D0C_arg0` | 6 | 24 bytes | 0 | 1: `func_80016D0C` |
-| `S_func_80016D40_arg0` | 6 | 24 bytes | 0 | 1: `func_80016D40` |
-| `S_func_80016E68_arg0` | 6 | 24 bytes | 0 | 1: `func_80016E68` |
-| `S_func_80016E68_arg1` | 6 | 24 bytes | 0 | 1: `func_80016E68` |
-| `S_func_80016F78_arg0` | 6 | 24 bytes | 0 | 1: `func_80016F78` |
-| `S_func_80016510_arg0` | 6 | 24 bytes | 0 | 1: `func_800170A8` |
-| `S_func_80019728_arg0` | 6 | 56 bytes | 0 | 1: `func_80019728` |
-| `S_func_8001BD5C_arg0` | 6 | 40 bytes | 0 | 1: `func_8001BD5C` |
-| `S_type1517` | 6 | 8 bytes | 0 | 1: `func_8001C884` |
-| `S_type2587` | 6 | 1,440 bytes | 0 | 1: `func_80033718` |
-| `S_D_8008B1E0` | 6 | 16 bytes | 0 | 1: `func_80039C60` |
-| `S_func_8003C0B4_arg1` | 6 | 24 bytes | 0 | 1: `func_8003C0B4` |
-| `S_func_8003EE44_arg1` | 6 | 76 bytes | 0 | 1: `func_8003EE44` |
-| `S_func_80042FB8_arg0` | 6 | 54 bytes | 0 | 1: `func_80042FB8` |
-| `S_func_8005ACB4_arg0` | 6 | 20 bytes | 0 | 1: `func_8005ACB4` |
-| `S_func_8005C814_arg0` | 6 | 46 bytes | 0 | 1: `func_8005C814` |
-| `S_func_80062C70_arg1` | 6 | 384 bytes | 0 | 1: `func_80062C70` |
-| `S_func_80067FC0_arg0` | 6 | 124 bytes | 0 | 1: `func_80067FC0` |
-| `S_func_80068648_arg1` | 6 | 6 bytes | 0 | 1: `func_80068648` |
-| `S_func_800687C8_arg0` | 6 | 178 bytes | 0 | 1: `func_800687C8` |
+| `S_D_800C1F80` | 7 | 64 bytes | 0 | 1: [pfsInitPak](../src/disk/pfsInitPak.c "[[pfsInitPak]]") |
+| `S_D_800E83E8` | 7 | 64 bytes | 0 | 1: [pfsInitPak](../src/disk/pfsInitPak.c "[[pfsInitPak]]") |
+| `S_D_800C1BD0` | 7 | 24 bytes | 0 | 1: [osPiStartDma](../src/disk/osPiStartDma.c "[[osPiStartDma]]") |
+| `S_type61` | 6 | 8 bytes | 0 | 1: [drawTexEntry](../progress/src/drawTexEntry.c "[[drawTexEntry]]") |
+| `S_type64` | 6 | 8 bytes | 0 | 1: [drawTexEntryRange](../progress/src/drawTexEntryRange.c "[[drawTexEntryRange]]") |
+| `S_drawTransformedObj_arg0` | 6 | 56 bytes | 0 | 1: [drawTransformedObj](../progress/src/drawTransformedObj.c "[[drawTransformedObj]]") |
+| `S_drawObjWithTransform_arg0` | 6 | 56 bytes | 0 | 1: [drawObjWithTransform](../progress/src/drawObjWithTransform.c "[[drawObjWithTransform]]") |
+| `S_drawFlickerEffect_arg0` | 6 | 76 bytes | 0 | 1: [drawFlickerEffect](../progress/src/drawFlickerEffect.c "[[drawFlickerEffect]]") |
+| `S_rotateMatrixAroundX_arg0` | 6 | 44 bytes | 0 | 1: [rotateMatrixAroundX](../progress/src/rotateMatrixAroundX.c "[[rotateMatrixAroundX]]") |
+| `S_rotateMatrixAroundY_arg0` | 6 | 44 bytes | 0 | 1: [rotateMatrixAroundY](../progress/src/rotateMatrixAroundY.c "[[rotateMatrixAroundY]]") |
+| `S_rotateMatrixAroundZ_arg0` | 6 | 28 bytes | 0 | 1: [rotateMatrixAroundZ](../progress/src/rotateMatrixAroundZ.c "[[rotateMatrixAroundZ]]") |
+| `S_classifyBoxFrustum_arg0` | 6 | 24 bytes | 0 | 1: [classifyBoxFrustum](../progress/src/classifyBoxFrustum.c "[[classifyBoxFrustum]]") |
+| `S_aabbOverlaps_arg0` | 6 | 24 bytes | 0 | 1: [aabbOverlaps](../progress/src/aabbOverlaps.c "[[aabbOverlaps]]") |
+| `S_aabbOverlaps_arg1` | 6 | 24 bytes | 0 | 1: [aabbOverlaps](../progress/src/aabbOverlaps.c "[[aabbOverlaps]]") |
+| `S_pointInBox_arg0` | 6 | 24 bytes | 0 | 1: [pointInBox](../progress/src/pointInBox.c "[[pointInBox]]") |
+| `S_isBoxInView_arg0` | 6 | 24 bytes | 0 | 1: [projectBoxToScreen](../progress/src/projectBoxToScreen.c "[[projectBoxToScreen]]") |
+| `S_rebuildObjMatrix_arg0` | 6 | 56 bytes | 0 | 1: [rebuildObjMatrix](../progress/src/rebuildObjMatrix.c "[[rebuildObjMatrix]]") |
+| `S_rebaseElemPositions_arg0` | 6 | 40 bytes | 0 | 1: [rebaseElemPositions](../progress/src/rebaseElemPositions.c "[[rebaseElemPositions]]") |
+| `S_type1795` | 6 | 8 bytes | 0 | 1: [drawText](../progress/src/drawText.c "[[drawText]]") |
+| `S_gActorPool_0` | 6 | 792 bytes | 0 | 1: [updateTexScrolls](../progress/src/updateTexScrolls.c "[[updateTexScrolls]]") |
+| `S_gObjPool_0` | 6 | 3,402 bytes | 0 | 1: [updateObjTiltAnims](../progress/src/updateObjTiltAnims.c "[[updateObjTiltAnims]]") |
+| `S_type3001` | 6 | 1,440 bytes | 0 | 1: [updateChaseRoute](../progress/src/updateChaseRoute.c "[[updateChaseRoute]]") |
+| `S_kNameCodeTable` | 6 | 16 bytes | 0 | 1: [lookupNameCode](../progress/src/lookupNameCode.c "[[lookupNameCode]]") |
+| `S_findOverlappingActor_arg1` | 6 | 24 bytes | 0 | 1: [findOverlappingActor](../progress/src/findOverlappingActor.c "[[findOverlappingActor]]") |
+| `S_saveEntryList_arg1` | 6 | 76 bytes | 0 | 1: [saveEntryList](../progress/src/saveEntryList.c "[[saveEntryList]]") |
+| `S_drawTextWidget_arg0` | 6 | 54 bytes | 0 | 1: [drawTextWidget](../progress/src/drawTextWidget.c "[[drawTextWidget]]") |
+| `S_drawSlider_arg0` | 6 | 20 bytes | 0 | 1: [drawSlider](../progress/src/drawSlider.c "[[drawSlider]]") |
+| `S_drawDebriefPanel_arg0` | 6 | 46 bytes | 0 | 1: [drawDebriefPanel](../progress/src/drawDebriefPanel.c "[[drawDebriefPanel]]") |
+| `S_copySaveIfValid_arg1` | 6 | 384 bytes | 0 | 1: [copySaveIfValid](../progress/src/copySaveIfValid.c "[[copySaveIfValid]]") |
+| `S_clearAudioVoiceState_arg0` | 6 | 124 bytes | 0 | 1: [clearAudioVoiceState](../progress/src/clearAudioVoiceState.c "[[clearAudioVoiceState]]") |
+| `S_readPackedObjPosition_arg1` | 6 | 6 bytes | 0 | 1: [readPackedObjPosition](../progress/src/readPackedObjPosition.c "[[readPackedObjPosition]]") |
+| `S_seqCmdStartVoice_arg0` | 6 | 178 bytes | 0 | 1: [seqCmdStartVoice](../progress/src/seqCmdStartVoice.c "[[seqCmdStartVoice]]") |
 | `S_osCreateMesgQueue_arg0` | 6 | 24 bytes | 0 | 1: [osCreateMesgQueue](../src/util/osCreateMesgQueue.c "[[osCreateMesgQueue]]") |
-| `S_func_8006BB10_arg0` | 6 | 48 bytes | 0 | 1: `func_8006BB10` |
+| `S_lowPassCalcCoefs_arg0` | 6 | 48 bytes | 0 | 1: [lowPassCalcCoefs](../progress/src/lowPassCalcCoefs.c "[[lowPassCalcCoefs]]") |
 | `S_alLoadNew_arg0` | 6 | 72 bytes | 0 | 1: [alLoadNew](../progress/src/alLoadNew.c "[[alLoadNew]]") |
 | `S_alEnvmixerParam_arg0` | 6 | 76 bytes | 0 | 1: [alEnvmixerParam](../progress/src/alEnvmixerParam.c "[[alEnvmixerParam]]") |
-| `S_func_8006DC90_arg0` | 6 | 20 bytes | 0 | 1: `func_8006DC90` |
+| `S_initAudioFilter_arg0` | 6 | 20 bytes | 0 | 1: [initAudioFilter](../progress/src/initAudioFilter.c "[[initAudioFilter]]") |
 | `S_alResampleParam_arg0` | 6 | 52 bytes | 0 | 1: [alResampleParam](../progress/src/alResampleParam.c "[[alResampleParam]]") |
-| `S__filterBuffer_arg3` | 6 | 24 bytes | 0 | 1: `_filterBuffer` |
-| `S_osPfsNumFiles_arg0` | 6 | 102 bytes | 0 | 1: `osPfsNumFiles` |
+| `S_filterBufferDL_arg3` | 6 | 24 bytes | 0 | 1: [filterBufferDL](../progress/src/filterBufferDL.c "[[filterBufferDL]]") |
+| `S_D_800BEDF0` | 6 | 288 bytes | 0 | 1: `gExceptionVectorCode` |
 | `S___osRepairPackId_arg1` | 6 | 28 bytes | 0 | 1: `__osRepairPackId` |
 | `S___osPfsRWInode_arg0` | 6 | 102 bytes | 0 | 1: `__osPfsRWInode` |
-| `S_type46` | 5 | 8 bytes | 0 | 1: `func_80006270` |
-| `S_type51` | 5 | 8 bytes | 0 | 1: `func_800064C4` |
-| `S_type56` | 5 | 8 bytes | 0 | 1: `func_80006760` |
-| `S_type61` | 5 | 8 bytes | 0 | 1: `func_800069E4` |
-| `S_type114` | 5 | 8 bytes | 0 | 1: `func_8000779C` |
-| `S_func_80019404_arg1` | 5 | 148 bytes | 0 | 1: `func_80019404` |
-| `S_func_8001BC7C_arg0` | 5 | 40 bytes | 0 | 1: `func_8001BC7C` |
-| `S_type1988` | 5 | 24 bytes | 0 | 1: `func_80028170` |
-| `S_type2009` | 5 | 23 bytes | 0 | 1: `func_800287A8` |
-| `S_func_8002DDBC_arg0` | 5 | 716 bytes | 0 | 1: `func_8002DDBC` |
-| `S_func_8002DE24_arg0` | 5 | 716 bytes | 0 | 1: `func_8002DE24` |
-| `S_func_8002DE9C_arg0` | 5 | 716 bytes | 0 | 1: `func_8002DE9C` |
-| `S_func_80030F14_arg0` | 5 | 1,784 bytes | 0 | 1: `func_80030F14` |
-| `S_type2619` | 5 | 1,808 bytes | 0 | 1: `func_80033E64` |
-| `S_func_80043F3C_arg0` | 5 | 60 bytes | 0 | 1: `func_80043F3C` |
-| `S_func_8004413C_arg1` | 5 | 64 bytes | 0 | 1: `func_8004413C` |
-| `S_func_800457F4_ret` | 5 | 12 bytes | 0 | 1: `func_800457F4` |
-| `S_func_80048804_arg0` | 5 | 84 bytes | 0 | 1: `func_80048804` |
-| `S_func_80049B2C_arg0` | 5 | 53 bytes | 0 | 1: `func_80049B2C` |
-| `S_func_80055900_arg0` | 5 | 120 bytes | 0 | 1: `func_80055900` |
-| `S_type5041` | 5 | 40 bytes | 0 | 1: `func_80059554` |
-| `S_func_80062850_arg0` | 5 | 724 bytes | 0 | 1: `func_80062850` |
-| `S_func_80062A78_arg1` | 5 | 384 bytes | 0 | 1: `func_80062A78` |
-| `S_func_80065F4C_arg0` | 5 | 28 bytes | 0 | 1: `func_80065F4C` |
-| `S_func_80065D84_arg0` | 5 | 48 bytes | 0 | 1: `func_80067540` |
+| `S_type67` | 5 | 8 bytes | 0 | 1: [drawTexEntry3D](../progress/src/drawTexEntry3D.c "[[drawTexEntry3D]]") |
+| `S_type72` | 5 | 8 bytes | 0 | 1: [drawTexQuad](../progress/src/drawTexQuad.c "[[drawTexQuad]]") |
+| `S_type77` | 5 | 8 bytes | 0 | 1: [drawObjTexQuad](../progress/src/drawObjTexQuad.c "[[drawObjTexQuad]]") |
+| `S_type82` | 5 | 8 bytes | 0 | 1: [drawTexEntryQuad](../progress/src/drawTexEntryQuad.c "[[drawTexEntryQuad]]") |
+| `S_type140` | 5 | 8 bytes | 0 | 1: [drawItemSprites](../progress/src/drawItemSprites.c "[[drawItemSprites]]") |
+| `S_armTaskRecord_arg1` | 5 | 148 bytes | 0 | 1: [armTaskRecord](../progress/src/armTaskRecord.c "[[armTaskRecord]]") |
+| `S_setPathIndexAndOffset_arg0` | 5 | 40 bytes | 0 | 1: [setPathIndexAndOffset](../progress/src/setPathIndexAndOffset.c "[[setPathIndexAndOffset]]") |
+| `S_type2354` | 5 | 24 bytes | 0 | 1: [updateMeshFade](../progress/src/updateMeshFade.c "[[updateMeshFade]]") |
+| `S_type2375` | 5 | 23 bytes | 0 | 1: [tintTexEntriesRed](../progress/src/tintTexEntriesRed.c "[[tintTexEntriesRed]]") |
+| `S_gSpinState_0` | 5 | 136 bytes | 0 | 1: [updateSpinItems](../progress/src/updateSpinItems.c "[[updateSpinItems]]") |
+| `S_popActorActionEntry_arg0` | 5 | 716 bytes | 0 | 1: [popActorActionEntry](../progress/src/popActorActionEntry.c "[[popActorActionEntry]]") |
+| `S_advanceActorAction_arg0` | 5 | 716 bytes | 0 | 1: [advanceActorAction](../progress/src/advanceActorAction.c "[[advanceActorAction]]") |
+| `S_replaceActorAction_arg0` | 5 | 716 bytes | 0 | 1: [replaceActorAction](../progress/src/replaceActorAction.c "[[replaceActorAction]]") |
+| `S_pushWaypoint_arg0` | 5 | 1,784 bytes | 0 | 1: [pushWaypoint](../progress/src/pushWaypoint.c "[[pushWaypoint]]") |
+| `S_type3033` | 5 | 1,808 bytes | 0 | 1: [updateSlotPositions](../progress/src/updateSlotPositions.c "[[updateSlotPositions]]") |
+| `S_updateLayoutChildren_arg0` | 5 | 60 bytes | 0 | 1: [updateLayoutChildren](../progress/src/updateLayoutChildren.c "[[updateLayoutChildren]]") |
+| `S_appendWidgetChild_arg1` | 5 | 64 bytes | 0 | 1: [appendWidgetChild](../progress/src/appendWidgetChild.c "[[appendWidgetChild]]") |
+| `S_addButtonListener_ret` | 5 | 12 bytes | 0 | 1: [addButtonListener](../progress/src/addButtonListener.c "[[addButtonListener]]") |
+| `S_setHudMapObjLayout_arg0` | 5 | 84 bytes | 0 | 1: [setHudMapObjLayout](../progress/src/setHudMapObjLayout.c "[[setHudMapObjLayout]]") |
+| `S_drawWidgetMarkers_arg0` | 5 | 53 bytes | 0 | 1: [drawWidgetMarkers](../progress/src/drawWidgetMarkers.c "[[drawWidgetMarkers]]") |
+| `S_hudBarInit_arg0` | 5 | 120 bytes | 0 | 1: [hudBarInit](../src/gfx/hudBarInit.c "[[hudBarInit]]") |
+| `S_type5665` | 5 | 40 bytes | 0 | 1: [drawTeamStatusHud](../progress/src/drawTeamStatusHud.c "[[drawTeamStatusHud]]") |
+| `S_writeEntryBlock_arg0` | 5 | 724 bytes | 0 | 1: [writeEntryBlock](../progress/src/writeEntryBlock.c "[[writeEntryBlock]]") |
+| `S_loadChannelStreams_arg1` | 5 | 384 bytes | 0 | 1: [loadChannelStreams](../progress/src/loadChannelStreams.c "[[loadChannelStreams]]") |
 | `S_osRecvMesg_arg0` | 5 | 24 bytes | 0 | 1: [osRecvMesg](../src/util/osRecvMesg.c "[[osRecvMesg]]") |
 | `S_osSendMesg_arg0` | 5 | 24 bytes | 0 | 1: [osSendMesg](../src/util/osSendMesg.c "[[osSendMesg]]") |
 | `S_alLoadParam_arg2` | 5 | 20 bytes | 0 | 1: [alLoadParam](../progress/src/alLoadParam.c "[[alLoadParam]]") |
-| `S_type6322` | 5 | 16 bytes | 0 | 1: [alSynStartVoice](../progress/src/alSynStartVoice.c "[[alSynStartVoice]]") |
-| `S_type6334` | 5 | 20 bytes | 0 | 1: [alSynSetVol](../progress/src/alSynSetVol.c "[[alSynSetVol]]") |
-| `S_osPfsFileState_arg2` | 5 | 15 bytes | 0 | 1: `osPfsFileState` |
+| `S_type7082` | 5 | 16 bytes | 0 | 1: [alSynStartVoice](../progress/src/alSynStartVoice.c "[[alSynStartVoice]]") |
+| `S_type7094` | 5 | 20 bytes | 0 | 1: [alSynSetVol](../progress/src/alSynSetVol.c "[[alSynSetVol]]") |
 | `S___osDevMgrMain_arg0` | 5 | 28 bytes | 0 | 1: [\_\_osDevMgrMain](../progress/src/__osDevMgrMain.c "[[__osDevMgrMain]]") |
 | `S_osJamMesg_arg0` | 5 | 24 bytes | 0 | 1: [osJamMesg](../progress/src/osJamMesg.c "[[osJamMesg]]") |
-| `S_type1` | 4 | 80 bytes | 0 | 1: `func_80004BF0` |
-| `S_type2` | 4 | 80 bytes | 0 | 1: `func_80004BF0` |
-| `S_func_800064C4_arg3` | 4 | 4 bytes | 0 | 1: `func_800064C4` |
-| `S_func_800069E4_arg3` | 4 | 4 bytes | 0 | 1: `func_800069E4` |
-| `S_func_80006D8C_arg2` | 4 | 16 bytes | 0 | 1: `func_80006D8C` |
-| `S_type167` | 4 | 14 bytes | 0 | 1: `func_800083E0` |
-| `S_func_8000895C_arg0` | 4 | 44 bytes | 0 | 1: `func_8000895C` |
-| `S_func_8000ACA0_arg0` | 4 | 68 bytes | 0 | 1: `func_8000ACA0` |
-| `S_func_8000C66C_arg0` | 4 | 16 bytes | 0 | 1: `func_8000C66C` |
-| `S_func_80010D3C_arg0` | 4 | 64 bytes | 0 | 1: `func_80010D3C` |
-| `S_func_80010D78_arg0` | 4 | 16 bytes | 0 | 1: `func_80010D78` |
-| `S_D_8007C728` | 4 | 16 bytes | 0 | 1: `func_800118A0` |
-| `S_func_80013C30_arg0` | 4 | 76 bytes | 0 | 1: `func_80013C30` |
-| `S_D_8007E1E0` | 4 | 16 bytes | 0 | 1: `func_80013D00` |
-| `S_func_80016F08_arg0` | 4 | 20 bytes | 0 | 1: `func_80016F08` |
-| `S_func_8001800C_arg0` | 4 | 16 bytes | 0 | 1: `func_8001800C` |
-| `S_func_800181E0_arg1` | 4 | 16 bytes | 0 | 1: `func_800181E0` |
-| `S_func_80018538_arg1` | 4 | 16 bytes | 0 | 1: `func_80018538` |
-| `S_func_80018674_arg1` | 4 | 16 bytes | 0 | 1: `func_80018674` |
-| `S_func_80018674_arg2` | 4 | 16 bytes | 0 | 1: `func_80018674` |
-| `S_func_80018674_arg0` | 4 | 16 bytes | 0 | 1: `func_80018674` |
-| `S_func_800186B8_arg1` | 4 | 16 bytes | 0 | 1: `func_800186B8` |
-| `S_func_800186B8_arg2` | 4 | 16 bytes | 0 | 1: `func_800186B8` |
-| `S_func_800186B8_arg0` | 4 | 16 bytes | 0 | 1: `func_800186B8` |
-| `S_func_800186FC_arg1` | 4 | 16 bytes | 0 | 1: `func_800186FC` |
-| `S_func_800186FC_arg0` | 4 | 16 bytes | 0 | 1: `func_800186FC` |
-| `S_func_80018800_arg0` | 4 | 16 bytes | 0 | 1: `func_80018800` |
-| `S_func_800189E4_arg1` | 4 | 16 bytes | 0 | 1: `func_800189E4` |
-| `S_func_80018A18_arg0` | 4 | 16 bytes | 0 | 1: `func_80018A18` |
-| `S_func_80018A38_arg0` | 4 | 16 bytes | 0 | 1: `func_80018A38` |
-| `S_func_800194A8_arg0` | 4 | 16 bytes | 0 | 1: `func_800194A8` |
-| `S_func_800194C0_arg0` | 4 | 16 bytes | 0 | 1: `func_800194C0` |
-| `S_type1413` | 4 | 16 bytes | 0 | 1: `func_8001B544` |
-| `S_type1414` | 4 | 16 bytes | 0 | 1: `func_8001B544` |
-| `S_func_80022AAC_arg1` | 4 | 4 bytes | 0 | 1: `func_80022AAC` |
-| `S_func_800233A8_arg0` | 4 | 132 bytes | 0 | 1: `func_800233A8` |
-| `S_func_80023B9C_arg1` | 4 | 20 bytes | 0 | 1: `func_800255FC` |
-| `S_func_800257E0_arg2` | 4 | 16 bytes | 0 | 1: `func_800257E0` |
-| `S_type2007` | 4 | 23 bytes | 0 | 1: `func_800286BC` |
-| `S_D_8008A4FC` | 4 | 6 bytes | 0 | 1: `func_80028D60` |
+| `S_type1` | 4 | 80 bytes | 0 | 1: [spawnMarkerActor](../progress/src/spawnMarkerActor.c "[[spawnMarkerActor]]") |
+| `S_type2` | 4 | 80 bytes | 0 | 1: [spawnMarkerActor](../progress/src/spawnMarkerActor.c "[[spawnMarkerActor]]") |
+| `S_drawTexQuad_arg3` | 4 | 4 bytes | 0 | 1: [drawTexQuad](../progress/src/drawTexQuad.c "[[drawTexQuad]]") |
+| `S_drawTexEntryQuad_arg3` | 4 | 4 bytes | 0 | 1: [drawTexEntryQuad](../progress/src/drawTexEntryQuad.c "[[drawTexEntryQuad]]") |
+| `S_handleBulletImpact_arg2` | 4 | 16 bytes | 0 | 1: [handleBulletImpact](../progress/src/handleBulletImpact.c "[[handleBulletImpact]]") |
+| `S_type195` | 4 | 14 bytes | 0 | 1: [shatterGlassPane](../progress/src/shatterGlassPane.c "[[shatterGlassPane]]") |
+| `S_updateGlassShard_arg0` | 4 | 44 bytes | 0 | 1: [updateGlassShard](../progress/src/updateGlassShard.c "[[updateGlassShard]]") |
+| `S_applyActorMotionToLevelEntry_arg0` | 4 | 68 bytes | 0 | 1: [applyActorMotionToLevelEntry](../progress/src/applyActorMotionToLevelEntry.c "[[applyActorMotionToLevelEntry]]") |
+| `S_runRspUcodeTask_arg0` | 4 | 16 bytes | 0 | 1: [runRspUcodeTask](../progress/src/runRspUcodeTask.c "[[runRspUcodeTask]]") |
+| `S_setMatrixTranslation_arg0` | 4 | 64 bytes | 0 | 1: [setMatrixTranslation](../progress/src/setMatrixTranslation.c "[[setMatrixTranslation]]") |
+| `S_floatMtxToFixed_arg0` | 4 | 16 bytes | 0 | 1: [floatMtxToFixed](../progress/src/floatMtxToFixed.c "[[floatMtxToFixed]]") |
+| `S_D_8007C728` | 4 | 16 bytes | 0 | 1: [updateOptionsMenu](../progress/src/updateOptionsMenu.c "[[updateOptionsMenu]]") |
+| `S_gfxSetScissor_arg0` | 4 | 76 bytes | 0 | 1: [gfxSetScissor](../progress/src/gfxSetScissor.c "[[gfxSetScissor]]") |
+| `S_D_8007E1E0` | 4 | 16 bytes | 0 | 1: [initRenderContext](../progress/src/initRenderContext.c "[[initRenderContext]]") |
+| `S_gViMode` | 4 | 16 bytes | 0 | 1: [initVideoMode](../progress/src/initVideoMode.c "[[initVideoMode]]") |
+| `S_aabbOverlapXY_arg0` | 4 | 20 bytes | 0 | 1: [aabbOverlapXY](../progress/src/aabbOverlapXY.c "[[aabbOverlapXY]]") |
+| `S_projectPointToPlane_arg0` | 4 | 16 bytes | 0 | 1: [projectPointToPlane](../progress/src/projectPointToPlane.c "[[projectPointToPlane]]") |
+| `S_mtxToQuat_arg1` | 4 | 16 bytes | 0 | 1: [mtxToQuat](../progress/src/mtxToQuat.c "[[mtxToQuat]]") |
+| `S_eulerToQuat_arg1` | 4 | 16 bytes | 0 | 1: [eulerToQuat](../progress/src/eulerToQuat.c "[[eulerToQuat]]") |
+| `S_addVec4f_arg1` | 4 | 16 bytes | 0 | 1: [addVec4f](../progress/src/addVec4f.c "[[addVec4f]]") |
+| `S_addVec4f_arg2` | 4 | 16 bytes | 0 | 1: [addVec4f](../progress/src/addVec4f.c "[[addVec4f]]") |
+| `S_addVec4f_arg0` | 4 | 16 bytes | 0 | 1: [addVec4f](../progress/src/addVec4f.c "[[addVec4f]]") |
 
-The 400 most used of 818 layouts.
+The 400 most used of 832 layouts.
 
 ```c
-typedef struct S_D_800E2FB0 {
-    /* 0x00 */ s32 unk_00; /* 6 functions */
-    /* 0x04 */ s32 unk_04; /* 7 functions */
-    /* 0x08 */ struct S_D_800E2FB0 *unk_08; /* 10 functions */
-    /* 0x0C */ u8 unk_0C[0x2FF4];
-    /* 0x3000 */ struct S_func_8002858C_arg1 *unk_3000; /* 3 functions */
-    /* 0x3004 */ u8 unk_3004[0x4];
-    /* 0x3008 */ s32 unk_3008; /* 1 function */
-    /* 0x300C */ u8 unk_300C[0x4];
-    /* 0x3010 */ struct S_func_80024F20_arg0 *unk_3010; /* 1 function */
-    /* 0x3014 */ u8 unk_3014[0x14];
-    /* 0x3028 */ s32 unk_3028; /* 4 functions */
-    /* 0x302C */ u8 unk_302C[0x38];
-    /* 0x3064 */ s32 unk_3064; /* 1 function */
-    /* 0x3068 */ s32 unk_3068; /* 4 functions */
-    /* 0x306C */ f32 unk_306C; /* 12 functions */
-    /* 0x3070 */ u16 unk_3070; /* 1 function */
-    /* 0x3072 */ s8 unk_3072; /* 1 function */
-    /* 0x3073 */ s8 unk_3073; /* 1 function */
-    /* 0x3074 */ u8 unk_3074; /* 1 function */
-    /* 0x3075 */ u8 unk_3075[0x13];
-    /* 0x3088 */ s32 unk_3088; /* 1 function */
-    /* 0x308C */ s8 unk_308C; /* 1 function */
-    /* 0x308D */ s8 unk_308D; /* 1 function */
-    /* 0x308E */ s8 unk_308E; /* 1 function */
-    /* 0x308F */ s8 unk_308F; /* 1 function */
-    /* 0x3090 */ s8 unk_3090; /* 1 function */
-    /* 0x3091 */ s8 unk_3091; /* 1 function */
-    /* 0x3092 */ u8 unk_3092[0x2];
-    /* 0x3094 */ s32 unk_3094; /* 1 function */
-    /* 0x3098 */ s32 unk_3098; /* 1 function */
-    /* 0x309C */ u8 unk_309C[0x64];
-    /* 0x3100 */ struct S_D_800E2FB0_3100 *unk_3100; /* 23 functions */
-    /* 0x3104 */ struct S_D_800E2FB0_3104 *unk_3104; /* 1 function */
-    /* 0x3108 */ struct S_D_800E2FB0_3108 *unk_3108; /* 6 functions */
-    /* 0x310C */ struct S_D_800E2FB0_310C *unk_310C; /* 2 functions */
-    /* 0x3110 */ s32 unk_3110; /* 3 functions */
-    /* 0x3114 */ s32 unk_3114; /* 3 functions */
-    /* 0x3118 */ s32 unk_3118; /* 2 functions */
-    /* 0x311C */ u8 unk_311C[0xB4];
-    /* 0x31D0 */ s32 unk_31D0; /* 2 functions */
-    /* 0x31D4 */ s32 unk_31D4; /* 2 functions */
-    /* 0x31D8 */ s32 unk_31D8; /* 2 functions */
-    /* 0x31DC */ f32 unk_31DC; /* 2 functions */
-    /* 0x31E0 */ struct S_func_80024F20_arg0 *unk_31E0; /* 1 function */
-    /* 0x31E4 */ u8 unk_31E4[0x10];
-    /* 0x31F4 */ f32 unk_31F4; /* 2 functions */
-    /* 0x31F8 */ u8 unk_31F8[0x4C];
-    /* 0x3244 */ struct S_D_800E2FB0 *unk_3244; /* 3 functions */
-    /* 0x3248 */ f32 unk_3248; /* 46 functions */
-    /* 0x324C */ u8 unk_324C[0x2024];
-    /* 0x5270 */ s32 unk_5270; /* 4 functions */
-    /* 0x5274 */ s32 unk_5274; /* 2 functions */
-    /* 0x5278 */ s32 unk_5278; /* 2 functions */
-    /* 0x527C */ u8 unk_527C[0x1B4];
-    /* 0x5430 */ s32 unk_5430; /* 1 function */
-    /* 0x5434 */ s32 unk_5434; /* 2 functions */
-    /* 0x5438 */ s32 unk_5438; /* 1 function */
-    /* 0x543C */ s32 unk_543C; /* 1 function */
-    /* 0x5440 */ s32 unk_5440; /* 1 function */
-    /* 0x5444 */ s32 unk_5444; /* 1 function */
-    /* 0x5448 */ u8 unk_5448[0x18];
-    /* 0x5460 */ s8 unk_5460; /* 1 function */
-    /* 0x5461 */ u8 unk_5461[0xF];
-    /* 0x5470 */ s32 unk_5470; /* 1 function */
-    /* 0x5474 */ s32 unk_5474; /* 1 function */
-    /* 0x5478 */ u8 unk_5478[0xC0];
-    /* 0x5538 */ struct S_D_0007E310 *unk_5538; /* 2 functions */
-    /* 0x553C */ u8 unk_553C[0x4];
-    /* 0x5540 */ s32 unk_5540; /* 1 function */
-    /* 0x5544 */ s32 unk_5544; /* 1 function */
-    /* 0x5548 */ u8 unk_5548[0x38];
-    /* 0x5580 */ struct S_D_800E2FB0_5580 *unk_5580; /* 1 function */
-    /* 0x5584 */ s32 unk_5584; /* 1 function */
-    /* 0x5588 */ u8 unk_5588[0x34];
-    /* 0x55BC */ s16 unk_55BC; /* 1 function */
-    /* 0x55BE */ s16 unk_55BE; /* 1 function */
-    /* 0x55C0 */ s32 unk_55C0; /* 2 functions */
-    /* 0x55C4 */ u8 unk_55C4[0x14];
-    /* 0x55D8 */ u16 unk_55D8; /* 3 functions */
-    /* 0x55DA */ s8 unk_55DA; /* 3 functions */
-    /* 0x55DB */ s8 unk_55DB; /* 3 functions */
-    /* 0x55DC */ u8 unk_55DC; /* 2 functions */
-    /* 0x55DD */ u8 unk_55DD[0x13];
-    /* 0x55F0 */ s32 unk_55F0; /* 2 functions */
-    /* 0x55F4 */ s32 unk_55F4; /* 1 function */
-    /* 0x55F8 */ struct S_func_800689B0_arg0 *unk_55F8; /* 3 functions */
-    /* 0x55FC */ u8 unk_55FC[0xC];
-    /* 0x5608 */ struct S_D_800E2FB0_5608 *unk_5608; /* 2 functions */
-    /* 0x560C */ struct S_D_800E2FB0_560C *unk_560C; /* 2 functions */
-    /* 0x5610 */ struct S_D_800E2FB0_5610 *unk_5610; /* 2 functions */
-    /* 0x5614 */ s32 unk_5614; /* 2 functions */
-    /* 0x5618 */ struct S_D_800E2FB0_5618 *unk_5618; /* 2 functions */
-    /* 0x561C */ s32 unk_561C; /* 2 functions */
-    /* 0x5620 */ s32 unk_5620; /* 1 function */
-    /* 0x5624 */ struct S_func_80006D8C_arg3 *unk_5624; /* 2 functions */
-    /* 0x5628 */ u8 unk_5628[0x1B0];
-    /* 0x57D8 */ struct S_D_800E2FB0_57D8 *unk_57D8; /* 3 functions */
-    /* 0x57DC */ u8 unk_57DC[0xC14];
-    /* 0x63F0 */ s32 unk_63F0; /* 6 functions; 2 read it as s8 */
-    /* 0x63F4 */ s32 unk_63F4; /* 6 functions; 2 read it as s8; also s8 at 0x63F5; also s8 at 0x63F6 */
-    /* 0x63F8 */ s32 unk_63F8; /* 6 functions */
-    /* 0x63FC */ s32 unk_63FC; /* 6 functions */
-    /* 0x6400 */ u8 unk_6400[0x18];
-    /* 0x6418 */ s8 unk_6418; /* 2 functions */
-    /* 0x6419 */ u8 unk_6419[0x13];
-    /* 0x642C */ s32 unk_642C; /* 4 functions */
-    /* 0x6430 */ struct S_func_8001A5C0_arg0 *unk_6430; /* 3 functions */
-    /* 0x6434 */ s32 unk_6434; /* 5 functions */
-    /* 0x6438 */ u8 unk_6438[0x4];
-    /* 0x643C */ s32 unk_643C; /* 2 functions */
-    /* 0x6440 */ struct S_func_80006D8C_arg3 *unk_6440; /* 25 functions */
-    /* 0x6444 */ s32 unk_6444; /* 1 function */
-    /* 0x6448 */ u8 unk_6448[0xC0];
-    /* 0x6508 */ s32 unk_6508; /* 15 functions */
-    /* 0x650C */ s32 unk_650C; /* 7 functions */
-    /* 0x6510 */ struct S_func_80006D8C_arg3 *unk_6510; /* 4 functions */
-    /* 0x6514 */ u8 unk_6514[0xCC];
-    /* 0x65E0 */ struct S_func_8002DB54_arg0 *unk_65E0; /* 1 function */
-    /* 0x65E4 */ u8 unk_65E4[0xC4];
-    /* 0x66A8 */ s32 unk_66A8; /* 1 function */
-    /* 0x66AC */ u8 unk_66AC[0x274];
-    /* 0x6920 */ s32 unk_6920; /* 2 functions */
-    /* 0x6924 */ u8 unk_6924[0x3C];
-    /* 0x6960 */ s32 unk_6960; /* 13 functions */
-    /* 0x6964 */ u8 unk_6964[0x1C];
-    /* 0x6980 */ s32 unk_6980; /* 3 functions */
-    /* 0x6984 */ struct S_func_8000CEB8_arg0 *unk_6984; /* 6 functions */
-    /* 0x6988 */ f32 unk_6988; /* 2 functions */
-    /* 0x698C */ s16 unk_698C; /* 2 functions */
-    /* 0x698E */ s16 unk_698E; /* 4 functions */
-    /* 0x6990 */ s16 unk_6990; /* 3 functions */
-    /* 0x6992 */ u8 unk_6992[0x2];
-    /* 0x6994 */ f32 unk_6994; /* 1 function */
-    /* 0x6998 */ f32 unk_6998; /* 1 function */
-    /* 0x699C */ f32 unk_699C; /* 1 function */
-    /* 0x69A0 */ u8 unk_69A0[0x6E0];
-    /* 0x7080 */ s32 unk_7080; /* 2 functions */
-    /* 0x7084 */ s32 unk_7084; /* 2 functions */
-    /* 0x7088 */ struct S_func_80023B9C_arg1 *unk_7088; /* 2 functions */
-    /* 0x708C */ u8 unk_708C[0xBF4];
-    /* 0x7C80 */ s32 unk_7C80; /* 2 functions */
-    /* 0x7C84 */ s32 unk_7C84; /* 4 functions */
-    /* 0x7C88 */ s32 unk_7C88; /* 1 function */
-    /* 0x7C8C */ s8 unk_7C8C; /* 1 function */
-    /* 0x7C8D */ s8 unk_7C8D; /* 1 function */
-    /* 0x7C8E */ s8 unk_7C8E; /* 1 function */
-    /* 0x7C8F */ s8 unk_7C8F; /* 1 function */
-    /* 0x7C90 */ s8 unk_7C90; /* 1 function */
-    /* 0x7C91 */ s8 unk_7C91; /* 1 function */
-    /* 0x7C92 */ u8 unk_7C92[0x2];
-    /* 0x7C94 */ s32 unk_7C94; /* 1 function */
-    /* 0x7C98 */ s32 unk_7C98; /* 1 function */
-    /* 0x7C9C */ u8 unk_7C9C[0x60];
-    /* 0x7CFC */ struct S_func_80005460_ret *unk_7CFC; /* 46 functions */
-    /* 0x7D00 */ struct S_func_800146E4_arg0 *unk_7D00; /* 2 functions */
-    /* 0x7D04 */ s32 unk_7D04; /* 1 function; 1 read it as s8; also u8 at 0x7D05; also u8 at 0x7D06; also u8 at 0x7D07 */
-    /* 0x7D08 */ struct S_D_800E2FB0_7D08 *unk_7D08; /* 3 functions */
-    /* 0x7D0C */ u8 unk_7D0C; /* 4 functions */
-    /* 0x7D0D */ u8 unk_7D0D; /* 4 functions */
-    /* 0x7D0E */ u8 unk_7D0E; /* 4 functions */
-    /* 0x7D0F */ u8 unk_7D0F; /* 3 functions */
-    /* 0x7D10 */ u8 unk_7D10[0x18];
-    /* 0x7D28 */ struct S_func_8001BFD0_ret *unk_7D28; /* 3 functions */
-    /* 0x7D2C */ u8 unk_7D2C[0x102C];
-    /* 0x8D58 */ s32 unk_8D58; /* 2 functions */
-    /* 0x8D5C */ s32 unk_8D5C; /* 3 functions */
-} S_D_800E2FB0; /* at least 0x8D60 bytes */
-```
-
-```c
-typedef struct S_func_80006D8C_arg3 {
-    /* 0x00 */ f32 unk_00; /* 56 functions; also u8 at 0x3 */
-    /* 0x04 */ f32 unk_04; /* 55 functions */
-    /* 0x08 */ f32 unk_08; /* 52 functions */
+typedef struct S_handleBulletImpact_arg3 {
+    /* 0x00 */ f32 unk_00; /* 59 functions; also u8 at 0x3 */
+    /* 0x04 */ f32 unk_04; /* 58 functions */
+    /* 0x08 */ f32 unk_08; /* 56 functions */
     /* 0x0C */ f32 unk_0C; /* 1 function */
     /* 0x10 */ f32 unk_10; /* 1 function */
     /* 0x14 */ f32 unk_14; /* 3 functions */
-    /* 0x18 */ struct S_func_80024F4C_arg1 *unk_18; /* 17 functions */
+    /* 0x18 */ struct S_flagNearbyEntities_arg1 *unk_18; /* 17 functions */
     /* 0x1C */ f32 unk_1C; /* 6 functions */
     /* 0x20 */ f32 unk_20; /* 6 functions */
     /* 0x24 */ f32 unk_24; /* 5 functions */
     /* 0x28 */ f32 unk_28; /* 6 functions */
     /* 0x2C */ f32 unk_2C; /* 4 functions */
     /* 0x30 */ f32 unk_30; /* 4 functions */
-    /* 0x34 */ f32 unk_34; /* 8 functions */
+    /* 0x34 */ f32 unk_34; /* 9 functions */
     /* 0x38 */ u8 unk_38[0x40];
-    /* 0x78 */ struct S_func_80006D8C_arg3_78 *unk_78; /* 3 functions */
+    /* 0x78 */ struct S_handleBulletImpact_arg3_78 *unk_78; /* 3 functions */
     /* 0x7C */ s32 unk_7C; /* 2 functions */
     /* 0x80 */ s32 unk_80; /* 11 functions */
     /* 0x84 */ s32 unk_84; /* 2 functions */
@@ -615,8 +444,8 @@ typedef struct S_func_80006D8C_arg3 {
     /* 0x94 */ s32 unk_94; /* 4 functions */
     /* 0x98 */ s32 unk_98; /* 1 function */
     /* 0x9C */ f32 unk_9C; /* 1 function */
-    /* 0xA0 */ struct S_func_80006D8C_arg3_A0 *unk_A0; /* 4 functions */
-    /* 0xA4 */ struct S_D_8007E6B0 *unk_A4; /* 4 functions; 2 read it as f32 */
+    /* 0xA0 */ struct S_handleBulletImpact_arg3_A0 *unk_A0; /* 4 functions */
+    /* 0xA4 */ struct S_gActorEntries *unk_A4; /* 5 functions; 2 read it as f32 */
     /* 0xA8 */ s32 unk_A8; /* 2 functions */
     /* 0xAC */ f32 unk_AC; /* 3 functions */
     /* 0xB0 */ s32 unk_B0; /* 2 functions */
@@ -637,12 +466,12 @@ typedef struct S_func_80006D8C_arg3 {
     /* 0x108 */ s32 unk_108; /* 1 function */
     /* 0x10C */ f32 unk_10C; /* 4 functions */
     /* 0x110 */ s32 unk_110; /* 11 functions */
-    /* 0x114 */ struct S_func_8002FD54_ret *unk_114; /* 7 functions */
+    /* 0x114 */ struct S_snapActorToFloor_ret *unk_114; /* 9 functions */
     /* 0x118 */ s32 unk_118; /* 1 function */
     /* 0x11C */ s32 unk_11C; /* 2 functions */
     /* 0x120 */ u8 unk_120[0x8];
     /* 0x128 */ s32 unk_128; /* 1 function */
-    /* 0x12C */ struct S_func_80024528_arg0 *unk_12C; /* 8 functions */
+    /* 0x12C */ struct S_findRoomAtPoint_arg0 *unk_12C; /* 8 functions */
     /* 0x130 */ u8 unk_130[0x2C];
     /* 0x15C */ f32 unk_15C; /* 2 functions */
     /* 0x160 */ f32 unk_160; /* 2 functions */
@@ -659,13 +488,13 @@ typedef struct S_func_80006D8C_arg3 {
     /* 0x194 */ f32 unk_194; /* 1 function */
     /* 0x198 */ u8 unk_198[0x8];
     /* 0x1A0 */ s32 unk_1A0; /* 1 function */
-    /* 0x1A4 */ struct S_func_80006D8C_arg3 *unk_1A4; /* 5 functions */
+    /* 0x1A4 */ struct S_handleBulletImpact_arg3 *unk_1A4; /* 5 functions */
     /* 0x1A8 */ s32 unk_1A8; /* 1 function */
     /* 0x1AC */ f32 unk_1AC; /* 1 function */
     /* 0x1B0 */ f32 unk_1B0; /* 1 function */
     /* 0x1B4 */ s32 unk_1B4; /* 2 functions */
     /* 0x1B8 */ u8 unk_1B8[0x108];
-    /* 0x2C0 */ struct S_func_80006D8C_arg3 *unk_2C0; /* 32 functions */
+    /* 0x2C0 */ struct S_handleBulletImpact_arg3 *unk_2C0; /* 32 functions */
     /* 0x2C4 */ s32 unk_2C4; /* 13 functions */
     /* 0x2C8 */ s32 unk_2C8; /* 9 functions */
     /* 0x2CC */ u8 unk_2CC[0x4];
@@ -685,31 +514,31 @@ typedef struct S_func_80006D8C_arg3 {
     /* 0x708 */ f32 unk_708; /* 10 functions */
     /* 0x70C */ f32 unk_70C; /* 10 functions */
     /* 0x710 */ f32 unk_710; /* 3 functions */
-    /* 0x714 */ f32 unk_714; /* 2 functions */
-    /* 0x718 */ f32 unk_718; /* 2 functions */
-    /* 0x71C */ f32 unk_71C; /* 2 functions */
+    /* 0x714 */ f32 unk_714; /* 4 functions */
+    /* 0x718 */ f32 unk_718; /* 4 functions */
+    /* 0x71C */ f32 unk_71C; /* 4 functions */
     /* 0x720 */ f32 unk_720; /* 3 functions */
-    /* 0x724 */ struct S_func_8004A364_arg0 *unk_724; /* 5 functions */
+    /* 0x724 */ struct S_getSegmentEndpoints_arg0 *unk_724; /* 5 functions */
     /* 0x728 */ f32 unk_728; /* 3 functions */
     /* 0x72C */ f32 unk_72C; /* 3 functions */
     /* 0x730 */ f32 unk_730; /* 3 functions */
     /* 0x734 */ s32 unk_734; /* 3 functions */
-    /* 0x738 */ struct S_func_8002E2DC_arg0 *unk_738; /* 6 functions */
+    /* 0x738 */ struct S_freeObjBaseTexture_arg0 *unk_738; /* 6 functions */
     /* 0x73C */ u8 unk_73C[0x4];
     /* 0x740 */ s32 unk_740; /* 1 function */
     /* 0x744 */ s16 unk_744; /* 2 functions */
     /* 0x746 */ s16 unk_746; /* 2 functions */
-    /* 0x748 */ s32 unk_748; /* 21 functions */
+    /* 0x748 */ s32 unk_748; /* 22 functions */
     /* 0x74C */ s32 unk_74C; /* 20 functions */
     /* 0x750 */ u8 unk_750[0x8];
-    /* 0x758 */ s32 unk_758; /* 27 functions */
+    /* 0x758 */ s32 unk_758; /* 28 functions */
     /* 0x75C */ f32 unk_75C; /* 12 functions */
     /* 0x760 */ s32 unk_760; /* 6 functions */
-    /* 0x764 */ s32 unk_764; /* 35 functions */
+    /* 0x764 */ s32 unk_764; /* 36 functions */
     /* 0x768 */ s32 unk_768; /* 5 functions */
     /* 0x76C */ s32 unk_76C; /* 5 functions */
     /* 0x770 */ s32 unk_770; /* 5 functions */
-    /* 0x774 */ f32 unk_774; /* 1 function */
+    /* 0x774 */ f32 unk_774; /* 3 functions */
     /* 0x778 */ s32 unk_778; /* 9 functions */
     /* 0x77C */ s32 unk_77C; /* 2 functions */
     /* 0x780 */ s32 unk_780; /* 1 function */
@@ -726,28 +555,28 @@ typedef struct S_func_80006D8C_arg3 {
     /* 0x7AC */ s32 unk_7AC; /* 2 functions */
     /* 0x7B0 */ u8 unk_7B0[0x4];
     /* 0x7B4 */ s32 unk_7B4; /* 1 function */
-    /* 0x7B8 */ s32 unk_7B8; /* 2 functions */
-    /* 0x7BC */ struct S_func_80006D8C_arg3 *unk_7BC; /* 6 functions */
+    /* 0x7B8 */ s32 unk_7B8; /* 4 functions */
+    /* 0x7BC */ struct S_handleBulletImpact_arg3 *unk_7BC; /* 6 functions */
     /* 0x7C0 */ u8 unk_7C0[0x12C];
     /* 0x8EC */ s32 unk_8EC; /* 1 function; also u8 at 0x8ED; also u8 at 0x8EF */
     /* 0x8F0 */ s32 unk_8F0; /* 1 function */
-    /* 0x8F4 */ struct S_func_80007CD0_arg1 *unk_8F4; /* 6 functions */
+    /* 0x8F4 */ struct S_applyHitDamage_arg1 *unk_8F4; /* 7 functions */
     /* 0x8F8 */ s32 unk_8F8; /* 1 function */
     /* 0x8FC */ s32 unk_8FC; /* 1 function */
-    /* 0x900 */ struct S_func_80039EF8_arg0 *unk_900; /* 2 functions */
+    /* 0x900 */ struct S_fillWeaponSlots_arg0 *unk_900; /* 2 functions */
     /* 0x904 */ s32 unk_904; /* 1 function */
     /* 0x908 */ s32 unk_908; /* 1 function */
     /* 0x90C */ s32 unk_90C; /* 1 function */
     /* 0x910 */ s32 unk_910; /* 1 function */
     /* 0x914 */ s32 unk_914; /* 1 function */
     /* 0x918 */ s32 unk_918; /* 1 function */
-    /* 0x91C */ s32 unk_91C; /* 8 functions */
-    /* 0x920 */ struct S_func_80006D8C_arg3 *unk_920; /* 3 functions */
+    /* 0x91C */ s32 unk_91C; /* 12 functions */
+    /* 0x920 */ struct S_handleBulletImpact_arg3 *unk_920; /* 3 functions */
     /* 0x924 */ f32 unk_924; /* 20 functions */
     /* 0x928 */ f32 unk_928; /* 18 functions */
     /* 0x92C */ f32 unk_92C; /* 8 functions */
     /* 0x930 */ f32 unk_930; /* 1 function */
-    /* 0x934 */ struct S_func_80006D8C_arg3 *unk_934; /* 4 functions */
+    /* 0x934 */ struct S_handleBulletImpact_arg3 *unk_934; /* 4 functions */
     /* 0x938 */ s32 unk_938; /* 4 functions */
     /* 0x93C */ s32 unk_93C; /* 3 functions */
     /* 0x940 */ f32 unk_940; /* 2 functions */
@@ -759,45 +588,45 @@ typedef struct S_func_80006D8C_arg3 {
     /* 0x958 */ f32 unk_958; /* 1 function */
     /* 0x95C */ f32 unk_95C; /* 1 function */
     /* 0x960 */ f32 unk_960; /* 1 function */
-} S_func_80006D8C_arg3; /* at least 0x964 bytes */
+} S_handleBulletImpact_arg3; /* at least 0x964 bytes */
 ```
 
 ```c
-typedef struct S_D_8007E6A0_0 {
+typedef struct S_gCurLevel_0 {
     /* 0x00 */ s32 unk_00; /* 3 functions */
     /* 0x04 */ s32 unk_04; /* 4 functions */
     /* 0x08 */ s32 unk_08; /* 3 functions */
     /* 0x0C */ s32 unk_0C; /* 3 functions */
     /* 0x10 */ s32 unk_10; /* 4 functions */
-    /* 0x14 */ struct S_func_800083E0_arg0 *unk_14; /* 16 functions */
+    /* 0x14 */ struct S_shatterGlassPane_arg0 *unk_14; /* 16 functions */
     /* 0x18 */ s32 unk_18; /* 7 functions */
-    /* 0x1C */ struct S_func_80024F4C_arg1 *unk_1C; /* 20 functions */
+    /* 0x1C */ struct S_flagNearbyEntities_arg1 *unk_1C; /* 20 functions */
     /* 0x20 */ s32 unk_20; /* 6 functions */
-    /* 0x24 */ struct S_func_80024F20_arg0 *unk_24; /* 14 functions */
+    /* 0x24 */ struct S_getPortalNeighbor_arg0 *unk_24; /* 14 functions */
     /* 0x28 */ s32 unk_28; /* 1 function */
-    /* 0x2C */ struct S_type1711 *unk_2C; /* 2 functions */
+    /* 0x2C */ struct S_type2025 *unk_2C; /* 2 functions */
     /* 0x30 */ u8 unk_30[0x4];
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 9 functions */
-    /* 0x3C */ struct S_func_80017018_arg0 *unk_3C; /* 10 functions */
+    /* 0x3C */ struct S_pointInBoxXY_arg0 *unk_3C; /* 10 functions */
     /* 0x40 */ s32 unk_40; /* 2 functions */
-    /* 0x44 */ struct S_type1799 *unk_44; /* 4 functions */
+    /* 0x44 */ struct S_type2149 *unk_44; /* 4 functions */
     /* 0x48 */ s32 unk_48; /* 4 functions */
-    /* 0x4C */ struct S_func_8004A364_arg0 *unk_4C; /* 5 functions */
+    /* 0x4C */ struct S_getSegmentEndpoints_arg0 *unk_4C; /* 5 functions */
     /* 0x50 */ s32 unk_50; /* 9 functions */
-    /* 0x54 */ struct S_func_80024528_arg1 *unk_54; /* 9 functions */
-    /* 0x58 */ struct S_type302 *unk_58; /* 3 functions */
+    /* 0x54 */ struct S_findRoomAtPoint_arg1 *unk_54; /* 9 functions */
+    /* 0x58 */ struct S_type332 *unk_58; /* 3 functions */
     /* 0x5C */ s32 unk_5C; /* 1 function */
-    /* 0x60 */ struct S_type1898 *unk_60; /* 3 functions */
-    /* 0x64 */ struct S_func_80026508_ret *unk_64; /* 8 functions */
-    /* 0x68 */ struct S_func_80025BB0_ret *unk_68; /* 11 functions */
-} S_D_8007E6A0_0; /* at least 0x6C bytes */
+    /* 0x60 */ struct S_type2258 *unk_60; /* 3 functions */
+    /* 0x64 */ struct S_raycastLevelTri_ret *unk_64; /* 8 functions */
+    /* 0x68 */ struct S_getSurfaceNormal_ret *unk_68; /* 11 functions */
+} S_gCurLevel_0; /* at least 0x6C bytes */
 ```
 
 ```c
-typedef struct S_func_80005460_ret {
-    /* 0x00 */ s32 unk_00; /* 45 functions */
-    /* 0x04 */ struct S_D_0007E310 *unk_04; /* 45 functions */
+typedef struct S_gGfxPool {
+    /* 0x00 */ s32 unk_00; /* 46 functions */
+    /* 0x04 */ struct S_D_0007E310 *unk_04; /* 46 functions */
     /* 0x08 */ s32 unk_08; /* 26 functions */
     /* 0x0C */ struct S_D_0007E310 *unk_0C; /* 26 functions */
     /* 0x10 */ s32 unk_10; /* 17 functions */
@@ -834,13 +663,13 @@ typedef struct S_func_80005460_ret {
     /* 0x8C */ s32 unk_8C; /* 1 function */
     /* 0x90 */ s32 unk_90; /* 1 function */
     /* 0x94 */ s32 unk_94; /* 1 function */
-} S_func_80005460_ret; /* at least 0x98 bytes */
+} S_gGfxPool; /* at least 0x98 bytes */
 ```
 
 ```c
-typedef struct S_func_80066574_arg0 {
+typedef struct S_seqChannelPlayNote_arg0 {
     /* 0x00 */ s32 unk_00; /* 5 functions */
-    /* 0x04 */ struct S_func_80066574_arg0_4 *unk_04; /* 7 functions */
+    /* 0x04 */ struct S_seqChannelPlayNote_arg0_4 *unk_04; /* 7 functions */
     /* 0x08 */ s32 unk_08; /* 3 functions */
     /* 0x0C */ s32 unk_0C; /* 7 functions */
     /* 0x10 */ s32 unk_10; /* 4 functions */
@@ -852,8 +681,8 @@ typedef struct S_func_80066574_arg0 {
     /* 0x28 */ f32 unk_28; /* 1 function */
     /* 0x2C */ f32 unk_2C; /* 2 functions */
     /* 0x30 */ f32 unk_30; /* 2 functions */
-    /* 0x34 */ struct S_func_80066574_arg0_88 *unk_34; /* 4 functions */
-    /* 0x38 */ struct S_func_80066574_arg0_8C *unk_38; /* 4 functions */
+    /* 0x34 */ struct S_seqChannelPlayNote_arg0_88 *unk_34; /* 4 functions */
+    /* 0x38 */ struct S_seqChannelPlayNote_arg0_8C *unk_38; /* 4 functions */
     /* 0x3C */ s32 unk_3C; /* 4 functions */
     /* 0x40 */ s32 unk_40; /* 6 functions */
     /* 0x44 */ s32 unk_44; /* 15 functions */
@@ -868,13 +697,13 @@ typedef struct S_func_80066574_arg0 {
     /* 0x68 */ f32 unk_68; /* 1 function */
     /* 0x6C */ f32 unk_6C; /* 1 function */
     /* 0x70 */ f32 unk_70; /* 1 function */
-    /* 0x74 */ struct S_func_800678A8_arg0 *unk_74; /* 7 functions */
-    /* 0x78 */ struct S_func_80066574_arg0_78 *unk_78; /* 7 functions */
-    /* 0x7C */ struct S_func_80066574_arg0_7C *unk_7C; /* 2 functions */
-    /* 0x80 */ struct S_func_80066574_arg0_4 *unk_80; /* 1 function */
-    /* 0x84 */ struct S_func_80066574_arg0_84 *unk_84; /* 1 function */
-    /* 0x88 */ struct S_func_80066574_arg0_88 *unk_88; /* 1 function */
-    /* 0x8C */ struct S_func_80066574_arg0_8C *unk_8C; /* 1 function */
+    /* 0x74 */ struct S_allocSeqVoice_arg0 *unk_74; /* 7 functions */
+    /* 0x78 */ struct S_seqChannelPlayNote_arg0_78 *unk_78; /* 7 functions */
+    /* 0x7C */ struct S_seqChannelPlayNote_arg0_7C *unk_7C; /* 2 functions */
+    /* 0x80 */ struct S_seqChannelPlayNote_arg0_4 *unk_80; /* 1 function */
+    /* 0x84 */ struct S_seqChannelPlayNote_arg0_84 *unk_84; /* 1 function */
+    /* 0x88 */ struct S_seqChannelPlayNote_arg0_88 *unk_88; /* 1 function */
+    /* 0x8C */ struct S_seqChannelPlayNote_arg0_8C *unk_8C; /* 1 function */
     /* 0x90 */ f32 unk_90; /* 1 function */
     /* 0x94 */ s32 unk_94; /* 3 functions */
     /* 0x98 */ s16 unk_98; /* 1 function */
@@ -931,27 +760,126 @@ typedef struct S_func_80066574_arg0 {
     /* 0xDA */ u8 unk_DA; /* 2 functions */
     /* 0xDB */ u8 unk_DB[0x1];
     /* 0xDC */ f32 unk_DC; /* 1 function */
-} S_func_80066574_arg0; /* at least 0xE0 bytes */
+} S_seqChannelPlayNote_arg0; /* at least 0xE0 bytes */
 ```
 
 ```c
-typedef struct S_func_8003E9C4_arg1 {
-    /* 0x00 */ f32 unk_00; /* 13 functions */
-    /* 0x04 */ f32 unk_04; /* 13 functions */
-    /* 0x08 */ f32 unk_08; /* 7 functions */
-    /* 0x0C */ s32 unk_0C; /* 7 functions */
-    /* 0x10 */ s32 unk_10; /* 7 functions */
-    /* 0x14 */ s32 unk_14; /* 5 functions */
-    /* 0x18 */ s32 unk_18; /* 4 functions */
+typedef struct S_findPointFlagMask_arg0 {
+    /* 0x00 */ f32 unk_00; /* 16 functions */
+    /* 0x04 */ f32 unk_04; /* 16 functions */
+    /* 0x08 */ f32 unk_08; /* 10 functions */
+    /* 0x0C */ s32 unk_0C; /* 9 functions */
+    /* 0x10 */ s32 unk_10; /* 9 functions */
+    /* 0x14 */ s32 unk_14; /* 6 functions */
+    /* 0x18 */ s32 unk_18; /* 5 functions */
     /* 0x1C */ s32 unk_1C; /* 1 function */
-    /* 0x20 */ struct S_func_8003E9C4_arg1 *unk_20; /* 5 functions */
-    /* 0x24 */ struct S_func_8003E9C4_arg1 *unk_24; /* 3 functions */
-    /* 0x28 */ struct S_func_8004A6F4_arg3 *unk_28; /* 11 functions */
-} S_func_8003E9C4_arg1; /* at least 0x2C bytes */
+    /* 0x20 */ struct S_findPointFlagMask_arg0 *unk_20; /* 7 functions */
+    /* 0x24 */ struct S_findPointFlagMask_arg0 *unk_24; /* 3 functions */
+    /* 0x28 */ struct S_setHudPanelMapFromObj_arg3 *unk_28; /* 14 functions */
+} S_findPointFlagMask_arg0; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_8001A688_arg0 {
+typedef struct S_gViewports {
+    /* 0x00 */ s32 unk_00; /* 3 functions */
+    /* 0x04 */ s16 unk_04; /* 3 functions */
+    /* 0x06 */ s16 unk_06; /* 3 functions */
+    /* 0x08 */ s32 unk_08; /* 2 functions */
+    /* 0x0C */ u8 unk_0C[0x14];
+    /* 0x20 */ f32 unk_20; /* 4 functions */
+    /* 0x24 */ f32 unk_24; /* 4 functions */
+    /* 0x28 */ u8 unk_28[0x4];
+    /* 0x2C */ f32 unk_2C; /* 4 functions */
+    /* 0x30 */ f32 unk_30; /* 4 functions */
+    /* 0x34 */ u8 unk_34[0x4];
+    /* 0x38 */ f32 unk_38; /* 6 functions */
+    /* 0x3C */ f32 unk_3C; /* 7 functions */
+    /* 0x40 */ s32 unk_40; /* 1 function */
+    /* 0x44 */ f32 unk_44; /* 6 functions */
+    /* 0x48 */ f32 unk_48; /* 6 functions */
+    /* 0x4C */ s32 unk_4C; /* 1 function */
+    /* 0x50 */ u8 unk_50; /* 3 functions */
+    /* 0x51 */ u8 unk_51; /* 3 functions */
+    /* 0x52 */ u8 unk_52; /* 3 functions */
+    /* 0x53 */ u8 unk_53; /* 2 functions */
+    /* 0x54 */ u8 unk_54[0x40];
+    /* 0x94 */ u16 unk_94; /* 1 function */
+    /* 0x96 */ u8 unk_96[0x2];
+    /* 0x98 */ s32 unk_98; /* 1 function */
+    /* 0x9C */ f32 unk_9C; /* 2 functions */
+    /* 0xA0 */ f32 unk_A0; /* 4 functions */
+    /* 0xA4 */ s32 unk_A4; /* 1 function */
+    /* 0xA8 */ f32 unk_A8; /* 4 functions */
+    /* 0xAC */ f32 unk_AC; /* 4 functions */
+    /* 0xB0 */ f32 unk_B0; /* 3 functions */
+    /* 0xB4 */ f32 unk_B4; /* 3 functions */
+    /* 0xB8 */ struct S_setCameraWordAtB8_arg1 *unk_B8; /* 3 functions */
+} S_gViewports; /* at least 0xBC bytes */
+```
+
+```c
+typedef struct S_gTeamLists {
+    /* 0x00 */ struct S_handleBulletImpact_arg3 *unk_00; /* 24 functions */
+    /* 0x04 */ u8 unk_04[0xC4];
+    /* 0xC8 */ s32 unk_C8; /* 5 functions */
+    /* 0xCC */ s32 unk_CC; /* 2 functions */
+    /* 0xD0 */ u8 unk_D0[0xD0];
+    /* 0x1A0 */ struct S_announceSlotTeamStatus_arg0 *unk_1A0; /* 1 function */
+    /* 0x1A4 */ u8 unk_1A4[0xC4];
+    /* 0x268 */ s32 unk_268; /* 1 function */
+} S_gTeamLists; /* at least 0x26C bytes */
+```
+
+```c
+typedef struct S_gAudioSynth {
+    /* 0x00 */ struct S_D_800BB250 *unk_00; /* 5 functions */
+    /* 0x04 */ struct S_alUnlink_arg0 *unk_04; /* 3 functions */
+    /* 0x08 */ s32 unk_08; /* 2 functions */
+    /* 0x0C */ struct S_gAudioSynth_C *unk_0C; /* 3 functions */
+    /* 0x10 */ s32 unk_10; /* 2 functions */
+    /* 0x14 */ struct S_alUnlink_arg0 *unk_14; /* 4 functions */
+    /* 0x18 */ s32 unk_18; /* 2 functions */
+    /* 0x1C */ s32 unk_1C; /* 10 functions */
+    /* 0x20 */ s32 unk_20; /* 5 functions */
+    /* 0x24 */ s32 unk_24; /* 2 functions */
+    /* 0x28 */ s32 unk_28; /* 2 functions */
+    /* 0x2C */ struct S_pushAudioFreeNode_arg0 *unk_2C; /* 4 functions */
+    /* 0x30 */ struct S_alMainBusNew_arg0 *unk_30; /* 4 functions */
+    /* 0x34 */ struct S_alAuxBusNew_arg0 *unk_34; /* 6 functions */
+    /* 0x38 */ struct S_alSaveNew_arg0 *unk_38; /* 3 functions */
+    /* 0x3C */ s32 unk_3C; /* 2 functions */
+    /* 0x40 */ s32 unk_40; /* 2 functions */
+    /* 0x44 */ f32 unk_44; /* 6 functions */
+    /* 0x48 */ s32 unk_48; /* 3 functions */
+} S_gAudioSynth; /* at least 0x4C bytes */
+```
+
+```c
+typedef struct S_setMenuScrollParams_arg0 {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ struct S_setMenuScrollParams_arg0_8 *unk_08; /* 3 functions */
+    /* 0x0C */ struct S_setMapPointPos_arg0 *unk_0C; /* 8 functions */
+    /* 0x10 */ s32 unk_10; /* 1 function */
+    /* 0x14 */ s32 unk_14; /* 1 function */
+    /* 0x18 */ s16 unk_18; /* 1 function */
+    /* 0x1A */ u8 unk_1A[0xA];
+    /* 0x24 */ struct S_D_800B4BD8 *unk_24; /* 8 functions */
+    /* 0x28 */ struct S_findRoomAtPoint_arg1 *unk_28; /* 8 functions */
+    /* 0x2C */ s32 unk_2C; /* 3 functions */
+    /* 0x30 */ s32 unk_30; /* 4 functions */
+    /* 0x34 */ f32 unk_34; /* 1 function */
+    /* 0x38 */ f32 unk_38; /* 1 function */
+    /* 0x3C */ u8 unk_3C[0x10];
+    /* 0x4C */ s16 unk_4C; /* 3 functions */
+    /* 0x4E */ s16 unk_4E; /* 3 functions */
+    /* 0x50 */ s16 unk_50; /* 3 functions */
+    /* 0x52 */ s16 unk_52; /* 3 functions */
+} S_setMenuScrollParams_arg0; /* at least 0x54 bytes */
+```
+
+```c
+typedef struct S_animSetPlaybackChain_arg0 {
     /* 0x00 */ u16 unk_00; /* 3 functions */
     /* 0x02 */ u16 unk_02; /* 8 functions */
     /* 0x04 */ u16 unk_04; /* 1 function */
@@ -960,134 +888,55 @@ typedef struct S_func_8001A688_arg0 {
     /* 0x0C */ f32 unk_0C; /* 1 function */
     /* 0x10 */ s16 unk_10; /* 2 functions */
     /* 0x12 */ u8 unk_12[0x2];
-    /* 0x14 */ struct S_func_8001A958_ret *unk_14; /* 4 functions */
-    /* 0x18 */ struct S_func_8000F288_arg0 *unk_18; /* 2 functions */
+    /* 0x14 */ struct S_animKeyBlendFactor_ret *unk_14; /* 4 functions */
+    /* 0x18 */ struct S_vec3Lerp_arg0 *unk_18; /* 2 functions */
     /* 0x1C */ u8 unk_1C[0x10];
     /* 0x2C */ f32 unk_2C; /* 4 functions */
     /* 0x30 */ f32 unk_30; /* 2 functions */
-    /* 0x34 */ struct S_func_8000F288_arg0 *unk_34; /* 6 functions */
+    /* 0x34 */ struct S_vec3Lerp_arg0 *unk_34; /* 6 functions */
     /* 0x38 */ f32 unk_38; /* 2 functions */
     /* 0x3C */ f32 unk_3C; /* 2 functions */
     /* 0x40 */ s32 unk_40; /* 6 functions */
-} S_func_8001A688_arg0; /* at least 0x44 bytes */
+} S_animSetPlaybackChain_arg0; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_80044E98_arg0 {
-    /* 0x00 */ u8 unk_00[0x8];
-    /* 0x08 */ struct S_func_80044E98_arg0_8 *unk_08; /* 2 functions */
-    /* 0x0C */ struct S_func_80041364_arg0 *unk_0C; /* 7 functions */
-    /* 0x10 */ u8 unk_10[0x14];
-    /* 0x24 */ struct S_func_80056C84_arg0 *unk_24; /* 7 functions */
-    /* 0x28 */ struct S_func_80024528_arg1 *unk_28; /* 7 functions */
-    /* 0x2C */ s32 unk_2C; /* 2 functions */
-    /* 0x30 */ s32 unk_30; /* 3 functions */
-    /* 0x34 */ u8 unk_34[0x18];
-    /* 0x4C */ s16 unk_4C; /* 2 functions */
-    /* 0x4E */ s16 unk_4E; /* 2 functions */
-    /* 0x50 */ s16 unk_50; /* 2 functions */
-    /* 0x52 */ s16 unk_52; /* 2 functions */
-} S_func_80044E98_arg0; /* at least 0x54 bytes */
+typedef struct S_gPadStates {
+    /* 0x00 */ u16 unk_00; /* 15 functions */
+    /* 0x02 */ u8 unk_02; /* 5 functions */
+    /* 0x03 */ u8 unk_03; /* 5 functions */
+    /* 0x04 */ u8 unk_04[0x2];
+    /* 0x06 */ u16 unk_06; /* 2 functions */
+    /* 0x08 */ u16 unk_08; /* 9 functions */
+    /* 0x0A */ u16 unk_0A; /* 2 functions */
+} S_gPadStates; /* at least 0xC bytes */
 ```
 
 ```c
-typedef struct S_func_800133C0_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ u8 unk_04[0x4];
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ u8 unk_0C[0x14];
-    /* 0x20 */ f32 unk_20; /* 2 functions */
-    /* 0x24 */ f32 unk_24; /* 2 functions */
-    /* 0x28 */ u8 unk_28[0x4];
-    /* 0x2C */ f32 unk_2C; /* 2 functions */
-    /* 0x30 */ f32 unk_30; /* 2 functions */
-    /* 0x34 */ u8 unk_34[0x4];
-    /* 0x38 */ f32 unk_38; /* 6 functions */
-    /* 0x3C */ f32 unk_3C; /* 7 functions */
-    /* 0x40 */ s32 unk_40; /* 1 function */
-    /* 0x44 */ f32 unk_44; /* 6 functions */
-    /* 0x48 */ f32 unk_48; /* 6 functions */
-    /* 0x4C */ s32 unk_4C; /* 1 function */
-    /* 0x50 */ u8 unk_50; /* 2 functions */
-    /* 0x51 */ u8 unk_51; /* 2 functions */
-    /* 0x52 */ u8 unk_52; /* 2 functions */
-    /* 0x53 */ u8 unk_53; /* 1 function */
-    /* 0x54 */ u8 unk_54[0x48];
-    /* 0x9C */ f32 unk_9C; /* 2 functions */
-    /* 0xA0 */ f32 unk_A0; /* 4 functions */
-    /* 0xA4 */ u8 unk_A4[0x4];
-    /* 0xA8 */ f32 unk_A8; /* 4 functions */
-    /* 0xAC */ f32 unk_AC; /* 4 functions */
-    /* 0xB0 */ f32 unk_B0; /* 3 functions */
-    /* 0xB4 */ f32 unk_B4; /* 3 functions */
-    /* 0xB8 */ struct S_func_800135E4_arg1 *unk_B8; /* 2 functions */
-} S_func_800133C0_arg0; /* at least 0xBC bytes */
-```
-
-```c
-typedef struct S_func_800083E0_arg0 {
-    /* 0x00 */ s32 unk_00; /* 3 functions */
-    /* 0x04 */ s32 unk_04; /* 14 functions */
-    /* 0x08 */ s16 unk_08; /* 1 function */
-    /* 0x0A */ u8 unk_0A[0x2];
-    /* 0x0C */ s32 unk_0C; /* 5 functions */
-    /* 0x10 */ s32 unk_10; /* 2 functions */
-    /* 0x14 */ u8 unk_14[0x8];
-    /* 0x1C */ s32 unk_1C; /* 1 function */
-    /* 0x20 */ struct S_D_800871A0 *unk_20; /* 6 functions */
-    /* 0x24 */ struct S_D_800871A0 *unk_24; /* 4 functions */
-    /* 0x28 */ f32 unk_28; /* 1 function */
-    /* 0x2C */ f32 unk_2C; /* 1 function */
-    /* 0x30 */ f32 unk_30; /* 1 function */
-    /* 0x34 */ f32 unk_34; /* 1 function */
-    /* 0x38 */ f32 unk_38; /* 1 function */
-    /* 0x3C */ f32 unk_3C; /* 1 function */
-    /* 0x40 */ u8 unk_40[0xC];
-    /* 0x4C */ f32 unk_4C; /* 1 function */
-    /* 0x50 */ f32 unk_50; /* 1 function */
-    /* 0x54 */ f32 unk_54; /* 1 function */
-    /* 0x58 */ f32 unk_58; /* 4 functions */
-    /* 0x5C */ f32 unk_5C; /* 4 functions */
-    /* 0x60 */ f32 unk_60; /* 4 functions */
-    /* 0x64 */ struct S_func_80017018_arg0 *unk_64; /* 2 functions */
-    /* 0x68 */ u8 unk_68[0x30];
-    /* 0x98 */ f32 unk_98; /* 1 function */
-    /* 0x9C */ f32 unk_9C; /* 1 function */
-    /* 0xA0 */ f32 unk_A0; /* 1 function */
-} S_func_800083E0_arg0; /* at least 0xA4 bytes */
-```
-
-```c
-typedef struct S_func_80024F4C_arg1 {
-    /* 0x00 */ s16 unk_00; /* 7 functions */
-    /* 0x02 */ s16 unk_02; /* 2 functions */
-    /* 0x04 */ s32 unk_04; /* 2 functions */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ struct S_func_80024F4C_arg1_C *unk_0C; /* 4 functions */
-    /* 0x10 */ s32 unk_10; /* 1 function */
-    /* 0x14 */ s32 unk_14; /* 2 functions */
-    /* 0x18 */ s32 unk_18; /* 4 functions */
-    /* 0x1C */ f32 unk_1C; /* 2 functions */
-    /* 0x20 */ f32 unk_20; /* 2 functions */
-    /* 0x24 */ f32 unk_24; /* 4 functions */
-    /* 0x28 */ f32 unk_28; /* 2 functions */
-    /* 0x2C */ f32 unk_2C; /* 2 functions */
-    /* 0x30 */ f32 unk_30; /* 2 functions */
-    /* 0x34 */ u8 unk_34[0x18];
-    /* 0x4C */ s32 unk_4C; /* 1 function */
-    /* 0x50 */ s32 unk_50; /* 1 function */
-    /* 0x54 */ u8 unk_54[0x6];
-    /* 0x5A */ s16 unk_5A; /* 1 function */
-} S_func_80024F4C_arg1; /* at least 0x5C bytes */
+typedef struct S_gPfs {
+    /* 0x00 */ s32 unk_00; /* 9 functions */
+    /* 0x04 */ s32 unk_04; /* 16 functions */
+    /* 0x08 */ s32 unk_08; /* 16 functions */
+    /* 0x0C */ s8 unk_0C; /* 3 functions */
+    /* 0x0D */ u8 unk_0D[0x3F];
+    /* 0x4C */ s32 unk_4C; /* 3 functions */
+    /* 0x50 */ s32 unk_50; /* 8 functions */
+    /* 0x54 */ s32 unk_54; /* 3 functions */
+    /* 0x58 */ s32 unk_58; /* 3 functions */
+    /* 0x5C */ s32 unk_5C; /* 10 functions */
+    /* 0x60 */ s32 unk_60; /* 11 functions; also u16 at 0x62 */
+    /* 0x64 */ u8 unk_64; /* 11 functions */
+    /* 0x65 */ u8 unk_65; /* 13 functions */
+} S_gPfs; /* at least 0x66 bytes */
 ```
 
 ```c
 typedef struct S_D_0007E310 {
-    /* 0x00 */ u16 unk_00; /* 10 functions; 3 read it as s32; 2 read it as s8; also u8 at 0x1 */
-    /* 0x02 */ s16 unk_02; /* 10 functions; also u8 at 0x3 */
-    /* 0x04 */ s16 unk_04; /* 10 functions; 2 read it as f32 */
-    /* 0x06 */ s16 unk_06; /* 1 function */
-    /* 0x08 */ s16 unk_08; /* 7 functions; 1 read it as s8 */
+    /* 0x00 */ u16 unk_00; /* 12 functions; 3 read it as s32; 2 read it as s8; also u8 at 0x1 */
+    /* 0x02 */ s16 unk_02; /* 12 functions; also u8 at 0x3 */
+    /* 0x04 */ s16 unk_04; /* 11 functions; 2 read it as f32 */
+    /* 0x06 */ u16 unk_06; /* 2 functions; 1 read it as s8; also u8 at 0x7 */
+    /* 0x08 */ u16 unk_08; /* 7 functions; 2 read it as s8 */
     /* 0x0A */ s16 unk_0A; /* 5 functions */
     /* 0x0C */ s8 unk_0C; /* 7 functions; 3 read it as s32 */
     /* 0x0D */ s8 unk_0D; /* 7 functions */
@@ -1127,7 +976,206 @@ typedef struct S_D_0007E310 {
 ```
 
 ```c
-typedef struct S_func_80024F20_arg0 {
+typedef struct S_hudMaps {
+    /* 0x00 */ u8 unk_00[0x1C];
+    /* 0x1C */ s32 unk_1C; /* 3 functions */
+    /* 0x20 */ u8 unk_20[0x28];
+    /* 0x48 */ struct S_findPointFlagMask_arg0 *unk_48; /* 9 functions */
+    /* 0x4C */ struct S_findPointFlagMask_arg0 *unk_4C; /* 5 functions */
+    /* 0x50 */ u8 unk_50[0x4];
+    /* 0x54 */ struct S_findPointFlagMask_arg0 *unk_54; /* 15 functions */
+    /* 0x58 */ u8 unk_58[0x148];
+    /* 0x1A0 */ s16 unk_1A0; /* 1 function */
+} S_hudMaps; /* at least 0x1A2 bytes */
+```
+
+```c
+typedef struct S_shatterGlassPane_arg0 {
+    /* 0x00 */ s32 unk_00; /* 3 functions */
+    /* 0x04 */ s32 unk_04; /* 14 functions */
+    /* 0x08 */ s16 unk_08; /* 1 function */
+    /* 0x0A */ u8 unk_0A[0x2];
+    /* 0x0C */ s32 unk_0C; /* 5 functions */
+    /* 0x10 */ s32 unk_10; /* 2 functions */
+    /* 0x14 */ u8 unk_14[0x8];
+    /* 0x1C */ s32 unk_1C; /* 1 function */
+    /* 0x20 */ struct S_D_800871A0 *unk_20; /* 6 functions */
+    /* 0x24 */ struct S_D_800871A0 *unk_24; /* 4 functions */
+    /* 0x28 */ f32 unk_28; /* 1 function */
+    /* 0x2C */ f32 unk_2C; /* 1 function */
+    /* 0x30 */ f32 unk_30; /* 1 function */
+    /* 0x34 */ f32 unk_34; /* 1 function */
+    /* 0x38 */ f32 unk_38; /* 1 function */
+    /* 0x3C */ f32 unk_3C; /* 1 function */
+    /* 0x40 */ u8 unk_40[0xC];
+    /* 0x4C */ f32 unk_4C; /* 1 function */
+    /* 0x50 */ f32 unk_50; /* 1 function */
+    /* 0x54 */ f32 unk_54; /* 1 function */
+    /* 0x58 */ f32 unk_58; /* 4 functions */
+    /* 0x5C */ f32 unk_5C; /* 4 functions */
+    /* 0x60 */ f32 unk_60; /* 4 functions */
+    /* 0x64 */ struct S_pointInBoxXY_arg0 *unk_64; /* 2 functions */
+    /* 0x68 */ u8 unk_68[0x30];
+    /* 0x98 */ f32 unk_98; /* 1 function */
+    /* 0x9C */ f32 unk_9C; /* 1 function */
+    /* 0xA0 */ f32 unk_A0; /* 1 function */
+} S_shatterGlassPane_arg0; /* at least 0xA4 bytes */
+```
+
+```c
+typedef struct S_D_800B4AC8 {
+    /* 0x00 */ struct S_D_800B4BD8 *unk_00; /* 2 functions */
+    /* 0x04 */ struct S_hudMaps *unk_04; /* 12 functions */
+    /* 0x08 */ u8 unk_08; /* 3 functions */
+    /* 0x09 */ u8 unk_09; /* 2 functions */
+    /* 0x0A */ u8 unk_0A; /* 3 functions */
+    /* 0x0B */ u8 unk_0B; /* 3 functions */
+    /* 0x0C */ u8 unk_0C; /* 3 functions */
+    /* 0x0D */ u8 unk_0D; /* 3 functions */
+    /* 0x0E */ u8 unk_0E[0x2];
+    /* 0x10 */ struct S_findPointFlagMask_arg0 *unk_10; /* 2 functions */
+    /* 0x14 */ struct S_setHudPanelMapFromObj_arg3 *unk_14; /* 2 functions */
+    /* 0x18 */ s32 unk_18; /* 4 functions */
+    /* 0x1C */ struct S_D_0007E310 *unk_1C; /* 5 functions */
+    /* 0x20 */ s32 unk_20; /* 4 functions */
+    /* 0x24 */ s32 unk_24; /* 4 functions */
+    /* 0x28 */ struct S_findPointFlagMask_arg0 *unk_28; /* 5 functions */
+    /* 0x2C */ f32 unk_2C; /* 4 functions */
+    /* 0x30 */ f32 unk_30; /* 4 functions */
+    /* 0x34 */ s32 unk_34; /* 2 functions */
+    /* 0x38 */ u8 unk_38[0x4];
+    /* 0x3C */ struct S_findRoomAtPoint_arg1 *unk_3C; /* 5 functions */
+    /* 0x40 */ s32 unk_40; /* 2 functions */
+} S_D_800B4AC8; /* at least 0x44 bytes */
+```
+
+```c
+typedef struct S_flagNearbyEntities_arg1 {
+    /* 0x00 */ s16 unk_00; /* 7 functions */
+    /* 0x02 */ s16 unk_02; /* 2 functions */
+    /* 0x04 */ s32 unk_04; /* 2 functions */
+    /* 0x08 */ s32 unk_08; /* 1 function */
+    /* 0x0C */ struct S_flagNearbyEntities_arg1_C *unk_0C; /* 4 functions */
+    /* 0x10 */ s32 unk_10; /* 1 function */
+    /* 0x14 */ s32 unk_14; /* 2 functions */
+    /* 0x18 */ s32 unk_18; /* 4 functions */
+    /* 0x1C */ f32 unk_1C; /* 2 functions */
+    /* 0x20 */ f32 unk_20; /* 2 functions */
+    /* 0x24 */ f32 unk_24; /* 4 functions */
+    /* 0x28 */ f32 unk_28; /* 2 functions */
+    /* 0x2C */ f32 unk_2C; /* 2 functions */
+    /* 0x30 */ f32 unk_30; /* 2 functions */
+    /* 0x34 */ u8 unk_34[0x18];
+    /* 0x4C */ s32 unk_4C; /* 1 function */
+    /* 0x50 */ s32 unk_50; /* 1 function */
+    /* 0x54 */ u8 unk_54[0x6];
+    /* 0x5A */ s16 unk_5A; /* 1 function */
+} S_flagNearbyEntities_arg1; /* at least 0x5C bytes */
+```
+
+```c
+typedef struct S_D_800B4BD8 {
+    /* 0x00 */ s32 unk_00; /* 2 functions */
+    /* 0x04 */ f32 unk_04; /* 2 functions */
+    /* 0x08 */ f32 unk_08; /* 2 functions */
+    /* 0x0C */ u8 unk_0C[0x4];
+    /* 0x10 */ f32 unk_10; /* 2 functions */
+    /* 0x14 */ f32 unk_14; /* 2 functions */
+    /* 0x18 */ u8 unk_18[0x4];
+    /* 0x1C */ f32 unk_1C; /* 4 functions */
+    /* 0x20 */ f32 unk_20; /* 4 functions */
+    /* 0x24 */ u8 unk_24[0x4];
+    /* 0x28 */ f32 unk_28; /* 4 functions */
+    /* 0x2C */ f32 unk_2C; /* 4 functions */
+    /* 0x30 */ u8 unk_30[0x4];
+    /* 0x34 */ f32 unk_34; /* 4 functions */
+    /* 0x38 */ f32 unk_38; /* 4 functions */
+    /* 0x3C */ f32 unk_3C; /* 4 functions */
+    /* 0x40 */ f32 unk_40; /* 4 functions */
+    /* 0x44 */ f32 unk_44; /* 2 functions */
+    /* 0x48 */ f32 unk_48; /* 2 functions */
+    /* 0x4C */ f32 unk_4C; /* 2 functions */
+    /* 0x50 */ f32 unk_50; /* 2 functions */
+    /* 0x54 */ f32 unk_54; /* 2 functions */
+    /* 0x58 */ u8 unk_58; /* 2 functions */
+    /* 0x59 */ u8 unk_59; /* 2 functions */
+    /* 0x5A */ u8 unk_5A; /* 2 functions */
+    /* 0x5B */ u8 unk_5B; /* 2 functions */
+    /* 0x5C */ u8 unk_5C; /* 2 functions */
+    /* 0x5D */ u8 unk_5D; /* 2 functions */
+    /* 0x5E */ u8 unk_5E; /* 2 functions */
+    /* 0x5F */ u8 unk_5F; /* 2 functions */
+    /* 0x60 */ u8 unk_60; /* 2 functions */
+    /* 0x61 */ u8 unk_61; /* 2 functions */
+    /* 0x62 */ u8 unk_62; /* 2 functions */
+    /* 0x63 */ u8 unk_63; /* 2 functions */
+    /* 0x64 */ u8 unk_64; /* 2 functions */
+    /* 0x65 */ u8 unk_65; /* 2 functions */
+    /* 0x66 */ u8 unk_66; /* 2 functions */
+    /* 0x67 */ u8 unk_67; /* 2 functions */
+    /* 0x68 */ u8 unk_68; /* 2 functions */
+    /* 0x69 */ u8 unk_69; /* 2 functions */
+    /* 0x6A */ u8 unk_6A; /* 2 functions */
+    /* 0x6B */ u8 unk_6B; /* 2 functions */
+    /* 0x6C */ u8 unk_6C; /* 2 functions */
+    /* 0x6D */ u8 unk_6D; /* 2 functions */
+    /* 0x6E */ u8 unk_6E; /* 2 functions */
+    /* 0x6F */ u8 unk_6F; /* 2 functions */
+    /* 0x70 */ u8 unk_70; /* 2 functions */
+    /* 0x71 */ u8 unk_71; /* 2 functions */
+    /* 0x72 */ u8 unk_72[0x2];
+    /* 0x74 */ struct S_D_0007E310 *unk_74; /* 3 functions */
+    /* 0x78 */ s32 unk_78; /* 2 functions */
+    /* 0x7C */ s32 unk_7C; /* 2 functions */
+    /* 0x80 */ s32 unk_80; /* 3 functions */
+    /* 0x84 */ s32 unk_84; /* 3 functions */
+    /* 0x88 */ s32 unk_88; /* 2 functions */
+    /* 0x8C */ s32 unk_8C; /* 3 functions */
+    /* 0x90 */ s32 unk_90; /* 2 functions */
+} S_D_800B4BD8; /* at least 0x94 bytes */
+```
+
+```c
+typedef struct S_gSpritePool {
+    /* 0x00 */ s32 unk_00; /* 2 functions */
+    /* 0x04 */ struct S_D_0007E310 *unk_04; /* 3 functions */
+    /* 0x08 */ f32 unk_08; /* 3 functions */
+    /* 0x0C */ f32 unk_0C; /* 3 functions */
+    /* 0x10 */ u8 unk_10[0x4];
+    /* 0x14 */ f32 unk_14; /* 3 functions */
+    /* 0x18 */ f32 unk_18; /* 3 functions */
+    /* 0x1C */ u8 unk_1C[0x4];
+    /* 0x20 */ f32 unk_20; /* 3 functions */
+    /* 0x24 */ f32 unk_24; /* 3 functions */
+    /* 0x28 */ f32 unk_28; /* 2 functions */
+    /* 0x2C */ f32 unk_2C; /* 3 functions */
+    /* 0x30 */ f32 unk_30; /* 2 functions */
+    /* 0x34 */ s8 unk_34; /* 2 functions; 1 read it as s32 */
+    /* 0x35 */ u8 unk_35; /* 2 functions */
+    /* 0x36 */ u8 unk_36; /* 2 functions */
+    /* 0x37 */ u8 unk_37; /* 2 functions */
+    /* 0x38 */ s32 unk_38; /* 1 function */
+    /* 0x3C */ s16 unk_3C; /* 3 functions */
+    /* 0x3E */ u8 unk_3E; /* 3 functions */
+    /* 0x3F */ u8 unk_3F; /* 2 functions */
+    /* 0x40 */ u8 unk_40; /* 2 functions */
+    /* 0x41 */ u8 unk_41[0x3];
+    /* 0x44 */ struct S_setTextFontExtra_arg0 *unk_44; /* 2 functions */
+} S_gSpritePool; /* at least 0x48 bytes */
+```
+
+```c
+typedef struct S_gSlotPool {
+    /* 0x00 */ s16 unk_00; /* 17 functions */
+    /* 0x02 */ s16 unk_02; /* 2 functions */
+    /* 0x04 */ u8 unk_04[0x2];
+    /* 0x06 */ s16 unk_06; /* 1 function */
+    /* 0x08 */ s16 unk_08; /* 1 function */
+} S_gSlotPool; /* at least 0xA bytes */
+```
+
+```c
+typedef struct S_getPortalNeighbor_arg0 {
     /* 0x00 */ s32 unk_00; /* 10 functions */
     /* 0x04 */ s32 unk_04; /* 4 functions */
     /* 0x08 */ f32 unk_08; /* 2 functions */
@@ -1154,43 +1202,14 @@ typedef struct S_func_80024F20_arg0 {
     /* 0x62 */ s16 unk_62; /* 1 function */
     /* 0x64 */ s16 unk_64; /* 1 function */
     /* 0x66 */ s16 unk_66; /* 1 function */
-    /* 0x68 */ struct S_func_80024F20_arg0_68 *unk_68; /* 3 functions */
-    /* 0x6C */ struct S_func_80024F20_arg0_6C *unk_6C; /* 3 functions */
+    /* 0x68 */ struct S_getPortalNeighbor_arg0_68 *unk_68; /* 3 functions */
+    /* 0x6C */ struct S_getPortalNeighbor_arg0_6C *unk_6C; /* 3 functions */
     /* 0x70 */ u8 unk_70; /* 4 functions */
-} S_func_80024F20_arg0; /* at least 0x71 bytes */
+} S_getPortalNeighbor_arg0; /* at least 0x71 bytes */
 ```
 
 ```c
-typedef struct S_func_8001C1CC_arg0 {
-    /* 0x00 */ u8 unk_00[0x4];
-    /* 0x04 */ struct S_D_0007E310 *unk_04; /* 3 functions */
-    /* 0x08 */ f32 unk_08; /* 3 functions */
-    /* 0x0C */ f32 unk_0C; /* 3 functions */
-    /* 0x10 */ u8 unk_10[0x4];
-    /* 0x14 */ f32 unk_14; /* 3 functions */
-    /* 0x18 */ f32 unk_18; /* 3 functions */
-    /* 0x1C */ u8 unk_1C[0x4];
-    /* 0x20 */ f32 unk_20; /* 3 functions */
-    /* 0x24 */ f32 unk_24; /* 3 functions */
-    /* 0x28 */ f32 unk_28; /* 2 functions */
-    /* 0x2C */ f32 unk_2C; /* 3 functions */
-    /* 0x30 */ f32 unk_30; /* 2 functions */
-    /* 0x34 */ s8 unk_34; /* 2 functions; 1 read it as s32 */
-    /* 0x35 */ u8 unk_35; /* 2 functions */
-    /* 0x36 */ u8 unk_36; /* 2 functions */
-    /* 0x37 */ u8 unk_37; /* 2 functions */
-    /* 0x38 */ s32 unk_38; /* 1 function */
-    /* 0x3C */ s16 unk_3C; /* 3 functions */
-    /* 0x3E */ u8 unk_3E; /* 3 functions */
-    /* 0x3F */ u8 unk_3F; /* 2 functions */
-    /* 0x40 */ u8 unk_40; /* 2 functions */
-    /* 0x41 */ u8 unk_41[0x3];
-    /* 0x44 */ struct S_func_8001C7A4_arg0 *unk_44; /* 2 functions */
-} S_func_8001C1CC_arg0; /* at least 0x48 bytes */
-```
-
-```c
-typedef struct S_func_80007CD0_arg1 {
+typedef struct S_applyHitDamage_arg1 {
     /* 0x00 */ u8 unk_00[0x40];
     /* 0x40 */ u8 unk_40; /* 1 function */
     /* 0x41 */ u8 unk_41; /* 4 functions */
@@ -1212,71 +1231,36 @@ typedef struct S_func_80007CD0_arg1 {
     /* 0x80 */ s32 unk_80; /* 1 function */
     /* 0x84 */ u8 unk_84[0xC];
     /* 0x90 */ s32 unk_90; /* 2 functions */
-} S_func_80007CD0_arg1; /* at least 0x94 bytes */
+} S_applyHitDamage_arg1; /* at least 0x94 bytes */
 ```
 
 ```c
-typedef struct S_func_8004A640_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ struct S_func_8003EA6C_arg0 *unk_04; /* 11 functions */
-    /* 0x08 */ s8 unk_08; /* 1 function */
-    /* 0x09 */ s8 unk_09; /* 1 function */
-    /* 0x0A */ u8 unk_0A[0x6];
-    /* 0x10 */ struct S_func_8003E9C4_arg1 *unk_10; /* 2 functions */
-    /* 0x14 */ struct S_func_8004A6F4_arg3 *unk_14; /* 2 functions */
-    /* 0x18 */ s32 unk_18; /* 4 functions */
-    /* 0x1C */ struct S_func_80053108_ret *unk_1C; /* 3 functions */
-    /* 0x20 */ s32 unk_20; /* 3 functions */
-    /* 0x24 */ s32 unk_24; /* 3 functions */
-    /* 0x28 */ struct S_func_8003E9C4_arg1 *unk_28; /* 4 functions */
-    /* 0x2C */ f32 unk_2C; /* 3 functions */
-    /* 0x30 */ f32 unk_30; /* 3 functions */
-    /* 0x34 */ s32 unk_34; /* 2 functions */
-    /* 0x38 */ u8 unk_38[0x4];
-    /* 0x3C */ struct S_func_80024528_arg1 *unk_3C; /* 4 functions */
-    /* 0x40 */ s32 unk_40; /* 1 function */
-} S_func_8004A640_arg0; /* at least 0x44 bytes */
-```
-
-```c
-typedef struct S_func_8003EA6C_arg0 {
-    /* 0x00 */ u8 unk_00[0x1C];
-    /* 0x1C */ s32 unk_1C; /* 2 functions */
-    /* 0x20 */ u8 unk_20[0x28];
-    /* 0x48 */ struct S_func_8003E9C4_arg1 *unk_48; /* 6 functions */
-    /* 0x4C */ struct S_func_8003E9C4_arg1 *unk_4C; /* 3 functions */
-    /* 0x50 */ u8 unk_50[0x4];
-    /* 0x54 */ struct S_func_8003E9C4_arg1 *unk_54; /* 12 functions */
-} S_func_8003EA6C_arg0; /* at least 0x58 bytes */
-```
-
-```c
-typedef struct S_func_800689B0_arg0 {
-    /* 0x00 */ struct S_func_800689B0_arg0_0 *unk_00; /* 4 functions */
-    /* 0x04 */ s32 unk_04; /* 2 functions */
-    /* 0x08 */ s32 unk_08; /* 2 functions */
-    /* 0x0C */ s32 unk_0C; /* 2 functions */
+typedef struct S_createMenuScroll_ret {
+    /* 0x00 */ u8 unk_00; /* 4 functions */
+    /* 0x01 */ u8 unk_01[0x3];
+    /* 0x04 */ struct S_createMenuScroll_arg0 *unk_04; /* 5 functions */
+    /* 0x08 */ struct S_D_80084BF0 *unk_08; /* 3 functions */
+    /* 0x0C */ f32 unk_0C; /* 2 functions */
     /* 0x10 */ s32 unk_10; /* 2 functions */
-    /* 0x14 */ struct S_alUnlink_arg0 *unk_14; /* 3 functions */
-    /* 0x18 */ s32 unk_18; /* 2 functions */
-    /* 0x1C */ s32 unk_1C; /* 3 functions */
-    /* 0x20 */ s32 unk_20; /* 4 functions */
+    /* 0x14 */ struct S_setMenuScrollParams_arg0 *unk_14; /* 6 functions */
+    /* 0x18 */ struct S_setMenuScrollParams_arg1 *unk_18; /* 4 functions */
+    /* 0x1C */ f32 unk_1C; /* 5 functions */
+    /* 0x20 */ s32 unk_20; /* 3 functions */
     /* 0x24 */ s32 unk_24; /* 2 functions */
-    /* 0x28 */ s32 unk_28; /* 2 functions */
-    /* 0x2C */ struct S_func_8006F408_arg0 *unk_2C; /* 4 functions */
-    /* 0x30 */ struct S_alMainBusNew_arg0 *unk_30; /* 4 functions */
-    /* 0x34 */ struct S_alAuxBusNew_arg0 *unk_34; /* 6 functions */
-    /* 0x38 */ struct S_alSaveNew_arg0 *unk_38; /* 3 functions */
-    /* 0x3C */ s32 unk_3C; /* 2 functions */
-    /* 0x40 */ s32 unk_40; /* 2 functions */
-    /* 0x44 */ f32 unk_44; /* 5 functions */
-    /* 0x48 */ s32 unk_48; /* 3 functions */
-} S_func_800689B0_arg0; /* at least 0x4C bytes */
+} S_createMenuScroll_ret; /* at least 0x28 bytes */
 ```
 
 ```c
-typedef struct S_D_80085DE0_0 {
-    /* 0x00 */ struct S_D_80085DE0_0 *unk_00; /* 1 function */
+typedef struct S_gWorld {
+    /* 0x00 */ struct S_D_800EBD20 *unk_00; /* 9 functions */
+    /* 0x04 */ s32 unk_04; /* 7 functions */
+    /* 0x08 */ struct S_gWorld *unk_08; /* 10 functions */
+} S_gWorld; /* at least 0xC bytes */
+```
+
+```c
+typedef struct S_gRunningThread_0 {
+    /* 0x00 */ struct S_gRunningThread_0 *unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 4 functions */
     /* 0x08 */ struct S___osDequeueThread_arg0 *unk_08; /* 2 functions */
     /* 0x0C */ struct S_osCreateThread_arg0 *unk_0C; /* 1 function */
@@ -1338,87 +1322,48 @@ typedef struct S_D_80085DE0_0 {
     /* 0x198 */ f64 unk_198; /* 3 functions */
     /* 0x1A0 */ f64 unk_1A0; /* 3 functions */
     /* 0x1A8 */ f64 unk_1A8; /* 3 functions */
-} S_D_80085DE0_0; /* at least 0x1B0 bytes */
+} S_gRunningThread_0; /* at least 0x1B0 bytes */
 ```
 
 ```c
-typedef struct S_func_80018DC4_ret {
+typedef struct S_taskListNextReady_ret {
     /* 0x00 */ u8 unk_00[0x70];
-    /* 0x70 */ s32 unk_70; /* 2 functions */
-    /* 0x74 */ s32 unk_74; /* 1 function */
-    /* 0x78 */ s32 unk_78; /* 3 functions */
-    /* 0x7C */ struct S_func_80018DC4_ret_7C *unk_7C; /* 3 functions */
-    /* 0x80 */ u8 unk_80[0x8];
+    /* 0x70 */ s32 unk_70; /* 3 functions */
+    /* 0x74 */ s32 unk_74; /* 2 functions */
+    /* 0x78 */ s32 unk_78; /* 4 functions */
+    /* 0x7C */ struct S_taskListNextReady_ret_7C *unk_7C; /* 4 functions */
+    /* 0x80 */ s32 unk_80; /* 2 functions */
+    /* 0x84 */ struct S_taskListNextReady_ret_84 *unk_84; /* 2 functions */
     /* 0x88 */ s32 unk_88; /* 1 function */
-    /* 0x8C */ s32 unk_8C; /* 1 function */
-    /* 0x90 */ s32 unk_90; /* 3 functions */
+    /* 0x8C */ s32 unk_8C; /* 2 functions */
+    /* 0x90 */ s32 unk_90; /* 6 functions */
     /* 0x94 */ u8 unk_94[0x4];
-    /* 0x98 */ struct S_func_80018DC4_ret_98 *unk_98; /* 7 functions */
+    /* 0x98 */ struct S_taskListNextReady_ret *unk_98; /* 7 functions */
     /* 0x9C */ s32 unk_9C; /* 1 function */
-} S_func_80018DC4_ret; /* at least 0xA0 bytes */
+} S_taskListNextReady_ret; /* at least 0xA0 bytes */
 ```
 
 ```c
-typedef struct S_func_80024528_arg1 {
+typedef struct S_findRoomAtPoint_arg1 {
     /* 0x00 */ u8 unk_00[0x2];
     /* 0x02 */ s16 unk_02; /* 11 functions */
-    /* 0x04 */ struct S_func_80024528_arg1_4 *unk_04; /* 4 functions */
-} S_func_80024528_arg1; /* at least 0x8 bytes */
+    /* 0x04 */ struct S_findRoomAtPoint_arg1_4 *unk_04; /* 4 functions */
+} S_findRoomAtPoint_arg1; /* at least 0x8 bytes */
 ```
 
 ```c
-typedef struct S_func_80008E14_arg0 {
-    /* 0x00 */ f32 unk_00; /* 3 functions; also u8 at 0x3 */
-    /* 0x04 */ f32 unk_04; /* 3 functions */
-    /* 0x08 */ f32 unk_08; /* 4 functions */
-    /* 0x0C */ u8 unk_0C[0x28];
-    /* 0x34 */ f32 unk_34; /* 1 function */
-    /* 0x38 */ u8 unk_38[0x6C];
-    /* 0xA4 */ struct S_D_8007E6B0 *unk_A4; /* 1 function */
-    /* 0xA8 */ u8 unk_A8[0x6C];
-    /* 0x114 */ struct S_func_80008E14_arg0_114 *unk_114; /* 2 functions */
-    /* 0x118 */ u8 unk_118[0x5FC];
-    /* 0x714 */ f32 unk_714; /* 2 functions */
-    /* 0x718 */ f32 unk_718; /* 2 functions */
-    /* 0x71C */ f32 unk_71C; /* 2 functions */
-    /* 0x720 */ u8 unk_720[0x28];
-    /* 0x748 */ s32 unk_748; /* 1 function */
-    /* 0x74C */ u8 unk_74C[0xC];
-    /* 0x758 */ s32 unk_758; /* 1 function */
-    /* 0x75C */ u8 unk_75C[0x8];
-    /* 0x764 */ s32 unk_764; /* 1 function */
-    /* 0x768 */ u8 unk_768[0xC];
-    /* 0x774 */ f32 unk_774; /* 2 functions */
-    /* 0x778 */ u8 unk_778[0x40];
-    /* 0x7B8 */ s32 unk_7B8; /* 2 functions */
-    /* 0x7BC */ u8 unk_7BC[0x138];
-    /* 0x8F4 */ struct S_func_80007CD0_arg1 *unk_8F4; /* 1 function */
-    /* 0x8F8 */ u8 unk_8F8[0x24];
-    /* 0x91C */ s32 unk_91C; /* 4 functions */
-} S_func_80008E14_arg0; /* at least 0x920 bytes */
+typedef struct S_setHudPanelMapFromObj_arg3 {
+    /* 0x00 */ s32 unk_00; /* 3 functions */
+    /* 0x04 */ struct S_findRoomAtPoint_arg1 *unk_04; /* 8 functions */
+    /* 0x08 */ s32 unk_08; /* 6 functions */
+} S_setHudPanelMapFromObj_arg3; /* at least 0xC bytes */
 ```
 
 ```c
-typedef struct S_func_80044CF4_ret {
-    /* 0x00 */ u8 unk_00; /* 4 functions */
-    /* 0x01 */ u8 unk_01[0x3];
-    /* 0x04 */ struct S_func_80044CF4_arg0 *unk_04; /* 5 functions */
-    /* 0x08 */ struct S_D_80084BF0 *unk_08; /* 3 functions */
-    /* 0x0C */ f32 unk_0C; /* 2 functions */
-    /* 0x10 */ s32 unk_10; /* 2 functions */
-    /* 0x14 */ struct S_func_80044E98_arg0 *unk_14; /* 6 functions */
-    /* 0x18 */ struct S_func_80044E98_arg1 *unk_18; /* 4 functions */
-    /* 0x1C */ f32 unk_1C; /* 3 functions */
-    /* 0x20 */ s32 unk_20; /* 3 functions */
-    /* 0x24 */ s32 unk_24; /* 2 functions */
-} S_func_80044CF4_ret; /* at least 0x28 bytes */
-```
-
-```c
-typedef struct S_func_80017018_arg0 {
+typedef struct S_pointInBoxXY_arg0 {
     /* 0x00 */ f32 unk_00; /* 10 functions */
     /* 0x04 */ f32 unk_04; /* 7 functions */
-    /* 0x08 */ struct S_func_80006D8C_arg3 *unk_08; /* 2 functions */
+    /* 0x08 */ struct S_handleBulletImpact_arg3 *unk_08; /* 2 functions */
     /* 0x0C */ f32 unk_0C; /* 2 functions */
     /* 0x10 */ f32 unk_10; /* 2 functions */
     /* 0x14 */ f32 unk_14; /* 3 functions */
@@ -1427,15 +1372,15 @@ typedef struct S_func_80017018_arg0 {
     /* 0x20 */ f32 unk_20; /* 3 functions */
     /* 0x24 */ f32 unk_24; /* 3 functions */
     /* 0x28 */ f32 unk_28; /* 2 functions */
-} S_func_80017018_arg0; /* at least 0x2C bytes */
+} S_pointInBoxXY_arg0; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_D_80086EA0 {
+typedef struct S_viContextBuffer {
     /* 0x00 */ u16 unk_00; /* 6 functions */
     /* 0x02 */ u16 unk_02; /* 2 functions */
     /* 0x04 */ s32 unk_04; /* 4 functions */
-    /* 0x08 */ struct S_D_800860F0 *unk_08; /* 4 functions */
+    /* 0x08 */ struct S_gViModes *unk_08; /* 4 functions */
     /* 0x0C */ s32 unk_0C; /* 4 functions */
     /* 0x10 */ s32 unk_10; /* 2 functions */
     /* 0x14 */ s32 unk_14; /* 2 functions */
@@ -1445,89 +1390,89 @@ typedef struct S_D_80086EA0 {
     /* 0x28 */ u16 unk_28; /* 1 function */
     /* 0x2A */ u8 unk_2A[0x2];
     /* 0x2C */ s32 unk_2C; /* 1 function */
-} S_D_80086EA0; /* at least 0x30 bytes */
+} S_viContextBuffer; /* at least 0x30 bytes */
 ```
 
 ```c
-typedef struct S_func_80025BB0_ret {
+typedef struct S_getSurfaceNormal_ret {
     /* 0x00 */ f32 unk_00; /* 10 functions */
     /* 0x04 */ f32 unk_04; /* 10 functions */
     /* 0x08 */ f32 unk_08; /* 10 functions */
-} S_func_80025BB0_ret; /* at least 0xC bytes */
+} S_getSurfaceNormal_ret; /* at least 0xC bytes */
 ```
 
 ```c
-typedef struct S_func_8004A6F4_arg3 {
-    /* 0x00 */ s32 unk_00; /* 3 functions */
-    /* 0x04 */ struct S_func_80024528_arg1 *unk_04; /* 8 functions */
-    /* 0x08 */ s32 unk_08; /* 5 functions */
-} S_func_8004A6F4_arg3; /* at least 0xC bytes */
+typedef struct S_gRosterSlots {
+    /* 0x00 */ s16 unk_00; /* 10 functions */
+    /* 0x02 */ s16 unk_02; /* 9 functions */
+    /* 0x04 */ u8 unk_04[0x4];
+    /* 0x08 */ s16 unk_08; /* 1 function */
+} S_gRosterSlots; /* at least 0xA bytes */
 ```
 
 ```c
-typedef struct S_func_8000F288_arg0 {
+typedef struct S_gViewportWidth {
+    /* 0x00 */ f32 unk_00; /* 10 functions */
+    /* 0x04 */ u8 unk_04[0x4];
+    /* 0x08 */ f32 unk_08; /* 1 function */
+} S_gViewportWidth; /* at least 0xC bytes */
+```
+
+```c
+typedef struct S_parseLevelRouteDefs_arg0 {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ s32 unk_08; /* 1 function */
+    /* 0x0C */ s32 unk_0C; /* 1 function */
+    /* 0x10 */ s32 unk_10; /* 1 function */
+    /* 0x14 */ s32 unk_14; /* 1 function */
+    /* 0x18 */ s16 unk_18; /* 1 function */
+    /* 0x1A */ u8 unk_1A[0xA];
+    /* 0x24 */ struct S_setMenuScrollParams_arg0 *unk_24; /* 3 functions */
+    /* 0x28 */ struct S_findPointFlagMask_arg0 *unk_28; /* 6 functions */
+    /* 0x2C */ s32 unk_2C; /* 6 functions */
+    /* 0x30 */ s32 unk_30; /* 5 functions */
+    /* 0x34 */ s8 unk_34; /* 2 functions */
+} S_parseLevelRouteDefs_arg0; /* at least 0x35 bytes */
+```
+
+```c
+typedef struct S_gFrameBufferBase {
+    /* 0x00 */ struct S_gFrameBufferBase_0 *unk_00; /* 9 functions */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ u8 unk_08[0x4];
+    /* 0x0C */ s32 unk_0C; /* 1 function */
+    /* 0x10 */ u8 unk_10[0x8];
+    /* 0x18 */ s32 unk_18; /* 1 function */
+    /* 0x1C */ u8 unk_1C[0x4];
+    /* 0x20 */ s32 unk_20; /* 2 functions */
+} S_gFrameBufferBase; /* at least 0x24 bytes */
+```
+
+```c
+typedef struct S_vec3Lerp_arg0 {
     /* 0x00 */ f32 unk_00; /* 9 functions */
     /* 0x04 */ f32 unk_04; /* 9 functions */
     /* 0x08 */ f32 unk_08; /* 9 functions */
     /* 0x0C */ f32 unk_0C; /* 7 functions */
-} S_func_8000F288_arg0; /* at least 0x10 bytes */
+} S_vec3Lerp_arg0; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_80048440_arg0 {
-    /* 0x00 */ u8 unk_00[0x4];
-    /* 0x04 */ f32 unk_04; /* 1 function */
-    /* 0x08 */ f32 unk_08; /* 1 function */
-    /* 0x0C */ u8 unk_0C[0x4];
-    /* 0x10 */ f32 unk_10; /* 1 function */
-    /* 0x14 */ f32 unk_14; /* 1 function */
-    /* 0x18 */ u8 unk_18[0x4];
-    /* 0x1C */ f32 unk_1C; /* 1 function */
-    /* 0x20 */ f32 unk_20; /* 1 function */
-    /* 0x24 */ u8 unk_24[0x4];
-    /* 0x28 */ f32 unk_28; /* 1 function */
-    /* 0x2C */ f32 unk_2C; /* 1 function */
-    /* 0x30 */ u8 unk_30[0x18];
-    /* 0x48 */ s32 unk_48; /* 1 function */
-    /* 0x4C */ s32 unk_4C; /* 1 function */
-    /* 0x50 */ s32 unk_50; /* 1 function */
-    /* 0x54 */ s32 unk_54; /* 1 function */
-    /* 0x58 */ s8 unk_58; /* 1 function */
-    /* 0x59 */ s8 unk_59; /* 1 function */
-    /* 0x5A */ s8 unk_5A; /* 1 function */
-    /* 0x5B */ s8 unk_5B; /* 1 function */
-    /* 0x5C */ s8 unk_5C; /* 1 function */
-    /* 0x5D */ s8 unk_5D; /* 1 function */
-    /* 0x5E */ s8 unk_5E; /* 1 function */
-    /* 0x5F */ s8 unk_5F; /* 1 function */
-    /* 0x60 */ s8 unk_60; /* 1 function */
-    /* 0x61 */ s8 unk_61; /* 1 function */
-    /* 0x62 */ s8 unk_62; /* 1 function */
-    /* 0x63 */ s8 unk_63; /* 1 function */
-    /* 0x64 */ s8 unk_64; /* 1 function */
-    /* 0x65 */ s8 unk_65; /* 1 function */
-    /* 0x66 */ s8 unk_66; /* 1 function */
-    /* 0x67 */ s8 unk_67; /* 1 function */
-    /* 0x68 */ s8 unk_68; /* 1 function */
-    /* 0x69 */ s8 unk_69; /* 1 function */
-    /* 0x6A */ s8 unk_6A; /* 1 function */
-    /* 0x6B */ s8 unk_6B; /* 1 function */
-    /* 0x6C */ s8 unk_6C; /* 1 function */
-    /* 0x6D */ s8 unk_6D; /* 1 function */
-    /* 0x6E */ s8 unk_6E; /* 1 function */
-    /* 0x6F */ s8 unk_6F; /* 1 function */
-    /* 0x70 */ s8 unk_70; /* 1 function */
-    /* 0x71 */ s8 unk_71; /* 1 function */
-} S_func_80048440_arg0; /* at least 0x72 bytes */
+typedef struct S_gProxSlots {
+    /* 0x00 */ struct S_addTriggerZone_ret *unk_00; /* 9 functions */
+    /* 0x04 */ u8 unk_04[0x20];
+    /* 0x24 */ s32 unk_24; /* 1 function */
+} S_gProxSlots; /* at least 0x28 bytes */
 ```
 
 ```c
-typedef struct S_func_80041780_arg0 {
+typedef struct S_releaseTimedEffect_arg0 {
     /* 0x00 */ u8 unk_00[0x4];
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ struct S_func_800412AC_arg0 *unk_0C; /* 2 functions */
-    /* 0x10 */ struct S_func_80041780_arg0_10 *unk_10; /* 1 function */
+    /* 0x0C */ struct S_tblCopy_arg0 *unk_0C; /* 2 functions */
+    /* 0x10 */ struct S_releaseTimedEffect_arg0_10 *unk_10; /* 1 function */
     /* 0x14 */ f32 unk_14; /* 2 functions */
     /* 0x18 */ s16 unk_18; /* 1 function */
     /* 0x1A */ u16 unk_1A; /* 1 function */
@@ -1537,32 +1482,14 @@ typedef struct S_func_80041780_arg0 {
     /* 0x28 */ s32 unk_28; /* 1 function */
     /* 0x2C */ u8 unk_2C; /* 1 function */
     /* 0x2D */ u8 unk_2D[0x3];
-    /* 0x30 */ struct S_func_80041CA8_arg0 *unk_30; /* 1 function */
+    /* 0x30 */ struct S_addEffectToList_arg0 *unk_30; /* 1 function */
     /* 0x34 */ u8 unk_34[0x8];
     /* 0x3C */ s32 unk_3C; /* 1 function */
-} S_func_80041780_arg0; /* at least 0x40 bytes */
+} S_releaseTimedEffect_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_osPfsInitPak_arg1 {
-    /* 0x00 */ s32 unk_00; /* 2 functions */
-    /* 0x04 */ s32 unk_04; /* 6 functions */
-    /* 0x08 */ s32 unk_08; /* 6 functions */
-    /* 0x0C */ s8 unk_0C; /* 3 functions */
-    /* 0x0D */ u8 unk_0D[0x3F];
-    /* 0x4C */ s32 unk_4C; /* 3 functions */
-    /* 0x50 */ s32 unk_50; /* 4 functions */
-    /* 0x54 */ s32 unk_54; /* 3 functions */
-    /* 0x58 */ s32 unk_58; /* 3 functions */
-    /* 0x5C */ s32 unk_5C; /* 4 functions */
-    /* 0x60 */ s32 unk_60; /* 6 functions; also u16 at 0x62 */
-    /* 0x64 */ u8 unk_64; /* 6 functions */
-    /* 0x65 */ u8 unk_65; /* 6 functions */
-} S_osPfsInitPak_arg1; /* at least 0x66 bytes */
-```
-
-```c
-typedef struct S_func_8001A5C0_arg0 {
+typedef struct S_freeNode_arg0 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ s16 unk_02; /* 1 function */
     /* 0x04 */ s16 unk_04; /* 2 functions */
@@ -1576,12 +1503,12 @@ typedef struct S_func_8001A5C0_arg0 {
     /* 0x1C */ u8 unk_1C[0x18];
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ u8 unk_38[0x8];
-    /* 0x40 */ struct S_func_8001A5C0_arg0 *unk_40; /* 5 functions */
-} S_func_8001A5C0_arg0; /* at least 0x44 bytes */
+    /* 0x40 */ struct S_freeNode_arg0 *unk_40; /* 5 functions */
+} S_freeNode_arg0; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_8003BAD0_ret {
+typedef struct S_addTriggerZone_ret {
     /* 0x00 */ f32 unk_00; /* 4 functions */
     /* 0x04 */ f32 unk_04; /* 4 functions */
     /* 0x08 */ f32 unk_08; /* 4 functions */
@@ -1591,13 +1518,13 @@ typedef struct S_func_8003BAD0_ret {
     /* 0x18 */ u8 unk_18; /* 7 functions */
     /* 0x19 */ u8 unk_19; /* 7 functions */
     /* 0x1A */ u8 unk_1A; /* 2 functions */
-} S_func_8003BAD0_ret; /* at least 0x1B bytes */
+} S_addTriggerZone_ret; /* at least 0x1B bytes */
 ```
 
 ```c
-typedef struct S___scMain_arg0 {
+typedef struct S_schedulerThreadMain_arg0 {
     /* 0x00 */ u8 unk_00[0x260];
-    /* 0x260 */ struct S___scMain_arg0_260 *unk_260; /* 2 functions */
+    /* 0x260 */ struct S_schedulerThreadMain_arg0_260 *unk_260; /* 2 functions */
     /* 0x264 */ struct S___scTaskComplete_arg1 *unk_264; /* 2 functions */
     /* 0x268 */ struct S___scTaskComplete_arg1 *unk_268; /* 3 functions */
     /* 0x26C */ struct S___scTaskComplete_arg1 *unk_26C; /* 2 functions */
@@ -1606,56 +1533,83 @@ typedef struct S___scMain_arg0 {
     /* 0x278 */ struct S___scTaskComplete_arg1 *unk_278; /* 4 functions */
     /* 0x27C */ s32 unk_27C; /* 1 function */
     /* 0x280 */ s32 unk_280; /* 3 functions */
-} S___scMain_arg0; /* at least 0x284 bytes */
+} S_schedulerThreadMain_arg0; /* at least 0x284 bytes */
 ```
 
 ```c
-typedef struct S_osPfsAllocateFile_arg0 {
-    /* 0x00 */ s32 unk_00; /* 3 functions */
-    /* 0x04 */ s32 unk_04; /* 5 functions */
-    /* 0x08 */ s32 unk_08; /* 5 functions */
-    /* 0x0C */ u8 unk_0C[0x44];
-    /* 0x50 */ s32 unk_50; /* 1 function */
-    /* 0x54 */ u8 unk_54[0x8];
-    /* 0x5C */ s32 unk_5C; /* 3 functions */
-    /* 0x60 */ s32 unk_60; /* 3 functions */
-    /* 0x64 */ u8 unk_64; /* 3 functions */
-    /* 0x65 */ u8 unk_65; /* 3 functions */
-} S_osPfsAllocateFile_arg0; /* at least 0x66 bytes */
+typedef struct S_gContPifRam {
+    /* 0x00 */ s32 unk_00; /* 6 functions; 1 read it as s8 */
+    /* 0x04 */ s32 unk_04; /* 6 functions; 1 read it as s8; also s8 at 0x5 */
+    /* 0x08 */ s32 unk_08; /* 6 functions */
+    /* 0x0C */ s32 unk_0C; /* 6 functions */
+    /* 0x10 */ u8 unk_10[0x18];
+    /* 0x28 */ s8 unk_28; /* 2 functions */
+} S_gContPifRam; /* at least 0x29 bytes */
 ```
 
 ```c
-typedef struct S_D_80085064 {
+typedef struct S_snapActorToFloor_ret {
+    /* 0x00 */ u16 unk_00; /* 2 functions */
+    /* 0x02 */ u8 unk_02[0x8];
+    /* 0x0A */ s16 unk_0A; /* 4 functions */
+    /* 0x0C */ u8 unk_0C[0x3];
+    /* 0x0F */ u8 unk_0F; /* 2 functions */
+    /* 0x10 */ u8 unk_10[0xC];
+    /* 0x1C */ f32 unk_1C; /* 1 function */
+} S_snapActorToFloor_ret; /* at least 0x20 bytes */
+```
+
+```c
+typedef struct S_gLabelColorR {
     /* 0x00 */ u8 unk_00; /* 8 functions */
     /* 0x01 */ u8 unk_01; /* 1 function */
     /* 0x02 */ u8 unk_02; /* 1 function */
-} S_D_80085064; /* at least 0x3 bytes */
+} S_gLabelColorR; /* at least 0x3 bytes */
 ```
 
 ```c
-typedef struct S_func_80041364_arg0 {
-    /* 0x00 */ struct S_func_80041364_ret *unk_00; /* 5 functions */
+typedef struct S_setMapPointPos_arg0 {
+    /* 0x00 */ struct S_setMapPointPos_ret *unk_00; /* 5 functions */
     /* 0x04 */ u8 unk_04[0x4];
-    /* 0x08 */ struct S_func_80041454_ret *unk_08; /* 3 functions */
-} S_func_80041364_arg0; /* at least 0xC bytes */
+    /* 0x08 */ struct S_setObjVec2_ret *unk_08; /* 3 functions */
+} S_setMapPointPos_arg0; /* at least 0xC bytes */
 ```
 
 ```c
-typedef struct S_func_8005A520_arg0 {
+typedef struct S_playSoundAndRefreshChild_arg0 {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ struct S_playSoundAndRefreshChild_arg0_8 *unk_08; /* 1 function */
+    /* 0x0C */ struct S_setMapPointPos_arg0 *unk_0C; /* 2 functions */
+    /* 0x10 */ s32 unk_10; /* 1 function */
+    /* 0x14 */ s32 unk_14; /* 1 function */
+    /* 0x18 */ s16 unk_18; /* 1 function */
+    /* 0x1A */ u8 unk_1A[0xA];
+    /* 0x24 */ s16 unk_24; /* 2 functions */
+    /* 0x26 */ u8 unk_26[0x2];
+    /* 0x28 */ struct S_newLayoutNode_ret *unk_28; /* 6 functions */
+    /* 0x2C */ struct S_createAttachedWidget_arg1 *unk_2C; /* 1 function */
+    /* 0x30 */ struct S_createAttachedWidget_ret *unk_30; /* 1 function */
+    /* 0x34 */ s8 unk_34; /* 2 functions */
+} S_playSoundAndRefreshChild_arg0; /* at least 0x35 bytes */
+```
+
+```c
+typedef struct S_sliderIncrement_arg0 {
     /* 0x00 */ u8 unk_00[0x4];
-    /* 0x04 */ struct S_func_8005A520_arg0_4 *unk_04; /* 1 function */
+    /* 0x04 */ struct S_sliderIncrement_arg0_4 *unk_04; /* 1 function */
     /* 0x08 */ s16 unk_08; /* 2 functions */
     /* 0x0A */ s16 unk_0A; /* 2 functions */
     /* 0x0C */ u16 unk_0C; /* 2 functions */
     /* 0x0E */ u8 unk_0E[0x2];
-    /* 0x10 */ struct S_func_8005A520_arg0_10 *unk_10; /* 7 functions */
+    /* 0x10 */ struct S_sliderIncrement_arg0_10 *unk_10; /* 7 functions */
     /* 0x14 */ s16 unk_14; /* 3 functions */
     /* 0x16 */ u8 unk_16; /* 2 functions */
     /* 0x17 */ u8 unk_17; /* 2 functions */
     /* 0x18 */ u8 unk_18; /* 1 function */
     /* 0x19 */ u8 unk_19[0x3];
     /* 0x1C */ s32 unk_1C; /* 1 function */
-} S_func_8005A520_arg0; /* at least 0x20 bytes */
+} S_sliderIncrement_arg0; /* at least 0x20 bytes */
 ```
 
 ```c
@@ -1675,7 +1629,7 @@ typedef struct S___scTaskComplete_arg1 {
 ```
 
 ```c
-typedef struct S_func_80026508_ret {
+typedef struct S_raycastLevelTri_ret {
     /* 0x00 */ u16 unk_00; /* 7 functions */
     /* 0x02 */ s16 unk_02; /* 7 functions */
     /* 0x04 */ s16 unk_04; /* 7 functions */
@@ -1685,11 +1639,11 @@ typedef struct S_func_80026508_ret {
     /* 0x0C */ s16 unk_0C; /* 7 functions */
     /* 0x0E */ u8 unk_0E; /* 3 functions */
     /* 0x0F */ u8 unk_0F; /* 1 function */
-} S_func_80026508_ret; /* at least 0x10 bytes */
+} S_raycastLevelTri_ret; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_8002E2DC_arg0 {
+typedef struct S_freeObjBaseTexture_arg0 {
     /* 0x00 */ u8 unk_00[0x4];
     /* 0x04 */ s32 unk_04; /* 2 functions */
     /* 0x08 */ s32 unk_08; /* 2 functions */
@@ -1697,10 +1651,10 @@ typedef struct S_func_8002E2DC_arg0 {
     /* 0x20 */ s32 unk_20; /* 1 function */
     /* 0x24 */ s32 unk_24; /* 1 function */
     /* 0x28 */ u8 unk_28[0x20];
-    /* 0x48 */ struct S_func_8003E668_ret *unk_48; /* 3 functions */
-    /* 0x4C */ struct S_func_8003E668_ret *unk_4C; /* 5 functions */
-    /* 0x50 */ struct S_func_8003E668_ret *unk_50; /* 2 functions */
-} S_func_8002E2DC_arg0; /* at least 0x54 bytes */
+    /* 0x48 */ struct S_restartPathLoop_ret *unk_48; /* 3 functions */
+    /* 0x4C */ struct S_restartPathLoop_ret *unk_4C; /* 5 functions */
+    /* 0x50 */ struct S_restartPathLoop_ret *unk_50; /* 2 functions */
+} S_freeObjBaseTexture_arg0; /* at least 0x54 bytes */
 ```
 
 ```c
@@ -1717,90 +1671,47 @@ typedef struct S_alSynAllocVoice_arg1 {
 ```
 
 ```c
-typedef struct S_func_80045EE8_arg0 {
+typedef struct S_isSeparatorChar_arg0 {
     /* 0x00 */ u8 unk_00[0x40];
     /* 0x40 */ u8 unk_40; /* 1 function */
     /* 0x41 */ u8 unk_41; /* 2 functions */
     /* 0x42 */ u8 unk_42[0x2];
     /* 0x44 */ s32 unk_44; /* 1 function */
     /* 0x48 */ u8 unk_48[0x8];
-    /* 0x50 */ struct S_func_80045EE8_arg0_50 *unk_50; /* 7 functions */
+    /* 0x50 */ struct S_isSeparatorChar_arg0_50 *unk_50; /* 7 functions */
     /* 0x54 */ s32 unk_54; /* 3 functions */
-} S_func_80045EE8_arg0; /* at least 0x58 bytes */
+} S_isSeparatorChar_arg0; /* at least 0x58 bytes */
 ```
 
 ```c
-typedef struct S_func_80044CF4_arg0 {
+typedef struct S_gCamViews {
+    /* 0x00 */ struct S_gViewports *unk_00; /* 7 functions */
+    /* 0x04 */ struct S_gViewports *unk_04; /* 3 functions */
+} S_gCamViews; /* at least 0x8 bytes */
+```
+
+```c
+typedef struct S_createMenuScroll_arg0 {
     /* 0x00 */ u8 unk_00[0x8];
-    /* 0x08 */ struct S_func_80044CF4_arg0_8 *unk_08; /* 2 functions */
-    /* 0x0C */ struct S_func_80044CF4_arg0_C *unk_0C; /* 7 functions */
-} S_func_80044CF4_arg0; /* at least 0x10 bytes */
+    /* 0x08 */ struct S_createMenuScroll_arg0_8 *unk_08; /* 2 functions */
+    /* 0x0C */ struct S_createMenuScroll_arg0_C *unk_0C; /* 7 functions */
+} S_createMenuScroll_arg0; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_80056C84_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ u8 unk_0C[0x4];
-    /* 0x10 */ s32 unk_10; /* 1 function */
-    /* 0x14 */ f32 unk_14; /* 1 function */
-    /* 0x18 */ u8 unk_18[0x4];
-    /* 0x1C */ f32 unk_1C; /* 3 functions */
-    /* 0x20 */ f32 unk_20; /* 3 functions */
-    /* 0x24 */ u8 unk_24[0x4];
-    /* 0x28 */ f32 unk_28; /* 3 functions */
-    /* 0x2C */ f32 unk_2C; /* 3 functions */
-    /* 0x30 */ u8 unk_30[0x4];
-    /* 0x34 */ f32 unk_34; /* 4 functions */
-    /* 0x38 */ f32 unk_38; /* 4 functions */
-    /* 0x3C */ f32 unk_3C; /* 4 functions */
-    /* 0x40 */ f32 unk_40; /* 4 functions */
-    /* 0x44 */ f32 unk_44; /* 1 function */
-    /* 0x48 */ u8 unk_48[0x10];
-    /* 0x58 */ u8 unk_58; /* 1 function */
-    /* 0x59 */ u8 unk_59; /* 1 function */
-    /* 0x5A */ u8 unk_5A; /* 1 function */
-    /* 0x5B */ u8 unk_5B; /* 1 function */
-    /* 0x5C */ u8 unk_5C; /* 1 function */
-    /* 0x5D */ u8 unk_5D; /* 1 function */
-    /* 0x5E */ u8 unk_5E; /* 1 function */
-    /* 0x5F */ u8 unk_5F; /* 1 function */
-    /* 0x60 */ u8 unk_60; /* 1 function */
-    /* 0x61 */ u8 unk_61; /* 1 function */
-    /* 0x62 */ u8 unk_62; /* 1 function */
-    /* 0x63 */ u8 unk_63; /* 1 function */
-    /* 0x64 */ u8 unk_64; /* 1 function */
-    /* 0x65 */ u8 unk_65; /* 1 function */
-    /* 0x66 */ u8 unk_66; /* 1 function */
-    /* 0x67 */ u8 unk_67; /* 1 function */
-    /* 0x68 */ u8 unk_68; /* 1 function */
-    /* 0x69 */ u8 unk_69; /* 1 function */
-    /* 0x6A */ u8 unk_6A; /* 1 function */
-    /* 0x6B */ u8 unk_6B; /* 1 function */
-    /* 0x6C */ u8 unk_6C; /* 1 function */
-    /* 0x6D */ u8 unk_6D; /* 1 function */
-    /* 0x6E */ u8 unk_6E; /* 1 function */
-    /* 0x6F */ u8 unk_6F; /* 1 function */
-    /* 0x70 */ u8 unk_70; /* 1 function */
-    /* 0x71 */ u8 unk_71; /* 1 function */
-    /* 0x72 */ u8 unk_72[0x2];
-    /* 0x74 */ struct S_D_0007E310 *unk_74; /* 1 function */
-    /* 0x78 */ s32 unk_78; /* 1 function */
-    /* 0x7C */ s32 unk_7C; /* 1 function */
-    /* 0x80 */ s32 unk_80; /* 1 function */
-    /* 0x84 */ s32 unk_84; /* 1 function */
-    /* 0x88 */ s32 unk_88; /* 1 function */
-    /* 0x8C */ s32 unk_8C; /* 1 function */
-} S_func_80056C84_arg0; /* at least 0x90 bytes */
+typedef struct S_gHudMapLayout {
+    /* 0x00 */ s16 unk_00; /* 5 functions */
+    /* 0x02 */ u8 unk_02[0x1A];
+    /* 0x1C */ s16 unk_1C; /* 3 functions */
+} S_gHudMapLayout; /* at least 0x1E bytes */
 ```
 
 ```c
-typedef struct S_func_800417A0_arg0 {
+typedef struct S_resetTimedEffect_arg0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ struct S_func_80041364_arg0 *unk_0C; /* 2 functions */
+    /* 0x0C */ struct S_setMapPointPos_arg0 *unk_0C; /* 2 functions */
     /* 0x10 */ s32 unk_10; /* 1 function */
     /* 0x14 */ f32 unk_14; /* 1 function */
     /* 0x18 */ s16 unk_18; /* 1 function */
@@ -1812,11 +1723,11 @@ typedef struct S_func_800417A0_arg0 {
     /* 0x2C */ u8 unk_2C; /* 3 functions */
     /* 0x2D */ u8 unk_2D[0x3];
     /* 0x30 */ s32 unk_30; /* 2 functions */
-} S_func_800417A0_arg0; /* at least 0x34 bytes */
+} S_resetTimedEffect_arg0; /* at least 0x34 bytes */
 ```
 
 ```c
-typedef struct S_func_800220E0_ret {
+typedef struct S_releaseTexture_ret {
     /* 0x00 */ u8 unk_00[0x4];
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ u8 unk_08[0x4];
@@ -1827,29 +1738,61 @@ typedef struct S_func_800220E0_ret {
     /* 0x20 */ s16 unk_20; /* 2 functions */
     /* 0x22 */ u16 unk_22; /* 2 functions */
     /* 0x24 */ s32 unk_24; /* 3 functions */
-} S_func_800220E0_ret; /* at least 0x28 bytes */
+} S_releaseTexture_ret; /* at least 0x28 bytes */
 ```
 
 ```c
-typedef struct S_func_80049E2C_arg0 {
-    /* 0x00 */ u8 unk_00[0x24];
-    /* 0x24 */ struct S_func_80044E98_arg0 *unk_24; /* 2 functions */
-    /* 0x28 */ struct S_func_8003E9C4_arg1 *unk_28; /* 3 functions */
-    /* 0x2C */ s32 unk_2C; /* 3 functions */
-    /* 0x30 */ s32 unk_30; /* 4 functions */
-    /* 0x34 */ s8 unk_34; /* 1 function */
-} S_func_80049E2C_arg0; /* at least 0x35 bytes */
+typedef struct S_gPakSlots {
+    /* 0x00 */ s32 unk_00; /* 6 functions */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+} S_gPakSlots; /* at least 0x8 bytes */
 ```
 
 ```c
-typedef struct S_func_8002FD54_ret {
-    /* 0x00 */ u8 unk_00[0xA];
-    /* 0x0A */ s16 unk_0A; /* 4 functions */
-    /* 0x0C */ u8 unk_0C[0x3];
-    /* 0x0F */ u8 unk_0F; /* 1 function */
-    /* 0x10 */ u8 unk_10[0xC];
-    /* 0x1C */ f32 unk_1C; /* 1 function */
-} S_func_8002FD54_ret; /* at least 0x20 bytes */
+typedef struct S_doneActionFlags {
+    /* 0x00 */ s32 unk_00; /* 5 functions; also u16 at 0x2 */
+} S_doneActionFlags; /* at least 0x4 bytes */
+```
+
+```c
+typedef struct S_gSlotTeams {
+    /* 0x00 */ s32 unk_00; /* 2 functions; also s16 at 0x2 */
+    /* 0x04 */ s32 unk_04; /* 2 functions; 1 read it as s16; also s16 at 0x6 */
+    /* 0x08 */ s32 unk_08; /* 2 functions; 1 read it as s16; also s16 at 0xA */
+    /* 0x0C */ s32 unk_0C; /* 2 functions; 1 read it as s16 */
+    /* 0x10 */ s16 unk_10; /* 2 functions */
+    /* 0x12 */ u8 unk_12[0xC];
+    /* 0x1E */ s16 unk_1E; /* 2 functions */
+    /* 0x20 */ u8 unk_20[0xC];
+    /* 0x2C */ s16 unk_2C; /* 2 functions */
+    /* 0x2E */ u8 unk_2E[0xC];
+    /* 0x3A */ s16 unk_3A; /* 2 functions */
+    /* 0x3C */ u8 unk_3C[0xC];
+    /* 0x48 */ s16 unk_48; /* 2 functions */
+    /* 0x4A */ u8 unk_4A[0xC];
+    /* 0x56 */ s16 unk_56; /* 2 functions */
+    /* 0x58 */ u8 unk_58[0xC];
+    /* 0x64 */ s16 unk_64; /* 2 functions */
+    /* 0x66 */ u8 unk_66[0xC];
+    /* 0x72 */ s16 unk_72; /* 2 functions */
+    /* 0x74 */ u8 unk_74[0xC];
+    /* 0x80 */ s16 unk_80; /* 2 functions */
+    /* 0x82 */ u8 unk_82[0xC];
+    /* 0x8E */ s16 unk_8E; /* 2 functions */
+    /* 0x90 */ u8 unk_90[0xC];
+    /* 0x9C */ s16 unk_9C; /* 2 functions */
+    /* 0x9E */ u8 unk_9E[0xC];
+    /* 0xAA */ s16 unk_AA; /* 2 functions */
+    /* 0xAC */ u8 unk_AC[0xC];
+    /* 0xB8 */ s16 unk_B8; /* 2 functions */
+    /* 0xBA */ u8 unk_BA[0xC];
+    /* 0xC6 */ s16 unk_C6; /* 2 functions */
+    /* 0xC8 */ u8 unk_C8[0xC];
+    /* 0xD4 */ s16 unk_D4; /* 2 functions */
+    /* 0xD6 */ u8 unk_D6[0x1E2];
+    /* 0x2B8 */ s16 unk_2B8; /* 2 functions */
+    /* 0x2BA */ s16 unk_2BA; /* 2 functions */
+} S_gSlotTeams; /* at least 0x2BC bytes */
 ```
 
 ```c
@@ -1911,10 +1854,30 @@ typedef struct S_osEPiRawStartDma_arg0 {
 ```
 
 ```c
-typedef struct S_func_80042A64_arg0 {
+typedef struct S_gViModes {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ s32 unk_04; /* 4 functions */
+    /* 0x08 */ s32 unk_08; /* 2 functions */
+    /* 0x0C */ s32 unk_0C; /* 2 functions */
+    /* 0x10 */ s32 unk_10; /* 1 function */
+    /* 0x14 */ s32 unk_14; /* 1 function */
+    /* 0x18 */ s32 unk_18; /* 1 function */
+    /* 0x1C */ s32 unk_1C; /* 1 function */
+    /* 0x20 */ s32 unk_20; /* 1 function */
+    /* 0x24 */ u8 unk_24[0x4];
+    /* 0x28 */ s32 unk_28; /* 1 function */
+    /* 0x2C */ s32 unk_2C; /* 1 function */
+    /* 0x30 */ s32 unk_30; /* 1 function */
+    /* 0x34 */ s32 unk_34; /* 1 function */
+    /* 0x38 */ s32 unk_38; /* 1 function */
+} S_gViModes; /* at least 0x3C bytes */
+```
+
+```c
+typedef struct S_drawKitSlot_arg0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ struct S_func_80042950_arg0 *unk_08; /* 3 functions */
+    /* 0x08 */ struct S_createKitSlot_arg0 *unk_08; /* 3 functions */
     /* 0x0C */ s32 unk_0C; /* 2 functions */
     /* 0x10 */ s32 unk_10; /* 1 function */
     /* 0x14 */ f32 unk_14; /* 2 functions */
@@ -1923,13 +1886,13 @@ typedef struct S_func_80042A64_arg0 {
     /* 0x1C */ f32 unk_1C; /* 1 function */
     /* 0x20 */ u8 unk_20[0x4];
     /* 0x24 */ s32 unk_24; /* 2 functions */
-    /* 0x28 */ struct S_func_80042A64_arg0_28 *unk_28; /* 4 functions */
-    /* 0x2C */ struct S_func_80054A28_arg0 *unk_2C; /* 4 functions */
-} S_func_80042A64_arg0; /* at least 0x30 bytes */
+    /* 0x28 */ struct S_drawKitSlot_arg0_28 *unk_28; /* 4 functions */
+    /* 0x2C */ struct S_drawTextureRect_arg0 *unk_2C; /* 4 functions */
+} S_drawKitSlot_arg0; /* at least 0x30 bytes */
 ```
 
 ```c
-typedef struct S_func_8003E668_ret {
+typedef struct S_restartPathLoop_ret {
     /* 0x00 */ f32 unk_00; /* 4 functions */
     /* 0x04 */ f32 unk_04; /* 4 functions */
     /* 0x08 */ f32 unk_08; /* 3 functions */
@@ -1938,14 +1901,14 @@ typedef struct S_func_8003E668_ret {
     /* 0x14 */ s32 unk_14; /* 2 functions */
     /* 0x18 */ s32 unk_18; /* 3 functions */
     /* 0x1C */ s32 unk_1C; /* 2 functions */
-    /* 0x20 */ struct S_func_8003E668_ret *unk_20; /* 3 functions */
-    /* 0x24 */ struct S_func_8003E668_ret *unk_24; /* 1 function */
-} S_func_8003E668_ret; /* at least 0x28 bytes */
+    /* 0x20 */ struct S_restartPathLoop_ret *unk_20; /* 3 functions */
+    /* 0x24 */ struct S_restartPathLoop_ret *unk_24; /* 1 function */
+} S_restartPathLoop_ret; /* at least 0x28 bytes */
 ```
 
 ```c
-typedef struct S_func_8006F408_arg0 {
-    /* 0x00 */ struct S_func_8006F408_arg0 *unk_00; /* 5 functions */
+typedef struct S_pushAudioFreeNode_arg0 {
+    /* 0x00 */ struct S_pushAudioFreeNode_arg0 *unk_00; /* 5 functions */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s16 unk_08; /* 1 function */
     /* 0x0A */ s16 unk_0A; /* 1 function */
@@ -1953,11 +1916,41 @@ typedef struct S_func_8006F408_arg0 {
     /* 0x10 */ s32 unk_10; /* 1 function; also u8 at 0x12; also u8 at 0x13 */
     /* 0x14 */ s32 unk_14; /* 1 function */
     /* 0x18 */ s32 unk_18; /* 1 function */
-} S_func_8006F408_arg0; /* at least 0x1C bytes */
+} S_pushAudioFreeNode_arg0; /* at least 0x1C bytes */
 ```
 
 ```c
-typedef struct S_func_80054A28_arg0 {
+typedef struct S_sfxEmitters {
+    /* 0x00 */ s32 unk_00; /* 3 functions */
+    /* 0x04 */ struct S_playBankSound_arg0 *unk_04; /* 4 functions */
+    /* 0x08 */ f32 unk_08; /* 2 functions */
+    /* 0x0C */ s16 unk_0C; /* 2 functions */
+    /* 0x0E */ s16 unk_0E; /* 2 functions */
+    /* 0x10 */ s16 unk_10; /* 2 functions */
+    /* 0x12 */ u8 unk_12[0x2];
+    /* 0x14 */ f32 unk_14; /* 1 function */
+    /* 0x18 */ f32 unk_18; /* 1 function */
+    /* 0x1C */ f32 unk_1C; /* 1 function */
+} S_sfxEmitters; /* at least 0x20 bytes */
+```
+
+```c
+typedef struct S_setHudPanelMapFromObj_arg0 {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ s32 unk_08; /* 1 function */
+    /* 0x0C */ s32 unk_0C; /* 1 function */
+    /* 0x10 */ s32 unk_10; /* 1 function */
+    /* 0x14 */ s32 unk_14; /* 1 function */
+    /* 0x18 */ s16 unk_18; /* 1 function */
+    /* 0x1A */ u8 unk_1A[0xA];
+    /* 0x24 */ struct S_D_800B4AC8 *unk_24; /* 5 functions */
+    /* 0x28 */ struct S_setMenuScrollParams_arg0 *unk_28; /* 1 function */
+} S_setHudPanelMapFromObj_arg0; /* at least 0x2C bytes */
+```
+
+```c
+typedef struct S_drawTextureRect_arg0 {
     /* 0x00 */ u16 unk_00; /* 1 function */
     /* 0x02 */ u16 unk_02; /* 3 functions */
     /* 0x04 */ u16 unk_04; /* 3 functions */
@@ -1965,25 +1958,65 @@ typedef struct S_func_80054A28_arg0 {
     /* 0x08 */ u16 unk_08; /* 1 function */
     /* 0x0A */ u8 unk_0A[0x2];
     /* 0x0C */ s32 unk_0C; /* 1 function */
-} S_func_80054A28_arg0; /* at least 0x10 bytes */
+} S_drawTextureRect_arg0; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_800482A8_arg0 {
-    /* 0x00 */ u8 unk_00[0x24];
-    /* 0x24 */ s16 unk_24; /* 1 function */
-    /* 0x26 */ u8 unk_26[0x2];
-    /* 0x28 */ struct S_func_800482A8_arg0_28 *unk_28; /* 5 functions */
-    /* 0x2C */ u8 unk_2C[0x8];
-    /* 0x34 */ s8 unk_34; /* 1 function */
-} S_func_800482A8_arg0; /* at least 0x35 bytes */
+typedef struct S_gMenuRect {
+    /* 0x00 */ f32 unk_00; /* 5 functions */
+    /* 0x04 */ f32 unk_04; /* 5 functions */
+    /* 0x08 */ f32 unk_08; /* 2 functions */
+    /* 0x0C */ f32 unk_0C; /* 5 functions */
+    /* 0x10 */ f32 unk_10; /* 5 functions */
+    /* 0x14 */ f32 unk_14; /* 2 functions */
+} S_gMenuRect; /* at least 0x18 bytes */
 ```
 
 ```c
-typedef struct S_func_80041364_ret {
+typedef struct S_relocateVoiceBank_arg0 {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ u8 unk_04[0x8];
+    /* 0x0C */ s32 unk_0C; /* 1 function */
+    /* 0x10 */ struct S_latchActiveVoice_arg0 *unk_10; /* 5 functions */
+    /* 0x14 */ s32 unk_14; /* 1 function */
+    /* 0x18 */ s32 unk_18; /* 3 functions */
+    /* 0x1C */ s32 unk_1C; /* 2 functions */
+} S_relocateVoiceBank_arg0; /* at least 0x20 bytes */
+```
+
+```c
+typedef struct S_D_800C1D72 {
+    /* 0x00 */ s16 unk_00; /* 4 functions */
+    /* 0x02 */ u16 unk_02; /* 2 functions */
+} S_D_800C1D72; /* at least 0x4 bytes */
+```
+
+```c
+typedef struct S_setMapPointPos_ret {
     /* 0x00 */ s16 unk_00; /* 5 functions */
     /* 0x02 */ s16 unk_02; /* 5 functions */
-} S_func_80041364_ret; /* at least 0x4 bytes */
+} S_setMapPointPos_ret; /* at least 0x4 bytes */
+```
+
+```c
+typedef struct S_gCombinedMtxF {
+    /* 0x00 */ f32 unk_00; /* 4 functions */
+    /* 0x04 */ f32 unk_04; /* 1 function */
+    /* 0x08 */ f32 unk_08; /* 1 function */
+    /* 0x0C */ f32 unk_0C; /* 1 function */
+    /* 0x10 */ f32 unk_10; /* 1 function */
+    /* 0x14 */ f32 unk_14; /* 1 function */
+    /* 0x18 */ f32 unk_18; /* 1 function */
+    /* 0x1C */ f32 unk_1C; /* 1 function */
+    /* 0x20 */ f32 unk_20; /* 1 function */
+    /* 0x24 */ f32 unk_24; /* 1 function */
+    /* 0x28 */ f32 unk_28; /* 1 function */
+    /* 0x2C */ f32 unk_2C; /* 1 function */
+    /* 0x30 */ f32 unk_30; /* 1 function */
+    /* 0x34 */ f32 unk_34; /* 1 function */
+    /* 0x38 */ f32 unk_38; /* 1 function */
+    /* 0x3C */ f32 unk_3C; /* 1 function */
+} S_gCombinedMtxF; /* at least 0x40 bytes */
 ```
 
 ```c
@@ -2005,7 +2038,7 @@ typedef struct S__Putfld_arg0 {
 ```
 
 ```c
-typedef struct S_func_8001B998_arg2 {
+typedef struct S_updateBonePose_arg2 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -2022,35 +2055,35 @@ typedef struct S_func_8001B998_arg2 {
     /* 0x1BC */ f32 unk_1BC; /* 1 function */
     /* 0x1C0 */ f32 unk_1C0; /* 1 function */
     /* 0x1C4 */ f32 unk_1C4; /* 1 function */
-} S_func_8001B998_arg2; /* at least 0x1C8 bytes */
+} S_updateBonePose_arg2; /* at least 0x1C8 bytes */
 ```
 
 ```c
-typedef struct S_D_800860F0 {
-    /* 0x00 */ u8 unk_00[0x4];
-    /* 0x04 */ s32 unk_04; /* 3 functions */
+typedef struct S_pushFreeEffectNode_arg0 {
+    /* 0x00 */ u8 unk_00[0x2];
+    /* 0x02 */ s16 unk_02; /* 1 function */
+    /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
-    /* 0x10 */ s32 unk_10; /* 1 function */
-    /* 0x14 */ s32 unk_14; /* 1 function */
-    /* 0x18 */ s32 unk_18; /* 1 function */
-    /* 0x1C */ s32 unk_1C; /* 1 function */
-    /* 0x20 */ s32 unk_20; /* 1 function */
-    /* 0x24 */ u8 unk_24[0x4];
-    /* 0x28 */ s32 unk_28; /* 1 function */
+    /* 0x10 */ struct S_pushFreeEffectNode_arg0 *unk_10; /* 4 functions */
+    /* 0x14 */ u8 unk_14[0x4];
+    /* 0x18 */ f32 unk_18; /* 1 function */
+    /* 0x1C */ u8 unk_1C[0x10];
     /* 0x2C */ s32 unk_2C; /* 1 function */
     /* 0x30 */ s32 unk_30; /* 1 function */
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
-} S_D_800860F0; /* at least 0x3C bytes */
+    /* 0x3C */ s32 unk_3C; /* 1 function */
+    /* 0x40 */ s32 unk_40; /* 1 function */
+} S_pushFreeEffectNode_arg0; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_80019A40_arg0 {
+typedef struct S_setObjPartTexture_arg0 {
     /* 0x00 */ u8 unk_00[0x78];
-    /* 0x78 */ struct S_func_80019A40_arg0_78 *unk_78; /* 1 function */
+    /* 0x78 */ struct S_setObjPartTexture_arg0_78 *unk_78; /* 1 function */
     /* 0x7C */ u8 unk_7C[0x24];
-    /* 0xA0 */ struct S_D_8007E6B0 *unk_A0; /* 2 functions */
+    /* 0xA0 */ struct S_gActorEntries *unk_A0; /* 2 functions */
     /* 0xA4 */ s32 unk_A4; /* 2 functions */
     /* 0xA8 */ u8 unk_A8[0x24];
     /* 0xCC */ f32 unk_CC; /* 2 functions */
@@ -2067,17 +2100,17 @@ typedef struct S_func_80019A40_arg0 {
     /* 0x77C */ s32 unk_77C; /* 1 function */
     /* 0x780 */ u8 unk_780[0x38];
     /* 0x7B8 */ s32 unk_7B8; /* 1 function */
-} S_func_80019A40_arg0; /* at least 0x7BC bytes */
+} S_setObjPartTexture_arg0; /* at least 0x7BC bytes */
 ```
 
 ```c
-typedef struct S_func_8005C284_arg0 {
+typedef struct S_drawMenuItems_arg0 {
     /* 0x00 */ u16 unk_00; /* 1 function */
     /* 0x02 */ s16 unk_02; /* 3 functions */
     /* 0x04 */ u8 unk_04; /* 3 functions */
     /* 0x05 */ u8 unk_05; /* 3 functions */
     /* 0x06 */ u8 unk_06[0x12];
-    /* 0x18 */ struct S_func_8005C284_arg0_18 *unk_18; /* 1 function */
+    /* 0x18 */ struct S_drawMenuItems_arg0_18 *unk_18; /* 1 function */
     /* 0x1C */ s16 unk_1C; /* 2 functions */
     /* 0x1E */ u8 unk_1E[0xA];
     /* 0x28 */ f32 unk_28; /* 4 functions */
@@ -2085,11 +2118,11 @@ typedef struct S_func_8005C284_arg0 {
     /* 0x2D */ u8 unk_2D; /* 3 functions */
     /* 0x2E */ u8 unk_2E[0x2];
     /* 0x30 */ s32 unk_30; /* 3 functions */
-} S_func_8005C284_arg0; /* at least 0x34 bytes */
+} S_drawMenuItems_arg0; /* at least 0x34 bytes */
 ```
 
 ```c
-typedef struct S_func_80067AA8_arg0 {
+typedef struct S_initBankVoice_arg0 {
     /* 0x00 */ u8 unk_00[0x4];
     /* 0x04 */ s32 unk_04; /* 3 functions */
     /* 0x08 */ u8 unk_08[0x3C];
@@ -2097,8 +2130,8 @@ typedef struct S_func_80067AA8_arg0 {
     /* 0x48 */ s32 unk_48; /* 3 functions */
     /* 0x4C */ u8 unk_4C[0x28];
     /* 0x74 */ s32 unk_74; /* 1 function */
-    /* 0x78 */ struct S_func_80067AA8_arg1 *unk_78; /* 4 functions */
-    /* 0x7C */ s32 unk_7C; /* 2 functions */
+    /* 0x78 */ struct S_relocateVoiceBank_arg0 *unk_78; /* 4 functions */
+    /* 0x7C */ struct S_latchActiveVoice_arg0 *unk_7C; /* 2 functions */
     /* 0x80 */ s32 unk_80; /* 3 functions */
     /* 0x84 */ u8 unk_84[0x1A];
     /* 0x9E */ s16 unk_9E; /* 2 functions */
@@ -2106,11 +2139,11 @@ typedef struct S_func_80067AA8_arg0 {
     /* 0xA6 */ u16 unk_A6; /* 3 functions */
     /* 0xA8 */ u8 unk_A8[0x8];
     /* 0xB0 */ s16 unk_B0; /* 2 functions */
-} S_func_80067AA8_arg0; /* at least 0xB2 bytes */
+} S_initBankVoice_arg0; /* at least 0xB2 bytes */
 ```
 
 ```c
-typedef struct S_func_8004A364_arg0 {
+typedef struct S_getSegmentEndpoints_arg0 {
     /* 0x00 */ u8 unk_00[0x8];
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
@@ -2121,7 +2154,7 @@ typedef struct S_func_8004A364_arg0 {
     /* 0x20 */ f32 unk_20; /* 4 functions */
     /* 0x24 */ f32 unk_24; /* 4 functions */
     /* 0x28 */ f32 unk_28; /* 2 functions */
-} S_func_8004A364_arg0; /* at least 0x2C bytes */
+} S_getSegmentEndpoints_arg0; /* at least 0x2C bytes */
 ```
 
 ```c
@@ -2154,6 +2187,17 @@ typedef struct S_D_800871A0 {
 ```
 
 ```c
+typedef struct S_updateDmaCache_ret {
+    /* 0x00 */ struct S_updateDmaCache_ret *unk_00; /* 2 functions */
+    /* 0x04 */ struct S_updateDmaCache_ret *unk_04; /* 3 functions */
+    /* 0x08 */ s32 unk_08; /* 2 functions */
+    /* 0x0C */ s32 unk_0C; /* 3 functions */
+    /* 0x10 */ s32 unk_10; /* 3 functions */
+    /* 0x14 */ struct S_updateDmaCache_ret *unk_14; /* 1 function */
+} S_updateDmaCache_ret; /* at least 0x18 bytes */
+```
+
+```c
 typedef struct S_alFxPull_arg0 {
     /* 0x00 */ struct S_alFxPull_arg0_0 *unk_00; /* 1 function */
     /* 0x04 */ u8 unk_04[0x10];
@@ -2166,66 +2210,84 @@ typedef struct S_alFxPull_arg0 {
 ```
 
 ```c
-typedef struct S_func_80024528_arg0 {
+typedef struct S_findRoomAtPoint_arg0 {
     /* 0x00 */ f32 unk_00; /* 4 functions */
     /* 0x04 */ f32 unk_04; /* 4 functions */
     /* 0x08 */ f32 unk_08; /* 2 functions */
     /* 0x0C */ u8 unk_0C[0x10];
     /* 0x1C */ f32 unk_1C; /* 1 function */
     /* 0x20 */ f32 unk_20; /* 1 function */
-} S_func_80024528_arg0; /* at least 0x24 bytes */
+} S_findRoomAtPoint_arg0; /* at least 0x24 bytes */
 ```
 
 ```c
-typedef struct S_func_80006D8C_arg1 {
+typedef struct S_missionTable {
+    /* 0x00 */ s32 unk_00; /* 3 functions */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ s32 unk_08; /* 2 functions */
+    /* 0x0C */ s32 unk_0C; /* 1 function */
+} S_missionTable; /* at least 0x10 bytes */
+```
+
+```c
+typedef struct S_gLensFlare {
+    /* 0x00 */ s32 unk_00; /* 4 functions */
+    /* 0x04 */ u8 unk_04[0xC];
+    /* 0x10 */ f32 unk_10; /* 1 function */
+    /* 0x14 */ f32 unk_14; /* 1 function */
+    /* 0x18 */ u8 unk_18[0x18];
+    /* 0x30 */ f32 unk_30; /* 3 functions */
+} S_gLensFlare; /* at least 0x34 bytes */
+```
+
+```c
+typedef struct S_handleBulletImpact_arg1 {
     /* 0x00 */ f32 unk_00; /* 4 functions */
     /* 0x04 */ f32 unk_04; /* 4 functions */
     /* 0x08 */ f32 unk_08; /* 4 functions */
-} S_func_80006D8C_arg1; /* at least 0xC bytes */
+} S_handleBulletImpact_arg1; /* at least 0xC bytes */
 ```
 
 ```c
-typedef struct S_func_8001BFD0_ret {
+typedef struct S_resetNodePool_ret {
     /* 0x00 */ s32 unk_00; /* 3 functions */
     /* 0x04 */ s32 unk_04; /* 3 functions */
-    /* 0x08 */ struct S_func_8001BFD0_ret *unk_08; /* 4 functions */
-} S_func_8001BFD0_ret; /* at least 0xC bytes */
+    /* 0x08 */ struct S_resetNodePool_ret *unk_08; /* 4 functions */
+} S_resetNodePool_ret; /* at least 0xC bytes */
 ```
 
 ```c
-typedef struct S_func_80067AA8_arg1 {
-    /* 0x00 */ u8 unk_00[0x10];
-    /* 0x10 */ s32 unk_10; /* 4 functions */
-    /* 0x14 */ u8 unk_14[0x4];
-    /* 0x18 */ s32 unk_18; /* 2 functions */
-    /* 0x1C */ s32 unk_1C; /* 2 functions */
-} S_func_80067AA8_arg1; /* at least 0x20 bytes */
+typedef struct S_D_800B3A40 {
+    /* 0x00 */ struct S_handleBulletImpact_arg3 *unk_00; /* 4 functions */
+    /* 0x04 */ u8 unk_04[0xC];
+    /* 0x10 */ s32 unk_10; /* 1 function */
+} S_D_800B3A40; /* at least 0x14 bytes */
 ```
 
 ```c
-typedef struct S_func_8001A958_ret {
+typedef struct S_animKeyBlendFactor_ret {
     /* 0x00 */ f32 unk_00; /* 4 functions */
     /* 0x04 */ f32 unk_04; /* 4 functions */
-} S_func_8001A958_ret; /* at least 0x8 bytes */
+} S_animKeyBlendFactor_ret; /* at least 0x8 bytes */
 ```
 
 ```c
-typedef struct S_func_80044F38_ret {
+typedef struct S_setMenuCursorPos_ret {
     /* 0x00 */ s16 unk_00; /* 4 functions */
     /* 0x02 */ s16 unk_02; /* 4 functions */
-} S_func_80044F38_ret; /* at least 0x4 bytes */
+} S_setMenuCursorPos_ret; /* at least 0x4 bytes */
 ```
 
 ```c
-typedef struct S_func_8004A478_arg3 {
+typedef struct S_applyAgentPathLink_arg3 {
     /* 0x00 */ s16 unk_00; /* 4 functions */
     /* 0x02 */ u8 unk_02[0xA];
-    /* 0x0C */ struct S_func_8004A478_arg3_C *unk_0C; /* 1 function */
-} S_func_8004A478_arg3; /* at least 0x10 bytes */
+    /* 0x0C */ struct S_applyAgentPathLink_arg3_C *unk_0C; /* 1 function */
+} S_applyAgentPathLink_arg3; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_80043AEC_arg0 {
+typedef struct S_mergeEventMaxBounds_arg0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ struct S_D_80084B38 *unk_08; /* 2 functions */
@@ -2234,7 +2296,7 @@ typedef struct S_func_80043AEC_arg0 {
     /* 0x14 */ s32 unk_14; /* 1 function */
     /* 0x18 */ s16 unk_18; /* 1 function */
     /* 0x1A */ u8 unk_1A[0xA];
-    /* 0x24 */ struct S_func_80043AEC_arg0_24 *unk_24; /* 2 functions */
+    /* 0x24 */ struct S_mergeEventMaxBounds_arg0_24 *unk_24; /* 2 functions */
     /* 0x28 */ s32 unk_28; /* 2 functions */
     /* 0x2C */ s8 unk_2C; /* 1 function */
     /* 0x2D */ s8 unk_2D; /* 1 function */
@@ -2244,32 +2306,30 @@ typedef struct S_func_80043AEC_arg0 {
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ s32 unk_3C; /* 1 function */
-} S_func_80043AEC_arg0; /* at least 0x40 bytes */
+} S_mergeEventMaxBounds_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_D_8008F630 {
-    /* 0x00 */ u8 unk_00[0x2000];
-    /* 0x2000 */ s32 unk_2000; /* 1 function */
-    /* 0x2004 */ s32 unk_2004; /* 1 function */
-    /* 0x2008 */ s32 unk_2008; /* 1 function */
-    /* 0x200C */ s32 unk_200C; /* 1 function */
-    /* 0x2010 */ u8 unk_2010[0x40];
-    /* 0x2050 */ s32 unk_2050; /* 1 function */
-    /* 0x2054 */ u8 unk_2054[0x5C];
-    /* 0x20B0 */ s32 unk_20B0; /* 1 function */
-    /* 0x20B4 */ s32 unk_20B4; /* 1 function */
-    /* 0x20B8 */ s32 unk_20B8; /* 1 function */
-    /* 0x20BC */ s32 unk_20BC; /* 1 function */
-    /* 0x20C0 */ u8 unk_20C0[0x10];
-    /* 0x20D0 */ s32 unk_20D0; /* 1 function */
-    /* 0x20D4 */ u8 unk_20D4[0x4];
-    /* 0x20D8 */ s32 unk_20D8; /* 1 function */
-    /* 0x20DC */ s32 unk_20DC; /* 1 function */
-    /* 0x20E0 */ u8 unk_20E0[0xC];
-    /* 0x20EC */ s32 unk_20EC; /* 1 function */
-    /* 0x20F0 */ s32 unk_20F0; /* 1 function */
-} S_D_8008F630; /* at least 0x20F4 bytes */
+typedef struct S_newLayoutNode_ret {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ struct S_newLayoutNode_arg0 *unk_08; /* 1 function */
+    /* 0x0C */ struct S_newLayoutNode_ret_C *unk_0C; /* 2 functions */
+    /* 0x10 */ s32 unk_10; /* 1 function */
+    /* 0x14 */ s32 unk_14; /* 1 function */
+    /* 0x18 */ s16 unk_18; /* 1 function */
+    /* 0x1A */ u8 unk_1A[0xA];
+    /* 0x24 */ struct S_newLayoutNode_ret_24 *unk_24; /* 2 functions */
+    /* 0x28 */ s32 unk_28; /* 1 function */
+    /* 0x2C */ s32 unk_2C; /* 1 function */
+    /* 0x30 */ s8 unk_30; /* 1 function */
+    /* 0x31 */ s8 unk_31; /* 1 function */
+    /* 0x32 */ s8 unk_32; /* 1 function */
+    /* 0x33 */ u8 unk_33[0x1];
+    /* 0x34 */ s32 unk_34; /* 1 function */
+    /* 0x38 */ s16 unk_38; /* 1 function */
+    /* 0x3A */ s16 unk_3A; /* 1 function */
+} S_newLayoutNode_ret; /* at least 0x3C bytes */
 ```
 
 ```c
@@ -2296,13 +2356,13 @@ typedef struct S_func_8003ED64_ret {
 ```
 
 ```c
-typedef struct S_func_8000B230_arg0 {
+typedef struct S_spawnWeaponEffects_arg0 {
     /* 0x00 */ u8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01[0x2];
     /* 0x03 */ u8 unk_03; /* 1 function */
     /* 0x04 */ u8 unk_04; /* 1 function */
     /* 0x05 */ u8 unk_05[0x3];
-    /* 0x08 */ struct S_func_80007CD0_arg1 *unk_08; /* 1 function */
+    /* 0x08 */ struct S_applyHitDamage_arg1 *unk_08; /* 1 function */
     /* 0x0C */ u8 unk_0C[0x2C];
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ u8 unk_3C[0xC];
@@ -2318,29 +2378,11 @@ typedef struct S_func_8000B230_arg0 {
     /* 0x764 */ s32 unk_764; /* 1 function */
     /* 0x768 */ u8 unk_768[0x1B4];
     /* 0x91C */ s32 unk_91C; /* 1 function */
-} S_func_8000B230_arg0; /* at least 0x920 bytes */
+} S_spawnWeaponEffects_arg0; /* at least 0x920 bytes */
 ```
 
 ```c
-typedef struct S_func_80048FF0_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ s32 unk_0C; /* 1 function */
-    /* 0x10 */ s32 unk_10; /* 1 function */
-    /* 0x14 */ s32 unk_14; /* 1 function */
-    /* 0x18 */ s16 unk_18; /* 1 function */
-    /* 0x1A */ u8 unk_1A[0xA];
-    /* 0x24 */ s32 unk_24; /* 1 function */
-    /* 0x28 */ struct S_func_8002469C_arg0 *unk_28; /* 3 functions */
-    /* 0x2C */ s32 unk_2C; /* 3 functions */
-    /* 0x30 */ s32 unk_30; /* 1 function */
-    /* 0x34 */ s8 unk_34; /* 1 function */
-} S_func_80048FF0_arg0; /* at least 0x35 bytes */
-```
-
-```c
-typedef struct S_func_80029E18_ret {
+typedef struct S_setRenderTexSet_ret {
     /* 0x00 */ s32 unk_00; /* 2 functions */
     /* 0x04 */ s32 unk_04; /* 3 functions */
     /* 0x08 */ f32 unk_08; /* 2 functions */
@@ -2354,7 +2396,7 @@ typedef struct S_func_80029E18_ret {
     /* 0x32E */ u16 unk_32E; /* 2 functions */
     /* 0x330 */ u8 unk_330; /* 2 functions */
     /* 0x331 */ u8 unk_331; /* 2 functions */
-} S_func_80029E18_ret; /* at least 0x332 bytes */
+} S_setRenderTexSet_ret; /* at least 0x332 bytes */
 ```
 
 ```c
@@ -2369,25 +2411,41 @@ typedef struct S__loadOutputBuffer_arg1 {
     /* 0x14 */ f32 unk_14; /* 1 function */
     /* 0x18 */ s32 unk_18; /* 1 function */
     /* 0x1C */ f32 unk_1C; /* 1 function */
-    /* 0x20 */ struct S__filterBuffer_arg0 *unk_20; /* 1 function */
+    /* 0x20 */ struct S_filterBufferDL_arg0 *unk_20; /* 1 function */
     /* 0x24 */ struct S__loadOutputBuffer_arg1_24 *unk_24; /* 2 functions */
 } S__loadOutputBuffer_arg1; /* at least 0x28 bytes */
 ```
 
 ```c
-typedef struct S_func_800678A8_arg0 {
+typedef struct S_gConfigParser {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ s8 unk_04; /* 1 function */
+    /* 0x05 */ u8 unk_05[0x3B];
+    /* 0x40 */ s8 unk_40; /* 1 function */
+    /* 0x41 */ s8 unk_41; /* 1 function */
+    /* 0x42 */ u8 unk_42[0x2];
+    /* 0x44 */ s32 unk_44; /* 2 functions */
+    /* 0x48 */ s32 unk_48; /* 2 functions */
+    /* 0x4C */ s32 unk_4C; /* 2 functions */
+    /* 0x50 */ s32 unk_50; /* 2 functions */
+    /* 0x54 */ s32 unk_54; /* 1 function */
+} S_gConfigParser; /* at least 0x58 bytes */
+```
+
+```c
+typedef struct S_allocSeqVoice_arg0 {
     /* 0x00 */ u8 unk_00[0x4];
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ u8 unk_08[0x4];
-    /* 0x0C */ struct S_func_800678A8_arg0_C *unk_0C; /* 2 functions */
-    /* 0x10 */ struct S_func_800678A8_arg0_10 *unk_10; /* 1 function */
-    /* 0x14 */ struct S_func_800678A8_arg0_14 *unk_14; /* 1 function */
-    /* 0x18 */ struct S_func_800678A8_arg0_18 *unk_18; /* 1 function */
+    /* 0x0C */ struct S_allocSeqVoice_arg0_C *unk_0C; /* 2 functions */
+    /* 0x10 */ struct S_allocSeqVoice_arg0_10 *unk_10; /* 1 function */
+    /* 0x14 */ struct S_allocSeqVoice_arg0_14 *unk_14; /* 1 function */
+    /* 0x18 */ struct S_allocSeqVoice_arg0_18 *unk_18; /* 1 function */
     /* 0x1C */ u8 unk_1C[0x4];
-    /* 0x20 */ struct S_func_800678A8_arg0_20 *unk_20; /* 1 function */
-    /* 0x24 */ struct S_func_80066574_arg0_4 *unk_24; /* 1 function */
+    /* 0x20 */ struct S_allocSeqVoice_arg0_20 *unk_20; /* 1 function */
+    /* 0x24 */ struct S_seqChannelPlayNote_arg0_4 *unk_24; /* 1 function */
     /* 0x28 */ s32 unk_28; /* 1 function */
-} S_func_800678A8_arg0; /* at least 0x2C bytes */
+} S_allocSeqVoice_arg0; /* at least 0x2C bytes */
 ```
 
 ```c
@@ -2397,16 +2455,16 @@ typedef struct S_alAuxBusNew_arg0 {
     /* 0x18 */ s32 unk_18; /* 1 function */
     /* 0x1C */ struct S_alAuxBusNew_arg1 *unk_1C; /* 2 functions */
     /* 0x20 */ u8 unk_20[0x14];
-    /* 0x34 */ struct S_D_800E2FB0_560C *unk_34; /* 1 function */
-    /* 0x38 */ struct S_D_800E2FB0_560C *unk_38; /* 1 function */
+    /* 0x34 */ struct S_D_800E85BC_0 *unk_34; /* 1 function */
+    /* 0x38 */ struct S_D_800E85BC_0 *unk_38; /* 1 function */
     /* 0x3C */ s32 unk_3C; /* 1 function */
-    /* 0x40 */ struct S_D_800E2FB0_5608 *unk_40; /* 1 function */
+    /* 0x40 */ struct S_gFxBuffers_0 *unk_40; /* 1 function */
     /* 0x44 */ u8 unk_44; /* 1 function */
 } S_alAuxBusNew_arg0; /* at least 0x45 bytes */
 ```
 
 ```c
-typedef struct S_func_800689B0_arg1 {
+typedef struct S_initAudioSynthPools_arg1 {
     /* 0x00 */ u8 unk_00[0x4];
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -2417,22 +2475,34 @@ typedef struct S_func_800689B0_arg1 {
     /* 0x1C */ u8 unk_1C; /* 2 functions */
     /* 0x1D */ u8 unk_1D[0x3];
     /* 0x20 */ struct S_D_80085BC8 *unk_20; /* 2 functions */
-} S_func_800689B0_arg1; /* at least 0x24 bytes */
+} S_initAudioSynthPools_arg1; /* at least 0x24 bytes */
 ```
 
 ```c
-typedef struct S_func_80016510_arg1 {
+typedef struct S_D_800BF040 {
+    /* 0x00 */ s16 unk_00; /* 1 function */
+    /* 0x02 */ s16 unk_02; /* 1 function */
+    /* 0x04 */ u8 unk_04[0x664];
+    /* 0x668 */ struct S_D_800BF040_668 *unk_668; /* 2 functions */
+    /* 0x66C */ s32 unk_66C; /* 2 functions */
+    /* 0x670 */ s32 unk_670; /* 2 functions */
+    /* 0x674 */ s32 unk_674; /* 2 functions */
+} S_D_800BF040; /* at least 0x678 bytes */
+```
+
+```c
+typedef struct S_isBoxInView_arg1 {
     /* 0x00 */ f32 unk_00; /* 3 functions */
     /* 0x04 */ f32 unk_04; /* 3 functions */
     /* 0x08 */ f32 unk_08; /* 2 functions */
     /* 0x0C */ f32 unk_0C; /* 3 functions */
     /* 0x10 */ f32 unk_10; /* 3 functions */
     /* 0x14 */ f32 unk_14; /* 2 functions */
-} S_func_80016510_arg1; /* at least 0x18 bytes */
+} S_isBoxInView_arg1; /* at least 0x18 bytes */
 ```
 
 ```c
-typedef struct S_func_80044014_arg0 {
+typedef struct S_setSpacing_arg0 {
     /* 0x00 */ u8 unk_00[0x30];
     /* 0x30 */ s8 unk_30; /* 1 function */
     /* 0x31 */ s8 unk_31; /* 1 function */
@@ -2440,39 +2510,7 @@ typedef struct S_func_80044014_arg0 {
     /* 0x33 */ u8 unk_33[0x5];
     /* 0x38 */ s16 unk_38; /* 1 function */
     /* 0x3A */ s16 unk_3A; /* 1 function */
-} S_func_80044014_arg0; /* at least 0x3C bytes */
-```
-
-```c
-typedef struct S_func_8002469C_arg0 {
-    /* 0x00 */ f32 unk_00; /* 3 functions */
-    /* 0x04 */ f32 unk_04; /* 3 functions */
-    /* 0x08 */ f32 unk_08; /* 3 functions */
-    /* 0x0C */ s32 unk_0C; /* 2 functions */
-    /* 0x10 */ s32 unk_10; /* 2 functions */
-} S_func_8002469C_arg0; /* at least 0x14 bytes */
-```
-
-```c
-typedef struct S_func_80058398_arg0 {
-    /* 0x00 */ u8 unk_00[0x8];
-    /* 0x08 */ s8 unk_08; /* 1 function */
-    /* 0x09 */ u8 unk_09[0x1];
-    /* 0x0A */ s8 unk_0A; /* 2 functions */
-    /* 0x0B */ s8 unk_0B; /* 2 functions */
-    /* 0x0C */ s8 unk_0C; /* 2 functions */
-    /* 0x0D */ s8 unk_0D; /* 2 functions */
-} S_func_80058398_arg0; /* at least 0xE bytes */
-```
-
-```c
-typedef struct S_func_80069404_ret {
-    /* 0x00 */ struct S_func_80069404_ret *unk_00; /* 2 functions */
-    /* 0x04 */ struct S_func_80069404_ret *unk_04; /* 2 functions */
-    /* 0x08 */ s32 unk_08; /* 2 functions */
-    /* 0x0C */ s32 unk_0C; /* 2 functions */
-    /* 0x10 */ s32 unk_10; /* 2 functions */
-} S_func_80069404_ret; /* at least 0x14 bytes */
+} S_setSpacing_arg0; /* at least 0x3C bytes */
 ```
 
 ```c
@@ -2487,16 +2525,16 @@ typedef struct S_alSaveNew_arg0 {
 ```
 
 ```c
-typedef struct S_func_8001B998_arg0 {
+typedef struct S_updateBonePose_arg0 {
     /* 0x00 */ s32 unk_00; /* 3 functions */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_8001B998_arg0; /* at least 0x10 bytes */
+} S_updateBonePose_arg0; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_80039AF4_arg0 {
+typedef struct S_isCurrentSlotIdle_arg0 {
     /* 0x00 */ u8 unk_00[0x720];
     /* 0x720 */ f32 unk_720; /* 1 function */
     /* 0x724 */ u8 unk_724[0x40];
@@ -2505,47 +2543,54 @@ typedef struct S_func_80039AF4_arg0 {
     /* 0x8EC */ u8 unk_8EC; /* 2 functions */
     /* 0x8ED */ u8 unk_8ED[0x2F];
     /* 0x91C */ s32 unk_91C; /* 2 functions */
-} S_func_80039AF4_arg0; /* at least 0x920 bytes */
+} S_isCurrentSlotIdle_arg0; /* at least 0x920 bytes */
 ```
 
 ```c
-typedef struct S_func_800146E4_arg0 {
-    /* 0x00 */ struct S_func_800146E4_ret *unk_00; /* 3 functions */
-    /* 0x04 */ struct S_func_800146E4_ret *unk_04; /* 3 functions */
+typedef struct S_insertFrameTask_arg0 {
+    /* 0x00 */ struct S_insertFrameTask_ret *unk_00; /* 3 functions */
+    /* 0x04 */ struct S_insertFrameTask_ret *unk_04; /* 3 functions */
     /* 0x08 */ u8 unk_08[0xC];
     /* 0x14 */ s32 unk_14; /* 1 function */
-} S_func_800146E4_arg0; /* at least 0x18 bytes */
+} S_insertFrameTask_arg0; /* at least 0x18 bytes */
 ```
 
 ```c
-typedef struct S_func_80007E38_arg1 {
+typedef struct S_fireHitscan_arg1 {
     /* 0x00 */ f32 unk_00; /* 3 functions */
     /* 0x04 */ f32 unk_04; /* 3 functions */
     /* 0x08 */ f32 unk_08; /* 3 functions */
-} S_func_80007E38_arg1; /* at least 0xC bytes */
+} S_fireHitscan_arg1; /* at least 0xC bytes */
 ```
 
 ```c
-typedef struct S_func_80007CD0_arg2 {
+typedef struct S_applyHitDamage_arg2 {
     /* 0x00 */ f32 unk_00; /* 3 functions */
     /* 0x04 */ f32 unk_04; /* 3 functions */
     /* 0x08 */ f32 unk_08; /* 1 function */
-} S_func_80007CD0_arg2; /* at least 0xC bytes */
+} S_applyHitDamage_arg2; /* at least 0xC bytes */
 ```
 
 ```c
-typedef struct S_func_800412AC_arg0 {
-    /* 0x00 */ struct S_func_800412AC_arg0_0 *unk_00; /* 3 functions */
-    /* 0x04 */ struct S_func_800412AC_arg0_4 *unk_04; /* 3 functions */
-    /* 0x08 */ struct S_func_800412AC_ret *unk_08; /* 3 functions */
-} S_func_800412AC_arg0; /* at least 0xC bytes */
+typedef struct S_tblCopy_arg0 {
+    /* 0x00 */ struct S_tblCopy_arg0_0 *unk_00; /* 3 functions */
+    /* 0x04 */ struct S_tblCopy_arg0_4 *unk_04; /* 3 functions */
+    /* 0x08 */ struct S_tblCopy_ret *unk_08; /* 3 functions */
+} S_tblCopy_arg0; /* at least 0xC bytes */
 ```
 
 ```c
-typedef struct S_func_80042950_arg0 {
+typedef struct S_resizeNodePool_ret {
+    /* 0x00 */ s32 unk_00; /* 2 functions */
+    /* 0x04 */ struct S_resizeNodePool_ret *unk_04; /* 3 functions */
+} S_resizeNodePool_ret; /* at least 0x8 bytes */
+```
+
+```c
+typedef struct S_createKitSlot_arg0 {
     /* 0x00 */ s16 unk_00; /* 3 functions */
     /* 0x02 */ s16 unk_02; /* 3 functions */
-} S_func_80042950_arg0; /* at least 0x4 bytes */
+} S_createKitSlot_arg0; /* at least 0x4 bytes */
 ```
 
 ```c
@@ -2556,10 +2601,17 @@ typedef struct S_D_80084B38 {
 ```
 
 ```c
-typedef struct S_func_80041454_ret {
+typedef struct S_setMenuScrollParams_arg0_8 {
+    /* 0x00 */ s16 unk_00; /* 3 functions */
+    /* 0x02 */ s16 unk_02; /* 1 function */
+} S_setMenuScrollParams_arg0_8; /* at least 0x4 bytes */
+```
+
+```c
+typedef struct S_setObjVec2_ret {
     /* 0x00 */ f32 unk_00; /* 3 functions */
     /* 0x04 */ f32 unk_04; /* 3 functions */
-} S_func_80041454_ret; /* at least 0x8 bytes */
+} S_setObjVec2_ret; /* at least 0x8 bytes */
 ```
 
 ```c
@@ -2570,7 +2622,85 @@ typedef struct S_D_80085BC8 {
 ```
 
 ```c
-typedef struct S_func_80035BE8_arg1 {
+typedef struct S_gViCountAccum {
+    /* 0x00 */ s32 unk_00; /* 3 functions */
+    /* 0x04 */ s32 unk_04; /* 3 functions */
+} S_gViCountAccum; /* at least 0x8 bytes */
+```
+
+```c
+typedef struct S_D_800BB250 {
+    /* 0x00 */ struct S_D_800BB250 *unk_00; /* 3 functions */
+    /* 0x04 */ u8 unk_04[0xC];
+    /* 0x10 */ s32 unk_10; /* 2 functions */
+} S_D_800BB250; /* at least 0x14 bytes */
+```
+
+```c
+typedef struct S_gObjEntryTable_0 {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ s32 unk_08; /* 1 function */
+    /* 0x0C */ u8 unk_0C[0x74];
+    /* 0x80 */ struct S_type2575 *unk_80; /* 1 function */
+    /* 0x84 */ u8 unk_84[0xEF4];
+    /* 0xF78 */ s16 unk_F78; /* 2 functions */
+    /* 0xF7A */ s16 unk_F7A; /* 1 function */
+    /* 0xF7C */ s16 unk_F7C; /* 1 function */
+    /* 0xF7E */ s16 unk_F7E; /* 1 function */
+    /* 0xF80 */ s16 unk_F80; /* 1 function */
+    /* 0xF82 */ s16 unk_F82; /* 1 function */
+    /* 0xF84 */ s16 unk_F84; /* 1 function */
+    /* 0xF86 */ s16 unk_F86; /* 1 function */
+    /* 0xF88 */ s16 unk_F88; /* 1 function */
+    /* 0xF8A */ s16 unk_F8A; /* 1 function */
+    /* 0xF8C */ s16 unk_F8C; /* 1 function */
+    /* 0xF8E */ s16 unk_F8E; /* 1 function */
+    /* 0xF90 */ s16 unk_F90; /* 1 function */
+    /* 0xF92 */ s16 unk_F92; /* 1 function */
+    /* 0xF94 */ s16 unk_F94; /* 1 function */
+    /* 0xF96 */ s16 unk_F96; /* 1 function */
+    /* 0xF98 */ s16 unk_F98; /* 1 function */
+    /* 0xF9A */ s16 unk_F9A; /* 1 function */
+    /* 0xF9C */ s16 unk_F9C; /* 1 function */
+    /* 0xF9E */ s16 unk_F9E; /* 1 function */
+    /* 0xFA0 */ s16 unk_FA0; /* 1 function */
+    /* 0xFA2 */ s16 unk_FA2; /* 1 function */
+    /* 0xFA4 */ s16 unk_FA4; /* 1 function */
+    /* 0xFA6 */ s16 unk_FA6; /* 1 function */
+    /* 0xFA8 */ s16 unk_FA8; /* 1 function */
+    /* 0xFAA */ s16 unk_FAA; /* 1 function */
+    /* 0xFAC */ s16 unk_FAC; /* 1 function */
+    /* 0xFAE */ s16 unk_FAE; /* 1 function */
+    /* 0xFB0 */ s16 unk_FB0; /* 1 function */
+    /* 0xFB2 */ u8 unk_FB2[0x2];
+    /* 0xFB4 */ s32 unk_FB4; /* 1 function */
+    /* 0xFB8 */ s32 unk_FB8; /* 1 function */
+    /* 0xFBC */ s32 unk_FBC; /* 1 function */
+    /* 0xFC0 */ u8 unk_FC0[0x74];
+    /* 0x1034 */ s32 unk_1034; /* 1 function */
+    /* 0x1038 */ s32 unk_1038; /* 1 function */
+    /* 0x103C */ s32 unk_103C; /* 1 function */
+    /* 0x1040 */ s32 unk_1040; /* 1 function */
+    /* 0x1044 */ u8 unk_1044[0x74];
+    /* 0x10B8 */ s32 unk_10B8; /* 1 function */
+    /* 0x10BC */ s32 unk_10BC; /* 1 function */
+    /* 0x10C0 */ s32 unk_10C0; /* 1 function */
+    /* 0x10C4 */ s32 unk_10C4; /* 1 function */
+    /* 0x10C8 */ u8 unk_10C8[0x74];
+    /* 0x113C */ s32 unk_113C; /* 1 function */
+    /* 0x1140 */ s32 unk_1140; /* 1 function */
+    /* 0x1144 */ s32 unk_1144; /* 1 function */
+    /* 0x1148 */ s32 unk_1148; /* 1 function */
+    /* 0x114C */ u8 unk_114C[0x74];
+    /* 0x11C0 */ s32 unk_11C0; /* 1 function */
+    /* 0x11C4 */ u8 unk_11C4[0x7BC];
+    /* 0x1980 */ f32 unk_1980; /* 1 function */
+} S_gObjEntryTable_0; /* at least 0x1984 bytes */
+```
+
+```c
+typedef struct S_transferActorState_arg1 {
     /* 0x00 */ u8 unk_00[0x128];
     /* 0x128 */ s32 unk_128; /* 1 function */
     /* 0x12C */ s32 unk_12C; /* 1 function */
@@ -2621,11 +2751,11 @@ typedef struct S_func_80035BE8_arg1 {
     /* 0x94C */ s32 unk_94C; /* 1 function */
     /* 0x950 */ s32 unk_950; /* 1 function */
     /* 0x954 */ s32 unk_954; /* 1 function */
-} S_func_80035BE8_arg1; /* at least 0x958 bytes */
+} S_transferActorState_arg1; /* at least 0x958 bytes */
 ```
 
 ```c
-typedef struct S_func_80035BE8_arg0 {
+typedef struct S_transferActorState_arg0 {
     /* 0x00 */ u8 unk_00[0x128];
     /* 0x128 */ s32 unk_128; /* 1 function */
     /* 0x12C */ s32 unk_12C; /* 1 function */
@@ -2676,7 +2806,34 @@ typedef struct S_func_80035BE8_arg0 {
     /* 0x94C */ s32 unk_94C; /* 1 function */
     /* 0x950 */ s32 unk_950; /* 1 function */
     /* 0x954 */ s32 unk_954; /* 1 function */
-} S_func_80035BE8_arg0; /* at least 0x958 bytes */
+} S_transferActorState_arg0; /* at least 0x958 bytes */
+```
+
+```c
+typedef struct S_D_800B1730 {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ u8 unk_04[0x4];
+    /* 0x08 */ s32 unk_08; /* 1 function */
+    /* 0x0C */ struct S_gFrameBufferBase_0 *unk_0C; /* 1 function */
+    /* 0x10 */ s32 unk_10; /* 1 function */
+    /* 0x14 */ s32 unk_14; /* 1 function */
+    /* 0x18 */ s32 unk_18; /* 2 functions */
+    /* 0x1C */ s32 unk_1C; /* 2 functions */
+    /* 0x20 */ s32 unk_20; /* 2 functions */
+    /* 0x24 */ s32 unk_24; /* 1 function */
+    /* 0x28 */ s32 unk_28; /* 2 functions */
+    /* 0x2C */ s32 unk_2C; /* 1 function */
+    /* 0x30 */ s32 unk_30; /* 1 function */
+    /* 0x34 */ s32 unk_34; /* 1 function */
+    /* 0x38 */ s32 unk_38; /* 1 function */
+    /* 0x3C */ s32 unk_3C; /* 1 function */
+    /* 0x40 */ struct S_gGfxPool *unk_40; /* 2 functions */
+    /* 0x44 */ s32 unk_44; /* 2 functions */
+    /* 0x48 */ s32 unk_48; /* 1 function */
+    /* 0x4C */ s32 unk_4C; /* 1 function */
+    /* 0x50 */ s32 unk_50; /* 1 function */
+    /* 0x54 */ s32 unk_54; /* 1 function */
+} S_D_800B1730; /* at least 0x58 bytes */
 ```
 
 ```c
@@ -2701,7 +2858,7 @@ typedef struct S_alEnvmixerPull_arg0 {
     /* 0x30 */ s32 unk_30; /* 2 functions */
     /* 0x34 */ s32 unk_34; /* 2 functions */
     /* 0x38 */ s32 unk_38; /* 2 functions */
-    /* 0x3C */ struct S_func_8006F408_arg0 *unk_3C; /* 1 function */
+    /* 0x3C */ struct S_pushAudioFreeNode_arg0 *unk_3C; /* 1 function */
     /* 0x40 */ s32 unk_40; /* 1 function */
     /* 0x44 */ u8 unk_44[0x4];
     /* 0x48 */ s32 unk_48; /* 1 function */
@@ -2737,14 +2894,14 @@ typedef struct S_osCreateThread_arg0 {
 ```
 
 ```c
-typedef struct S_func_800651FC_arg0 {
+typedef struct S_initAudioDriver_arg0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 2 functions */
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 2 functions */
     /* 0x10 */ s32 unk_10; /* 1 function */
     /* 0x14 */ s32 unk_14; /* 1 function */
-    /* 0x18 */ struct S_func_80065D84_arg0 *unk_18; /* 1 function */
+    /* 0x18 */ struct S_setFallbackSoundBank_arg0 *unk_18; /* 1 function */
     /* 0x1C */ s32 unk_1C; /* 1 function */
     /* 0x20 */ s32 unk_20; /* 1 function */
     /* 0x24 */ s32 unk_24; /* 1 function */
@@ -2755,34 +2912,11 @@ typedef struct S_func_800651FC_arg0 {
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ s32 unk_3C; /* 1 function */
     /* 0x40 */ s32 unk_40; /* 1 function */
-} S_func_800651FC_arg0; /* at least 0x44 bytes */
+} S_initAudioDriver_arg0; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_80043E5C_ret {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ struct S_func_80043E5C_arg0 *unk_08; /* 1 function */
-    /* 0x0C */ struct S_func_80043E5C_ret_C *unk_0C; /* 2 functions */
-    /* 0x10 */ s32 unk_10; /* 1 function */
-    /* 0x14 */ s32 unk_14; /* 1 function */
-    /* 0x18 */ s16 unk_18; /* 1 function */
-    /* 0x1A */ u8 unk_1A[0xA];
-    /* 0x24 */ s32 unk_24; /* 1 function */
-    /* 0x28 */ s32 unk_28; /* 1 function */
-    /* 0x2C */ s32 unk_2C; /* 1 function */
-    /* 0x30 */ s8 unk_30; /* 1 function */
-    /* 0x31 */ s8 unk_31; /* 1 function */
-    /* 0x32 */ s8 unk_32; /* 1 function */
-    /* 0x33 */ u8 unk_33[0x1];
-    /* 0x34 */ s32 unk_34; /* 1 function */
-    /* 0x38 */ s16 unk_38; /* 1 function */
-    /* 0x3A */ s16 unk_3A; /* 1 function */
-} S_func_80043E5C_ret; /* at least 0x3C bytes */
-```
-
-```c
-typedef struct S_func_800091F0_ret {
+typedef struct S_spawnTrailEffect_ret {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -2800,7 +2934,7 @@ typedef struct S_func_800091F0_ret {
     /* 0x3D */ s8 unk_3D; /* 1 function */
     /* 0x3E */ s8 unk_3E; /* 1 function */
     /* 0x3F */ s8 unk_3F; /* 1 function */
-} S_func_800091F0_ret; /* at least 0x40 bytes */
+} S_spawnTrailEffect_ret; /* at least 0x40 bytes */
 ```
 
 ```c
@@ -2823,27 +2957,7 @@ typedef struct S_alAdpcmPull_arg0 {
 ```
 
 ```c
-typedef struct S_func_800051F4_ret {
-    /* 0x00 */ u8 unk_00[0x2];
-    /* 0x02 */ s16 unk_02; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ s32 unk_0C; /* 1 function */
-    /* 0x10 */ s32 unk_10; /* 2 functions */
-    /* 0x14 */ u8 unk_14[0x4];
-    /* 0x18 */ f32 unk_18; /* 1 function */
-    /* 0x1C */ u8 unk_1C[0x10];
-    /* 0x2C */ s32 unk_2C; /* 1 function */
-    /* 0x30 */ s32 unk_30; /* 1 function */
-    /* 0x34 */ s32 unk_34; /* 1 function */
-    /* 0x38 */ s32 unk_38; /* 1 function */
-    /* 0x3C */ s32 unk_3C; /* 1 function */
-    /* 0x40 */ s32 unk_40; /* 1 function */
-} S_func_800051F4_ret; /* at least 0x44 bytes */
-```
-
-```c
-typedef struct S_func_8000F384_arg2 {
+typedef struct S_vec3fTransformByMtx_arg2 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -2859,32 +2973,13 @@ typedef struct S_func_8000F384_arg2 {
     /* 0x30 */ f32 unk_30; /* 1 function */
     /* 0x34 */ f32 unk_34; /* 1 function */
     /* 0x38 */ f32 unk_38; /* 1 function */
-} S_func_8000F384_arg2; /* at least 0x3C bytes */
+} S_vec3fTransformByMtx_arg2; /* at least 0x3C bytes */
 ```
 
 ```c
-typedef struct S_func_80048110_ret {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ struct S_func_80048110_ret_8 *unk_08; /* 1 function */
-    /* 0x0C */ struct S_func_80041364_arg0 *unk_0C; /* 2 functions */
-    /* 0x10 */ s32 unk_10; /* 1 function */
-    /* 0x14 */ s32 unk_14; /* 1 function */
-    /* 0x18 */ s16 unk_18; /* 1 function */
-    /* 0x1A */ u8 unk_1A[0xA];
-    /* 0x24 */ s16 unk_24; /* 1 function */
-    /* 0x26 */ u8 unk_26[0x2];
-    /* 0x28 */ struct S_func_80043E5C_ret *unk_28; /* 1 function */
-    /* 0x2C */ struct S_func_80043700_arg1 *unk_2C; /* 1 function */
-    /* 0x30 */ struct S_func_80043700_ret *unk_30; /* 1 function */
-    /* 0x34 */ s8 unk_34; /* 1 function */
-} S_func_80048110_ret; /* at least 0x35 bytes */
-```
-
-```c
-typedef struct S_func_8002E74C_ret {
+typedef struct S_spawnWideActor_ret {
     /* 0x00 */ u8 unk_00[0xA0];
-    /* 0xA0 */ struct S_D_8007E6B0 *unk_A0; /* 1 function */
+    /* 0xA0 */ struct S_gActorEntries *unk_A0; /* 1 function */
     /* 0xA4 */ u8 unk_A4[0x84];
     /* 0x128 */ s32 unk_128; /* 1 function */
     /* 0x12C */ u8 unk_12C[0x19C];
@@ -2892,7 +2987,7 @@ typedef struct S_func_8002E74C_ret {
     /* 0x2CC */ u8 unk_2CC[0x42C];
     /* 0x6F8 */ f32 unk_6F8; /* 1 function */
     /* 0x6FC */ u8 unk_6FC[0x3C];
-    /* 0x738 */ struct S_func_8003E948_arg0 *unk_738; /* 1 function */
+    /* 0x738 */ struct S_hudMaps *unk_738; /* 1 function */
     /* 0x73C */ u8 unk_73C[0x8];
     /* 0x744 */ s16 unk_744; /* 1 function */
     /* 0x746 */ u8 unk_746[0x6];
@@ -2902,11 +2997,11 @@ typedef struct S_func_8002E74C_ret {
     /* 0x758 */ s32 unk_758; /* 2 functions */
     /* 0x75C */ u8 unk_75C[0x20];
     /* 0x77C */ s32 unk_77C; /* 1 function */
-} S_func_8002E74C_ret; /* at least 0x780 bytes */
+} S_spawnWideActor_ret; /* at least 0x780 bytes */
 ```
 
 ```c
-typedef struct S_func_8000A150_ret {
+typedef struct S_spawnGrenade_ret {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -2919,11 +3014,11 @@ typedef struct S_func_8000A150_ret {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_func_8000A150_ret; /* at least 0x44 bytes */
+} S_spawnGrenade_ret; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_8000AE60_ret {
+typedef struct S_spawnAimLaser_ret {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -2936,7 +3031,31 @@ typedef struct S_func_8000AE60_ret {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_func_8000AE60_ret; /* at least 0x44 bytes */
+} S_spawnAimLaser_ret; /* at least 0x44 bytes */
+```
+
+```c
+typedef struct S_rosterSkillLevels {
+    /* 0x00 */ s16 unk_00; /* 2 functions */
+    /* 0x02 */ u8 unk_02[0x26];
+    /* 0x28 */ s16 unk_28; /* 1 function */
+    /* 0x2A */ u8 unk_2A[0x26];
+    /* 0x50 */ s16 unk_50; /* 1 function */
+    /* 0x52 */ u8 unk_52[0x26];
+    /* 0x78 */ s16 unk_78; /* 1 function */
+    /* 0x7A */ u8 unk_7A[0x26];
+    /* 0xA0 */ s16 unk_A0; /* 1 function */
+    /* 0xA2 */ u8 unk_A2[0x26];
+    /* 0xC8 */ s16 unk_C8; /* 1 function */
+    /* 0xCA */ u8 unk_CA[0x26];
+    /* 0xF0 */ s16 unk_F0; /* 1 function */
+    /* 0xF2 */ u8 unk_F2[0x26];
+    /* 0x118 */ s16 unk_118; /* 1 function */
+    /* 0x11A */ u8 unk_11A[0x26];
+    /* 0x140 */ s16 unk_140; /* 1 function */
+    /* 0x142 */ u8 unk_142[0x26];
+    /* 0x168 */ s16 unk_168; /* 1 function */
+} S_rosterSkillLevels; /* at least 0x16A bytes */
 ```
 
 ```c
@@ -2955,7 +3074,7 @@ typedef struct S__decodeChunk_arg0 {
 ```
 
 ```c
-typedef struct S_func_80043700_arg1 {
+typedef struct S_createAttachedWidget_arg1 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 2 functions */
@@ -2966,26 +3085,11 @@ typedef struct S_func_80043700_arg1 {
     /* 0x1A */ u8 unk_1A[0xA];
     /* 0x24 */ s32 unk_24; /* 1 function */
     /* 0x28 */ s32 unk_28; /* 1 function */
-} S_func_80043700_arg1; /* at least 0x2C bytes */
+} S_createAttachedWidget_arg1; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_8004A6F4_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ s32 unk_0C; /* 1 function */
-    /* 0x10 */ s32 unk_10; /* 1 function */
-    /* 0x14 */ s32 unk_14; /* 1 function */
-    /* 0x18 */ s16 unk_18; /* 1 function */
-    /* 0x1A */ u8 unk_1A[0xA];
-    /* 0x24 */ struct S_func_8004A640_arg0 *unk_24; /* 2 functions */
-    /* 0x28 */ struct S_func_80044E98_arg0 *unk_28; /* 1 function */
-} S_func_8004A6F4_arg0; /* at least 0x2C bytes */
-```
-
-```c
-typedef struct S_func_800625D0_arg1 {
+typedef struct S_packEntry_arg1 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -2996,12 +3100,12 @@ typedef struct S_func_800625D0_arg1 {
     /* 0x1C */ u8 unk_1C[0x4];
     /* 0x20 */ s32 unk_20; /* 1 function */
     /* 0x24 */ u8 unk_24[0x4];
-    /* 0x28 */ struct S_func_800625D0_arg2 *unk_28; /* 1 function */
-} S_func_800625D0_arg1; /* at least 0x2C bytes */
+    /* 0x28 */ struct S_packEntry_arg2 *unk_28; /* 1 function */
+} S_packEntry_arg1; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_8001D4C0_arg0 {
+typedef struct S_swapWordInPlace_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ u8 unk_04[0x8];
     /* 0x0C */ s32 unk_0C; /* 1 function */
@@ -3010,7 +3114,7 @@ typedef struct S_func_8001D4C0_arg0 {
     /* 0x18 */ s32 unk_18; /* 1 function */
     /* 0x1C */ s32 unk_1C; /* 1 function */
     /* 0x20 */ s32 unk_20; /* 1 function */
-} S_func_8001D4C0_arg0; /* at least 0x24 bytes */
+} S_swapWordInPlace_arg0; /* at least 0x24 bytes */
 ```
 
 ```c
@@ -3042,75 +3146,103 @@ typedef struct S_alFxNew_arg1 {
 ```
 
 ```c
-typedef struct S_func_80016CD0_arg0 {
+typedef struct S_resetAabb_arg0 {
     /* 0x00 */ f32 unk_00; /* 2 functions */
     /* 0x04 */ f32 unk_04; /* 2 functions */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 2 functions */
     /* 0x10 */ f32 unk_10; /* 2 functions */
     /* 0x14 */ f32 unk_14; /* 1 function */
-} S_func_80016CD0_arg0; /* at least 0x18 bytes */
+} S_resetAabb_arg0; /* at least 0x18 bytes */
 ```
 
 ```c
-typedef struct S_func_80023C6C_arg0 {
+typedef struct S_traverseSectorPortals_arg0 {
     /* 0x00 */ s16 unk_00; /* 2 functions */
     /* 0x02 */ u8 unk_02[0xA];
-    /* 0x0C */ struct S_func_80023C6C_arg0_C *unk_0C; /* 1 function */
-    /* 0x10 */ struct S_func_80023C6C_arg0_10 *unk_10; /* 1 function */
+    /* 0x0C */ struct S_traverseSectorPortals_arg0_C *unk_0C; /* 1 function */
+    /* 0x10 */ struct S_traverseSectorPortals_arg0_10 *unk_10; /* 1 function */
     /* 0x14 */ s32 unk_14; /* 1 function */
     /* 0x18 */ s32 unk_18; /* 1 function */
-} S_func_80023C6C_arg0; /* at least 0x1C bytes */
+} S_traverseSectorPortals_arg0; /* at least 0x1C bytes */
 ```
 
 ```c
-typedef struct S_func_8000E6F4_arg0 {
-    /* 0x00 */ u8 unk_00[0x668];
-    /* 0x668 */ struct S_func_8000E6F4_arg0_668 *unk_668; /* 1 function */
-    /* 0x66C */ s32 unk_66C; /* 1 function */
-    /* 0x670 */ s32 unk_670; /* 1 function */
-    /* 0x674 */ s32 unk_674; /* 1 function */
-} S_func_8000E6F4_arg0; /* at least 0x678 bytes */
+typedef struct S_setFallbackSoundBank_arg0 {
+    /* 0x00 */ u8 unk_00[0x10];
+    /* 0x10 */ s32 unk_10; /* 2 functions */
+    /* 0x14 */ u8 unk_14[0xC];
+    /* 0x20 */ s32 unk_20; /* 1 function */
+    /* 0x24 */ struct S_setFallbackSoundBank_arg0_24 *unk_24; /* 1 function */
+    /* 0x28 */ struct S_setFallbackSoundBank_arg0_28 *unk_28; /* 1 function */
+    /* 0x2C */ struct S_setFallbackSoundBank_arg0_2C *unk_2C; /* 1 function */
+} S_setFallbackSoundBank_arg0; /* at least 0x30 bytes */
 ```
 
 ```c
-typedef struct S_D_80086190 {
+typedef struct S_gPakFiles {
+    /* 0x00 */ s32 unk_00; /* 2 functions */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ s16 unk_08; /* 1 function */
+    /* 0x0A */ s8 unk_0A; /* 1 function */
+    /* 0x0B */ u8 unk_0B[0x3];
+    /* 0x0E */ s8 unk_0E; /* 1 function */
+} S_gPakFiles; /* at least 0xF bytes */
+```
+
+```c
+typedef struct S_gViModeNtscTemplate {
     /* 0x00 */ s32 unk_00; /* 2 functions */
     /* 0x04 */ s32 unk_04; /* 2 functions */
     /* 0x08 */ s32 unk_08; /* 2 functions */
     /* 0x0C */ s32 unk_0C; /* 2 functions */
-} S_D_80086190; /* at least 0x10 bytes */
+} S_gViModeNtscTemplate; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_D_80086A50 {
+typedef struct S_gViModeMpalTemplate {
     /* 0x00 */ s32 unk_00; /* 2 functions */
     /* 0x04 */ s32 unk_04; /* 2 functions */
     /* 0x08 */ s32 unk_08; /* 2 functions */
     /* 0x0C */ s32 unk_0C; /* 2 functions */
-} S_D_80086A50; /* at least 0x10 bytes */
+} S_gViModeMpalTemplate; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_8000F034_arg0 {
+typedef struct S_computeTriangleNormal_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_8000F034_arg0; /* at least 0x10 bytes */
+} S_computeTriangleNormal_arg0; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_800146E4_ret {
+typedef struct S_gLastMaterial {
+    /* 0x00 */ s32 unk_00; /* 2 functions */
+    /* 0x04 */ s32 unk_04; /* 2 functions */
+    /* 0x08 */ s32 unk_08; /* 2 functions */
+    /* 0x0C */ s32 unk_0C; /* 2 functions */
+} S_gLastMaterial; /* at least 0x10 bytes */
+```
+
+```c
+typedef struct S_insertFrameTask_ret {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 2 functions */
     /* 0x08 */ s32 unk_08; /* 2 functions */
-    /* 0x0C */ struct S_func_800146E4_ret *unk_0C; /* 2 functions */
-} S_func_800146E4_ret; /* at least 0x10 bytes */
+    /* 0x0C */ struct S_insertFrameTask_ret *unk_0C; /* 2 functions */
+} S_insertFrameTask_ret; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_8002DCF0_arg0 {
+typedef struct S_gEnvColor {
+    /* 0x00 */ s32 unk_00; /* 1 function; 1 read it as s8; also u8 at 0x1; also u8 at 0x2; also u8 at 0x3 */
+} S_gEnvColor; /* at least 0x4 bytes */
+```
+
+```c
+typedef struct S_walkActionQueue_arg0 {
     /* 0x00 */ u8 unk_00[0x128];
     /* 0x128 */ s32 unk_128; /* 1 function */
     /* 0x12C */ s32 unk_12C; /* 1 function */
@@ -3118,23 +3250,23 @@ typedef struct S_func_8002DCF0_arg0 {
     /* 0x2C8 */ s32 unk_2C8; /* 2 functions */
     /* 0x2CC */ u8 unk_2CC[0x4F4];
     /* 0x7C0 */ s32 unk_7C0; /* 1 function */
-} S_func_8002DCF0_arg0; /* at least 0x7C4 bytes */
+} S_walkActionQueue_arg0; /* at least 0x7C4 bytes */
 ```
 
 ```c
-typedef struct S_func_8002E88C_ret {
+typedef struct S_spawnSmallActor_ret {
     /* 0x00 */ u8 unk_00[0xA0];
-    /* 0xA0 */ struct S_D_8007E6B0 *unk_A0; /* 1 function */
+    /* 0xA0 */ struct S_gActorEntries *unk_A0; /* 1 function */
     /* 0xA4 */ u8 unk_A4[0x6A8];
     /* 0x74C */ s32 unk_74C; /* 2 functions */
     /* 0x750 */ s32 unk_750; /* 1 function */
     /* 0x754 */ u8 unk_754[0x4];
     /* 0x758 */ s32 unk_758; /* 2 functions */
-} S_func_8002E88C_ret; /* at least 0x75C bytes */
+} S_spawnSmallActor_ret; /* at least 0x75C bytes */
 ```
 
 ```c
-typedef struct S_D_8007E6B0 {
+typedef struct S_gActorEntries {
     /* 0x00 */ u8 unk_00[0x4];
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ u8 unk_08[0x4];
@@ -3142,41 +3274,29 @@ typedef struct S_D_8007E6B0 {
     /* 0x10 */ u8 unk_10[0x10];
     /* 0x20 */ s32 unk_20; /* 1 function */
     /* 0x24 */ s32 unk_24; /* 1 function */
-} S_D_8007E6B0; /* at least 0x28 bytes */
+} S_gActorEntries; /* at least 0x28 bytes */
 ```
 
 ```c
-typedef struct S_func_8003D468_ret {
+typedef struct S_removeFromLadderGroup_ret {
     /* 0x00 */ s32 unk_00; /* 2 functions */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ u8 unk_08[0x10];
     /* 0x18 */ s32 unk_18; /* 2 functions */
     /* 0x1C */ s32 unk_1C; /* 1 function */
-} S_func_8003D468_ret; /* at least 0x20 bytes */
+} S_removeFromLadderGroup_ret; /* at least 0x20 bytes */
 ```
 
 ```c
-typedef struct S_func_8003E948_arg0 {
-    /* 0x00 */ u8 unk_00[0x1C];
-    /* 0x1C */ s32 unk_1C; /* 1 function */
-    /* 0x20 */ u8 unk_20[0x28];
-    /* 0x48 */ struct S_func_8003E9C4_arg1 *unk_48; /* 2 functions */
-    /* 0x4C */ struct S_func_8003E9C4_arg1 *unk_4C; /* 1 function */
-    /* 0x50 */ u8 unk_50[0x4];
-    /* 0x54 */ struct S_func_8003E9C4_arg1 *unk_54; /* 1 function */
-} S_func_8003E948_arg0; /* at least 0x58 bytes */
-```
-
-```c
-typedef struct S_func_80042674_arg1 {
+typedef struct S_objDetachChild_arg1 {
     /* 0x00 */ u8 unk_00[0xC];
-    /* 0x0C */ struct S_func_800412AC_arg0 *unk_0C; /* 2 functions */
+    /* 0x0C */ struct S_tblCopy_arg0 *unk_0C; /* 2 functions */
     /* 0x10 */ u8 unk_10[0xC];
     /* 0x1C */ s32 unk_1C; /* 1 function */
     /* 0x20 */ u8 unk_20[0x8];
     /* 0x28 */ s32 unk_28; /* 1 function */
     /* 0x2C */ u8 unk_2C; /* 1 function */
-} S_func_80042674_arg1; /* at least 0x2D bytes */
+} S_objDetachChild_arg1; /* at least 0x2D bytes */
 ```
 
 ```c
@@ -3190,121 +3310,142 @@ typedef struct S_D_80084BF0 {
 ```
 
 ```c
-typedef struct S_func_80044E98_arg1 {
+typedef struct S_setMenuScrollParams_arg1 {
     /* 0x00 */ f32 unk_00; /* 2 functions */
     /* 0x04 */ f32 unk_04; /* 2 functions */
     /* 0x08 */ u8 unk_08[0x4];
     /* 0x0C */ f32 unk_0C; /* 2 functions */
     /* 0x10 */ f32 unk_10; /* 2 functions */
-} S_func_80044E98_arg1; /* at least 0x14 bytes */
+} S_setMenuScrollParams_arg1; /* at least 0x14 bytes */
 ```
 
 ```c
-typedef struct S_D_80084C30 {
+typedef struct S_hudPanelColors {
     /* 0x00 */ u8 unk_00; /* 2 functions */
     /* 0x01 */ u8 unk_01; /* 1 function */
     /* 0x02 */ u8 unk_02; /* 1 function */
     /* 0x03 */ u8 unk_03; /* 1 function */
-} S_D_80084C30; /* at least 0x4 bytes */
+} S_hudPanelColors; /* at least 0x4 bytes */
 ```
 
 ```c
-typedef struct S_alSynAllocVoice_arg0 {
-    /* 0x00 */ u8 unk_00[0x4];
-    /* 0x04 */ struct S_alUnlink_arg0 *unk_04; /* 1 function */
-    /* 0x08 */ u8 unk_08[0x4];
-    /* 0x0C */ struct S_alSynAllocVoice_arg0_C *unk_0C; /* 1 function */
-    /* 0x10 */ u8 unk_10[0x4];
-    /* 0x14 */ s32 unk_14; /* 1 function */
-    /* 0x18 */ u8 unk_18[0x4];
-    /* 0x1C */ s32 unk_1C; /* 1 function */
-} S_alSynAllocVoice_arg0; /* at least 0x20 bytes */
+typedef struct S_gDefaultSlotTeams {
+    /* 0x00 */ s32 unk_00; /* 2 functions */
+    /* 0x04 */ s32 unk_04; /* 2 functions */
+    /* 0x08 */ s32 unk_08; /* 2 functions */
+    /* 0x0C */ s32 unk_0C; /* 2 functions */
+} S_gDefaultSlotTeams; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_8000F384_arg0 {
+typedef struct S_D_800E85C0 {
+    /* 0x00 */ struct S_D_800E85C0_0 *unk_00; /* 2 functions */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ struct S_D_800E85C0_8 *unk_08; /* 1 function */
+    /* 0x0C */ s32 unk_0C; /* 1 function */
+} S_D_800E85C0; /* at least 0x10 bytes */
+```
+
+```c
+typedef struct S_gAudioHeap {
+    /* 0x00 */ s32 unk_00; /* 2 functions */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ s32 unk_08; /* 1 function */
+    /* 0x0C */ s32 unk_0C; /* 1 function */
+} S_gAudioHeap; /* at least 0x10 bytes */
+```
+
+```c
+typedef struct S_vec3fTransformByMtx_arg0 {
     /* 0x00 */ f32 unk_00; /* 2 functions */
     /* 0x04 */ f32 unk_04; /* 2 functions */
     /* 0x08 */ f32 unk_08; /* 2 functions */
-} S_func_8000F384_arg0; /* at least 0xC bytes */
+} S_vec3fTransformByMtx_arg0; /* at least 0xC bytes */
 ```
 
 ```c
-typedef struct S_func_80017D10_arg2 {
+typedef struct S_gPakCtrls {
+    /* 0x00 */ s8 unk_00; /* 1 function */
+    /* 0x01 */ s8 unk_01; /* 1 function */
+    /* 0x02 */ u8 unk_02[0x6A];
+    /* 0x6C */ s32 unk_6C; /* 2 functions */
+} S_gPakCtrls; /* at least 0x70 bytes */
+```
+
+```c
+typedef struct S_gObjGroups {
+    /* 0x00 */ s32 unk_00; /* 2 functions */
+    /* 0x04 */ s32 unk_04; /* 2 functions */
+    /* 0x08 */ struct S_updateLevelSlotMatrix_arg1 *unk_08; /* 2 functions */
+} S_gObjGroups; /* at least 0xC bytes */
+```
+
+```c
+typedef struct S_closestPointOnSegment_arg2 {
     /* 0x00 */ f32 unk_00; /* 2 functions */
     /* 0x04 */ f32 unk_04; /* 2 functions */
     /* 0x08 */ f32 unk_08; /* 2 functions */
-} S_func_80017D10_arg2; /* at least 0xC bytes */
+} S_closestPointOnSegment_arg2; /* at least 0xC bytes */
 ```
 
 ```c
-typedef struct S_func_8002623C_arg0 {
+typedef struct S_raycastLevelWall_arg0 {
     /* 0x00 */ f32 unk_00; /* 2 functions */
     /* 0x04 */ f32 unk_04; /* 2 functions */
     /* 0x08 */ f32 unk_08; /* 2 functions */
-} S_func_8002623C_arg0; /* at least 0xC bytes */
+} S_raycastLevelWall_arg0; /* at least 0xC bytes */
 ```
 
 ```c
-typedef struct S_func_80030DC8_arg1 {
+typedef struct S_isPointInActorReach_arg1 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ u8 unk_08[0x4];
     /* 0x0C */ s32 unk_0C; /* 1 function */
-} S_func_80030DC8_arg1; /* at least 0x10 bytes */
+} S_isPointInActorReach_arg1; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_800340B8_arg0 {
+typedef struct S_copyActorPosToScratch_arg0 {
     /* 0x00 */ u8 unk_00[0x464];
     /* 0x464 */ f32 unk_464; /* 1 function */
     /* 0x468 */ f32 unk_468; /* 1 function */
     /* 0x46C */ u8 unk_46C[0x28C];
     /* 0x6F8 */ f32 unk_6F8; /* 1 function */
-} S_func_800340B8_arg0; /* at least 0x6FC bytes */
+} S_copyActorPosToScratch_arg0; /* at least 0x6FC bytes */
 ```
 
 ```c
-typedef struct S_func_80039EF8_arg0 {
+typedef struct S_fillWeaponSlots_arg0 {
     /* 0x00 */ u8 unk_00[0x41];
     /* 0x41 */ s8 unk_41; /* 1 function */
     /* 0x42 */ u8 unk_42[0xF];
     /* 0x51 */ u8 unk_51; /* 2 functions */
     /* 0x52 */ u8 unk_52[0x1];
     /* 0x53 */ u8 unk_53; /* 1 function */
-} S_func_80039EF8_arg0; /* at least 0x54 bytes */
+} S_fillWeaponSlots_arg0; /* at least 0x54 bytes */
 ```
 
 ```c
-typedef struct S_func_80043C80_arg0 {
+typedef struct S_stepObjChildBack_arg0 {
     /* 0x00 */ u8 unk_00[0x24];
     /* 0x24 */ s32 unk_24; /* 1 function */
     /* 0x28 */ u8 unk_28[0x4];
-    /* 0x2C */ struct S_func_80043C80_arg0_2C *unk_2C; /* 2 functions */
+    /* 0x2C */ struct S_stepObjChildBack_arg0_2C *unk_2C; /* 2 functions */
     /* 0x30 */ u8 unk_30[0x1];
     /* 0x31 */ u8 unk_31; /* 1 function */
-} S_func_80043C80_arg0; /* at least 0x32 bytes */
+} S_stepObjChildBack_arg0; /* at least 0x32 bytes */
 ```
 
 ```c
-typedef struct S_func_80043CE4_arg0 {
+typedef struct S_advanceChildCursor_arg0 {
     /* 0x00 */ u8 unk_00[0x24];
     /* 0x24 */ s32 unk_24; /* 1 function */
     /* 0x28 */ u8 unk_28[0x4];
-    /* 0x2C */ struct S_func_80043CE4_arg0_2C *unk_2C; /* 2 functions */
+    /* 0x2C */ struct S_advanceChildCursor_arg0_2C *unk_2C; /* 2 functions */
     /* 0x30 */ u8 unk_30[0x1];
     /* 0x31 */ u8 unk_31; /* 1 function */
-} S_func_80043CE4_arg0; /* at least 0x32 bytes */
-```
-
-```c
-typedef struct S_func_800581B8_arg1 {
-    /* 0x00 */ u8 unk_00[0x14];
-    /* 0x14 */ s32 unk_14; /* 1 function */
-    /* 0x18 */ s32 unk_18; /* 1 function */
-    /* 0x1C */ u8 unk_1C[0x4];
-    /* 0x20 */ struct S_func_800581B8_arg1_20 *unk_20; /* 2 functions */
-} S_func_800581B8_arg1; /* at least 0x24 bytes */
+} S_advanceChildCursor_arg0; /* at least 0x32 bytes */
 ```
 
 ```c
@@ -3326,6 +3467,15 @@ typedef struct S_alUnlink_arg0 {
 ```
 
 ```c
+typedef struct S_gContPif {
+    /* 0x00 */ s8 unk_00; /* 2 functions */
+    /* 0x01 */ u8 unk_01[0x37];
+    /* 0x38 */ s32 unk_38; /* 2 functions */
+    /* 0x3C */ s32 unk_3C; /* 2 functions */
+} S_gContPif; /* at least 0x40 bytes */
+```
+
+```c
 typedef struct S__Putfld_ret {
     /* 0x00 */ s8 unk_00; /* 2 functions */
     /* 0x01 */ s8 unk_01; /* 1 function */
@@ -3334,63 +3484,80 @@ typedef struct S__Putfld_ret {
 ```
 
 ```c
-typedef struct S_func_80007CD0_arg0 {
-    /* 0x00 */ struct S_func_80006D8C_arg3 *unk_00; /* 2 functions */
-    /* 0x04 */ u8 unk_04[0xC];
-    /* 0x10 */ s32 unk_10; /* 1 function */
-} S_func_80007CD0_arg0; /* at least 0x14 bytes */
-```
-
-```c
-typedef struct S_func_8002858C_arg1 {
-    /* 0x00 */ s16 unk_00; /* 1 function */
-    /* 0x02 */ u8 unk_02[0x7E];
-    /* 0x80 */ struct S_func_8002858C_arg1_80 *unk_80; /* 1 function */
-} S_func_8002858C_arg1; /* at least 0x84 bytes */
-```
-
-```c
-typedef struct S_func_800412AC_ret {
-    /* 0x00 */ f32 unk_00; /* 2 functions */
-    /* 0x04 */ f32 unk_04; /* 2 functions */
-} S_func_800412AC_ret; /* at least 0x8 bytes */
-```
-
-```c
-typedef struct S_func_8004A478_arg0 {
-    /* 0x00 */ u8 unk_00[0x24];
-    /* 0x24 */ struct S_func_8004A640_arg0 *unk_24; /* 2 functions */
-    /* 0x28 */ struct S_func_80044E98_arg0 *unk_28; /* 2 functions */
-} S_func_8004A478_arg0; /* at least 0x2C bytes */
-```
-
-```c
-typedef struct S_func_800581B8_arg0 {
-    /* 0x00 */ u8 unk_00[0x4C];
-    /* 0x4C */ s32 unk_4C; /* 1 function */
-    /* 0x50 */ u8 unk_50[0x4];
-    /* 0x54 */ s32 unk_54; /* 2 functions */
-} S_func_800581B8_arg0; /* at least 0x58 bytes */
-```
-
-```c
-typedef struct S_func_8006319C_arg0 {
+typedef struct S_gProfileStartTicks {
     /* 0x00 */ s32 unk_00; /* 2 functions */
     /* 0x04 */ s32 unk_04; /* 2 functions */
-} S_func_8006319C_arg0; /* at least 0x8 bytes */
+} S_gProfileStartTicks; /* at least 0x8 bytes */
 ```
 
 ```c
-typedef struct S__timeToSamples_arg0 {
-    /* 0x00 */ u8 unk_00[0x1C];
-    /* 0x1C */ s32 unk_1C; /* 1 function */
-    /* 0x20 */ u8 unk_20[0x24];
-    /* 0x44 */ f32 unk_44; /* 1 function */
-} S__timeToSamples_arg0; /* at least 0x48 bytes */
+typedef struct S_gVideoFlags {
+    /* 0x00 */ s32 unk_00; /* 2 functions */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+} S_gVideoFlags; /* at least 0x8 bytes */
 ```
 
 ```c
-typedef struct S_func_80014F64_arg0 {
+typedef struct S_gLastFrameOsTime {
+    /* 0x00 */ s32 unk_00; /* 2 functions */
+    /* 0x04 */ s32 unk_04; /* 2 functions */
+} S_gLastFrameOsTime; /* at least 0x8 bytes */
+```
+
+```c
+typedef struct S_D_800C46D2 {
+    /* 0x00 */ s16 unk_00; /* 2 functions */
+    /* 0x02 */ u8 unk_02[0x4];
+    /* 0x06 */ s16 unk_06; /* 1 function */
+} S_D_800C46D2; /* at least 0x8 bytes */
+```
+
+```c
+typedef struct S_D_800EBD20 {
+    /* 0x00 */ s16 unk_00; /* 1 function */
+    /* 0x02 */ u8 unk_02[0x7E];
+    /* 0x80 */ struct S_D_800EBD20_80 *unk_80; /* 1 function */
+} S_D_800EBD20; /* at least 0x84 bytes */
+```
+
+```c
+typedef struct S_tblCopy_ret {
+    /* 0x00 */ f32 unk_00; /* 2 functions */
+    /* 0x04 */ f32 unk_04; /* 2 functions */
+} S_tblCopy_ret; /* at least 0x8 bytes */
+```
+
+```c
+typedef struct S_applyAgentPathLink_arg0 {
+    /* 0x00 */ u8 unk_00[0x24];
+    /* 0x24 */ struct S_D_800B4AC8 *unk_24; /* 2 functions */
+    /* 0x28 */ struct S_setMenuScrollParams_arg0 *unk_28; /* 2 functions */
+} S_applyAgentPathLink_arg0; /* at least 0x2C bytes */
+```
+
+```c
+typedef struct S_D_800C1F1C {
+    /* 0x00 */ s16 unk_00; /* 2 functions */
+    /* 0x02 */ u16 unk_02; /* 1 function */
+} S_D_800C1F1C; /* at least 0x4 bytes */
+```
+
+```c
+typedef struct S_unpackFlagBitfields_arg0 {
+    /* 0x00 */ s32 unk_00; /* 2 functions */
+    /* 0x04 */ s32 unk_04; /* 2 functions */
+} S_unpackFlagBitfields_arg0; /* at least 0x8 bytes */
+```
+
+```c
+typedef struct S_gAudFrameBufs_0 {
+    /* 0x00 */ s32 unk_00; /* 2 functions */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+} S_gAudFrameBufs_0; /* at least 0x8 bytes */
+```
+
+```c
+typedef struct S_applyMaterialState_arg0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function; also u8 at 0x9; also u8 at 0xA; also u8 at 0xB */
@@ -3407,11 +3574,11 @@ typedef struct S_func_80014F64_arg0 {
     /* 0x31 */ u8 unk_31; /* 1 function */
     /* 0x32 */ u8 unk_32; /* 1 function */
     /* 0x33 */ u8 unk_33; /* 1 function */
-} S_func_80014F64_arg0; /* at least 0x34 bytes */
+} S_applyMaterialState_arg0; /* at least 0x34 bytes */
 ```
 
 ```c
-typedef struct S_func_8001306C_arg0 {
+typedef struct S_updateCameraProjection_arg0 {
     /* 0x00 */ u8 unk_00[0x10];
     /* 0x10 */ s16 unk_10; /* 1 function */
     /* 0x12 */ s16 unk_12; /* 1 function */
@@ -3449,11 +3616,11 @@ typedef struct S_func_8001306C_arg0 {
     /* 0x9C */ f32 unk_9C; /* 1 function */
     /* 0xA0 */ f32 unk_A0; /* 1 function */
     /* 0xA4 */ f32 unk_A4; /* 1 function */
-} S_func_8001306C_arg0; /* at least 0xA8 bytes */
+} S_updateCameraProjection_arg0; /* at least 0xA8 bytes */
 ```
 
 ```c
-typedef struct S_func_8006776C_arg0 {
+typedef struct S_resetSeqChannel_arg0 {
     /* 0x00 */ s8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01[0x3];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -3468,7 +3635,7 @@ typedef struct S_func_8006776C_arg0 {
     /* 0x64 */ u8 unk_64[0x8];
     /* 0x6C */ f32 unk_6C; /* 1 function */
     /* 0x70 */ u8 unk_70[0xC];
-    /* 0x7C */ s32 unk_7C; /* 1 function */
+    /* 0x7C */ struct S_setFallbackSoundBank_arg0 *unk_7C; /* 1 function */
     /* 0x80 */ u8 unk_80[0x18];
     /* 0x98 */ s16 unk_98; /* 1 function */
     /* 0x9A */ s16 unk_9A; /* 1 function */
@@ -3498,7 +3665,45 @@ typedef struct S_func_8006776C_arg0 {
     /* 0xCC */ s8 unk_CC; /* 1 function */
     /* 0xCD */ u8 unk_CD[0x6];
     /* 0xD3 */ s8 unk_D3; /* 1 function */
-} S_func_8006776C_arg0; /* at least 0xD4 bytes */
+} S_resetSeqChannel_arg0; /* at least 0xD4 bytes */
+```
+
+```c
+typedef struct S_gHeli_0 {
+    /* 0x00 */ u8 unk_00[0x84];
+    /* 0x84 */ s32 unk_84; /* 1 function */
+    /* 0x88 */ s32 unk_88; /* 1 function */
+    /* 0x8C */ s32 unk_8C; /* 1 function */
+    /* 0x90 */ u8 unk_90[0x74];
+    /* 0x104 */ s32 unk_104; /* 1 function */
+    /* 0x108 */ s32 unk_108; /* 1 function */
+    /* 0x10C */ s32 unk_10C; /* 1 function */
+    /* 0x110 */ s32 unk_110; /* 1 function */
+    /* 0x114 */ u8 unk_114[0x74];
+    /* 0x188 */ s32 unk_188; /* 1 function */
+    /* 0x18C */ s32 unk_18C; /* 1 function */
+    /* 0x190 */ s32 unk_190; /* 1 function */
+    /* 0x194 */ s32 unk_194; /* 1 function */
+    /* 0x198 */ u8 unk_198[0x74];
+    /* 0x20C */ s32 unk_20C; /* 1 function */
+    /* 0x210 */ s32 unk_210; /* 1 function */
+    /* 0x214 */ s32 unk_214; /* 1 function */
+    /* 0x218 */ s32 unk_218; /* 1 function */
+    /* 0x21C */ u8 unk_21C[0x74];
+    /* 0x290 */ s32 unk_290; /* 1 function */
+    /* 0x294 */ s32 unk_294; /* 1 function */
+    /* 0x298 */ s32 unk_298; /* 1 function */
+    /* 0x29C */ s32 unk_29C; /* 1 function */
+    /* 0x2A0 */ u8 unk_2A0[0x74];
+    /* 0x314 */ s32 unk_314; /* 1 function */
+    /* 0x318 */ s32 unk_318; /* 1 function */
+    /* 0x31C */ s32 unk_31C; /* 1 function */
+    /* 0x320 */ s32 unk_320; /* 1 function */
+    /* 0x324 */ u8 unk_324[0x74];
+    /* 0x398 */ s32 unk_398; /* 1 function */
+    /* 0x39C */ u8 unk_39C[0x80];
+    /* 0x41C */ struct S_type2555 *unk_41C; /* 1 function */
+} S_gHeli_0; /* at least 0x420 bytes */
 ```
 
 ```c
@@ -3531,7 +3736,7 @@ typedef struct S_func_8001D904_arg0 {
 ```
 
 ```c
-typedef struct S_func_80033D04_arg0 {
+typedef struct S_initSegmentRow_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -3556,11 +3761,11 @@ typedef struct S_func_80033D04_arg0 {
     /* 0x700 */ u8 unk_700[0x8];
     /* 0x708 */ f32 unk_708; /* 1 function */
     /* 0x70C */ f32 unk_70C; /* 1 function */
-} S_func_80033D04_arg0; /* at least 0x710 bytes */
+} S_initSegmentRow_arg0; /* at least 0x710 bytes */
 ```
 
 ```c
-typedef struct S_type175 {
+typedef struct S_type203 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -3581,11 +3786,11 @@ typedef struct S_type175 {
     /* 0x38 */ s16 unk_38; /* 1 function */
     /* 0x3A */ s16 unk_3A; /* 1 function */
     /* 0x3C */ s16 unk_3C; /* 1 function */
-} S_type175; /* at least 0x3E bytes */
+} S_type203; /* at least 0x3E bytes */
 ```
 
 ```c
-typedef struct S_func_80009B04_arg0 {
+typedef struct S_swayObjUpdate_arg0 {
     /* 0x00 */ u8 unk_00[0x18];
     /* 0x18 */ f32 unk_18; /* 1 function */
     /* 0x1C */ f32 unk_1C; /* 1 function */
@@ -3605,11 +3810,11 @@ typedef struct S_func_80009B04_arg0 {
     /* 0x4E */ s16 unk_4E; /* 1 function */
     /* 0x50 */ s16 unk_50; /* 1 function */
     /* 0x52 */ s16 unk_52; /* 1 function */
-} S_func_80009B04_arg0; /* at least 0x54 bytes */
+} S_swayObjUpdate_arg0; /* at least 0x54 bytes */
 ```
 
 ```c
-typedef struct S_type344 {
+typedef struct S_type374 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -3629,13 +3834,13 @@ typedef struct S_type344 {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-    /* 0x44 */ struct S_func_8000B230_arg0 *unk_44; /* 1 function */
+    /* 0x44 */ struct S_spawnWeaponEffects_arg0 *unk_44; /* 1 function */
     /* 0x48 */ s32 unk_48; /* 1 function */
-} S_type344; /* at least 0x4C bytes */
+} S_type374; /* at least 0x4C bytes */
 ```
 
 ```c
-typedef struct S_func_80033A50_arg0 {
+typedef struct S_pushHistoryIfMoved_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -3656,87 +3861,7 @@ typedef struct S_func_80033A50_arg0 {
     /* 0x6D4 */ f32 unk_6D4; /* 1 function */
     /* 0x6D8 */ f32 unk_6D8; /* 1 function */
     /* 0x6DC */ f32 unk_6DC; /* 1 function */
-} S_func_80033A50_arg0; /* at least 0x6E0 bytes */
-```
-
-```c
-typedef struct S_func_80062E8C_arg1 {
-    /* 0x00 */ u8 unk_00[0x2];
-    /* 0x02 */ s16 unk_02; /* 1 function */
-    /* 0x04 */ u8 unk_04[0xC];
-    /* 0x10 */ s16 unk_10; /* 1 function */
-    /* 0x12 */ u8 unk_12[0xC];
-    /* 0x1E */ s16 unk_1E; /* 1 function */
-    /* 0x20 */ u8 unk_20[0xC];
-    /* 0x2C */ s16 unk_2C; /* 1 function */
-    /* 0x2E */ u8 unk_2E[0xC];
-    /* 0x3A */ s16 unk_3A; /* 1 function */
-    /* 0x3C */ u8 unk_3C[0xC];
-    /* 0x48 */ s16 unk_48; /* 1 function */
-    /* 0x4A */ u8 unk_4A[0xC];
-    /* 0x56 */ s16 unk_56; /* 1 function */
-    /* 0x58 */ u8 unk_58[0xC];
-    /* 0x64 */ s16 unk_64; /* 1 function */
-    /* 0x66 */ u8 unk_66[0xC];
-    /* 0x72 */ s16 unk_72; /* 1 function */
-    /* 0x74 */ u8 unk_74[0xC];
-    /* 0x80 */ s16 unk_80; /* 1 function */
-    /* 0x82 */ u8 unk_82[0xC];
-    /* 0x8E */ s16 unk_8E; /* 1 function */
-    /* 0x90 */ u8 unk_90[0xC];
-    /* 0x9C */ s16 unk_9C; /* 1 function */
-    /* 0x9E */ u8 unk_9E[0xC];
-    /* 0xAA */ s16 unk_AA; /* 1 function */
-    /* 0xAC */ u8 unk_AC[0xC];
-    /* 0xB8 */ s16 unk_B8; /* 1 function */
-    /* 0xBA */ u8 unk_BA[0xC];
-    /* 0xC6 */ s16 unk_C6; /* 1 function */
-    /* 0xC8 */ u8 unk_C8[0xC];
-    /* 0xD4 */ s16 unk_D4; /* 1 function */
-    /* 0xD6 */ u8 unk_D6[0x1E2];
-    /* 0x2B8 */ s16 unk_2B8; /* 1 function */
-    /* 0x2BA */ s16 unk_2BA; /* 1 function */
-} S_func_80062E8C_arg1; /* at least 0x2BC bytes */
-```
-
-```c
-typedef struct S_func_8006319C_arg1 {
-    /* 0x00 */ u8 unk_00[0x2];
-    /* 0x02 */ s16 unk_02; /* 1 function */
-    /* 0x04 */ u8 unk_04[0xC];
-    /* 0x10 */ s16 unk_10; /* 1 function */
-    /* 0x12 */ u8 unk_12[0xC];
-    /* 0x1E */ s16 unk_1E; /* 1 function */
-    /* 0x20 */ u8 unk_20[0xC];
-    /* 0x2C */ s16 unk_2C; /* 1 function */
-    /* 0x2E */ u8 unk_2E[0xC];
-    /* 0x3A */ s16 unk_3A; /* 1 function */
-    /* 0x3C */ u8 unk_3C[0xC];
-    /* 0x48 */ s16 unk_48; /* 1 function */
-    /* 0x4A */ u8 unk_4A[0xC];
-    /* 0x56 */ s16 unk_56; /* 1 function */
-    /* 0x58 */ u8 unk_58[0xC];
-    /* 0x64 */ s16 unk_64; /* 1 function */
-    /* 0x66 */ u8 unk_66[0xC];
-    /* 0x72 */ s16 unk_72; /* 1 function */
-    /* 0x74 */ u8 unk_74[0xC];
-    /* 0x80 */ s16 unk_80; /* 1 function */
-    /* 0x82 */ u8 unk_82[0xC];
-    /* 0x8E */ s16 unk_8E; /* 1 function */
-    /* 0x90 */ u8 unk_90[0xC];
-    /* 0x9C */ s16 unk_9C; /* 1 function */
-    /* 0x9E */ u8 unk_9E[0xC];
-    /* 0xAA */ s16 unk_AA; /* 1 function */
-    /* 0xAC */ u8 unk_AC[0xC];
-    /* 0xB8 */ s16 unk_B8; /* 1 function */
-    /* 0xBA */ u8 unk_BA[0xC];
-    /* 0xC6 */ s16 unk_C6; /* 1 function */
-    /* 0xC8 */ u8 unk_C8[0xC];
-    /* 0xD4 */ s16 unk_D4; /* 1 function */
-    /* 0xD6 */ u8 unk_D6[0x1E2];
-    /* 0x2B8 */ s16 unk_2B8; /* 1 function */
-    /* 0x2BA */ s16 unk_2BA; /* 1 function */
-} S_func_8006319C_arg1; /* at least 0x2BC bytes */
+} S_pushHistoryIfMoved_arg0; /* at least 0x6E0 bytes */
 ```
 
 ```c
@@ -3765,7 +3890,7 @@ typedef struct S_alEnvmixerNew_arg0 {
 ```
 
 ```c
-typedef struct S_type234 {
+typedef struct S_type263 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -3786,11 +3911,11 @@ typedef struct S_type234 {
     /* 0x3D */ s8 unk_3D; /* 1 function */
     /* 0x3E */ s8 unk_3E; /* 1 function */
     /* 0x3F */ s8 unk_3F; /* 1 function */
-} S_type234; /* at least 0x40 bytes */
+} S_type263; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_80033BA4_arg0 {
+typedef struct S_updatePositionHistory_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -3810,11 +3935,11 @@ typedef struct S_func_80033BA4_arg0 {
     /* 0x588 */ s32 unk_588; /* 1 function */
     /* 0x58C */ s32 unk_58C; /* 1 function */
     /* 0x590 */ s32 unk_590; /* 1 function */
-} S_func_80033BA4_arg0; /* at least 0x594 bytes */
+} S_updatePositionHistory_arg0; /* at least 0x594 bytes */
 ```
 
 ```c
-typedef struct S_func_8003F200_arg0 {
+typedef struct S_byteSwapHeader_arg0 {
     /* 0x00 */ u8 unk_00[0x4];
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -3833,35 +3958,11 @@ typedef struct S_func_8003F200_arg0 {
     /* 0x3C */ s32 unk_3C; /* 1 function */
     /* 0x40 */ s32 unk_40; /* 1 function */
     /* 0x44 */ s32 unk_44; /* 1 function */
-} S_func_8003F200_arg0; /* at least 0x48 bytes */
+} S_byteSwapHeader_arg0; /* at least 0x48 bytes */
 ```
 
 ```c
-typedef struct S_func_80048440_ret {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ struct S_func_80048440_ret_8 *unk_08; /* 1 function */
-    /* 0x0C */ struct S_func_80041364_arg0 *unk_0C; /* 1 function */
-    /* 0x10 */ s32 unk_10; /* 1 function */
-    /* 0x14 */ s32 unk_14; /* 1 function */
-    /* 0x18 */ s16 unk_18; /* 1 function */
-    /* 0x1A */ u8 unk_1A[0xA];
-    /* 0x24 */ struct S_func_80048440_arg0 *unk_24; /* 1 function */
-    /* 0x28 */ s32 unk_28; /* 1 function */
-    /* 0x2C */ s32 unk_2C; /* 1 function */
-    /* 0x30 */ s32 unk_30; /* 1 function */
-    /* 0x34 */ f32 unk_34; /* 1 function */
-    /* 0x38 */ f32 unk_38; /* 1 function */
-    /* 0x3C */ u8 unk_3C[0x10];
-    /* 0x4C */ s16 unk_4C; /* 1 function */
-    /* 0x4E */ s16 unk_4E; /* 1 function */
-    /* 0x50 */ s16 unk_50; /* 1 function */
-    /* 0x52 */ s16 unk_52; /* 1 function */
-} S_func_80048440_ret; /* at least 0x54 bytes */
-```
-
-```c
-typedef struct S_func_800684D0_arg0 {
+typedef struct S_popStateEntry_arg0 {
     /* 0x00 */ u8 unk_00[0x24];
     /* 0x24 */ f32 unk_24; /* 1 function */
     /* 0x28 */ u8 unk_28[0xC];
@@ -3893,11 +3994,11 @@ typedef struct S_func_800684D0_arg0 {
     /* 0x124 */ u8 unk_124; /* 1 function */
     /* 0x125 */ u8 unk_125[0x3];
     /* 0x128 */ f32 unk_128; /* 1 function */
-} S_func_800684D0_arg0; /* at least 0x12C bytes */
+} S_popStateEntry_arg0; /* at least 0x12C bytes */
 ```
 
 ```c
-typedef struct S_type245 {
+typedef struct S_type274 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -3918,11 +4019,11 @@ typedef struct S_type245 {
     /* 0x4E */ s16 unk_4E; /* 1 function */
     /* 0x50 */ s16 unk_50; /* 1 function */
     /* 0x52 */ s16 unk_52; /* 1 function */
-} S_type245; /* at least 0x54 bytes */
+} S_type274; /* at least 0x54 bytes */
 ```
 
 ```c
-typedef struct S_func_8000F558_arg0 {
+typedef struct S_setMatrixScale_arg0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -3939,7 +4040,7 @@ typedef struct S_func_8000F558_arg0 {
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_8000F558_arg0; /* at least 0x40 bytes */
+} S_setMatrixScale_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
@@ -3964,7 +4065,7 @@ typedef struct S_setIdentityMtx_arg0 {
 ```
 
 ```c
-typedef struct S_func_8000F8D8_arg1 {
+typedef struct S_mtxCopy_arg1 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -3981,11 +4082,11 @@ typedef struct S_func_8000F8D8_arg1 {
     /* 0x34 */ f32 unk_34; /* 1 function */
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_8000F8D8_arg1; /* at least 0x40 bytes */
+} S_mtxCopy_arg1; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_8000F8D8_arg0 {
+typedef struct S_mtxCopy_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4002,11 +4103,11 @@ typedef struct S_func_8000F8D8_arg0 {
     /* 0x34 */ f32 unk_34; /* 1 function */
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_8000F8D8_arg0; /* at least 0x40 bytes */
+} S_mtxCopy_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_8000F9A8_arg0 {
+typedef struct S_mtxMultiplyCopy_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4023,11 +4124,11 @@ typedef struct S_func_8000F9A8_arg0 {
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_8000F9A8_arg0; /* at least 0x40 bytes */
+} S_mtxMultiplyCopy_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_8000FBC4_arg0 {
+typedef struct S_mtxMultiply_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4044,11 +4145,11 @@ typedef struct S_func_8000FBC4_arg0 {
     /* 0x34 */ f32 unk_34; /* 1 function */
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_8000FBC4_arg0; /* at least 0x40 bytes */
+} S_mtxMultiply_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_80010008_arg0 {
+typedef struct S_mtxMultiply3x3_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4065,11 +4166,11 @@ typedef struct S_func_80010008_arg0 {
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_80010008_arg0; /* at least 0x40 bytes */
+} S_mtxMultiply3x3_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_800101E4_arg1 {
+typedef struct S_mtxMultiplyF_arg1 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4086,11 +4187,11 @@ typedef struct S_func_800101E4_arg1 {
     /* 0x34 */ f32 unk_34; /* 1 function */
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_800101E4_arg1; /* at least 0x40 bytes */
+} S_mtxMultiplyF_arg1; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_800101E4_arg2 {
+typedef struct S_mtxMultiplyF_arg2 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4107,32 +4208,11 @@ typedef struct S_func_800101E4_arg2 {
     /* 0x34 */ f32 unk_34; /* 1 function */
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_800101E4_arg2; /* at least 0x40 bytes */
+} S_mtxMultiplyF_arg2; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_800101E4_arg0 {
-    /* 0x00 */ f32 unk_00; /* 1 function */
-    /* 0x04 */ f32 unk_04; /* 1 function */
-    /* 0x08 */ f32 unk_08; /* 1 function */
-    /* 0x0C */ f32 unk_0C; /* 1 function */
-    /* 0x10 */ f32 unk_10; /* 1 function */
-    /* 0x14 */ f32 unk_14; /* 1 function */
-    /* 0x18 */ f32 unk_18; /* 1 function */
-    /* 0x1C */ f32 unk_1C; /* 1 function */
-    /* 0x20 */ f32 unk_20; /* 1 function */
-    /* 0x24 */ f32 unk_24; /* 1 function */
-    /* 0x28 */ f32 unk_28; /* 1 function */
-    /* 0x2C */ f32 unk_2C; /* 1 function */
-    /* 0x30 */ f32 unk_30; /* 1 function */
-    /* 0x34 */ f32 unk_34; /* 1 function */
-    /* 0x38 */ f32 unk_38; /* 1 function */
-    /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_800101E4_arg0; /* at least 0x40 bytes */
-```
-
-```c
-typedef struct S_func_800105E8_arg0 {
+typedef struct S_setRotationX_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -4149,11 +4229,11 @@ typedef struct S_func_800105E8_arg0 {
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_800105E8_arg0; /* at least 0x40 bytes */
+} S_setRotationX_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_80010768_arg0 {
+typedef struct S_setRotationY_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4170,11 +4250,11 @@ typedef struct S_func_80010768_arg0 {
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_80010768_arg0; /* at least 0x40 bytes */
+} S_setRotationY_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_800108E8_arg0 {
+typedef struct S_setRotationZ_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -4191,11 +4271,11 @@ typedef struct S_func_800108E8_arg0 {
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_800108E8_arg0; /* at least 0x40 bytes */
+} S_setRotationZ_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_80010A68_arg0 {
+typedef struct S_buildEulerMatrix_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4212,11 +4292,11 @@ typedef struct S_func_80010A68_arg0 {
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_80010A68_arg0; /* at least 0x40 bytes */
+} S_buildEulerMatrix_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_80010BD8_arg0 {
+typedef struct S_buildRotationMatrixDeg_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4233,11 +4313,11 @@ typedef struct S_func_80010BD8_arg0 {
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_80010BD8_arg0; /* at least 0x40 bytes */
+} S_buildRotationMatrixDeg_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_80010F50_arg0 {
+typedef struct S_mtxLookAt_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4254,11 +4334,11 @@ typedef struct S_func_80010F50_arg0 {
     /* 0x34 */ f32 unk_34; /* 1 function */
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_80010F50_arg0; /* at least 0x40 bytes */
+} S_mtxLookAt_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_80011150_arg0 {
+typedef struct S_buildBasisMatrix_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4275,33 +4355,11 @@ typedef struct S_func_80011150_arg0 {
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_80011150_arg0; /* at least 0x40 bytes */
+} S_buildBasisMatrix_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_80016300_arg0 {
-    /* 0x00 */ u8 unk_00[0x10];
-    /* 0x10 */ s32 unk_10; /* 1 function */
-    /* 0x14 */ s32 unk_14; /* 1 function */
-    /* 0x18 */ s32 unk_18; /* 1 function */
-    /* 0x1C */ s32 unk_1C; /* 1 function */
-    /* 0x20 */ s32 unk_20; /* 1 function */
-    /* 0x24 */ s32 unk_24; /* 1 function */
-    /* 0x28 */ s32 unk_28; /* 1 function */
-    /* 0x2C */ s32 unk_2C; /* 1 function */
-    /* 0x30 */ s32 unk_30; /* 1 function */
-    /* 0x34 */ s32 unk_34; /* 1 function */
-    /* 0x38 */ s32 unk_38; /* 1 function */
-    /* 0x3C */ s32 unk_3C; /* 1 function */
-    /* 0x40 */ s32 unk_40; /* 1 function */
-    /* 0x44 */ s32 unk_44; /* 1 function */
-    /* 0x48 */ s32 unk_48; /* 1 function */
-    /* 0x4C */ s32 unk_4C; /* 1 function */
-} S_func_80016300_arg0; /* at least 0x50 bytes */
-```
-
-```c
-typedef struct S_func_800180B0_arg0 {
+typedef struct S_quatToMtx_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4318,11 +4376,11 @@ typedef struct S_func_800180B0_arg0 {
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_800180B0_arg0; /* at least 0x40 bytes */
+} S_quatToMtx_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_8001BA10_arg1 {
+typedef struct S_resetBoneMatrices_arg1 {
     /* 0x00 */ u8 unk_00[0x1C];
     /* 0x1C */ f32 unk_1C; /* 1 function */
     /* 0x20 */ s32 unk_20; /* 1 function */
@@ -4340,34 +4398,11 @@ typedef struct S_func_8001BA10_arg1 {
     /* 0x50 */ s32 unk_50; /* 1 function */
     /* 0x54 */ s32 unk_54; /* 1 function */
     /* 0x58 */ f32 unk_58; /* 1 function */
-} S_func_8001BA10_arg1; /* at least 0x5C bytes */
+} S_resetBoneMatrices_arg1; /* at least 0x5C bytes */
 ```
 
 ```c
-typedef struct S_func_800583E0_arg0 {
-    /* 0x00 */ struct S_func_80056C84_arg0 *unk_00; /* 1 function */
-    /* 0x04 */ struct S_func_800581B8_arg0 *unk_04; /* 1 function */
-    /* 0x08 */ u8 unk_08; /* 1 function */
-    /* 0x09 */ u8 unk_09; /* 1 function */
-    /* 0x0A */ u8 unk_0A; /* 1 function */
-    /* 0x0B */ u8 unk_0B; /* 1 function */
-    /* 0x0C */ u8 unk_0C; /* 1 function */
-    /* 0x0D */ u8 unk_0D; /* 1 function */
-    /* 0x0E */ u8 unk_0E[0xE];
-    /* 0x1C */ struct S_D_0007E310 *unk_1C; /* 1 function */
-    /* 0x20 */ s32 unk_20; /* 1 function */
-    /* 0x24 */ s32 unk_24; /* 1 function */
-    /* 0x28 */ struct S_func_800581B8_arg1 *unk_28; /* 1 function */
-    /* 0x2C */ f32 unk_2C; /* 1 function */
-    /* 0x30 */ f32 unk_30; /* 1 function */
-    /* 0x34 */ u8 unk_34[0x8];
-    /* 0x3C */ s32 unk_3C; /* 1 function */
-    /* 0x40 */ s32 unk_40; /* 1 function */
-} S_func_800583E0_arg0; /* at least 0x44 bytes */
-```
-
-```c
-typedef struct S_type95 {
+typedef struct S_type121 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -4386,11 +4421,11 @@ typedef struct S_type95 {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_type95; /* at least 0x44 bytes */
+} S_type121; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_8000F63C_arg0 {
+typedef struct S_scaleMatrixAxes_arg0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4406,11 +4441,11 @@ typedef struct S_func_8000F63C_arg0 {
     /* 0x30 */ f32 unk_30; /* 1 function */
     /* 0x34 */ f32 unk_34; /* 1 function */
     /* 0x38 */ f32 unk_38; /* 1 function */
-} S_func_8000F63C_arg0; /* at least 0x3C bytes */
+} S_scaleMatrixAxes_arg0; /* at least 0x3C bytes */
 ```
 
 ```c
-typedef struct S_func_80068464_arg0 {
+typedef struct S_pushSeqCallFrame_arg0 {
     /* 0x00 */ u8 unk_00[0x34];
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
@@ -4439,11 +4474,11 @@ typedef struct S_func_80068464_arg0 {
     /* 0x124 */ s8 unk_124; /* 1 function */
     /* 0x125 */ u8 unk_125[0x3];
     /* 0x128 */ f32 unk_128; /* 1 function */
-} S_func_80068464_arg0; /* at least 0x12C bytes */
+} S_pushSeqCallFrame_arg0; /* at least 0x12C bytes */
 ```
 
 ```c
-typedef struct S_type90 {
+typedef struct S_type116 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -4462,11 +4497,11 @@ typedef struct S_type90 {
     /* 0x34 */ f32 unk_34; /* 1 function */
     /* 0x38 */ u8 unk_38[0x8];
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_type90; /* at least 0x44 bytes */
+} S_type116; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_type121 {
+typedef struct S_type147 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -4485,11 +4520,11 @@ typedef struct S_type121 {
     /* 0x34 */ f32 unk_34; /* 1 function */
     /* 0x38 */ u8 unk_38[0x8];
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_type121; /* at least 0x44 bytes */
+} S_type147; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_80009408_arg0 {
+typedef struct S_emitTriangleGfx_arg0 {
     /* 0x00 */ u8 unk_00[0x20];
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
@@ -4505,11 +4540,11 @@ typedef struct S_func_80009408_arg0 {
     /* 0x3D */ u8 unk_3D; /* 1 function */
     /* 0x3E */ u8 unk_3E; /* 1 function */
     /* 0x3F */ u8 unk_3F; /* 1 function */
-} S_func_80009408_arg0; /* at least 0x40 bytes */
+} S_emitTriangleGfx_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_80009818_arg0 {
+typedef struct S_drawColoredTriangle_arg0 {
     /* 0x00 */ u8 unk_00[0x20];
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
@@ -4525,11 +4560,11 @@ typedef struct S_func_80009818_arg0 {
     /* 0x3D */ u8 unk_3D; /* 1 function */
     /* 0x3E */ u8 unk_3E; /* 1 function */
     /* 0x3F */ u8 unk_3F; /* 1 function */
-} S_func_80009818_arg0; /* at least 0x40 bytes */
+} S_drawColoredTriangle_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_80007A50_arg0 {
+typedef struct S_particleSpawnChildren_arg0 {
     /* 0x00 */ u8 unk_00[0x14];
     /* 0x14 */ s32 unk_14; /* 1 function */
     /* 0x18 */ f32 unk_18; /* 1 function */
@@ -4545,11 +4580,11 @@ typedef struct S_func_80007A50_arg0 {
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
     /* 0x44 */ s32 unk_44; /* 1 function */
-} S_func_80007A50_arg0; /* at least 0x48 bytes */
+} S_particleSpawnChildren_arg0; /* at least 0x48 bytes */
 ```
 
 ```c
-typedef struct S_func_800089A4_arg0 {
+typedef struct S_drawGlassShard_arg0 {
     /* 0x00 */ u8 unk_00[0x18];
     /* 0x18 */ s32 unk_18; /* 1 function */
     /* 0x1C */ u8 unk_1C[0x4];
@@ -4565,11 +4600,11 @@ typedef struct S_func_800089A4_arg0 {
     /* 0x38 */ u16 unk_38; /* 1 function */
     /* 0x3A */ u16 unk_3A; /* 1 function */
     /* 0x3C */ u16 unk_3C; /* 1 function */
-} S_func_800089A4_arg0; /* at least 0x3E bytes */
+} S_drawGlassShard_arg0; /* at least 0x3E bytes */
 ```
 
 ```c
-typedef struct S_type183 {
+typedef struct S_type211 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -4586,11 +4621,11 @@ typedef struct S_type183 {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_type183; /* at least 0x44 bytes */
+} S_type211; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_80009354_arg0 {
+typedef struct S_updateTrailEffect_arg0 {
     /* 0x00 */ s16 unk_00; /* 1 function; also u8 at 0x1 */
     /* 0x02 */ u8 unk_02[0x12];
     /* 0x14 */ f32 unk_14; /* 1 function */
@@ -4606,31 +4641,11 @@ typedef struct S_func_80009354_arg0 {
     /* 0x3B */ s8 unk_3B; /* 1 function */
     /* 0x3C */ u8 unk_3C[0x3];
     /* 0x3F */ s8 unk_3F; /* 1 function */
-} S_func_80009354_arg0; /* at least 0x40 bytes */
+} S_updateTrailEffect_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_80055ABC_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ u8 unk_04[0x44];
-    /* 0x48 */ f32 unk_48; /* 1 function */
-    /* 0x4C */ f32 unk_4C; /* 1 function */
-    /* 0x50 */ f32 unk_50; /* 1 function */
-    /* 0x54 */ f32 unk_54; /* 1 function */
-    /* 0x58 */ u8 unk_58[0x1C];
-    /* 0x74 */ struct S_func_80055ABC_arg0_74 *unk_74; /* 1 function */
-    /* 0x78 */ s32 unk_78; /* 1 function */
-    /* 0x7C */ s32 unk_7C; /* 1 function */
-    /* 0x80 */ s32 unk_80; /* 1 function */
-    /* 0x84 */ s32 unk_84; /* 1 function */
-    /* 0x88 */ s32 unk_88; /* 1 function */
-    /* 0x8C */ s32 unk_8C; /* 1 function */
-    /* 0x90 */ s32 unk_90; /* 1 function */
-} S_func_80055ABC_arg0; /* at least 0x94 bytes */
-```
-
-```c
-typedef struct S_func_80060C1C_arg0 {
+typedef struct S_buildPasswordFromSave_arg0 {
     /* 0x00 */ s8 unk_00; /* 1 function */
     /* 0x01 */ s8 unk_01; /* 1 function */
     /* 0x02 */ s8 unk_02; /* 1 function */
@@ -4644,11 +4659,11 @@ typedef struct S_func_80060C1C_arg0 {
     /* 0x0A */ s8 unk_0A; /* 1 function */
     /* 0x0B */ s8 unk_0B; /* 1 function */
     /* 0x0C */ s8 unk_0C; /* 1 function */
-} S_func_80060C1C_arg0; /* at least 0xD bytes */
+} S_buildPasswordFromSave_arg0; /* at least 0xD bytes */
 ```
 
 ```c
-typedef struct S_type87 {
+typedef struct S_type113 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -4663,11 +4678,11 @@ typedef struct S_type87 {
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
     /* 0x28 */ f32 unk_28; /* 1 function */
-} S_type87; /* at least 0x2C bytes */
+} S_type113; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_8000F804_arg1 {
+typedef struct S_invertRigidMtx_arg1 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4683,11 +4698,11 @@ typedef struct S_func_8000F804_arg1 {
     /* 0x30 */ f32 unk_30; /* 1 function */
     /* 0x34 */ f32 unk_34; /* 1 function */
     /* 0x38 */ f32 unk_38; /* 1 function */
-} S_func_8000F804_arg1; /* at least 0x3C bytes */
+} S_invertRigidMtx_arg1; /* at least 0x3C bytes */
 ```
 
 ```c
-typedef struct S_func_8000F804_arg0 {
+typedef struct S_invertRigidMtx_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -4703,11 +4718,11 @@ typedef struct S_func_8000F804_arg0 {
     /* 0x30 */ f32 unk_30; /* 1 function */
     /* 0x34 */ f32 unk_34; /* 1 function */
     /* 0x38 */ f32 unk_38; /* 1 function */
-} S_func_8000F804_arg0; /* at least 0x3C bytes */
+} S_invertRigidMtx_arg0; /* at least 0x3C bytes */
 ```
 
 ```c
-typedef struct S_func_80060C5C_arg0 {
+typedef struct S_applyPassword_arg0 {
     /* 0x00 */ u8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01; /* 1 function */
     /* 0x02 */ u8 unk_02; /* 1 function */
@@ -4720,7 +4735,7 @@ typedef struct S_func_80060C5C_arg0 {
     /* 0x09 */ u8 unk_09; /* 1 function */
     /* 0x0A */ u8 unk_0A; /* 1 function */
     /* 0x0B */ u8 unk_0B; /* 1 function */
-} S_func_80060C5C_arg0; /* at least 0xC bytes */
+} S_applyPassword_arg0; /* at least 0xC bytes */
 ```
 
 ```c
@@ -4744,7 +4759,7 @@ typedef struct S_guMtxXFMF_arg0 {
 ```
 
 ```c
-typedef struct S_func_80008100_arg0 {
+typedef struct S_updateParticle_arg0 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x1D];
     /* 0x1F */ s8 unk_1F; /* 1 function */
@@ -4757,11 +4772,11 @@ typedef struct S_func_80008100_arg0 {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_func_80008100_arg0; /* at least 0x44 bytes */
+} S_updateParticle_arg0; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_800082BC_arg0 {
+typedef struct S_advanceParticleMotion_arg0 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x1D];
     /* 0x1F */ s8 unk_1F; /* 1 function */
@@ -4774,11 +4789,11 @@ typedef struct S_func_800082BC_arg0 {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_func_800082BC_arg0; /* at least 0x44 bytes */
+} S_advanceParticleMotion_arg0; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_type262 {
+typedef struct S_type291 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -4793,11 +4808,11 @@ typedef struct S_type262 {
     /* 0x40 */ s32 unk_40; /* 1 function */
     /* 0x44 */ f32 unk_44; /* 1 function */
     /* 0x48 */ s32 unk_48; /* 1 function */
-} S_type262; /* at least 0x4C bytes */
+} S_type291; /* at least 0x4C bytes */
 ```
 
 ```c
-typedef struct S_func_8000A044_arg0 {
+typedef struct S_updateScanLine_arg0 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x16];
     /* 0x18 */ f32 unk_18; /* 1 function */
@@ -4811,11 +4826,11 @@ typedef struct S_func_8000A044_arg0 {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ u8 unk_3C[0xC];
     /* 0x48 */ f32 unk_48; /* 1 function */
-} S_func_8000A044_arg0; /* at least 0x4C bytes */
+} S_updateScanLine_arg0; /* at least 0x4C bytes */
 ```
 
 ```c
-typedef struct S_type287 {
+typedef struct S_type316 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -4830,11 +4845,11 @@ typedef struct S_type287 {
     /* 0x1F */ s8 unk_1F; /* 1 function */
     /* 0x20 */ u8 unk_20[0x14];
     /* 0x34 */ f32 unk_34; /* 1 function */
-} S_type287; /* at least 0x38 bytes */
+} S_type316; /* at least 0x38 bytes */
 ```
 
 ```c
-typedef struct S_type330 {
+typedef struct S_type360 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -4848,11 +4863,11 @@ typedef struct S_type330 {
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
     /* 0x28 */ f32 unk_28; /* 1 function */
-} S_type330; /* at least 0x2C bytes */
+} S_type360; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_80019A40_arg0_78 {
+typedef struct S_setObjPartTexture_arg0_78 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ u8 unk_04[0x4];
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -4868,12 +4883,12 @@ typedef struct S_func_80019A40_arg0_78 {
     /* 0x34 */ u8 unk_34[0x8];
     /* 0x3C */ s32 unk_3C; /* 1 function */
     /* 0x40 */ u8 unk_40[0x28];
-    /* 0x68 */ struct S_func_80019A40_arg0_78 *unk_68; /* 1 function */
-} S_func_80019A40_arg0_78; /* at least 0x6C bytes */
+    /* 0x68 */ struct S_setObjPartTexture_arg0_78 *unk_68; /* 1 function */
+} S_setObjPartTexture_arg0_78; /* at least 0x6C bytes */
 ```
 
 ```c
-typedef struct S_type2161 {
+typedef struct S_type2556 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -4888,14 +4903,14 @@ typedef struct S_type2161 {
     /* 0x1F */ s8 unk_1F; /* 1 function */
     /* 0x20 */ u8 unk_20[0x14];
     /* 0x34 */ f32 unk_34; /* 1 function */
-} S_type2161; /* at least 0x38 bytes */
+} S_type2556; /* at least 0x38 bytes */
 ```
 
 ```c
-typedef struct S_func_80042C80_ret {
+typedef struct S_createRotatingPreview_ret {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ struct S_func_80042C80_arg0 *unk_08; /* 1 function */
+    /* 0x08 */ struct S_createRotatingPreview_arg0 *unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
     /* 0x10 */ s32 unk_10; /* 1 function */
     /* 0x14 */ s32 unk_14; /* 1 function */
@@ -4905,11 +4920,11 @@ typedef struct S_func_80042C80_ret {
     /* 0x28 */ s32 unk_28; /* 1 function */
     /* 0x2C */ s32 unk_2C; /* 1 function */
     /* 0x30 */ s32 unk_30; /* 1 function */
-} S_func_80042C80_ret; /* at least 0x34 bytes */
+} S_createRotatingPreview_ret; /* at least 0x34 bytes */
 ```
 
 ```c
-typedef struct S_func_80043700_ret {
+typedef struct S_createAttachedWidget_ret {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -4919,14 +4934,14 @@ typedef struct S_func_80043700_ret {
     /* 0x18 */ s16 unk_18; /* 1 function */
     /* 0x1A */ u8 unk_1A[0xA];
     /* 0x24 */ s32 unk_24; /* 1 function */
-    /* 0x28 */ struct S_func_80043700_arg1 *unk_28; /* 1 function */
-    /* 0x2C */ struct S_func_80043700_ret_2C *unk_2C; /* 1 function */
+    /* 0x28 */ struct S_createAttachedWidget_arg1 *unk_28; /* 1 function */
+    /* 0x2C */ struct S_createAttachedWidget_ret_2C *unk_2C; /* 1 function */
     /* 0x30 */ u8 unk_30; /* 1 function */
-} S_func_80043700_ret; /* at least 0x31 bytes */
+} S_createAttachedWidget_ret; /* at least 0x31 bytes */
 ```
 
 ```c
-typedef struct S_func_8006803C_arg0 {
+typedef struct S_readSeqEnvelope_arg0 {
     /* 0x00 */ u8 unk_00[0x58];
     /* 0x58 */ f32 unk_58; /* 1 function */
     /* 0x5C */ f32 unk_5C; /* 1 function */
@@ -4941,11 +4956,11 @@ typedef struct S_func_8006803C_arg0 {
     /* 0xC6 */ s8 unk_C6; /* 1 function */
     /* 0xC7 */ s8 unk_C7; /* 1 function */
     /* 0xC8 */ s8 unk_C8; /* 1 function */
-} S_func_8006803C_arg0; /* at least 0xC9 bytes */
+} S_readSeqEnvelope_arg0; /* at least 0xC9 bytes */
 ```
 
 ```c
-typedef struct S_D_800E2FB0_5608 {
+typedef struct S_gFxBuffers_0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s16 unk_08; /* 1 function */
@@ -4956,9 +4971,9 @@ typedef struct S_D_800E2FB0_5608 {
     /* 0x14 */ f32 unk_14; /* 1 function */
     /* 0x18 */ s32 unk_18; /* 1 function */
     /* 0x1C */ f32 unk_1C; /* 1 function */
-    /* 0x20 */ struct S_D_800E2FB0_5618 *unk_20; /* 1 function */
-    /* 0x24 */ struct S_D_800E2FB0_5610 *unk_24; /* 1 function */
-} S_D_800E2FB0_5608; /* at least 0x28 bytes */
+    /* 0x20 */ struct S_D_800E85C0_8 *unk_20; /* 1 function */
+    /* 0x24 */ struct S_D_800E85C0_0 *unk_24; /* 1 function */
+} S_gFxBuffers_0; /* at least 0x28 bytes */
 ```
 
 ```c
@@ -4973,8 +4988,8 @@ typedef struct S_alFxNew_arg0_20 {
     /* 0x14 */ f32 unk_14; /* 1 function */
     /* 0x18 */ s32 unk_18; /* 1 function */
     /* 0x1C */ f32 unk_1C; /* 1 function */
-    /* 0x20 */ struct S_type6018 *unk_20; /* 1 function */
-    /* 0x24 */ struct S_type6017 *unk_24; /* 1 function */
+    /* 0x20 */ struct S_type6778 *unk_20; /* 1 function */
+    /* 0x24 */ struct S_type6777 *unk_24; /* 1 function */
 } S_alFxNew_arg0_20; /* at least 0x28 bytes */
 ```
 
@@ -4995,7 +5010,7 @@ typedef struct S___osRepairPackId_arg2 {
 ```
 
 ```c
-typedef struct S_func_80004ED8_arg0 {
+typedef struct S_getActorPartPos_arg0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -5009,11 +5024,11 @@ typedef struct S_func_80004ED8_arg0 {
     /* 0xA8 */ s32 unk_A8; /* 1 function */
     /* 0xAC */ s32 unk_AC; /* 1 function */
     /* 0xB0 */ s32 unk_B0; /* 1 function */
-} S_func_80004ED8_arg0; /* at least 0xB4 bytes */
+} S_getActorPartPos_arg0; /* at least 0xB4 bytes */
 ```
 
 ```c
-typedef struct S_func_800079D0_ret {
+typedef struct S_spawnParticle_ret {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -5027,11 +5042,11 @@ typedef struct S_func_800079D0_ret {
     /* 0x1F */ s8 unk_1F; /* 1 function */
     /* 0x20 */ u8 unk_20[0x14];
     /* 0x34 */ s32 unk_34; /* 1 function */
-} S_func_800079D0_ret; /* at least 0x38 bytes */
+} S_spawnParticle_ret; /* at least 0x38 bytes */
 ```
 
 ```c
-typedef struct S_func_80007BE0_arg0 {
+typedef struct S_particleStep_arg0 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x16];
     /* 0x18 */ f32 unk_18; /* 1 function */
@@ -5045,11 +5060,11 @@ typedef struct S_func_80007BE0_arg0 {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_func_80007BE0_arg0; /* at least 0x44 bytes */
+} S_particleStep_arg0; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_80008F30_arg0 {
+typedef struct S_updateDebrisParticle_arg0 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x12];
     /* 0x14 */ s32 unk_14; /* 1 function */
@@ -5063,11 +5078,11 @@ typedef struct S_func_80008F30_arg0 {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_func_80008F30_arg0; /* at least 0x44 bytes */
+} S_updateDebrisParticle_arg0; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_800092B8_ret {
+typedef struct S_spawnTrailSegment_ret {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x6];
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -5080,11 +5095,11 @@ typedef struct S_func_800092B8_ret {
     /* 0x3D */ s8 unk_3D; /* 1 function */
     /* 0x3E */ s8 unk_3E; /* 1 function */
     /* 0x3F */ s8 unk_3F; /* 1 function */
-} S_func_800092B8_ret; /* at least 0x40 bytes */
+} S_spawnTrailSegment_ret; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_80009738_arg0 {
+typedef struct S_updateDebugParticle_arg0 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x12];
     /* 0x14 */ f32 unk_14; /* 1 function */
@@ -5096,11 +5111,11 @@ typedef struct S_func_80009738_arg0 {
     /* 0x2C */ f32 unk_2C; /* 1 function */
     /* 0x30 */ f32 unk_30; /* 1 function */
     /* 0x34 */ f32 unk_34; /* 1 function */
-} S_func_80009738_arg0; /* at least 0x38 bytes */
+} S_updateDebugParticle_arg0; /* at least 0x38 bytes */
 ```
 
 ```c
-typedef struct S_type305 {
+typedef struct S_type335 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -5114,11 +5129,11 @@ typedef struct S_type305 {
     /* 0x1F */ s8 unk_1F; /* 1 function */
     /* 0x20 */ u8 unk_20[0x14];
     /* 0x34 */ s32 unk_34; /* 1 function */
-} S_type305; /* at least 0x38 bytes */
+} S_type335; /* at least 0x38 bytes */
 ```
 
 ```c
-typedef struct S_type342 {
+typedef struct S_type372 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -5130,33 +5145,16 @@ typedef struct S_type342 {
     /* 0x1E */ s8 unk_1E; /* 1 function */
     /* 0x1F */ s8 unk_1F; /* 1 function */
     /* 0x20 */ u8 unk_20[0x24];
-    /* 0x44 */ struct S_func_8000B230_arg0 *unk_44; /* 1 function */
-    /* 0x48 */ struct S_type345 *unk_48; /* 1 function */
-} S_type342; /* at least 0x4C bytes */
+    /* 0x44 */ struct S_spawnWeaponEffects_arg0 *unk_44; /* 1 function */
+    /* 0x48 */ struct S_type375 *unk_48; /* 1 function */
+} S_type372; /* at least 0x4C bytes */
 ```
 
 ```c
-typedef struct S_func_80018F6C_ret {
-    /* 0x00 */ u8 unk_00[0x70];
-    /* 0x70 */ s32 unk_70; /* 1 function */
-    /* 0x74 */ s32 unk_74; /* 1 function */
-    /* 0x78 */ s32 unk_78; /* 1 function */
-    /* 0x7C */ struct S_func_80018F6C_ret_7C *unk_7C; /* 1 function */
-    /* 0x80 */ s32 unk_80; /* 1 function */
-    /* 0x84 */ s32 unk_84; /* 1 function */
-    /* 0x88 */ s32 unk_88; /* 1 function */
-    /* 0x8C */ s32 unk_8C; /* 1 function */
-    /* 0x90 */ s32 unk_90; /* 1 function */
-    /* 0x94 */ u8 unk_94[0x4];
-    /* 0x98 */ struct S_func_80018F6C_ret *unk_98; /* 1 function */
-} S_func_80018F6C_ret; /* at least 0x9C bytes */
-```
-
-```c
-typedef struct S_type1275 {
+typedef struct S_type1539 {
     /* 0x00 */ u8 unk_00[0x4];
     /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ struct S_type1276 *unk_08; /* 1 function */
+    /* 0x08 */ struct S_type1540 *unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
     /* 0x10 */ u8 unk_10[0x10];
     /* 0x20 */ s32 unk_20; /* 1 function */
@@ -5167,11 +5165,11 @@ typedef struct S_type1275 {
     /* 0x30 */ s16 unk_30; /* 1 function */
     /* 0x32 */ s16 unk_32; /* 1 function */
     /* 0x34 */ s32 unk_34; /* 1 function */
-} S_type1275; /* at least 0x38 bytes */
+} S_type1539; /* at least 0x38 bytes */
 ```
 
 ```c
-typedef struct S_func_80042ED0_ret {
+typedef struct S_createTextWidget_ret {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ struct S_D_80084B38 *unk_08; /* 1 function */
@@ -5184,11 +5182,11 @@ typedef struct S_func_80042ED0_ret {
     /* 0x28 */ u8 unk_28[0x4];
     /* 0x2C */ s32 unk_2C; /* 1 function */
     /* 0x30 */ s32 unk_30; /* 1 function */
-} S_func_80042ED0_ret; /* at least 0x34 bytes */
+} S_createTextWidget_ret; /* at least 0x34 bytes */
 ```
 
 ```c
-typedef struct S_func_8005E6D4_arg0 {
+typedef struct S_drawSquadSelectScreen_arg0 {
     /* 0x00 */ u8 unk_00[0x4];
     /* 0x04 */ u8 unk_04; /* 1 function */
     /* 0x05 */ u8 unk_05; /* 1 function */
@@ -5196,7 +5194,7 @@ typedef struct S_func_8005E6D4_arg0 {
     /* 0x07 */ u8 unk_07[0x5];
     /* 0x0C */ u16 unk_0C; /* 1 function */
     /* 0x0E */ u8 unk_0E[0xA];
-    /* 0x18 */ struct S_func_8005E6D4_arg0_18 *unk_18; /* 1 function */
+    /* 0x18 */ struct S_drawSquadSelectScreen_arg0_18 *unk_18; /* 1 function */
     /* 0x1C */ s16 unk_1C; /* 1 function */
     /* 0x1E */ u8 unk_1E[0xA];
     /* 0x28 */ f32 unk_28; /* 1 function */
@@ -5204,7 +5202,7 @@ typedef struct S_func_8005E6D4_arg0 {
     /* 0x2D */ u8 unk_2D; /* 1 function */
     /* 0x2E */ u8 unk_2E[0x2];
     /* 0x30 */ s32 unk_30; /* 1 function */
-} S_func_8005E6D4_arg0; /* at least 0x34 bytes */
+} S_drawSquadSelectScreen_arg0; /* at least 0x34 bytes */
 ```
 
 ```c
@@ -5225,7 +5223,7 @@ typedef struct S_osCreateScheduler_arg0 {
 ```
 
 ```c
-typedef struct S_func_80008C84_arg0 {
+typedef struct S_updateSparkParticle_arg0 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ s16 unk_02; /* 1 function */
     /* 0x04 */ u8 unk_04[0x1B];
@@ -5237,11 +5235,11 @@ typedef struct S_func_80008C84_arg0 {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_func_80008C84_arg0; /* at least 0x44 bytes */
+} S_updateSparkParticle_arg0; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_800090D0_ret {
+typedef struct S_spawnWhiteEffect_ret {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -5253,11 +5251,11 @@ typedef struct S_func_800090D0_ret {
     /* 0x1D */ s8 unk_1D; /* 1 function */
     /* 0x1E */ s8 unk_1E; /* 1 function */
     /* 0x1F */ s8 unk_1F; /* 1 function */
-} S_func_800090D0_ret; /* at least 0x20 bytes */
+} S_spawnWhiteEffect_ret; /* at least 0x20 bytes */
 ```
 
 ```c
-typedef struct S_func_8000F5A8_arg0 {
+typedef struct S_mtxScale_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -5269,11 +5267,11 @@ typedef struct S_func_8000F5A8_arg0 {
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
     /* 0x28 */ f32 unk_28; /* 1 function */
-} S_func_8000F5A8_arg0; /* at least 0x2C bytes */
+} S_mtxScale_arg0; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_8000F7B8_arg1 {
+typedef struct S_copyMtxRotationTransposed_arg1 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -5285,11 +5283,11 @@ typedef struct S_func_8000F7B8_arg1 {
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
     /* 0x28 */ f32 unk_28; /* 1 function */
-} S_func_8000F7B8_arg1; /* at least 0x2C bytes */
+} S_copyMtxRotationTransposed_arg1; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_8000F7B8_arg0 {
+typedef struct S_copyMtxRotationTransposed_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -5301,11 +5299,11 @@ typedef struct S_func_8000F7B8_arg0 {
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
     /* 0x28 */ f32 unk_28; /* 1 function */
-} S_func_8000F7B8_arg0; /* at least 0x2C bytes */
+} S_copyMtxRotationTransposed_arg0; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_8000F95C_arg1 {
+typedef struct S_copyMotionVectors_arg1 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -5317,11 +5315,11 @@ typedef struct S_func_8000F95C_arg1 {
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
     /* 0x28 */ f32 unk_28; /* 1 function */
-} S_func_8000F95C_arg1; /* at least 0x2C bytes */
+} S_copyMotionVectors_arg1; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_8000F95C_arg0 {
+typedef struct S_copyMotionVectors_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -5333,11 +5331,11 @@ typedef struct S_func_8000F95C_arg0 {
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
     /* 0x28 */ f32 unk_28; /* 1 function */
-} S_func_8000F95C_arg0; /* at least 0x2C bytes */
+} S_copyMotionVectors_arg0; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_80010008_arg1 {
+typedef struct S_mtxMultiply3x3_arg1 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -5349,11 +5347,11 @@ typedef struct S_func_80010008_arg1 {
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
     /* 0x28 */ f32 unk_28; /* 1 function */
-} S_func_80010008_arg1; /* at least 0x2C bytes */
+} S_mtxMultiply3x3_arg1; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_80010008_arg2 {
+typedef struct S_mtxMultiply3x3_arg2 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -5365,11 +5363,11 @@ typedef struct S_func_80010008_arg2 {
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
     /* 0x28 */ f32 unk_28; /* 1 function */
-} S_func_80010008_arg2; /* at least 0x2C bytes */
+} S_mtxMultiply3x3_arg2; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_800181E0_arg0 {
+typedef struct S_mtxToQuat_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -5381,11 +5379,11 @@ typedef struct S_func_800181E0_arg0 {
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
     /* 0x28 */ f32 unk_28; /* 1 function */
-} S_func_800181E0_arg0; /* at least 0x2C bytes */
+} S_mtxToQuat_arg0; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_800426D0_ret {
+typedef struct S_uiRectCreate_ret {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -5396,40 +5394,24 @@ typedef struct S_func_800426D0_ret {
     /* 0x1A */ u8 unk_1A[0xA];
     /* 0x24 */ s16 unk_24; /* 1 function */
     /* 0x26 */ s16 unk_26; /* 1 function */
-} S_func_800426D0_ret; /* at least 0x28 bytes */
+} S_uiRectCreate_ret; /* at least 0x28 bytes */
 ```
 
 ```c
-typedef struct S_func_80046064_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s8 unk_04; /* 1 function */
-    /* 0x05 */ u8 unk_05[0x3B];
-    /* 0x40 */ s8 unk_40; /* 1 function */
-    /* 0x41 */ s8 unk_41; /* 1 function */
-    /* 0x42 */ u8 unk_42[0x2];
-    /* 0x44 */ s32 unk_44; /* 1 function */
-    /* 0x48 */ s32 unk_48; /* 1 function */
-    /* 0x4C */ s32 unk_4C; /* 1 function */
-    /* 0x50 */ s32 unk_50; /* 1 function */
-    /* 0x54 */ s32 unk_54; /* 1 function */
-} S_func_80046064_arg0; /* at least 0x58 bytes */
-```
-
-```c
-typedef struct S_func_8005DC6C_arg0 {
+typedef struct S_drawPadBindingPanel_arg0 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ s16 unk_02; /* 1 function */
     /* 0x04 */ u8 unk_04; /* 1 function */
     /* 0x05 */ u8 unk_05; /* 1 function */
     /* 0x06 */ u8 unk_06[0x12];
-    /* 0x18 */ struct S_func_8005DC6C_arg0_18 *unk_18; /* 1 function */
+    /* 0x18 */ struct S_drawPadBindingPanel_arg0_18 *unk_18; /* 1 function */
     /* 0x1C */ s16 unk_1C; /* 1 function */
     /* 0x1E */ u8 unk_1E[0xA];
     /* 0x28 */ f32 unk_28; /* 1 function */
     /* 0x2C */ u8 unk_2C; /* 1 function */
     /* 0x2D */ u8 unk_2D[0x3];
     /* 0x30 */ s32 unk_30; /* 1 function */
-} S_func_8005DC6C_arg0; /* at least 0x34 bytes */
+} S_drawPadBindingPanel_arg0; /* at least 0x34 bytes */
 ```
 
 ```c
@@ -5493,7 +5475,7 @@ typedef struct S_bcopy_arg1 {
 ```
 
 ```c
-typedef struct S_type1270 {
+typedef struct S_type1534 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ u8 unk_04[0x4];
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -5506,11 +5488,11 @@ typedef struct S_type1270 {
     /* 0x2E */ u8 unk_2E[0x2];
     /* 0x30 */ s16 unk_30; /* 1 function */
     /* 0x32 */ s16 unk_32; /* 1 function */
-} S_type1270; /* at least 0x34 bytes */
+} S_type1534; /* at least 0x34 bytes */
 ```
 
 ```c
-typedef struct S_func_8002E2B8_arg0 {
+typedef struct S_resetActorAlertState_arg0 {
     /* 0x00 */ u8 unk_00[0x2C0];
     /* 0x2C0 */ s32 unk_2C0; /* 1 function */
     /* 0x2C4 */ u8 unk_2C4[0x660];
@@ -5521,11 +5503,11 @@ typedef struct S_func_8002E2B8_arg0 {
     /* 0x934 */ s32 unk_934; /* 1 function */
     /* 0x938 */ s32 unk_938; /* 1 function */
     /* 0x93C */ s32 unk_93C; /* 1 function */
-} S_func_8002E2B8_arg0; /* at least 0x940 bytes */
+} S_resetActorAlertState_arg0; /* at least 0x940 bytes */
 ```
 
 ```c
-typedef struct S_func_80039F7C_arg0 {
+typedef struct S_loadWeaponRecords_arg0 {
     /* 0x00 */ u8 unk_00[0x7C4];
     /* 0x7C4 */ s32 unk_7C4; /* 1 function */
     /* 0x7C8 */ s32 unk_7C8; /* 1 function */
@@ -5536,11 +5518,11 @@ typedef struct S_func_80039F7C_arg0 {
     /* 0x85C */ s32 unk_85C; /* 1 function */
     /* 0x860 */ s32 unk_860; /* 1 function */
     /* 0x864 */ s32 unk_864; /* 1 function */
-} S_func_80039F7C_arg0; /* at least 0x868 bytes */
+} S_loadWeaponRecords_arg0; /* at least 0x868 bytes */
 ```
 
 ```c
-typedef struct S_type3273 {
+typedef struct S_type3700 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -5550,11 +5532,11 @@ typedef struct S_type3273 {
     /* 0x5C */ s32 unk_5C; /* 1 function */
     /* 0x60 */ s32 unk_60; /* 1 function */
     /* 0x64 */ s32 unk_64; /* 1 function */
-} S_type3273; /* at least 0x68 bytes */
+} S_type3700; /* at least 0x68 bytes */
 ```
 
 ```c
-typedef struct S_func_80040C70_arg0 {
+typedef struct S_strToDouble_arg0 {
     /* 0x00 */ u8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01; /* 1 function */
     /* 0x02 */ u8 unk_02; /* 1 function */
@@ -5563,29 +5545,29 @@ typedef struct S_func_80040C70_arg0 {
     /* 0x05 */ u8 unk_05; /* 1 function */
     /* 0x06 */ u8 unk_06; /* 1 function */
     /* 0x07 */ u8 unk_07; /* 1 function */
-} S_func_80040C70_arg0; /* at least 0x8 bytes */
+} S_strToDouble_arg0; /* at least 0x8 bytes */
 ```
 
 ```c
-typedef struct S_func_80043D4C_arg0 {
+typedef struct S_layoutWidgetChain_arg0 {
     /* 0x00 */ u8 unk_00[0xC];
-    /* 0x0C */ struct S_func_80043D4C_arg0_C *unk_0C; /* 1 function */
+    /* 0x0C */ struct S_layoutWidgetChain_arg0_C *unk_0C; /* 1 function */
     /* 0x10 */ u8 unk_10[0x14];
-    /* 0x24 */ struct S_func_80043D4C_arg0_28 *unk_24; /* 1 function */
-    /* 0x28 */ struct S_func_80043D4C_arg0_28 *unk_28; /* 1 function */
-    /* 0x2C */ struct S_func_80043D4C_arg0_28 *unk_2C; /* 1 function */
+    /* 0x24 */ struct S_layoutWidgetChain_arg0_28 *unk_24; /* 1 function */
+    /* 0x28 */ struct S_layoutWidgetChain_arg0_28 *unk_28; /* 1 function */
+    /* 0x2C */ struct S_layoutWidgetChain_arg0_28 *unk_2C; /* 1 function */
     /* 0x30 */ u8 unk_30; /* 1 function */
     /* 0x31 */ u8 unk_31[0x3];
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s16 unk_38; /* 1 function */
     /* 0x3A */ s16 unk_3A; /* 1 function */
-} S_func_80043D4C_arg0; /* at least 0x3C bytes */
+} S_layoutWidgetChain_arg0; /* at least 0x3C bytes */
 ```
 
 ```c
-typedef struct S_func_80048840_arg0 {
+typedef struct S_updateObjBounds_arg0 {
     /* 0x00 */ u8 unk_00[0x24];
-    /* 0x24 */ struct S_func_80055ABC_arg0 *unk_24; /* 1 function */
+    /* 0x24 */ struct S_D_800B4BD8 *unk_24; /* 1 function */
     /* 0x28 */ s32 unk_28; /* 1 function */
     /* 0x2C */ u8 unk_2C[0x8];
     /* 0x34 */ f32 unk_34; /* 1 function */
@@ -5594,7 +5576,7 @@ typedef struct S_func_80048840_arg0 {
     /* 0x40 */ f32 unk_40; /* 1 function */
     /* 0x44 */ f32 unk_44; /* 1 function */
     /* 0x48 */ s32 unk_48; /* 1 function */
-} S_func_80048840_arg0; /* at least 0x4C bytes */
+} S_updateObjBounds_arg0; /* at least 0x4C bytes */
 ```
 
 ```c
@@ -5628,37 +5610,7 @@ typedef struct S_alRaw16Pull_arg0 {
 ```
 
 ```c
-typedef struct S_osPfsReadWriteFile_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ u8 unk_0C[0x44];
-    /* 0x50 */ s32 unk_50; /* 1 function */
-    /* 0x54 */ u8 unk_54[0x8];
-    /* 0x5C */ s32 unk_5C; /* 1 function */
-    /* 0x60 */ s32 unk_60; /* 1 function */
-    /* 0x64 */ u8 unk_64; /* 1 function */
-    /* 0x65 */ u8 unk_65; /* 1 function */
-} S_osPfsReadWriteFile_arg0; /* at least 0x66 bytes */
-```
-
-```c
-typedef struct S_osPfsFileState_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ u8 unk_0C[0x44];
-    /* 0x50 */ s32 unk_50; /* 1 function */
-    /* 0x54 */ u8 unk_54[0x8];
-    /* 0x5C */ s32 unk_5C; /* 1 function */
-    /* 0x60 */ s32 unk_60; /* 1 function */
-    /* 0x64 */ u8 unk_64; /* 1 function */
-    /* 0x65 */ u8 unk_65; /* 1 function */
-} S_osPfsFileState_arg0; /* at least 0x66 bytes */
-```
-
-```c
-typedef struct S_func_80007FB4_arg0 {
+typedef struct S_updateProjectile_arg0 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x1E];
     /* 0x20 */ f32 unk_20; /* 1 function */
@@ -5668,11 +5620,11 @@ typedef struct S_func_80007FB4_arg0 {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_func_80007FB4_arg0; /* at least 0x44 bytes */
+} S_updateProjectile_arg0; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_type201 {
+typedef struct S_type229 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -5683,11 +5635,11 @@ typedef struct S_type201 {
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
     /* 0x28 */ f32 unk_28; /* 1 function */
-} S_type201; /* at least 0x2C bytes */
+} S_type229; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_8000A1B4_arg0 {
+typedef struct S_updateBounceMotion_arg0 {
     /* 0x00 */ u8 unk_00[0x20];
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
@@ -5698,11 +5650,11 @@ typedef struct S_func_8000A1B4_arg0 {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_func_8000A1B4_arg0; /* at least 0x44 bytes */
+} S_updateBounceMotion_arg0; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_type308 {
+typedef struct S_type338 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x2];
     /* 0x04 */ s32 unk_04; /* 1 function */
@@ -5713,11 +5665,11 @@ typedef struct S_type308 {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_type308; /* at least 0x44 bytes */
+} S_type338; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_8000B514_arg0 {
+typedef struct S_stepEffectParticle_arg0 {
     /* 0x00 */ u8 unk_00[0x20];
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
@@ -5727,39 +5679,23 @@ typedef struct S_func_8000B514_arg0 {
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_func_8000B514_arg0; /* at least 0x44 bytes */
+} S_stepEffectParticle_arg0; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_800135EC_arg0 {
-    /* 0x00 */ u8 unk_00[0x4];
-    /* 0x04 */ s16 unk_04; /* 1 function */
-    /* 0x06 */ s16 unk_06; /* 1 function */
-    /* 0x08 */ u8 unk_08[0x18];
-    /* 0x20 */ f32 unk_20; /* 1 function */
-    /* 0x24 */ f32 unk_24; /* 1 function */
-    /* 0x28 */ u8 unk_28[0x4];
-    /* 0x2C */ f32 unk_2C; /* 1 function */
-    /* 0x30 */ f32 unk_30; /* 1 function */
-    /* 0x34 */ u8 unk_34[0x60];
-    /* 0x94 */ u16 unk_94; /* 1 function */
-} S_func_800135EC_arg0; /* at least 0x96 bytes */
-```
-
-```c
-typedef struct S_func_8001B064_arg0 {
+typedef struct S_initItemMatrices_arg0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ struct S_func_8001B064_arg0_8 *unk_08; /* 1 function */
+    /* 0x08 */ struct S_initItemMatrices_arg0_8 *unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
     /* 0x10 */ s32 unk_10; /* 1 function */
     /* 0x14 */ s32 unk_14; /* 1 function */
     /* 0x18 */ s32 unk_18; /* 1 function */
-} S_func_8001B064_arg0; /* at least 0x1C bytes */
+} S_initItemMatrices_arg0; /* at least 0x1C bytes */
 ```
 
 ```c
-typedef struct S_type1400 {
+typedef struct S_type1671 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ u8 unk_08; /* 1 function */
@@ -5767,11 +5703,11 @@ typedef struct S_type1400 {
     /* 0x0A */ s16 unk_0A; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
     /* 0x10 */ s32 unk_10; /* 1 function */
-} S_type1400; /* at least 0x14 bytes */
+} S_type1671; /* at least 0x14 bytes */
 ```
 
 ```c
-typedef struct S_type1402 {
+typedef struct S_type1673 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ u8 unk_08; /* 1 function */
@@ -5779,11 +5715,11 @@ typedef struct S_type1402 {
     /* 0x0A */ s16 unk_0A; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
     /* 0x10 */ s32 unk_10; /* 1 function */
-} S_type1402; /* at least 0x14 bytes */
+} S_type1673; /* at least 0x14 bytes */
 ```
 
 ```c
-typedef struct S_func_800305C4_arg0 {
+typedef struct S_turnActorToYaw_arg0 {
     /* 0x00 */ u8 unk_00[0x34];
     /* 0x34 */ f32 unk_34; /* 1 function */
     /* 0x38 */ u8 unk_38[0x6C4];
@@ -5794,11 +5730,11 @@ typedef struct S_func_800305C4_arg0 {
     /* 0x710 */ s32 unk_710; /* 1 function */
     /* 0x714 */ f32 unk_714; /* 1 function */
     /* 0x718 */ f32 unk_718; /* 1 function */
-} S_func_800305C4_arg0; /* at least 0x71C bytes */
+} S_turnActorToYaw_arg0; /* at least 0x71C bytes */
 ```
 
 ```c
-typedef struct S_func_80062850_arg1 {
+typedef struct S_writeEntryBlock_arg1 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -5806,14 +5742,14 @@ typedef struct S_func_80062850_arg1 {
     /* 0x10 */ u8 unk_10[0x20];
     /* 0x30 */ f32 unk_30; /* 1 function */
     /* 0x34 */ u8 unk_34[0x1C];
-    /* 0x50 */ struct S_func_800625D0_arg1 *unk_50; /* 1 function */
+    /* 0x50 */ struct S_packEntry_arg1 *unk_50; /* 1 function */
     /* 0x54 */ u8 unk_54[0x8];
     /* 0x5C */ s32 unk_5C; /* 1 function */
-} S_func_80062850_arg1; /* at least 0x60 bytes */
+} S_writeEntryBlock_arg1; /* at least 0x60 bytes */
 ```
 
 ```c
-typedef struct S_func_8006803C_arg1 {
+typedef struct S_readSeqEnvelope_arg1 {
     /* 0x00 */ u8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01; /* 1 function */
     /* 0x02 */ u8 unk_02; /* 1 function */
@@ -5821,11 +5757,11 @@ typedef struct S_func_8006803C_arg1 {
     /* 0x04 */ u8 unk_04; /* 1 function */
     /* 0x05 */ u8 unk_05; /* 1 function */
     /* 0x06 */ u8 unk_06; /* 1 function */
-} S_func_8006803C_arg1; /* at least 0x7 bytes */
+} S_readSeqEnvelope_arg1; /* at least 0x7 bytes */
 ```
 
 ```c
-typedef struct S_func_80068648_arg0 {
+typedef struct S_readPackedObjPosition_arg0 {
     /* 0x00 */ u8 unk_00[0x34];
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
@@ -5837,7 +5773,7 @@ typedef struct S_func_80068648_arg0 {
     /* 0x90 */ u8 unk_90[0x12];
     /* 0xA2 */ s16 unk_A2; /* 1 function */
     /* 0xA4 */ s16 unk_A4; /* 1 function */
-} S_func_80068648_arg0; /* at least 0xA6 bytes */
+} S_readPackedObjPosition_arg0; /* at least 0xA6 bytes */
 ```
 
 ```c
@@ -5871,7 +5807,7 @@ typedef struct S_alFxNew_arg0 {
 ```
 
 ```c
-typedef struct S_type6018 {
+typedef struct S_type6778 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ s16 unk_02; /* 1 function */
     /* 0x04 */ u8 unk_04[0x4];
@@ -5882,7 +5818,7 @@ typedef struct S_type6018 {
     /* 0x1A */ u8 unk_1A[0xE];
     /* 0x28 */ s32 unk_28; /* 1 function */
     /* 0x2C */ s32 unk_2C; /* 1 function */
-} S_type6018; /* at least 0x30 bytes */
+} S_type6778; /* at least 0x30 bytes */
 ```
 
 ```c
@@ -5898,7 +5834,35 @@ typedef struct S_alResamplePull_arg0 {
 ```
 
 ```c
-typedef struct S_osPiStartDma_arg0 {
+typedef struct S_D_800C1F80 {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ s32 unk_08; /* 1 function */
+    /* 0x0C */ s32 unk_0C; /* 1 function */
+    /* 0x10 */ u8 unk_10[0x18];
+    /* 0x28 */ s8 unk_28; /* 1 function */
+    /* 0x29 */ u8 unk_29[0xF];
+    /* 0x38 */ s32 unk_38; /* 1 function */
+    /* 0x3C */ s32 unk_3C; /* 1 function */
+} S_D_800C1F80; /* at least 0x40 bytes */
+```
+
+```c
+typedef struct S_D_800E83E8 {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ s32 unk_08; /* 1 function */
+    /* 0x0C */ s32 unk_0C; /* 1 function */
+    /* 0x10 */ u8 unk_10[0x18];
+    /* 0x28 */ s8 unk_28; /* 1 function */
+    /* 0x29 */ u8 unk_29[0xF];
+    /* 0x38 */ s32 unk_38; /* 1 function */
+    /* 0x3C */ s32 unk_3C; /* 1 function */
+} S_D_800E83E8; /* at least 0x40 bytes */
+```
+
+```c
+typedef struct S_D_800C1BD0 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ s8 unk_02; /* 1 function */
     /* 0x03 */ u8 unk_03[0x1];
@@ -5907,33 +5871,33 @@ typedef struct S_osPiStartDma_arg0 {
     /* 0x0C */ s32 unk_0C; /* 1 function */
     /* 0x10 */ s32 unk_10; /* 1 function */
     /* 0x14 */ s32 unk_14; /* 1 function */
-} S_osPiStartDma_arg0; /* at least 0x18 bytes */
+} S_D_800C1BD0; /* at least 0x18 bytes */
 ```
 
 ```c
-typedef struct S_type40 {
+typedef struct S_type61 {
     /* 0x00 */ u8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01[0x1];
     /* 0x02 */ s16 unk_02; /* 1 function */
     /* 0x04 */ s8 unk_04; /* 1 function */
     /* 0x05 */ s8 unk_05; /* 1 function */
     /* 0x06 */ u16 unk_06; /* 1 function; also u8 at 0x7 */
-} S_type40; /* at least 0x8 bytes */
+} S_type61; /* at least 0x8 bytes */
 ```
 
 ```c
-typedef struct S_type43 {
+typedef struct S_type64 {
     /* 0x00 */ u8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01[0x1];
     /* 0x02 */ s16 unk_02; /* 1 function */
     /* 0x04 */ s8 unk_04; /* 1 function */
     /* 0x05 */ s8 unk_05; /* 1 function */
     /* 0x06 */ u16 unk_06; /* 1 function; also u8 at 0x7 */
-} S_type43; /* at least 0x8 bytes */
+} S_type64; /* at least 0x8 bytes */
 ```
 
 ```c
-typedef struct S_func_8000A42C_arg0 {
+typedef struct S_drawTransformedObj_arg0 {
     /* 0x00 */ u8 unk_00[0x20];
     /* 0x20 */ s32 unk_20; /* 1 function */
     /* 0x24 */ s32 unk_24; /* 1 function */
@@ -5941,11 +5905,11 @@ typedef struct S_func_8000A42C_arg0 {
     /* 0x2C */ s32 unk_2C; /* 1 function */
     /* 0x30 */ s32 unk_30; /* 1 function */
     /* 0x34 */ s32 unk_34; /* 1 function */
-} S_func_8000A42C_arg0; /* at least 0x38 bytes */
+} S_drawTransformedObj_arg0; /* at least 0x38 bytes */
 ```
 
 ```c
-typedef struct S_func_8000AEE4_arg0 {
+typedef struct S_drawObjWithTransform_arg0 {
     /* 0x00 */ u8 unk_00[0x20];
     /* 0x20 */ s32 unk_20; /* 1 function */
     /* 0x24 */ s32 unk_24; /* 1 function */
@@ -5953,11 +5917,11 @@ typedef struct S_func_8000AEE4_arg0 {
     /* 0x2C */ s32 unk_2C; /* 1 function */
     /* 0x30 */ s32 unk_30; /* 1 function */
     /* 0x34 */ s32 unk_34; /* 1 function */
-} S_func_8000AEE4_arg0; /* at least 0x38 bytes */
+} S_drawObjWithTransform_arg0; /* at least 0x38 bytes */
 ```
 
 ```c
-typedef struct S_func_8000B40C_arg0 {
+typedef struct S_drawFlickerEffect_arg0 {
     /* 0x00 */ u8 unk_00[0x18];
     /* 0x18 */ f32 unk_18; /* 1 function */
     /* 0x1C */ u8 unk_1C[0x4];
@@ -5967,23 +5931,11 @@ typedef struct S_func_8000B40C_arg0 {
     /* 0x2C */ u8 unk_2C[0x18];
     /* 0x44 */ s32 unk_44; /* 1 function */
     /* 0x48 */ s32 unk_48; /* 1 function */
-} S_func_8000B40C_arg0; /* at least 0x4C bytes */
+} S_drawFlickerEffect_arg0; /* at least 0x4C bytes */
 ```
 
 ```c
-typedef struct S_func_8000E3A0_arg0 {
-    /* 0x00 */ s16 unk_00; /* 1 function */
-    /* 0x02 */ s16 unk_02; /* 1 function */
-    /* 0x04 */ u8 unk_04[0x664];
-    /* 0x668 */ s32 unk_668; /* 1 function */
-    /* 0x66C */ s32 unk_66C; /* 1 function */
-    /* 0x670 */ s32 unk_670; /* 1 function */
-    /* 0x674 */ s32 unk_674; /* 1 function */
-} S_func_8000E3A0_arg0; /* at least 0x678 bytes */
-```
-
-```c
-typedef struct S_func_80010678_arg0 {
+typedef struct S_rotateMatrixAroundX_arg0 {
     /* 0x00 */ u8 unk_00[0x10];
     /* 0x10 */ f32 unk_10; /* 1 function */
     /* 0x14 */ f32 unk_14; /* 1 function */
@@ -5992,11 +5944,11 @@ typedef struct S_func_80010678_arg0 {
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
     /* 0x28 */ f32 unk_28; /* 1 function */
-} S_func_80010678_arg0; /* at least 0x2C bytes */
+} S_rotateMatrixAroundX_arg0; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_800107F8_arg0 {
+typedef struct S_rotateMatrixAroundY_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -6004,11 +5956,11 @@ typedef struct S_func_800107F8_arg0 {
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
     /* 0x28 */ f32 unk_28; /* 1 function */
-} S_func_800107F8_arg0; /* at least 0x2C bytes */
+} S_rotateMatrixAroundY_arg0; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_80010978_arg0 {
+typedef struct S_rotateMatrixAroundZ_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -6016,88 +5968,66 @@ typedef struct S_func_80010978_arg0 {
     /* 0x10 */ f32 unk_10; /* 1 function */
     /* 0x14 */ f32 unk_14; /* 1 function */
     /* 0x18 */ f32 unk_18; /* 1 function */
-} S_func_80010978_arg0; /* at least 0x1C bytes */
+} S_rotateMatrixAroundZ_arg0; /* at least 0x1C bytes */
 ```
 
 ```c
-typedef struct S_func_80016554_arg0 {
+typedef struct S_classifyBoxFrustum_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
     /* 0x10 */ f32 unk_10; /* 1 function */
     /* 0x14 */ f32 unk_14; /* 1 function */
-} S_func_80016554_arg0; /* at least 0x18 bytes */
+} S_classifyBoxFrustum_arg0; /* at least 0x18 bytes */
 ```
 
 ```c
-typedef struct S_func_80016D0C_arg0 {
+typedef struct S_aabbOverlaps_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
     /* 0x10 */ f32 unk_10; /* 1 function */
     /* 0x14 */ f32 unk_14; /* 1 function */
-} S_func_80016D0C_arg0; /* at least 0x18 bytes */
+} S_aabbOverlaps_arg0; /* at least 0x18 bytes */
 ```
 
 ```c
-typedef struct S_func_80016D40_arg0 {
+typedef struct S_aabbOverlaps_arg1 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
     /* 0x10 */ f32 unk_10; /* 1 function */
     /* 0x14 */ f32 unk_14; /* 1 function */
-} S_func_80016D40_arg0; /* at least 0x18 bytes */
+} S_aabbOverlaps_arg1; /* at least 0x18 bytes */
 ```
 
 ```c
-typedef struct S_func_80016E68_arg0 {
+typedef struct S_pointInBox_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
     /* 0x10 */ f32 unk_10; /* 1 function */
     /* 0x14 */ f32 unk_14; /* 1 function */
-} S_func_80016E68_arg0; /* at least 0x18 bytes */
+} S_pointInBox_arg0; /* at least 0x18 bytes */
 ```
 
 ```c
-typedef struct S_func_80016E68_arg1 {
+typedef struct S_isBoxInView_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
     /* 0x10 */ f32 unk_10; /* 1 function */
     /* 0x14 */ f32 unk_14; /* 1 function */
-} S_func_80016E68_arg1; /* at least 0x18 bytes */
+} S_isBoxInView_arg0; /* at least 0x18 bytes */
 ```
 
 ```c
-typedef struct S_func_80016F78_arg0 {
-    /* 0x00 */ f32 unk_00; /* 1 function */
-    /* 0x04 */ f32 unk_04; /* 1 function */
-    /* 0x08 */ f32 unk_08; /* 1 function */
-    /* 0x0C */ f32 unk_0C; /* 1 function */
-    /* 0x10 */ f32 unk_10; /* 1 function */
-    /* 0x14 */ f32 unk_14; /* 1 function */
-} S_func_80016F78_arg0; /* at least 0x18 bytes */
-```
-
-```c
-typedef struct S_func_80016510_arg0 {
-    /* 0x00 */ f32 unk_00; /* 1 function */
-    /* 0x04 */ f32 unk_04; /* 1 function */
-    /* 0x08 */ f32 unk_08; /* 1 function */
-    /* 0x0C */ f32 unk_0C; /* 1 function */
-    /* 0x10 */ f32 unk_10; /* 1 function */
-    /* 0x14 */ f32 unk_14; /* 1 function */
-} S_func_80016510_arg0; /* at least 0x18 bytes */
-```
-
-```c
-typedef struct S_func_80019728_arg0 {
+typedef struct S_rebuildObjMatrix_arg0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -6105,24 +6035,24 @@ typedef struct S_func_80019728_arg0 {
     /* 0x2C */ s32 unk_2C; /* 1 function */
     /* 0x30 */ s32 unk_30; /* 1 function */
     /* 0x34 */ s32 unk_34; /* 1 function */
-} S_func_80019728_arg0; /* at least 0x38 bytes */
+} S_rebuildObjMatrix_arg0; /* at least 0x38 bytes */
 ```
 
 ```c
-typedef struct S_func_8001BD5C_arg0 {
+typedef struct S_rebaseElemPositions_arg0 {
     /* 0x00 */ u8 unk_00[0xC];
-    /* 0x0C */ struct S_func_8001BD5C_arg0_C *unk_0C; /* 1 function */
+    /* 0x0C */ struct S_rebaseElemPositions_arg0_C *unk_0C; /* 1 function */
     /* 0x10 */ u8 unk_10[0x4];
     /* 0x14 */ s32 unk_14; /* 1 function */
     /* 0x18 */ s32 unk_18; /* 1 function */
     /* 0x1C */ f32 unk_1C; /* 1 function */
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
-} S_func_8001BD5C_arg0; /* at least 0x28 bytes */
+} S_rebaseElemPositions_arg0; /* at least 0x28 bytes */
 ```
 
 ```c
-typedef struct S_type1517 {
+typedef struct S_type1795 {
     /* 0x00 */ u8 unk_00[0x1];
     /* 0x01 */ u8 unk_01; /* 1 function */
     /* 0x02 */ s16 unk_02; /* 1 function */
@@ -6130,11 +6060,42 @@ typedef struct S_type1517 {
     /* 0x05 */ s8 unk_05; /* 1 function */
     /* 0x06 */ u8 unk_06; /* 1 function */
     /* 0x07 */ u8 unk_07; /* 1 function */
-} S_type1517; /* at least 0x8 bytes */
+} S_type1795; /* at least 0x8 bytes */
 ```
 
 ```c
-typedef struct S_type2587 {
+typedef struct S_gActorPool_0 {
+    /* 0x00 */ u8 unk_00[0x80];
+    /* 0x80 */ struct S_type2470 *unk_80; /* 1 function */
+    /* 0x84 */ u8 unk_84[0x80];
+    /* 0x104 */ struct S_type2471 *unk_104; /* 1 function */
+    /* 0x108 */ u8 unk_108[0x80];
+    /* 0x188 */ struct S_type2472 *unk_188; /* 1 function */
+    /* 0x18C */ u8 unk_18C[0x80];
+    /* 0x20C */ struct S_type2473 *unk_20C; /* 1 function */
+    /* 0x210 */ u8 unk_210[0x80];
+    /* 0x290 */ struct S_type2474 *unk_290; /* 1 function */
+    /* 0x294 */ u8 unk_294[0x80];
+    /* 0x314 */ struct S_type2475 *unk_314; /* 1 function */
+} S_gActorPool_0; /* at least 0x318 bytes */
+```
+
+```c
+typedef struct S_gObjPool_0 {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ s32 unk_08; /* 1 function */
+    /* 0x0C */ u8 unk_0C[0x74];
+    /* 0x80 */ struct S_type2583 *unk_80; /* 1 function */
+    /* 0x84 */ u8 unk_84[0xC60];
+    /* 0xCE4 */ f32 unk_CE4; /* 1 function */
+    /* 0xCE8 */ u8 unk_CE8[0x60];
+    /* 0xD48 */ s16 unk_D48; /* 1 function */
+} S_gObjPool_0; /* at least 0xD4A bytes */
+```
+
+```c
+typedef struct S_type3001 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
@@ -6142,31 +6103,31 @@ typedef struct S_type2587 {
     /* 0x594 */ f32 unk_594; /* 1 function */
     /* 0x598 */ f32 unk_598; /* 1 function */
     /* 0x59C */ f32 unk_59C; /* 1 function */
-} S_type2587; /* at least 0x5A0 bytes */
+} S_type3001; /* at least 0x5A0 bytes */
 ```
 
 ```c
-typedef struct S_D_8008B1E0 {
+typedef struct S_kNameCodeTable {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function; also s8 at 0x5; also s8 at 0x6 */
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
-} S_D_8008B1E0; /* at least 0x10 bytes */
+} S_kNameCodeTable; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_8003C0B4_arg1 {
+typedef struct S_findOverlappingActor_arg1 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
     /* 0x10 */ f32 unk_10; /* 1 function */
     /* 0x14 */ f32 unk_14; /* 1 function */
-} S_func_8003C0B4_arg1; /* at least 0x18 bytes */
+} S_findOverlappingActor_arg1; /* at least 0x18 bytes */
 ```
 
 ```c
-typedef struct S_func_8003EE44_arg1 {
+typedef struct S_saveEntryList_arg1 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -6174,37 +6135,37 @@ typedef struct S_func_8003EE44_arg1 {
     /* 0x10 */ u8 unk_10[0xC];
     /* 0x1C */ s32 unk_1C; /* 1 function */
     /* 0x20 */ u8 unk_20[0x28];
-    /* 0x48 */ struct S_func_8003EE44_arg1_48 *unk_48; /* 1 function */
-} S_func_8003EE44_arg1; /* at least 0x4C bytes */
+    /* 0x48 */ struct S_saveEntryList_arg1_48 *unk_48; /* 1 function */
+} S_saveEntryList_arg1; /* at least 0x4C bytes */
 ```
 
 ```c
-typedef struct S_func_80042FB8_arg0 {
+typedef struct S_drawTextWidget_arg0 {
     /* 0x00 */ u8 unk_00[0x8];
-    /* 0x08 */ struct S_func_80042FB8_arg0_8 *unk_08; /* 1 function */
+    /* 0x08 */ struct S_drawTextWidget_arg0_8 *unk_08; /* 1 function */
     /* 0x0C */ u8 unk_0C[0x18];
-    /* 0x24 */ struct S_func_80041ED8_arg0 *unk_24; /* 1 function */
-    /* 0x28 */ struct S_func_80042FB8_arg0_28 *unk_28; /* 1 function */
+    /* 0x24 */ struct S_loadTextPointer_arg0 *unk_24; /* 1 function */
+    /* 0x28 */ struct S_drawTextWidget_arg0_28 *unk_28; /* 1 function */
     /* 0x2C */ s32 unk_2C; /* 1 function */
     /* 0x30 */ s32 unk_30; /* 1 function */
     /* 0x34 */ s16 unk_34; /* 1 function */
-} S_func_80042FB8_arg0; /* at least 0x36 bytes */
+} S_drawTextWidget_arg0; /* at least 0x36 bytes */
 ```
 
 ```c
-typedef struct S_func_8005ACB4_arg0 {
+typedef struct S_drawSlider_arg0 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ s16 unk_02; /* 1 function */
-    /* 0x04 */ struct S_func_8005ACB4_arg0_4 *unk_04; /* 1 function */
+    /* 0x04 */ struct S_drawSlider_arg0_4 *unk_04; /* 1 function */
     /* 0x08 */ s16 unk_08; /* 1 function */
     /* 0x0A */ s16 unk_0A; /* 1 function */
     /* 0x0C */ u8 unk_0C[0x4];
-    /* 0x10 */ struct S_func_8005ACB4_arg0_10 *unk_10; /* 1 function */
-} S_func_8005ACB4_arg0; /* at least 0x14 bytes */
+    /* 0x10 */ struct S_drawSlider_arg0_10 *unk_10; /* 1 function */
+} S_drawSlider_arg0; /* at least 0x14 bytes */
 ```
 
 ```c
-typedef struct S_func_8005C814_arg0 {
+typedef struct S_drawDebriefPanel_arg0 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ s16 unk_02; /* 1 function */
     /* 0x04 */ u8 unk_04; /* 1 function */
@@ -6213,11 +6174,11 @@ typedef struct S_func_8005C814_arg0 {
     /* 0x28 */ f32 unk_28; /* 1 function */
     /* 0x2C */ u8 unk_2C[0x1];
     /* 0x2D */ s8 unk_2D; /* 1 function */
-} S_func_8005C814_arg0; /* at least 0x2E bytes */
+} S_drawDebriefPanel_arg0; /* at least 0x2E bytes */
 ```
 
 ```c
-typedef struct S_func_80062C70_arg1 {
+typedef struct S_copySaveIfValid_arg1 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
@@ -6225,11 +6186,11 @@ typedef struct S_func_80062C70_arg1 {
     /* 0x10 */ u8 unk_10[0x168];
     /* 0x178 */ s32 unk_178; /* 1 function */
     /* 0x17C */ s32 unk_17C; /* 1 function */
-} S_func_80062C70_arg1; /* at least 0x180 bytes */
+} S_copySaveIfValid_arg1; /* at least 0x180 bytes */
 ```
 
 ```c
-typedef struct S_func_80067FC0_arg0 {
+typedef struct S_clearAudioVoiceState_arg0 {
     /* 0x00 */ u8 unk_00[0x8];
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ u8 unk_0C[0x28];
@@ -6240,33 +6201,33 @@ typedef struct S_func_80067FC0_arg0 {
     /* 0x48 */ u8 unk_48[0x2C];
     /* 0x74 */ s32 unk_74; /* 1 function */
     /* 0x78 */ s32 unk_78; /* 1 function */
-} S_func_80067FC0_arg0; /* at least 0x7C bytes */
+} S_clearAudioVoiceState_arg0; /* at least 0x7C bytes */
 ```
 
 ```c
-typedef struct S_func_80068648_arg1 {
+typedef struct S_readPackedObjPosition_arg1 {
     /* 0x00 */ u8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01; /* 1 function */
     /* 0x02 */ u8 unk_02; /* 1 function */
     /* 0x03 */ u8 unk_03; /* 1 function */
     /* 0x04 */ u8 unk_04; /* 1 function */
     /* 0x05 */ u8 unk_05; /* 1 function */
-} S_func_80068648_arg1; /* at least 0x6 bytes */
+} S_readPackedObjPosition_arg1; /* at least 0x6 bytes */
 ```
 
 ```c
-typedef struct S_func_800687C8_arg0 {
+typedef struct S_seqCmdStartVoice_arg0 {
     /* 0x00 */ u8 unk_00[0x44];
     /* 0x44 */ s32 unk_44; /* 1 function */
     /* 0x48 */ s32 unk_48; /* 1 function */
     /* 0x4C */ u8 unk_4C[0x2C];
-    /* 0x78 */ struct S_func_80067AA8_arg1 *unk_78; /* 1 function */
-    /* 0x7C */ struct S_func_80066574_arg0_7C *unk_7C; /* 1 function */
+    /* 0x78 */ struct S_relocateVoiceBank_arg0 *unk_78; /* 1 function */
+    /* 0x7C */ struct S_seqChannelPlayNote_arg0_7C *unk_7C; /* 1 function */
     /* 0x80 */ u8 unk_80[0x1E];
     /* 0x9E */ s16 unk_9E; /* 1 function */
     /* 0xA0 */ u8 unk_A0[0x10];
     /* 0xB0 */ s16 unk_B0; /* 1 function */
-} S_func_800687C8_arg0; /* at least 0xB2 bytes */
+} S_seqCmdStartVoice_arg0; /* at least 0xB2 bytes */
 ```
 
 ```c
@@ -6281,7 +6242,7 @@ typedef struct S_osCreateMesgQueue_arg0 {
 ```
 
 ```c
-typedef struct S_func_8006BB10_arg0 {
+typedef struct S_lowPassCalcCoefs_arg0 {
     /* 0x00 */ s16 unk_00; /* 1 function */
     /* 0x02 */ s16 unk_02; /* 1 function */
     /* 0x04 */ u8 unk_04[0x12];
@@ -6290,7 +6251,7 @@ typedef struct S_func_8006BB10_arg0 {
     /* 0x1A */ s16 unk_1A; /* 1 function */
     /* 0x1C */ u8 unk_1C[0x10];
     /* 0x2C */ s32 unk_2C; /* 1 function */
-} S_func_8006BB10_arg0; /* at least 0x30 bytes */
+} S_lowPassCalcCoefs_arg0; /* at least 0x30 bytes */
 ```
 
 ```c
@@ -6322,14 +6283,14 @@ typedef struct S_alEnvmixerParam_arg0 {
 ```
 
 ```c
-typedef struct S_func_8006DC90_arg0 {
+typedef struct S_initAudioFilter_arg0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ s16 unk_0C; /* 1 function */
     /* 0x0E */ s16 unk_0E; /* 1 function */
     /* 0x10 */ s32 unk_10; /* 1 function */
-} S_func_8006DC90_arg0; /* at least 0x14 bytes */
+} S_initAudioFilter_arg0; /* at least 0x14 bytes */
 ```
 
 ```c
@@ -6346,28 +6307,29 @@ typedef struct S_alResampleParam_arg0 {
 ```
 
 ```c
-typedef struct S__filterBuffer_arg3 {
+typedef struct S_filterBufferDL_arg3 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
     /* 0x10 */ s32 unk_10; /* 1 function */
     /* 0x14 */ s32 unk_14; /* 1 function */
-} S__filterBuffer_arg3; /* at least 0x18 bytes */
+} S_filterBufferDL_arg3; /* at least 0x18 bytes */
 ```
 
 ```c
-typedef struct S_osPfsNumFiles_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ u8 unk_0C[0x44];
-    /* 0x50 */ s32 unk_50; /* 1 function */
-    /* 0x54 */ u8 unk_54[0x8];
-    /* 0x5C */ s32 unk_5C; /* 1 function */
-    /* 0x60 */ u8 unk_60[0x5];
-    /* 0x65 */ u8 unk_65; /* 1 function */
-} S_osPfsNumFiles_arg0; /* at least 0x66 bytes */
+typedef struct S_D_800BEDF0 {
+    /* 0x00 */ u8 unk_00[0x18];
+    /* 0x18 */ s32 unk_18; /* 1 function */
+    /* 0x1C */ u8 unk_1C[0x4];
+    /* 0x20 */ u64 unk_20; /* 1 function */
+    /* 0x28 */ u8 unk_28[0x30];
+    /* 0x58 */ u64 unk_58; /* 1 function */
+    /* 0x60 */ u64 unk_60; /* 1 function */
+    /* 0x68 */ u64 unk_68; /* 1 function */
+    /* 0x70 */ u8 unk_70[0xA8];
+    /* 0x118 */ u64 unk_118; /* 1 function */
+} S_D_800BEDF0; /* at least 0x120 bytes */
 ```
 
 ```c
@@ -6399,57 +6361,57 @@ typedef struct S___osPfsRWInode_arg0 {
 ```
 
 ```c
-typedef struct S_type46 {
+typedef struct S_type67 {
     /* 0x00 */ u8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01; /* 1 function */
     /* 0x02 */ s16 unk_02; /* 1 function */
     /* 0x04 */ u8 unk_04[0x2];
     /* 0x06 */ s16 unk_06; /* 1 function; also u8 at 0x7 */
-} S_type46; /* at least 0x8 bytes */
+} S_type67; /* at least 0x8 bytes */
 ```
 
 ```c
-typedef struct S_type51 {
+typedef struct S_type72 {
     /* 0x00 */ u8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01; /* 1 function */
     /* 0x02 */ s16 unk_02; /* 1 function */
     /* 0x04 */ u8 unk_04[0x2];
     /* 0x06 */ s16 unk_06; /* 1 function; also u8 at 0x7 */
-} S_type51; /* at least 0x8 bytes */
+} S_type72; /* at least 0x8 bytes */
 ```
 
 ```c
-typedef struct S_type56 {
+typedef struct S_type77 {
     /* 0x00 */ u8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01; /* 1 function */
     /* 0x02 */ s16 unk_02; /* 1 function */
     /* 0x04 */ u8 unk_04[0x2];
     /* 0x06 */ s16 unk_06; /* 1 function; also u8 at 0x7 */
-} S_type56; /* at least 0x8 bytes */
+} S_type77; /* at least 0x8 bytes */
 ```
 
 ```c
-typedef struct S_type61 {
+typedef struct S_type82 {
     /* 0x00 */ u8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01; /* 1 function */
     /* 0x02 */ s16 unk_02; /* 1 function */
     /* 0x04 */ u8 unk_04[0x2];
     /* 0x06 */ s16 unk_06; /* 1 function; also u8 at 0x7 */
-} S_type61; /* at least 0x8 bytes */
+} S_type82; /* at least 0x8 bytes */
 ```
 
 ```c
-typedef struct S_type114 {
+typedef struct S_type140 {
     /* 0x00 */ u8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01; /* 1 function */
     /* 0x02 */ s16 unk_02; /* 1 function */
     /* 0x04 */ u8 unk_04[0x2];
     /* 0x06 */ s16 unk_06; /* 1 function; also u8 at 0x7 */
-} S_type114; /* at least 0x8 bytes */
+} S_type140; /* at least 0x8 bytes */
 ```
 
 ```c
-typedef struct S_func_80019404_arg1 {
+typedef struct S_armTaskRecord_arg1 {
     /* 0x00 */ u8 unk_00[0x70];
     /* 0x70 */ s32 unk_70; /* 1 function */
     /* 0x74 */ s32 unk_74; /* 1 function */
@@ -6457,23 +6419,23 @@ typedef struct S_func_80019404_arg1 {
     /* 0x7C */ u8 unk_7C[0x10];
     /* 0x8C */ s32 unk_8C; /* 1 function */
     /* 0x90 */ s32 unk_90; /* 1 function */
-} S_func_80019404_arg1; /* at least 0x94 bytes */
+} S_armTaskRecord_arg1; /* at least 0x94 bytes */
 ```
 
 ```c
-typedef struct S_func_8001BC7C_arg0 {
+typedef struct S_setPathIndexAndOffset_arg0 {
     /* 0x00 */ u8 unk_00[0xC];
-    /* 0x0C */ struct S_func_8001BC7C_arg0_C *unk_0C; /* 1 function */
+    /* 0x0C */ struct S_setPathIndexAndOffset_arg0_C *unk_0C; /* 1 function */
     /* 0x10 */ u8 unk_10[0x8];
     /* 0x18 */ s32 unk_18; /* 1 function */
     /* 0x1C */ f32 unk_1C; /* 1 function */
     /* 0x20 */ f32 unk_20; /* 1 function */
     /* 0x24 */ f32 unk_24; /* 1 function */
-} S_func_8001BC7C_arg0; /* at least 0x28 bytes */
+} S_setPathIndexAndOffset_arg0; /* at least 0x28 bytes */
 ```
 
 ```c
-typedef struct S_type1988 {
+typedef struct S_type2354 {
     /* 0x00 */ u16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x6];
     /* 0x08 */ s16 unk_08; /* 1 function */
@@ -6481,11 +6443,11 @@ typedef struct S_type1988 {
     /* 0x0C */ s16 unk_0C; /* 1 function */
     /* 0x0E */ u8 unk_0E[0x9];
     /* 0x17 */ s8 unk_17; /* 1 function */
-} S_type1988; /* at least 0x18 bytes */
+} S_type2354; /* at least 0x18 bytes */
 ```
 
 ```c
-typedef struct S_type2009 {
+typedef struct S_type2375 {
     /* 0x00 */ u16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0xC];
     /* 0x0E */ u16 unk_0E; /* 1 function */
@@ -6493,11 +6455,22 @@ typedef struct S_type2009 {
     /* 0x14 */ s8 unk_14; /* 1 function */
     /* 0x15 */ s8 unk_15; /* 1 function */
     /* 0x16 */ s8 unk_16; /* 1 function */
-} S_type2009; /* at least 0x17 bytes */
+} S_type2375; /* at least 0x17 bytes */
 ```
 
 ```c
-typedef struct S_func_8002DDBC_arg0 {
+typedef struct S_gSpinState_0 {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ s32 unk_08; /* 1 function */
+    /* 0x0C */ u8 unk_0C[0x74];
+    /* 0x80 */ s32 unk_80; /* 1 function */
+    /* 0x84 */ struct S_type2537 *unk_84; /* 1 function */
+} S_gSpinState_0; /* at least 0x88 bytes */
+```
+
+```c
+typedef struct S_popActorActionEntry_arg0 {
     /* 0x00 */ u8 unk_00[0x128];
     /* 0x128 */ s32 unk_128; /* 1 function */
     /* 0x12C */ s32 unk_12C; /* 1 function */
@@ -6506,11 +6479,11 @@ typedef struct S_func_8002DDBC_arg0 {
     /* 0x2BC */ s32 unk_2BC; /* 1 function */
     /* 0x2C0 */ u8 unk_2C0[0x8];
     /* 0x2C8 */ s32 unk_2C8; /* 1 function */
-} S_func_8002DDBC_arg0; /* at least 0x2CC bytes */
+} S_popActorActionEntry_arg0; /* at least 0x2CC bytes */
 ```
 
 ```c
-typedef struct S_func_8002DE24_arg0 {
+typedef struct S_advanceActorAction_arg0 {
     /* 0x00 */ u8 unk_00[0x128];
     /* 0x128 */ s32 unk_128; /* 1 function */
     /* 0x12C */ s32 unk_12C; /* 1 function */
@@ -6519,11 +6492,11 @@ typedef struct S_func_8002DE24_arg0 {
     /* 0x2BC */ s32 unk_2BC; /* 1 function */
     /* 0x2C0 */ u8 unk_2C0[0x8];
     /* 0x2C8 */ s32 unk_2C8; /* 1 function */
-} S_func_8002DE24_arg0; /* at least 0x2CC bytes */
+} S_advanceActorAction_arg0; /* at least 0x2CC bytes */
 ```
 
 ```c
-typedef struct S_func_8002DE9C_arg0 {
+typedef struct S_replaceActorAction_arg0 {
     /* 0x00 */ u8 unk_00[0x128];
     /* 0x128 */ s32 unk_128; /* 1 function */
     /* 0x12C */ s32 unk_12C; /* 1 function */
@@ -6532,11 +6505,11 @@ typedef struct S_func_8002DE9C_arg0 {
     /* 0x2BC */ s32 unk_2BC; /* 1 function */
     /* 0x2C0 */ u8 unk_2C0[0x8];
     /* 0x2C8 */ s32 unk_2C8; /* 1 function */
-} S_func_8002DE9C_arg0; /* at least 0x2CC bytes */
+} S_replaceActorAction_arg0; /* at least 0x2CC bytes */
 ```
 
 ```c
-typedef struct S_func_80030F14_arg0 {
+typedef struct S_pushWaypoint_arg0 {
     /* 0x00 */ u8 unk_00[0x2D4];
     /* 0x2D4 */ s32 unk_2D4; /* 1 function */
     /* 0x2D8 */ s32 unk_2D8; /* 1 function */
@@ -6544,11 +6517,11 @@ typedef struct S_func_80030F14_arg0 {
     /* 0x2E0 */ s32 unk_2E0; /* 1 function */
     /* 0x2E4 */ u8 unk_2E4[0x410];
     /* 0x6F4 */ s32 unk_6F4; /* 1 function */
-} S_func_80030F14_arg0; /* at least 0x6F8 bytes */
+} S_pushWaypoint_arg0; /* at least 0x6F8 bytes */
 ```
 
 ```c
-typedef struct S_type2619 {
+typedef struct S_type3033 {
     /* 0x00 */ u8 unk_00[0x454];
     /* 0x454 */ f32 unk_454; /* 1 function */
     /* 0x458 */ f32 unk_458; /* 1 function */
@@ -6556,81 +6529,81 @@ typedef struct S_type2619 {
     /* 0x460 */ u8 unk_460[0x2A8];
     /* 0x708 */ f32 unk_708; /* 1 function */
     /* 0x70C */ f32 unk_70C; /* 1 function */
-} S_type2619; /* at least 0x710 bytes */
+} S_type3033; /* at least 0x710 bytes */
 ```
 
 ```c
-typedef struct S_func_80043F3C_arg0 {
+typedef struct S_updateLayoutChildren_arg0 {
     /* 0x00 */ u8 unk_00[0x24];
     /* 0x24 */ s32 unk_24; /* 1 function */
-    /* 0x28 */ struct S_func_80041780_arg0 *unk_28; /* 1 function */
-    /* 0x2C */ struct S_func_80041780_arg0 *unk_2C; /* 1 function */
+    /* 0x28 */ struct S_releaseTimedEffect_arg0 *unk_28; /* 1 function */
+    /* 0x2C */ struct S_releaseTimedEffect_arg0 *unk_2C; /* 1 function */
     /* 0x30 */ u8 unk_30; /* 1 function */
     /* 0x31 */ u8 unk_31[0x9];
     /* 0x3A */ s16 unk_3A; /* 1 function */
-} S_func_80043F3C_arg0; /* at least 0x3C bytes */
+} S_updateLayoutChildren_arg0; /* at least 0x3C bytes */
 ```
 
 ```c
-typedef struct S_func_8004413C_arg1 {
+typedef struct S_appendWidgetChild_arg1 {
     /* 0x00 */ u8 unk_00[0xC];
-    /* 0x0C */ struct S_func_8004413C_arg1_C *unk_0C; /* 1 function */
+    /* 0x0C */ struct S_appendWidgetChild_arg1_C *unk_0C; /* 1 function */
     /* 0x10 */ u8 unk_10[0x1C];
     /* 0x2C */ u8 unk_2C; /* 1 function */
     /* 0x2D */ u8 unk_2D[0x1];
     /* 0x2E */ u8 unk_2E; /* 1 function */
     /* 0x2F */ u8 unk_2F[0x9];
-    /* 0x38 */ struct S_func_8004413C_arg1 *unk_38; /* 1 function */
-    /* 0x3C */ struct S_func_8004413C_arg1 *unk_3C; /* 1 function */
-} S_func_8004413C_arg1; /* at least 0x40 bytes */
+    /* 0x38 */ struct S_appendWidgetChild_arg1 *unk_38; /* 1 function */
+    /* 0x3C */ struct S_appendWidgetChild_arg1 *unk_3C; /* 1 function */
+} S_appendWidgetChild_arg1; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_800457F4_ret {
+typedef struct S_addButtonListener_ret {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s8 unk_08; /* 1 function */
     /* 0x09 */ s8 unk_09; /* 1 function */
     /* 0x0A */ s16 unk_0A; /* 1 function */
-} S_func_800457F4_ret; /* at least 0xC bytes */
+} S_addButtonListener_ret; /* at least 0xC bytes */
 ```
 
 ```c
-typedef struct S_func_80048804_arg0 {
+typedef struct S_setHudMapObjLayout_arg0 {
     /* 0x00 */ u8 unk_00[0x24];
-    /* 0x24 */ struct S_func_80048440_arg0 *unk_24; /* 1 function */
+    /* 0x24 */ struct S_D_800B4BD8 *unk_24; /* 1 function */
     /* 0x28 */ u8 unk_28[0x24];
     /* 0x4C */ s16 unk_4C; /* 1 function */
     /* 0x4E */ s16 unk_4E; /* 1 function */
     /* 0x50 */ s16 unk_50; /* 1 function */
     /* 0x52 */ s16 unk_52; /* 1 function */
-} S_func_80048804_arg0; /* at least 0x54 bytes */
+} S_setHudMapObjLayout_arg0; /* at least 0x54 bytes */
 ```
 
 ```c
-typedef struct S_func_80049B2C_arg0 {
+typedef struct S_drawWidgetMarkers_arg0 {
     /* 0x00 */ u8 unk_00[0x24];
-    /* 0x24 */ struct S_func_80044E98_arg0 *unk_24; /* 1 function */
-    /* 0x28 */ struct S_func_80049B2C_arg0_28 *unk_28; /* 1 function */
+    /* 0x24 */ struct S_setMenuScrollParams_arg0 *unk_24; /* 1 function */
+    /* 0x28 */ struct S_drawWidgetMarkers_arg0_28 *unk_28; /* 1 function */
     /* 0x2C */ s32 unk_2C; /* 1 function */
     /* 0x30 */ s32 unk_30; /* 1 function */
     /* 0x34 */ u8 unk_34; /* 1 function */
-} S_func_80049B2C_arg0; /* at least 0x35 bytes */
+} S_drawWidgetMarkers_arg0; /* at least 0x35 bytes */
 ```
 
 ```c
-typedef struct S_func_80055900_arg0 {
+typedef struct S_hudBarInit_arg0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
     /* 0x10 */ u8 unk_10[0x64];
     /* 0x74 */ s32 unk_74; /* 1 function */
-} S_func_80055900_arg0; /* at least 0x78 bytes */
+} S_hudBarInit_arg0; /* at least 0x78 bytes */
 ```
 
 ```c
-typedef struct S_type5041 {
+typedef struct S_type5665 {
     /* 0x00 */ u8 unk_00[0xF];
     /* 0x0F */ u8 unk_0F; /* 1 function */
     /* 0x10 */ u8 unk_10[0x7];
@@ -6640,55 +6613,32 @@ typedef struct S_type5041 {
     /* 0x20 */ u8 unk_20[0x6];
     /* 0x26 */ u8 unk_26; /* 1 function */
     /* 0x27 */ u8 unk_27; /* 1 function */
-} S_type5041; /* at least 0x28 bytes */
+} S_type5665; /* at least 0x28 bytes */
 ```
 
 ```c
-typedef struct S_func_80062850_arg0 {
+typedef struct S_writeEntryBlock_arg0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
     /* 0x10 */ u8 unk_10[0x2C0];
     /* 0x2D0 */ s32 unk_2D0; /* 1 function */
-} S_func_80062850_arg0; /* at least 0x2D4 bytes */
+} S_writeEntryBlock_arg0; /* at least 0x2D4 bytes */
 ```
 
 ```c
-typedef struct S_func_80062A78_arg1 {
+typedef struct S_loadChannelStreams_arg1 {
     /* 0x00 */ u8 unk_00[0x30];
     /* 0x30 */ f32 unk_30; /* 1 function */
     /* 0x34 */ u8 unk_34[0x1C];
-    /* 0x50 */ struct S_func_80062A78_arg1_50 *unk_50; /* 1 function */
+    /* 0x50 */ struct S_loadChannelStreams_arg1_50 *unk_50; /* 1 function */
     /* 0x54 */ u8 unk_54[0x8];
-    /* 0x5C */ struct S_func_80062A78_arg1_5C *unk_5C; /* 1 function */
+    /* 0x5C */ struct S_loadChannelStreams_arg1_5C *unk_5C; /* 1 function */
     /* 0x60 */ u8 unk_60[0x118];
-    /* 0x178 */ struct S_func_8003E9C4_arg1 *unk_178; /* 1 function */
-    /* 0x17C */ struct S_func_8006277C_arg2 *unk_17C; /* 1 function */
-} S_func_80062A78_arg1; /* at least 0x180 bytes */
-```
-
-```c
-typedef struct S_func_80065F4C_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ u8 unk_04[0x8];
-    /* 0x0C */ s32 unk_0C; /* 1 function */
-    /* 0x10 */ s32 unk_10; /* 1 function */
-    /* 0x14 */ s32 unk_14; /* 1 function */
-    /* 0x18 */ s32 unk_18; /* 1 function */
-} S_func_80065F4C_arg0; /* at least 0x1C bytes */
-```
-
-```c
-typedef struct S_func_80065D84_arg0 {
-    /* 0x00 */ u8 unk_00[0x10];
-    /* 0x10 */ s32 unk_10; /* 1 function */
-    /* 0x14 */ u8 unk_14[0xC];
-    /* 0x20 */ s32 unk_20; /* 1 function */
-    /* 0x24 */ struct S_func_80065D84_arg0_24 *unk_24; /* 1 function */
-    /* 0x28 */ struct S_func_80065D84_arg0_28 *unk_28; /* 1 function */
-    /* 0x2C */ struct S_func_80065D84_arg0_2C *unk_2C; /* 1 function */
-} S_func_80065D84_arg0; /* at least 0x30 bytes */
+    /* 0x178 */ struct S_findPointFlagMask_arg0 *unk_178; /* 1 function */
+    /* 0x17C */ struct S_unpackEntry_arg2 *unk_17C; /* 1 function */
+} S_loadChannelStreams_arg1; /* at least 0x180 bytes */
 ```
 
 ```c
@@ -6725,35 +6675,24 @@ typedef struct S_alLoadParam_arg2 {
 ```
 
 ```c
-typedef struct S_type6322 {
+typedef struct S_type7082 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s16 unk_08; /* 1 function */
     /* 0x0A */ s16 unk_0A; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
-} S_type6322; /* at least 0x10 bytes */
+} S_type7082; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_type6334 {
+typedef struct S_type7094 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s16 unk_08; /* 1 function */
     /* 0x0A */ u8 unk_0A[0x2];
     /* 0x0C */ s32 unk_0C; /* 1 function */
     /* 0x10 */ s32 unk_10; /* 1 function */
-} S_type6334; /* at least 0x14 bytes */
-```
-
-```c
-typedef struct S_osPfsFileState_arg2 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s16 unk_08; /* 1 function */
-    /* 0x0A */ s8 unk_0A; /* 1 function */
-    /* 0x0B */ u8 unk_0B[0x3];
-    /* 0x0E */ s8 unk_0E; /* 1 function */
-} S_osPfsFileState_arg2; /* at least 0xF bytes */
+} S_type7094; /* at least 0x14 bytes */
 ```
 
 ```c
@@ -6799,111 +6738,111 @@ typedef struct S_type2 {
 ```
 
 ```c
-typedef struct S_func_800064C4_arg3 {
+typedef struct S_drawTexQuad_arg3 {
     /* 0x00 */ u8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01; /* 1 function */
     /* 0x02 */ u8 unk_02; /* 1 function */
     /* 0x03 */ u8 unk_03; /* 1 function */
-} S_func_800064C4_arg3; /* at least 0x4 bytes */
+} S_drawTexQuad_arg3; /* at least 0x4 bytes */
 ```
 
 ```c
-typedef struct S_func_800069E4_arg3 {
+typedef struct S_drawTexEntryQuad_arg3 {
     /* 0x00 */ u8 unk_00; /* 1 function */
     /* 0x01 */ u8 unk_01; /* 1 function */
     /* 0x02 */ u8 unk_02; /* 1 function */
     /* 0x03 */ u8 unk_03; /* 1 function */
-} S_func_800069E4_arg3; /* at least 0x4 bytes */
+} S_drawTexEntryQuad_arg3; /* at least 0x4 bytes */
 ```
 
 ```c
-typedef struct S_func_80006D8C_arg2 {
+typedef struct S_handleBulletImpact_arg2 {
     /* 0x00 */ u16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0xA];
     /* 0x0C */ s16 unk_0C; /* 1 function */
     /* 0x0E */ u8 unk_0E; /* 1 function */
     /* 0x0F */ u8 unk_0F; /* 1 function */
-} S_func_80006D8C_arg2; /* at least 0x10 bytes */
+} S_handleBulletImpact_arg2; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_type167 {
+typedef struct S_type195 {
     /* 0x00 */ u16 unk_00; /* 1 function */
     /* 0x02 */ u8 unk_02[0x6];
     /* 0x08 */ s16 unk_08; /* 1 function */
     /* 0x0A */ s16 unk_0A; /* 1 function */
     /* 0x0C */ s16 unk_0C; /* 1 function */
-} S_type167; /* at least 0xE bytes */
+} S_type195; /* at least 0xE bytes */
 ```
 
 ```c
-typedef struct S_func_8000895C_arg0 {
+typedef struct S_updateGlassShard_arg0 {
     /* 0x00 */ u8 unk_00[0x14];
     /* 0x14 */ f32 unk_14; /* 1 function */
     /* 0x18 */ f32 unk_18; /* 1 function */
     /* 0x1C */ f32 unk_1C; /* 1 function */
     /* 0x20 */ u8 unk_20[0x8];
     /* 0x28 */ f32 unk_28; /* 1 function */
-} S_func_8000895C_arg0; /* at least 0x2C bytes */
+} S_updateGlassShard_arg0; /* at least 0x2C bytes */
 ```
 
 ```c
-typedef struct S_func_8000ACA0_arg0 {
+typedef struct S_applyActorMotionToLevelEntry_arg0 {
     /* 0x00 */ u8 unk_00[0x14];
     /* 0x14 */ s32 unk_14; /* 1 function */
     /* 0x18 */ u8 unk_18[0x20];
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ f32 unk_40; /* 1 function */
-} S_func_8000ACA0_arg0; /* at least 0x44 bytes */
+} S_applyActorMotionToLevelEntry_arg0; /* at least 0x44 bytes */
 ```
 
 ```c
-typedef struct S_func_8000C66C_arg0 {
+typedef struct S_runRspUcodeTask_arg0 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
-} S_func_8000C66C_arg0; /* at least 0x10 bytes */
+} S_runRspUcodeTask_arg0; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_80010D3C_arg0 {
+typedef struct S_setMatrixTranslation_arg0 {
     /* 0x00 */ u8 unk_00[0x30];
     /* 0x30 */ s32 unk_30; /* 1 function */
     /* 0x34 */ s32 unk_34; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
-} S_func_80010D3C_arg0; /* at least 0x40 bytes */
+} S_setMatrixTranslation_arg0; /* at least 0x40 bytes */
 ```
 
 ```c
-typedef struct S_func_80010D78_arg0 {
+typedef struct S_floatMtxToFixed_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_80010D78_arg0; /* at least 0x10 bytes */
+} S_floatMtxToFixed_arg0; /* at least 0x10 bytes */
 ```
 
 ```c
 typedef struct S_D_8007C728 {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ struct S_D_8007C728_4 *unk_04; /* 1 function */
-    /* 0x08 */ struct S_func_800118A0_ret *unk_08; /* 1 function */
-    /* 0x0C */ struct S_func_800118A0_ret *unk_0C; /* 1 function */
+    /* 0x08 */ struct S_updateOptionsMenu_ret *unk_08; /* 1 function */
+    /* 0x0C */ struct S_updateOptionsMenu_ret *unk_0C; /* 1 function */
 } S_D_8007C728; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_80013C30_arg0 {
+typedef struct S_gfxSetScissor_arg0 {
     /* 0x00 */ u8 unk_00[0x38];
     /* 0x38 */ f32 unk_38; /* 1 function */
     /* 0x3C */ f32 unk_3C; /* 1 function */
     /* 0x40 */ u8 unk_40[0x4];
     /* 0x44 */ f32 unk_44; /* 1 function */
     /* 0x48 */ f32 unk_48; /* 1 function */
-} S_func_80013C30_arg0; /* at least 0x4C bytes */
+} S_gfxSetScissor_arg0; /* at least 0x4C bytes */
 ```
 
 ```c
@@ -6916,240 +6855,74 @@ typedef struct S_D_8007E1E0 {
 ```
 
 ```c
-typedef struct S_func_80016F08_arg0 {
+typedef struct S_gViMode {
+    /* 0x00 */ s32 unk_00; /* 1 function */
+    /* 0x04 */ s32 unk_04; /* 1 function */
+    /* 0x08 */ s32 unk_08; /* 1 function */
+    /* 0x0C */ s32 unk_0C; /* 1 function */
+} S_gViMode; /* at least 0x10 bytes */
+```
+
+```c
+typedef struct S_aabbOverlapXY_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ u8 unk_08[0x4];
     /* 0x0C */ f32 unk_0C; /* 1 function */
     /* 0x10 */ f32 unk_10; /* 1 function */
-} S_func_80016F08_arg0; /* at least 0x14 bytes */
+} S_aabbOverlapXY_arg0; /* at least 0x14 bytes */
 ```
 
 ```c
-typedef struct S_func_8001800C_arg0 {
+typedef struct S_projectPointToPlane_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_8001800C_arg0; /* at least 0x10 bytes */
+} S_projectPointToPlane_arg0; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_800181E0_arg1 {
+typedef struct S_mtxToQuat_arg1 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_800181E0_arg1; /* at least 0x10 bytes */
+} S_mtxToQuat_arg1; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_80018538_arg1 {
+typedef struct S_eulerToQuat_arg1 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_80018538_arg1; /* at least 0x10 bytes */
+} S_eulerToQuat_arg1; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_80018674_arg1 {
+typedef struct S_addVec4f_arg1 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_80018674_arg1; /* at least 0x10 bytes */
+} S_addVec4f_arg1; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_80018674_arg2 {
+typedef struct S_addVec4f_arg2 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_80018674_arg2; /* at least 0x10 bytes */
+} S_addVec4f_arg2; /* at least 0x10 bytes */
 ```
 
 ```c
-typedef struct S_func_80018674_arg0 {
+typedef struct S_addVec4f_arg0 {
     /* 0x00 */ f32 unk_00; /* 1 function */
     /* 0x04 */ f32 unk_04; /* 1 function */
     /* 0x08 */ f32 unk_08; /* 1 function */
     /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_80018674_arg0; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_func_800186B8_arg1 {
-    /* 0x00 */ f32 unk_00; /* 1 function */
-    /* 0x04 */ f32 unk_04; /* 1 function */
-    /* 0x08 */ f32 unk_08; /* 1 function */
-    /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_800186B8_arg1; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_func_800186B8_arg2 {
-    /* 0x00 */ f32 unk_00; /* 1 function */
-    /* 0x04 */ f32 unk_04; /* 1 function */
-    /* 0x08 */ f32 unk_08; /* 1 function */
-    /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_800186B8_arg2; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_func_800186B8_arg0 {
-    /* 0x00 */ f32 unk_00; /* 1 function */
-    /* 0x04 */ f32 unk_04; /* 1 function */
-    /* 0x08 */ f32 unk_08; /* 1 function */
-    /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_800186B8_arg0; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_func_800186FC_arg1 {
-    /* 0x00 */ f32 unk_00; /* 1 function */
-    /* 0x04 */ f32 unk_04; /* 1 function */
-    /* 0x08 */ f32 unk_08; /* 1 function */
-    /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_800186FC_arg1; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_func_800186FC_arg0 {
-    /* 0x00 */ f32 unk_00; /* 1 function */
-    /* 0x04 */ f32 unk_04; /* 1 function */
-    /* 0x08 */ f32 unk_08; /* 1 function */
-    /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_800186FC_arg0; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_func_80018800_arg0 {
-    /* 0x00 */ f32 unk_00; /* 1 function */
-    /* 0x04 */ f32 unk_04; /* 1 function */
-    /* 0x08 */ f32 unk_08; /* 1 function */
-    /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_80018800_arg0; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_func_800189E4_arg1 {
-    /* 0x00 */ f32 unk_00; /* 1 function */
-    /* 0x04 */ f32 unk_04; /* 1 function */
-    /* 0x08 */ f32 unk_08; /* 1 function */
-    /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_800189E4_arg1; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_func_80018A18_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_80018A18_arg0; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_func_80018A38_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_80018A38_arg0; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_func_800194A8_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ s32 unk_0C; /* 1 function */
-} S_func_800194A8_arg0; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_func_800194C0_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ s32 unk_0C; /* 1 function */
-} S_func_800194C0_arg0; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_type1413 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ s32 unk_0C; /* 1 function */
-} S_type1413; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_type1414 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ s32 unk_0C; /* 1 function */
-} S_type1414; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_func_80022AAC_arg1 {
-    /* 0x00 */ s8 unk_00; /* 1 function */
-    /* 0x01 */ s8 unk_01; /* 1 function */
-    /* 0x02 */ s8 unk_02; /* 1 function */
-    /* 0x03 */ s8 unk_03; /* 1 function */
-} S_func_80022AAC_arg1; /* at least 0x4 bytes */
-```
-
-```c
-typedef struct S_func_800233A8_arg0 {
-    /* 0x00 */ s32 unk_00; /* 1 function */
-    /* 0x04 */ s32 unk_04; /* 1 function */
-    /* 0x08 */ s32 unk_08; /* 1 function */
-    /* 0x0C */ u8 unk_0C[0x74];
-    /* 0x80 */ struct S_func_800083E0_arg0 *unk_80; /* 1 function */
-} S_func_800233A8_arg0; /* at least 0x84 bytes */
-```
-
-```c
-typedef struct S_func_80023B9C_arg1 {
-    /* 0x00 */ f32 unk_00; /* 1 function */
-    /* 0x04 */ f32 unk_04; /* 1 function */
-    /* 0x08 */ u8 unk_08[0x4];
-    /* 0x0C */ f32 unk_0C; /* 1 function */
-    /* 0x10 */ f32 unk_10; /* 1 function */
-} S_func_80023B9C_arg1; /* at least 0x14 bytes */
-```
-
-```c
-typedef struct S_func_800257E0_arg2 {
-    /* 0x00 */ f32 unk_00; /* 1 function */
-    /* 0x04 */ f32 unk_04; /* 1 function */
-    /* 0x08 */ f32 unk_08; /* 1 function */
-    /* 0x0C */ f32 unk_0C; /* 1 function */
-} S_func_800257E0_arg2; /* at least 0x10 bytes */
-```
-
-```c
-typedef struct S_type2007 {
-    /* 0x00 */ u16 unk_00; /* 1 function */
-    /* 0x02 */ u8 unk_02[0x12];
-    /* 0x14 */ u8 unk_14; /* 1 function */
-    /* 0x15 */ u8 unk_15; /* 1 function */
-    /* 0x16 */ u8 unk_16; /* 1 function */
-} S_type2007; /* at least 0x17 bytes */
-```
-
-```c
-typedef struct S_D_8008A4FC {
-    /* 0x00 */ s8 unk_00; /* 1 function */
-    /* 0x01 */ s8 unk_01; /* 1 function */
-    /* 0x02 */ u8 unk_02[0x2];
-    /* 0x04 */ s8 unk_04; /* 1 function */
-    /* 0x05 */ s8 unk_05; /* 1 function */
-} S_D_8008A4FC; /* at least 0x6 bytes */
+} S_addVec4f_arg0; /* at least 0x10 bytes */
 ```

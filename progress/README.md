@@ -9,13 +9,14 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 ## Project details
 
 <!-- decompdecomp:details:start -->
-- **Game:** RAINBOW SIX
+- **Game:** Tom Clancy's Rainbow Six
 - **Platform:** n64
 - **Compiler:** gcc-2.7.2-kmc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1869 matching function(s), 38 best attempt(s)
-- **Completion:** 1,869 / 1,871 functions (99.9%). 105 set aside, excluded from completion.
+- **Completion:** 1,869 / 1,871 functions (99.9%) match byte for byte.
+- **Left:** 2 functions, 2 with an attempt saved.
+- **Set aside:** 105 that aren't counted, such as hand-written assembly and SDK code.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder

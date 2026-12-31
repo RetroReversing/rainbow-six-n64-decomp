@@ -10,14 +10,15 @@ compiler turns back into exactly the original bytes. Made with [decompdecomp](ht
 <!-- decompdecomp:about:end -->
 
 <!-- decompdecomp:details:start -->
-- **Game:** RAINBOW SIX
+- **Game:** Tom Clancy's Rainbow Six
 - **Platform:** n64
 - **Compiler:** gcc-2.7.2-kmc
 <!-- decompdecomp:details:end -->
 
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1869 matching function(s), 38 best attempt(s)
-- **Completion:** 1,869 / 1,871 functions (99.9%). 105 set aside, excluded from completion.
+- **Completion:** 1,869 / 1,871 functions (99.9%) match byte for byte.
+- **Left:** 2 functions, 2 with an attempt saved.
+- **Set aside:** 105 that aren't counted, such as hand-written assembly and SDK code.
 <!-- decompdecomp:progress:end -->
 
 <!-- decompdecomp:visuals:start -->
@@ -37,9 +38,9 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 1,869 of 1,976 functions in C |
-| Compiles for a PC | ⬜ in progress | not checked yet |
-| Links for a PC | ⬜ in progress | not checked yet |
+| The game's code in C | ⬜ in progress | 1,869 in C, 107 not in C (open or set aside) |
+| Compiles for a PC | ⬜ not checked |  |
+| Links for a PC | ⬜ not checked |  |
 | Assets extracted | ⬜ in progress | 12 resources mapped |
 
 **Runtimes:** WebAssembly: ready to play; libultraship: needs the game's code in c, compiles for a pc, links for a pc; N64ModernRuntime: needs the game's code in c, compiles for a pc, links for a pc
