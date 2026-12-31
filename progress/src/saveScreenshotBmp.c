@@ -1,9 +1,9 @@
-void writeU8(s32);
+void writeBmpByte(s32);
 void writeU16LE(s32);
 void writeU32LE(s32);
 s32 heapAlloc(s32);
 void heapFree(s32);
-void writeFile(char *, s32, s32, s32);
+void writeFileStub(char *, s32, s32, s32);
 s32 sprintf(char *, const char *, ...);
 
 extern s32 screenshotIndex;
@@ -44,12 +44,12 @@ extern s32 bmpBuffer;
             r = (pixel >> 11) & 0x1F;
             g = (pixel >> 6) & 0x1F;
             b = (pixel >> 1) & 0x1F;
-            writeU8(b << 3);
-            writeU8(g << 3);
-            writeU8(r << 3);
+            writeBmpByte(b << 3);
+            writeBmpByte(g << 3);
+            writeBmpByte(r << 3);
         }
     }
     sprintf(fileName, screenshotNameFormat, screenshotIndex++);
-    writeFile(fileName, bmpBuffer, bmpBufferPos, 1);
+    writeFileStub(fileName, bmpBuffer, bmpBufferPos, 1);
     heapFree(bmpBuffer);
 }

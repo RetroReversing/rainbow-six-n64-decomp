@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK gRenderState;
 
-f32 getCurrentTimeSec(void) {
+/* Returns the elapsed time in seconds, read from the float stored in gRenderState. */ f32 getCurrentTimeSec(void) {
     return M2C_FIELD(&gRenderState, f32 *, 0x24614);
 }

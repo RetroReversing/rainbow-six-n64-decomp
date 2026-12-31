@@ -15,7 +15,7 @@ extern f64 D_80087400;
 extern s32 D_800894C8;
 extern void updateDebrisParticle(void);
 extern void drawTexEntryObj(void);
-extern void func_800090C0(void);
+extern void noopActorHook(void);
 extern u8 gRenderState[];
 
 /* Grenade detonation: queues the blast effect, alerts nearby actors, and if the ground is close below, calls addGroundDecal on the ground point; then runs explodeGrenade and spawns a flash and 64 debris particles with random velocities. */ /* Grenade detonation: queues the blast effect, alerts nearby actors, flattens the ground under a near-ground grenade, runs explodeGrenade, spawns a flash and 64 debris particles with random velocities. */ void detonateGrenade(void *grenade) {
@@ -51,7 +51,7 @@ extern u8 gRenderState[];
         *(f32 *)((u8 *)flash + 0x18) = 1.0f;
         *(void **)((u8 *)flash + 4) = updateDebrisParticle;
         *(void **)((u8 *)flash + 8) = drawTexEntryObj;
-        *(void **)((u8 *)flash + 0xC) = func_800090C0;
+        *(void **)((u8 *)flash + 0xC) = noopActorHook;
         *(s16 *)((u8 *)flash + 0) = 0x12;
         *(u8 *)((u8 *)flash + 0x1C) = 0xFF;
         *(u8 *)((u8 *)flash + 0x1D) = 0xFF;

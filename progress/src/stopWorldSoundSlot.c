@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000CC20(s32, M2C_UNK);                /* extern */
+M2C_UNK releaseSoundVoices(s32, M2C_UNK);                /* extern */
 extern M2C_UNK gWorld;
 
 /* Stops the sound in world sound slot slotIndex if one is playing, then clears its handle and flag. */ void stopWorldSoundSlot(s32 slotIndex) {
@@ -24,7 +24,7 @@ extern M2C_UNK gWorld;
 
     slot = (slotIndex << 5) + ((char *)&gWorld + 0x6980);
     if (M2C_FIELD(slot, s32 *, 4) != 0) {
-        func_8000CC20(M2C_FIELD(slot, s32 *, 0), 0);
+        releaseSoundVoices(M2C_FIELD(slot, s32 *, 0), 0);
         M2C_FIELD(slot, s32 *, 4) = 0;
         M2C_FIELD(slot, s32 *, 0) = 0;
     }

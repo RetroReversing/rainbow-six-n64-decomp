@@ -6,6 +6,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 strToDouble();
 
-void parseTokenFloat(s32 arg0) {
-    strToDouble(arg0, 0);
+/* Parses a floating-point number from str, ignoring the end pointer (a strtod wrapper). */ void parseTokenFloat(s32 str) {
+    strToDouble(str, 0);
 }

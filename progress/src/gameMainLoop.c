@@ -15,13 +15,13 @@ void updateFrameTime(void);
 void profileStart(s32, void *);
 void pollPads(void);
 void updateReplayFrame(void);
-void func_8000D324(void);
+void clearWorldSlotWords(void);
 void runCallbackList(void);
 void renderViewports(void);
 void updateSoundSlots(void);
 void updateSoundQueue(void);
 void animAdvanceChain(void *, f32);
-void func_80011C4C(void);
+void emptyFrameHook(void);
 void yieldCurrentTask(s32);
 void profileStop(s32);
 /* Main game loop. Starts the level thread, then each frame: advances the random
@@ -43,7 +43,7 @@ void gameMainLoop(void) {
         profileStart(0, D_80087DA4);
         pollPads();
         updateReplayFrame();
-        func_8000D324();
+        clearWorldSlotWords();
         if (gPaused == 0) {
             runCallbackList();
         }
@@ -53,7 +53,7 @@ void gameMainLoop(void) {
             updateSoundQueue();
             animAdvanceChain(gMainAnimChain, 1.0f);
         }
-        func_80011C4C();
+        emptyFrameHook();
         while (gObjAnimTick - gObjAnimLastTick < gObjAnimFrameTicks) {
         }
         gObjAnimLastTick = gObjAnimTick;

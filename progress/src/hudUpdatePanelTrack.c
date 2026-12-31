@@ -34,7 +34,7 @@ typedef struct {
 
 f32 vec3DistanceBetween(Vec3f *, Node *);
 f32 angleFromToXY(Vec3f *, void *);
-s32 mapObjGetFloorId(void *);
+s32 readMapObjFloorId(void *);
 void hudPanelSetMap(Panel *, Map *, s32, s32);
 void hudPanelSetColor(Panel *, void *);
 void hudPanelResetPath(Panel *, Vec3f *, s32);
@@ -77,5 +77,5 @@ extern void *hudPanelColors[];
         }
         hudPanels[panelIdx].obj->cur = next;
     }
-    hudPanelResetPath(&hudPanels[panelIdx], &pos, mapObjGetFloorId(gHudMapObjs + panelIdx * 0x94));
+    hudPanelResetPath(&hudPanels[panelIdx], &pos, readMapObjFloorId(gHudMapObjs + panelIdx * 0x94));
 }

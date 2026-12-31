@@ -4,7 +4,7 @@ typedef struct {
 } LevelHeader;
 
 s32 sprintf(char *, char *, ...);
-s32 writeFile(void *, void *, s32, s32);
+s32 writeFileStub(void *, void *, s32, s32);
 extern void *gCurLevel;
 extern s32 gReplayFileIndex;
 extern char gReplayFileNameFormat[];
@@ -21,6 +21,6 @@ void saveReplayFile(void) {
         index = gReplayFileIndex;
         gReplayFileIndex = index + 1;
         sprintf(fileName, gReplayFileNameFormat, ((LevelHeader *) gCurLevel)->name, index);
-        writeFile(fileName, *replaySlot, 0x5788, 1);
+        writeFileStub(fileName, *replaySlot, 0x5788, 1);
     }
 }

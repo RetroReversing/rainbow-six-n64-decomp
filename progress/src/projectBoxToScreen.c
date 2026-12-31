@@ -41,7 +41,7 @@ extern State8F gRenderState;
         }                                                                     \
     }
 
-s32 projectBoxToScreen(AABB *arg0, void *arg1, f32 arg2) {
+/* Projects the eight corners of an AABB to screen space and grows the given 2D bounds with each one. Returns how many corners were counted; if all eight were, the bounds are reset. */ /* Projects the eight corners of an AABB to screen space and grows the 2D bounds in arg1 with each one. Returns how many corners were counted; if all eight were, the bounds are reset. */ s32 projectBoxToScreen(AABB *arg0, void *arg1, f32 arg2) {
     f32 cx[2][3];
     f32 cy[2][3];
     f32 cw[2][3];

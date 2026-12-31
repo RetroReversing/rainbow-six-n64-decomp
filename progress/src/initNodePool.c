@@ -19,7 +19,7 @@ extern u8 D_8007C524[];
 extern u8 D_8007C564[];
 extern u8 D_8007C5A4[];
 extern List gNodeLists[7];
-extern Node *gFreeNodeHead;
+extern Node *gFreeEffectNodes;
 
 /* Frees the old node pool and allocates a new one of count nodes, linked into a free list. Then
  * points each of the seven node lists at its initial table. */
@@ -31,14 +31,14 @@ void initNodePool(s32 count) {
         heapFree(gNodePool);
     }
     gNodePool = NULL;
-    gFreeNodeHead = NULL;
+    gFreeEffectNodes = NULL;
     if (count != 0) {
         gNodePool = heapAlloc(size);
         for (i = 0; i < count; i++) {
             gNodePool[i].next = &gNodePool[i + 1];
         }
         gNodePool[count - 1].next = NULL;
-        gFreeNodeHead = gNodePool;
+        gFreeEffectNodes = gNodePool;
         for (i = 0; i < 7; i++) {
             gNodeLists[i].a = NULL;
             gNodeLists[i].b = NULL;

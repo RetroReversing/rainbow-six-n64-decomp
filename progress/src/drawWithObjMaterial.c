@@ -33,7 +33,7 @@ extern Mat D_8007E220;
 extern Mat D_8007E260;
 extern Mat D_8007E2A0;
 extern Cfg *gCurObj;
-extern u32 D_800EACBC;
+extern u32 gPrimColorRed;
 extern void applyMaterialState(Mat *mat, void *arg1);
 
 /* Draws mat with the material picked by the current object's mode flags (f94, f90, f8C): a substitute material, a copy with the render mode changed, or a red tint for the duration of the draw. */
@@ -64,7 +64,7 @@ void drawWithObjMaterial(Mat *mat, void *drawArg) {
         applyMaterialState(&D_8007E2A0, drawArg);
     } else if (gCurObj->f8C != 0) {
         u8 saved[4];
-        Color *tint = (Color *)&D_800EACBC;
+        Color *tint = (Color *)&gPrimColorRed;
         *(u32 *)saved = *(u32 *)tint;
         tint->r = 0x80;
         tint->g = 0;

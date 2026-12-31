@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 
 void *slabAlloc(M2C_UNK, M2C_UNK);              /* extern */
 
-void createEffectTimer(void) {
-    void *temp_v0;
+/* Allocates a 12-byte effect timer from the slab and zeroes its three words. */ void createEffectTimer(void) {
+    void *timer;
 
-    temp_v0 = slabAlloc(0xC, 0);
-    M2C_FIELD(temp_v0, s32 *, 0) = 0;
-    M2C_FIELD(temp_v0, s32 *, 4) = 0;
-    M2C_FIELD(temp_v0, s32 *, 8) = 0;
+    timer = slabAlloc(0xC, 0);
+    M2C_FIELD(timer, s32 *, 0) = 0;
+    M2C_FIELD(timer, s32 *, 4) = 0;
+    M2C_FIELD(timer, s32 *, 8) = 0;
 }

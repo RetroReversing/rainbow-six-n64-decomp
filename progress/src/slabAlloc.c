@@ -13,7 +13,7 @@ typedef struct {
 } GameData;
 
 u8 *heapAlloc(s32);
-void func_80045E9C(void);
+void onSlabPoolFull(void);
 void osAssertFail(void *, void *, s32);
 
 extern s32 D_8008C620;
@@ -40,7 +40,7 @@ extern GameData gRenderState;
     }
     if (gRenderState.slabs[i].size != size) {
         if (freeIdx == -1) {
-            func_80045E9C();
+            onSlabPoolFull();
             return 0;
         }
         gRenderState.slabs[freeIdx].size = size;

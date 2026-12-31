@@ -9,7 +9,7 @@ s32 osCartRomInit(void);
 s32 audioHeapAlloc(s32);
 void memsetBytes(DmaBuf *, s32, s32);
 void osCreateMesgQueue(void *, s32, s32);
-s32 func_800694D4(void);
+s32 getRomToRamAddrPtr(void);
 extern s32 gDmaCacheHead;
 extern DmaBuf *gDmaCacheFree;
 extern DmaBuf *gDmaBlocks;
@@ -42,5 +42,5 @@ void *initDmaPool(s32 blockCount, s32 bufSize) {
     gDmaCacheHead = 0;
     gDmaCacheFree = gDmaBlocks;
     osCreateMesgQueue(gDmaQueue, gDmaMsgBuf, blockCount * 2);
-    return func_800694D4;
+    return getRomToRamAddrPtr;
 }

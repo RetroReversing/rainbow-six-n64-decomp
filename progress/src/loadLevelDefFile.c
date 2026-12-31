@@ -1,7 +1,7 @@
 s32 acquireTexture(s32);
 s32 releaseTexture(s32);
 s32 findFileTableOffset(void *);
-s32 func_8002C664(s32);
+s32 parseLevelDefText(s32);
 s32 sprintf(char *, char *, s32, u8);
 extern f32 kLevelVariantCodes;
 extern char kLevelDefNameFormat[];
@@ -10,7 +10,7 @@ typedef struct { s32 v; } __attribute__((packed)) U32PK;
 
 /* Loads the level definition file LEVEL<levelNum><variant>.DEF, where variant is
  * the letter at variantIdx in kLevelVariantCodes. Acquires its texture data, runs
- * func_8002C664 on it, then releases the file. */
+ * parseLevelDefText on it, then releases the file. */
 void loadLevelDefFile(s32 levelNum, s32 variantIdx) {
     char fileName[0x20];
     U32PK variantCodes;
@@ -22,7 +22,7 @@ void loadLevelDefFile(s32 levelNum, s32 variantIdx) {
     fileOffset = findFileTableOffset(fileName);
     texHandle = acquireTexture(fileOffset);
     if (texHandle != 0) {
-        func_8002C664(texHandle);
+        parseLevelDefText(texHandle);
         releaseTexture(fileOffset);
     }
 }

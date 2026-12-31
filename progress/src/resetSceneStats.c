@@ -23,7 +23,7 @@ extern s32 gPendingActionFlags;
 extern s32 D_80083ED8;
 extern s32 doneActionFlags;
 
-void resetSceneStats(void) {
+/* Clears the pending action flags, active cheats, done action flags and D_80083ED8 for a new scene. */ void resetSceneStats(void) {
     gPendingActionFlags = 0;
     gActiveCheats = 0;
     doneActionFlags = 0;

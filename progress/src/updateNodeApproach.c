@@ -43,9 +43,9 @@ void *popWaypoint(Obj *);
 void *peekWaypoint(Obj *);
 void updatePartAnimByPhase(Obj *);
 void startActorPartAnims(Obj *);
-void func_80033320(Obj *);
-void func_80033348(Obj *);
-void func_80033370(Obj *);
+void startPart3AltAnim(Obj *);
+void startObjPart3Anim(Obj *);
+void startPart3Anim(Obj *);
 
 extern f32 gFrameTime;
 
@@ -86,11 +86,11 @@ extern f32 gFrameTime;
             if ((yawDiff >= -45.0f) & (yawDiff <= 45.0f)) {
                 updatePartAnimByPhase(actor);
             } else if ((yawDiff > -135.0f) & (yawDiff < -45.0f)) {
-                func_80033348(actor);
+                startObjPart3Anim(actor);
             } else if ((yawDiff < 135.0f) & (yawDiff > 45.0f)) {
-                func_80033320(actor);
+                startPart3AltAnim(actor);
             } else {
-                func_80033370(actor);
+                startPart3Anim(actor);
             }
             actor->state = 1;
         case 1:

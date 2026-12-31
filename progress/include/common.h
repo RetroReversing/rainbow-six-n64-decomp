@@ -142,3 +142,16 @@ typedef struct AudioVoiceSlot {
     s32 typeBit;     /* 0x78: selects which mask bit the slot counts under */
     u8 pad7C[0xC0];
 } AudioVoiceSlot;
+
+/* Text parser record: the delimiter set comes first, then the quote characters, then parser state. */
+typedef struct Parser {
+    char delim[0x40];
+    char quote0;      /* 0x40: double-quote character */
+    char quote1;      /* 0x41: single-quote character */
+    u8 pad42[2];
+    s32 f44;          /* 0x44: block size in bytes (setParserBlockSize; 0x100 by default) */
+    s32 f48;
+    s32 f4C;
+    s32 f50;
+    s32 f54;
+} Parser;

@@ -3,7 +3,7 @@ extern s32 kTokenOpenBrace;
 extern s32 kTokenCloseBrace;
 
 s32 createEventObj(s32);
-void func_80043A30(s32, s32);
+void pushObjEventNode(s32, s32);
 void mergeEventMaxBounds(s32);
 void readToken(void *, void *);
 s32 findGlobalName(void *, s32 *);
@@ -28,7 +28,7 @@ s32 strCompare(void *, s32);
         if (strCompare(token, kTokenCloseBrace) == 0) {
             break;
         }
-        func_80043A30(event, findGlobalName(token, &nameIndex));
+        pushObjEventNode(event, findGlobalName(token, &nameIndex));
     }
     mergeEventMaxBounds(event);
     return event;

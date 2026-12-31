@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK layoutWidgetChain();                            /* extern */
 
-void setSpacing(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x38) = arg1;
+/* Stores the widget's spacing at +0x38 and re-lays out the widget chain. */ void setSpacing(void *widget, s16 spacing) {
+    M2C_FIELD(widget, s16 *, 0x38) = spacing;
     layoutWidgetChain();
 }

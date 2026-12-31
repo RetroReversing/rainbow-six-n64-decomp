@@ -1,5 +1,5 @@
 s32 mapScreenToWorld(s32, s32, s32, s32, s32);
 
-void screenToWorld(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    mapScreenToWorld(*(s32 *)((u8 *)arg0 + 0x24), arg1, arg2, arg3, arg4);
+/* Maps a screen point back to map space through the MapView stored at owner+0x24, writing the result to worldX and worldY. */ /* Maps a screen point back to map space through the MapView stored at owner+0x24. */ void screenToWorld(void *owner, s32 screenX, s32 screenY, s32 worldX, s32 worldY) {
+    mapScreenToWorld(*(s32 *)((u8 *)owner + 0x24), screenX, screenY, worldX, worldY);
 }

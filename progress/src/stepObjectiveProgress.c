@@ -23,10 +23,10 @@ void playRandomSoundIfIdle(void);
 s32 randomRollAtMost(s32, s32);
 s32 setObjPartAnim(Obj *, s16, s32);
 s32 *findObjectiveTarget(Obj *);
-s32 toggleSlotFlag(Obj *);
-void func_80033180(Obj *, s32);
+s32 getObjPart2AnimKey(Obj *);
+void setObjPart2Anim(Obj *, s32);
 void startActorPartAnims(Obj *);
-void func_80033460(Obj *);
+void noopPartAnimHook(Obj *);
 s32 memberHasState3Slot(Obj *);
 void blinkObjectiveTarget(Obj *);
 void initHudBar(s32, s32);
@@ -51,9 +51,9 @@ extern GameData gWorld;
             if (flags == NULL || (*flags & 0x40)) {
                 return 1;
             }
-            obj->f938 = toggleSlotFlag(obj);
+            obj->f938 = getObjPart2AnimKey(obj);
             startActorPartAnims(obj);
-            func_80033460(obj);
+            noopPartAnimHook(obj);
             if ((*flags & 0x200) && D_80083F24 == 0) {
                 setObjPartAnim(obj, 2, 0x40015);
                 obj->state = 1;
@@ -105,7 +105,7 @@ extern GameData gWorld;
             break;
         case 3:
             playRandomSoundIfIdle();
-            func_80033180(obj, obj->f938);
+            setObjPart2Anim(obj, obj->f938);
             obj->f110 = 0;
             blinkObjectiveTarget(obj);
             if (obj->slot != 0) {

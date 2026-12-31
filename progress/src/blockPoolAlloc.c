@@ -3,14 +3,14 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-extern Node *D_800E61F4;
-extern s32 heapNodeCount;
+extern Node *blockPoolFreeList;
+extern s32 blockPoolFreeCount;
 
-Node *blockPoolAlloc(void) {
-    Node *node = D_800E61F4;
+/* Pops the first block off the free block-pool list and returns it, or NULL when the pool is empty. */ Node *blockPoolAlloc(void) {
+    Node *node = blockPoolFreeList;
     if (node != NULL) {
-        D_800E61F4 = node->next;
-        heapNodeCount--;
+        blockPoolFreeList = node->next;
+        blockPoolFreeCount--;
     }
     return node;
 }

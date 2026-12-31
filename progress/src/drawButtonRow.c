@@ -2,7 +2,7 @@
 void setTextPos(f32, f32); /* matched callee */
 void setTextAlpha();
 void setTextColor();
-s32 func_80005448();
+s32 clearCachedRenderRefs();
 s32 drawTexEntry(s32, f32, f32, f32, f32); /* extern */
 s32 applyMaterialState();
 s32 setFont();
@@ -28,7 +28,7 @@ extern s32 gHudTexId;
     s32 textAlpha;
     s32 alphaByte;
 
-    func_80005448();
+    clearCachedRenderRefs();
     alphaByte = (u32) (alpha * 255.0f);
     gHudAlpha = (s8) alphaByte;
     applyMaterialState(gHudMaterial, 1);

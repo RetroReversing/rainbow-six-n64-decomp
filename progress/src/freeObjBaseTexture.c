@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 
 M2C_UNK releaseTexture(s32);                         /* extern */
 
-void freeObjBaseTexture(void *arg0) {
-    releaseTexture(M2C_FIELD(arg0, s32 *, 0x24));
+/* Releases the base texture handle stored at offset 0x24 of obj. */ void freeObjBaseTexture(void *obj) {
+    releaseTexture(M2C_FIELD(obj, s32 *, 0x24));
 }

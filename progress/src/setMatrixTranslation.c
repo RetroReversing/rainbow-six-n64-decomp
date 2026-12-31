@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setMatrixTranslation(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x34) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x38) = arg3;
-    M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
+/* Sets the translation of a 4x4 matrix stored as 32-bit words to (x, y, z), and its last word to 1.0f. */ /* Sets the translation row of a 4x4 fixed-point matrix to (x, y, z) and its w term to 1.0. */ void setMatrixTranslation(void *matrix, s32 x, s32 y, s32 z) {
+    M2C_FIELD(matrix, s32 *, 0x30) = x;
+    M2C_FIELD(matrix, s32 *, 0x34) = y;
+    M2C_FIELD(matrix, s32 *, 0x38) = z;
+    M2C_FIELD(matrix, f32 *, 0x3C) = 1.0f;
 }

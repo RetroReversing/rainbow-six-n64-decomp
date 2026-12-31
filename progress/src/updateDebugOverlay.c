@@ -6,9 +6,9 @@ extern void setTextPos(f32, f32);
 extern void drawText(s32);
 
 extern s32 D_80084870;
-extern void (*D_80084874)(s32);
-extern s32 D_80084878;
-extern s32 D_80084890;
+extern void (*gSceneHandler)(s32);
+extern s32 gSceneHandlerArg;
+extern s32 gCurSceneId;
 extern s16 debugScrollX;
 extern f32 debugTimeSec;
 extern s32 gScreenWidth;
@@ -20,12 +20,12 @@ extern s32 gScreenHeight;
     debugTimeSec = (f32)((f64)((u64)osGetCount() * 64 / 3000) / 1000000.0);
     updateTimedEffects();
     updateEffectList();
-    D_80084874(D_80084878);
-    if (D_80084890 != 0) {
+    gSceneHandler(gSceneHandlerArg);
+    if (gCurSceneId != 0) {
         scroll = debugScrollX;
         debugScrollX = (scroll + 3) % 3000;
         setFont(D_80084870, (scroll + 3) % 3000);
         setTextPos((f32)((f64)(-gScreenWidth) / 4.0 + (f64)debugScrollX), (f32)((f64)gScreenHeight / 8.0));
-        drawText(D_80084890);
+        drawText(gCurSceneId);
     }
 }

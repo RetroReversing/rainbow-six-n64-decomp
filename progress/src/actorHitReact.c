@@ -1,4 +1,4 @@
-s32 func_8002DAB8(void *);
+s32 isNeutralTeamActor(void *);
 void setActorAnim(void *, s32);
 void queueActorImpactEffect(void *);
 f32 atan2Deg(f32, f32);
@@ -68,7 +68,7 @@ void actorHitReact(void *actor, void *attacker, void *hitDir, u32 hitZone) {
     alertAlliesToTarget(actor);
     if ((*(s32 *)((u8 *)actor + 0x764) == 0 || (*(s32 *)((u8 *)actor + 0x2C4) != 1 && *(s32 *)((u8 *)actor + 0x2C4) != 2 && *(s32 *)((u8 *)actor + 0x2C4) != 0xD)) &&
         !isActorAction(actor, 0x1B) && !isActorAction(actor, 0x29) && !isActorAction(actor, 0x2B)) {
-        if (func_8002DAB8(actor) && !func_8002DAB8(attacker)) {
+        if (isNeutralTeamActor(actor) && !isNeutralTeamActor(attacker)) {
             popActorActionEntry(actor);
             if (actorCanChase(actor)) {
                 setActorChaseTarget(actor, attacker);

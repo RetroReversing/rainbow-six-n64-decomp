@@ -17,8 +17,8 @@ typedef struct {
     void (*fC)(void);
 } Handler;
 
-void func_80013E74(s8, s8, s8, s8);
-void func_8002D398(void);
+void setDrawColor(s8, s8, s8, s8);
+void resetLevelLists(void);
 void fadeAndStopSound(s32);
 void resetWorldSlots(void);
 void resetSfxEmitters(void);
@@ -37,7 +37,7 @@ extern void updateDoorsAndZones(void);
 
     if (gCurLevel != NULL) {
         gCurLevel->flags |= 1;
-        func_8002D398();
+        resetLevelLists();
         fadeAndStopSound(0);
         resetWorldSlots();
         resetSfxEmitters();
@@ -51,6 +51,6 @@ extern void updateDoorsAndZones(void);
         releaseTexture(gCurLevel->f8);
         releaseCurLevel();
         gLevelActive = 1;
-        func_80013E74(0, 0, 0, 1);
+        setDrawColor(0, 0, 0, 1);
     }
 }

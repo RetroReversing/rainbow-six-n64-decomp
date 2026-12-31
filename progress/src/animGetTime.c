@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 animGetTime(void *arg0) {
-    if (arg0 != NULL) {
-        return M2C_FIELD(arg0, f32 *, 8);
+/* Returns the anim's current time (f32 at +8), or 0 when there is no anim. */ f32 animGetTime(void *anim) {
+    if (anim != NULL) {
+        return M2C_FIELD(anim, f32 *, 8);
     }
     return 0.0f;
 }

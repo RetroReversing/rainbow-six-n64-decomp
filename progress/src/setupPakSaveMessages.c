@@ -5,7 +5,7 @@ typedef struct {
     void *f2C;
 } Obj;
 
-void func_80043A30(void *, void *);
+void pushObjEventNode(void *, void *);
 void objRemoveChild(void *, void *);
 void *findChildById(Obj *, s32);
 void *findNamedObj(char *, s32);
@@ -46,7 +46,7 @@ extern char D_8008DD7C[];
     a0 = findNamedObj(D_8008DCD0, 0xC);
     a1 = findNamedObj(D_8008DCE0, 0xF);
     if (val != 8) {
-        func_80043A30(a1, a0);
+        pushObjEventNode(a1, a0);
     }
     menu->f2C = findChildById(menu, 1);
     if (val == 5) {

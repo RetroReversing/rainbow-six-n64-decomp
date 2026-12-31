@@ -30,73 +30,74 @@ typedef struct {
     Color envAdd;
 } Light;
 
-void func_80013E74(u8 r, u8 g, u8 b, u8 a);
+void setDrawColor(u8 r, u8 g, u8 b, u8 a);
 
 extern s32 D_8007C70C;
 extern s32 D_8007C710;
 extern s32 D_8007C714;
 extern s32 D_8007C718;
 extern Light *gCurViewport;
-extern s32 D_800BDAF0;
-extern Mat D_800BEFF8;
-extern union { u32 w; u8 b[4]; } D_800C4164;
-extern u32 D_800CCE20;
+extern s32 gForceMaterialResync;
+extern Mat gLastMaterial;
+extern union { u32 w; u8 b[4]; } gAuxColorR;
+extern u32 gLastBlendColor;
 extern Gfx *gGfxPtr;
 extern u32 gEnvColor;
-extern Color D_800EACBC;
+extern Color gPrimColorRed;
 
 #define PKT(a, b) { Gfx *_g = gGfxPtr++; _g->w0 = (a); _g->w1 = (b); }
 
-void applyMaterialState(Mat *arg0, s32 arg1) {
+/* Emits the RDP state packets needed to change from the last material to mat: cycle type, combiner, render modes, geometry, env/blend/prim colours and fog. Only fields that differ from gLastMaterial are sent unless forceSync is set. */
+void applyMaterialState(Mat *mat, s32 forceSync) {
     s32 force;
     s32 synced;
     u32 rm1;
     u32 rm2;
     Color env;
 
-    force = arg1 | D_800BDAF0;
+    force = forceSync | gForceMaterialResync;
     synced = 0;
-    if (force != 0 || arg0->cycleType != D_800BEFF8.cycleType) {
+    if (force != 0 || mat->cycleType != gLastMaterial.cycleType) {
         PKT(0xE7000000, 0);
         synced = 1;
-        if (arg0->cycleType == 0) {
+        if (mat->cycleType == 0) {
             PKT(0xE3000A01, 0x300000);
-        } else if (arg0->cycleType == 1) {
+        } else if (mat->cycleType == 1) {
             PKT(0xE3000A01, 0);
         } else {
             PKT(0xE3000A01, 0x100000);
         }
     }
-    if (force != 0 || ((arg0->flags ^ D_800BEFF8.flags) & 0x40)) {
+    if (force != 0 || ((mat->flags ^ gLastMaterial.flags) & 0x40)) {
         if (synced == 0) {
             PKT(0xE7000000, 0);
             synced = 1;
         }
-        if (arg0->flags & 0x40) {
+        if (mat->flags & 0x40) {
             PKT(0xE3000C00, 0x80000);
         } else {
             PKT(0xE3000C00, 0);
         }
     }
-    if (force != 0 || ((arg0->flags ^ D_800BEFF8.flags) & 0x380)) {
+    if (force != 0 || ((mat->flags ^ gLastMaterial.flags) & 0x380)) {
         if (synced == 0) {
             PKT(0xE7000000, 0);
             synced = 1;
         }
-        if (arg0->flags & 0x80) {
+        if (mat->flags & 0x80) {
             PKT(0xE3001201, 0x3000);
-        } else if (arg0->flags & 0x100) {
+        } else if (mat->flags & 0x100) {
             PKT(0xE3001201, 0);
         } else {
             PKT(0xE3001201, 0x2000);
         }
     }
-    if (force != 0 || arg0->geoMode != D_800BEFF8.geoMode) {
+    if (force != 0 || mat->geoMode != gLastMaterial.geoMode) {
         PKT(0xD9000000, 0);
-        { Gfx *_g = gGfxPtr++; _g->w1 = arg0->geoMode; _g->w0 = 0xD9FFFFFF; }
+        { Gfx *_g = gGfxPtr++; _g->w1 = mat->geoMode; _g->w0 = 0xD9FFFFFF; }
     }
-    if (force != 0 || arg0->comb[0] != D_800BEFF8.comb[0] || arg0->comb[1] != D_800BEFF8.comb[1] || arg0->comb[2] != D_800BEFF8.comb[2] || arg0->comb[3] != D_800BEFF8.comb[3]) {
-        u8 *c = (u8 *)arg0->comb;
+    if (force != 0 || mat->comb[0] != gLastMaterial.comb[0] || mat->comb[1] != gLastMaterial.comb[1] || mat->comb[2] != gLastMaterial.comb[2] || mat->comb[3] != gLastMaterial.comb[3]) {
+        u8 *c = (u8 *)mat->comb;
         if (synced == 0) {
             PKT(0xE7000000, 0);
             synced = 1;
@@ -104,21 +105,21 @@ void applyMaterialState(Mat *arg0, s32 arg1) {
         PKT((((c[0] & 0xF) << 20) | ((c[2] & 0x1F) << 15) | ((c[4] & 7) << 12) | ((c[6] & 7) << 9) | (((c[8] & 0xF) << 5) | (c[10] & 0x1F)) | 0xFC000000),
             ((c[1] << 28) | ((c[3] & 7) << 15) | ((c[5] & 7) << 12) | ((c[7] & 7) << 9) | (((c[9] & 0xF) << 24) | ((c[12] & 7) << 21) | ((c[14] & 7) << 18) | ((c[11] & 7) << 6) | ((c[13] & 7) << 3) | (c[15] & 7))));
     }
-    rm1 = arg0->rm1;
-    rm2 = arg0->rm2;
-    if (force != 0 || rm1 != D_800BEFF8.rm1 || rm2 != D_800BEFF8.rm2) {
+    rm1 = mat->rm1;
+    rm2 = mat->rm2;
+    if (force != 0 || rm1 != gLastMaterial.rm1 || rm2 != gLastMaterial.rm2) {
         if (synced == 0) {
             PKT(0xE7000000, 0);
             synced = 1;
         }
         PKT(0xE200001C, rm1 | rm2);
     }
-    if (arg0->flags & 2) {
+    if (mat->flags & 2) {
         if (gCurViewport != NULL) {
-            s32 r = arg0->env.r + gCurViewport->envAdd.r;
-            s32 g = arg0->env.g + gCurViewport->envAdd.g;
-            s32 b = arg0->env.b + gCurViewport->envAdd.b;
-            s32 a = arg0->env.a + gCurViewport->envAdd.a;
+            s32 r = mat->env.r + gCurViewport->envAdd.r;
+            s32 g = mat->env.g + gCurViewport->envAdd.g;
+            s32 b = mat->env.b + gCurViewport->envAdd.b;
+            s32 a = mat->env.a + gCurViewport->envAdd.a;
             if (r >= 0x100) r = 0xFF;
             if (g >= 0x100) g = 0xFF;
             if (b >= 0x100) b = 0xFF;
@@ -128,16 +129,16 @@ void applyMaterialState(Mat *arg0, s32 arg1) {
             env.b = b;
             env.a = a;
         } else {
-            env.r = arg0->env.r;
-            env.g = arg0->env.g;
-            env.b = arg0->env.b;
-            env.a = arg0->env.a;
+            env.r = mat->env.r;
+            env.g = mat->env.g;
+            env.b = mat->env.b;
+            env.a = mat->env.a;
         }
     } else if (gCurViewport != NULL) {
-        s32 r = D_800EACBC.r + gCurViewport->envAdd.r;
-        s32 g = D_800EACBC.g + gCurViewport->envAdd.g;
-        s32 b = D_800EACBC.b + gCurViewport->envAdd.b;
-        s32 a = D_800EACBC.a + gCurViewport->envAdd.a;
+        s32 r = gPrimColorRed.r + gCurViewport->envAdd.r;
+        s32 g = gPrimColorRed.g + gCurViewport->envAdd.g;
+        s32 b = gPrimColorRed.b + gCurViewport->envAdd.b;
+        s32 a = gPrimColorRed.a + gCurViewport->envAdd.a;
         if (r >= 0x100) r = 0xFF;
         if (g >= 0x100) g = 0xFF;
         if (b >= 0x100) b = 0xFF;
@@ -147,34 +148,34 @@ void applyMaterialState(Mat *arg0, s32 arg1) {
         env.b = b;
         env.a = a;
     } else {
-        env.r = D_800EACBC.r;
-        env.g = D_800EACBC.g;
-        env.b = D_800EACBC.b;
-        env.a = D_800EACBC.a;
+        env.r = gPrimColorRed.r;
+        env.g = gPrimColorRed.g;
+        env.b = gPrimColorRed.b;
+        env.a = gPrimColorRed.a;
     }
     if (force != 0 || *(u32 *)&env != gEnvColor) {
         PKT(0xFB000000, (env.r << 24) | (env.g << 16) | (env.b << 8) | env.a);
         gEnvColor = *(u32 *)&env;
     }
-    if (arg0->flags & 1) {
-        if (force != 0 || arg0->blend.w != D_800CCE20) {
-            PKT(0xFA000000, (arg0->blend.b[0] << 24) | (arg0->blend.b[1] << 16) | (arg0->blend.b[2] << 8) | arg0->blend.b[3]);
-            D_800CCE20 = arg0->blend.w;
+    if (mat->flags & 1) {
+        if (force != 0 || mat->blend.w != gLastBlendColor) {
+            PKT(0xFA000000, (mat->blend.b[0] << 24) | (mat->blend.b[1] << 16) | (mat->blend.b[2] << 8) | mat->blend.b[3]);
+            gLastBlendColor = mat->blend.w;
         }
-    } else if (force != 0 || D_800C4164.w != D_800CCE20) {
-        PKT(0xFA000000, (D_800C4164.b[0] << 24) | (D_800C4164.b[1] << 16) | (D_800C4164.b[2] << 8) | D_800C4164.b[3]);
-        D_800CCE20 = D_800C4164.w;
+    } else if (force != 0 || gAuxColorR.w != gLastBlendColor) {
+        PKT(0xFA000000, (gAuxColorR.b[0] << 24) | (gAuxColorR.b[1] << 16) | (gAuxColorR.b[2] << 8) | gAuxColorR.b[3]);
+        gLastBlendColor = gAuxColorR.w;
     }
-    if (arg0->flags & 4) {
-        if (force != 0 || arg0->prim.w != D_800BEFF8.prim.w) {
+    if (mat->flags & 4) {
+        if (force != 0 || mat->prim.w != gLastMaterial.prim.w) {
             if (synced == 0) {
                 PKT(0xE7000000, 0);
             }
-            PKT(0xF8000000, (arg0->prim.b[0] << 24) | (arg0->prim.b[1] << 16) | (arg0->prim.b[2] << 8) | arg0->prim.b[3]);
-            func_80013E74(arg0->prim.b[0], arg0->prim.b[1], arg0->prim.b[2], arg0->prim.b[3]);
+            PKT(0xF8000000, (mat->prim.b[0] << 24) | (mat->prim.b[1] << 16) | (mat->prim.b[2] << 8) | mat->prim.b[3]);
+            setDrawColor(mat->prim.b[0], mat->prim.b[1], mat->prim.b[2], mat->prim.b[3]);
         }
-        if (force != 0 || *(s32 *)&arg0->fogMin != *(s32 *)&D_800BEFF8.fogMin) {
-            PKT(0xDB080000, ((0x1F400 / (arg0->fogMax - arg0->fogMin)) << 16) | (((0x1F4 - arg0->fogMin) << 8) / (arg0->fogMax - arg0->fogMin) & 0xFFFF));
+        if (force != 0 || *(s32 *)&mat->fogMin != *(s32 *)&gLastMaterial.fogMin) {
+            PKT(0xDB080000, ((0x1F400 / (mat->fogMax - mat->fogMin)) << 16) | (((0x1F4 - mat->fogMin) << 8) / (mat->fogMax - mat->fogMin) & 0xFFFF));
         }
     }
     if (D_8007C70C != 0) {
@@ -182,8 +183,8 @@ void applyMaterialState(Mat *arg0, s32 arg1) {
     }
     if (D_8007C710 != 0) {
         PKT(0xF8000000, (D_8007C710 << 24) | ((D_8007C714 & 0xFF) << 16) | ((D_8007C718 & 0xFF) << 8));
-        func_80013E74(D_8007C710 & 0xFF, D_8007C714 & 0xFF, D_8007C718 & 0xFF, 0);
+        setDrawColor(D_8007C710 & 0xFF, D_8007C714 & 0xFF, D_8007C718 & 0xFF, 0);
     }
-    D_800BEFF8 = *arg0;
-    D_800BDAF0 = 0;
+    gLastMaterial = *mat;
+    gForceMaterialResync = 0;
 }

@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK gWorld;
 
-s32 getSlotQueueCount(s32 arg0) {
-    return *((M2C_UNK *)((s8 *)&gWorld + 0x650C + (arg0 * 0xD0)));
+/* Returns the queued-entry count stored at offset 0xCC of the world slot at slotIndex (slots are 0xD0 bytes apart). */ s32 getSlotQueueCount(s32 slotIndex) {
+    return *((M2C_UNK *)((s8 *)&gWorld + 0x650C + (slotIndex * 0xD0)));
 }

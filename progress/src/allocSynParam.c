@@ -21,18 +21,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800860B0;
+extern void *gAudioOpen;
 
-M2C_UNK *allocSynParam(void) {
-    M2C_UNK *temp_v0;
-    M2C_UNK *var_v1;
+/* Pops the first free synth parameter block off the list at gAudioOpen+0x2C, or returns NULL if the list is empty. */ M2C_UNK *allocSynParam(void) {
+    M2C_UNK *firstFree;
+    M2C_UNK *param;
 
-    temp_v0 = M2C_FIELD(D_800860B0, M2C_UNK **, 0x2C);
-    var_v1 = NULL;
-    if (temp_v0 != NULL) {
-        var_v1 = temp_v0;
-        M2C_FIELD(D_800860B0, M2C_UNK **, 0x2C) = (M2C_UNK *) *var_v1;
-        *var_v1 = NULL;
+    firstFree = M2C_FIELD(gAudioOpen, M2C_UNK **, 0x2C);
+    param = NULL;
+    if (firstFree != NULL) {
+        param = firstFree;
+        M2C_FIELD(gAudioOpen, M2C_UNK **, 0x2C) = (M2C_UNK *) *param;
+        *param = NULL;
     }
-    return var_v1;
+    return param;
 }

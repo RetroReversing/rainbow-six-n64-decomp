@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void initModelPart(void *arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    M2C_FIELD(arg0, s16 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg2;
-    M2C_FIELD(arg0, s16 *, 0x10) = arg3;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s16 *, 6) = 0;
-    M2C_FIELD(arg0, s16 *, 2) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg5;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg6;
+/* Fills in a model part object from its table entry (type, table base, param, slot and two data pointers) and clears its runtime fields. */ void initModelPart(void *part, s16 partType, s32 tableBase, s16 param, s32 slotPtr, s32 dataPtr1, s32 dataPtr2) {
+    M2C_FIELD(part, s16 *, 0) = partType;
+    M2C_FIELD(part, s32 *, 0xC) = tableBase;
+    M2C_FIELD(part, s16 *, 0x10) = param;
+    M2C_FIELD(part, s32 *, 8) = 0;
+    M2C_FIELD(part, s16 *, 6) = 0;
+    M2C_FIELD(part, s16 *, 2) = 0;
+    M2C_FIELD(part, s32 *, 0x34) = slotPtr;
+    M2C_FIELD(part, s32 *, 0x14) = dataPtr1;
+    M2C_FIELD(part, s32 *, 0x18) = dataPtr2;
 }

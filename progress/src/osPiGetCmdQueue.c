@@ -38,12 +38,12 @@
 extern s32 gPiManagerInited;
 extern s32 D_80086E38;
 
-/* Returns the PI command queue, or NULL (0) if the PI manager has not been initialised. */ s32 osPiGetCmdQueue(void)
+/* Returns the PI command queue, or 0 if the PI manager has not been initialised yet. */ /* Returns the PI command queue, or NULL (0) if the PI manager has not been initialised. */ s32 osPiGetCmdQueue(void)
 {
-  s32 initialized;
+  s32 managerReady;
 
-  initialized = gPiManagerInited;
-  if (initialized == 0)
+  managerReady = gPiManagerInited;
+  if (managerReady == 0)
   {
     return 0;
   }

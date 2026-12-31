@@ -27,7 +27,7 @@ typedef struct Chan {
 } Chan;
 
 extern u8 *(*gSeqOpcodeHandlers[])(Chan *, u8 *);
-void func_80065E98(s32);
+void queueAudioCommand(s32);
 void stepVoiceVolumeSeq(Chan *);
 void advanceVoiceSequence(Chan *);
 s32 startSeqBank(void);
@@ -121,6 +121,6 @@ s32 runSeqUntilMarker(s32 seqId, s32 stopMarker)
             advanceVoiceSequence(chan);
         }
     }
-    func_80065E98(handle);
+    queueAudioCommand(handle);
     return handle;
 }

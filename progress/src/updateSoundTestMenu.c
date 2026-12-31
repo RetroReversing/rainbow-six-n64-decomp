@@ -10,7 +10,7 @@ typedef struct {
 } AudioBank;
 
 extern void setTextPos(f32, f32);
-extern s32 func_80065EC0(s32);
+extern s32 queueAudioValueCommand(s32);
 extern void fadeAndStopSound(s32);
 extern s32 startSound(s32, s32, s32);
 extern void drawText(char *);
@@ -62,7 +62,7 @@ extern Pad *gPadState[];
     }
     if (gPadState[padIdx]->pressed & 0x8000) {
         startSound(gSoundTestFx | (gSoundTestBank << 12), 0xFF, 0x80);
-        while (!func_80065EC0(5)) {
+        while (!queueAudioValueCommand(5)) {
         }
     }
     if (gPadState[padIdx]->pressed & 0x4000) {

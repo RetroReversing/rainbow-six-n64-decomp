@@ -36,7 +36,7 @@ typedef struct {
 } Pair;
 
 u32 getSaveSize(void *, void *, u32, u32);
-void func_80063750(Hash *);
+void clearObjPair(Hash *);
 void packEntry(Pair *, Node *, s32);
 void accumulateSaveChecksum(Hash *, void *, u32);
 
@@ -82,7 +82,7 @@ void writeEntryBlock(u8 *dst, u8 *src, u32 srcSize, u32 flags) {
             pairOut++;
         }
     }
-    func_80063750(&checksum);
+    clearObjPair(&checksum);
     accumulateSaveChecksum(&checksum, dst, dataSize - 8);
     *checksumSlot = checksum;
 }

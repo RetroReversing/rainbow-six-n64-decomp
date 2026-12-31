@@ -21,6 +21,6 @@ extern f32 m2c_fbits;
 M2C_UNK alHeapDBAlloc(M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK, s32); /* extern */
 extern M2C_UNK gAudioHeap;
 
-void audioHeapAlloc(s32 arg0) {
-    alHeapDBAlloc(0, 0, &gAudioHeap, 1, arg0);
+/* Allocates size bytes from the audio heap (gAudioHeap) through alHeapDBAlloc. */ void audioHeapAlloc(s32 size) {
+    alHeapDBAlloc(0, 0, &gAudioHeap, 1, size);
 }

@@ -9,7 +9,7 @@ typedef struct {
 } Ctrl;
 
 void waitForPakReady(void);
-void func_8001EE94(u8 *);
+void clearPakSlotHeader(u8 *);
 s32 initPakSlot(s32);
 s32 getPakFreeSpace(s32, s32 *, s32 *);
 void osPfsIsPlug(void *, void *);
@@ -56,7 +56,7 @@ extern u8 gPakPresentMask[];
     osPfsIsPlug(gPakMesgQueue, gPakPresentMask);
     signalRumbleThread();
     for (i = 0; i < 4; i++) {
-        func_8001EE94(&gPakCtrls[i].unk70);
+        clearPakSlotHeader(&gPakCtrls[i].unk70);
         gPakCtrls[i].unk70 = 0xFF;
     }
     for (i = 0; i < 4; i++) {

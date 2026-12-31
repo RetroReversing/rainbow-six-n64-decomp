@@ -1,7 +1,7 @@
 extern f64 gCountdownStep;
 extern u16 gRenderState[];
 
-void func_80031010(void);
+void runActorAction(void);
 
 /* Counts the timer at 0x720 down by gCountdownStep, clamped at zero, unless the flagged state holds it. */ void tickCountdown(void *obj) {
     f32 remaining;
@@ -19,5 +19,5 @@ void func_80031010(void);
     if ((f64) remaining < 0.0) {
         *(f32 *)((s8 *)obj + 0x720) = 0.0f;
     }
-    func_80031010();
+    runActorAction();
 }

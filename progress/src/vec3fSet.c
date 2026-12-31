@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void vec3fSet(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
+/* Sets the three components of a 3-vector to the given values. */ void vec3fSet(void *vec, s32 x, s32 y, s32 z) {
+    M2C_FIELD(vec, s32 *, 0) = x;
+    M2C_FIELD(vec, s32 *, 4) = y;
+    M2C_FIELD(vec, s32 *, 8) = z;
 }

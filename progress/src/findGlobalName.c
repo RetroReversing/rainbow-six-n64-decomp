@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 
 s32 strCompare(void *, s32);                     /* extern */
 M2C_UNK strlen(s32);                                /* extern */
-extern void *gGlobalNameList;
+extern void *gMenuEntryLists;
 
-/* Searches the 19 name buckets in gGlobalNameList for name; on a match stores the entry's first value in outValue and returns its second value, otherwise returns 0. */ s32 findGlobalName(s32 name, s32 *outValue) {
+/* Searches the 19 name buckets in gMenuEntryLists for name; on a match stores the entry's first value in outValue and returns its second value, otherwise returns 0. */ s32 findGlobalName(s32 name, s32 *outValue) {
     s32 bucketIndex;
     void **bucket;
     void *entry;
     void *link;
 
     bucketIndex = 0;
-    bucket = &gGlobalNameList;
+    bucket = &gMenuEntryLists;
 loop_1:
     link = *bucket;
     strlen(name);

@@ -24,8 +24,8 @@ void hudPanelSetColor(void *, Color *);
 void setRgbaColor(void *, s32, s32, s32, s32);
 void nodeListAppend(void *, void *);
 void unlinkSceneNode(void *, void *);
-void func_80049E2C(void *, s32);
-void func_8004AD34(void *, s32);
+void setWidgetSelected(void *, s32);
+void setObjMapFlag(void *, s32);
 void updateSelectionLabel(void);
 void updateLandmarkSelection(void);
 void activateSelectedHudChildren(void);
@@ -47,16 +47,16 @@ extern Item *D_800B4CCC;
     hudSelectedPanel = newIndex;
     clearHudHighlight();
     if (prevIndex != -1) {
-        func_8004AD34(hudPanelList[prevIndex], 0);
+        setObjMapFlag(hudPanelList[prevIndex], 0);
         hudPanelList[prevIndex]->unk24->r = panelBaseColors[prevIndex].r;
         hudPanelList[prevIndex]->unk24->g = panelBaseColors[prevIndex].g;
         hudPanelList[prevIndex]->unk24->b = panelBaseColors[prevIndex].b;
         hudPanelList[prevIndex]->unk24->a = panelBaseColors[prevIndex].a;
     } else {
-        func_80049E2C(gLandmarkSelect, 0);
+        setWidgetSelected(gLandmarkSelect, 0);
     }
     if (newIndex != -1) {
-        func_8004AD34(hudPanelList[newIndex], 1);
+        setObjMapFlag(hudPanelList[newIndex], 1);
         hudPanelSetColor(hudPanelList[newIndex]->unk24, &hudPanelColors[newIndex]);
         setRgbaColor(gRectOverviewOutline->unkC, hudPanelColors[newIndex].r, hudPanelColors[newIndex].g, hudPanelColors[newIndex].b, hudPanelColors[newIndex].a);
         setRgbaColor(D_800B4CCC->unkC, hudPanelColors[newIndex].r >> 1, hudPanelColors[newIndex].g >> 1, hudPanelColors[newIndex].b >> 1, hudPanelColors[newIndex].a);
@@ -66,7 +66,7 @@ extern Item *D_800B4CCC;
         nodeListAppend(D_800B4CC8, gRectOverviewOutline);
         activateSelectedHudChildren();
     } else {
-        func_80049E2C(gLandmarkSelect, 1);
+        setWidgetSelected(gLandmarkSelect, 1);
         setRgbaColor(gRectOverviewOutline->unkC, 0x80, 0x80, 0x80, 0xFF);
         updateLandmarkSelection();
     }

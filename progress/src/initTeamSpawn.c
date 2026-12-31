@@ -33,7 +33,7 @@ typedef struct {
 void loadLevelDefFile(s32, s32);
 void spawnTeamActors(s32, Vec3 *);
 void updateTeamZones(void);
-void func_80032FFC(void);
+void zeroTeamLists(void);
 void resetSceneStats(void);
 void resetTeamSpawnState(void);
 void freeProxSlots(void);
@@ -93,7 +93,7 @@ extern Box gSpawnBoxMinX;
     resetSceneStats();
     freeProxSlots();
     allocLevelEntryTable();
-    func_80032FFC();
+    zeroTeamLists();
     loadLevelDefFile(actorClass, gStatDifficulty);
     spawnTeamActors(actorClass, origin);
     updateTeamZones();

@@ -60,128 +60,128 @@ void setMatrixTranslation(void *, f32, f32, f32);
 void closestPointOnSegment(Vec3f *, Vec3f *, Vec3f *, Vec3f *);
 Part *getObjPart(Actor *, s16);
 void applyBoneOverrides(void *, Bone *);
-void func_8001BB64(void *, Bone *, void *);
+void refreshPartMatrix(void *, Bone *, void *);
 void updateBoneTree(void *, Bone *);
 
-extern BoneSphere D_80081560[26];
+extern BoneSphere gHitSpheres[26];
 extern s32 gActorCount;
-extern s32 D_80083F0C;
+extern s32 gHitDebugEnabled;
 extern GlobalState gRenderState;
 
-Actor **raycastActors(Vec3f *arg0, Vec3f *arg1, Actor *arg2) {
+/* Tests a segment against each nearby actor's bone hit spheres and returns the closest hit actor, storing the hit in the render state. */ Actor **raycastActors(Vec3f *start, Vec3f *end, Actor *skipActor) {
     Vec3f delta;
     Vec3f bestPos;
-    Vec3f pts[30];
+    Vec3f hitPts[30];
     Vec3f diff;
     Vec3f hit;
-    Vec3f ray;
+    Vec3f rayDir;
     Vec3f up;
     Vec3f dbgPos;
     s32 i;
     s32 j;
     s32 k;
-    s32 nPts;
+    s32 ptCount;
     Actor *bestActor;
     s32 bestBone;
     f32 bestDist;
     Actor *actor;
     Vec3f *actorPos;
-    Part *part2;
-    Part *part3;
+    Part *partA;
+    Part *partB;
     Bone *bones;
     void *skel;
-    f32 d;
+    f32 dist;
 
-    ray.x = arg1->x - arg0->x;
-    ray.y = arg1->y - arg0->y;
-    ray.z = arg1->z - arg0->z;
+    rayDir.x = end->x - start->x;
+    rayDir.y = end->y - start->y;
+    rayDir.z = end->z - start->z;
     bestDist = 1e23f;
     bestActor = NULL;
 
     for (i = 0; i < gActorCount; i++) {
         actor = gRenderState.actors[i];
-        if (actor == arg2 || actor->state == 2 || actor->active == 0) {
+        if (actor == skipActor || actor->state == 2 || actor->active == 0) {
             continue;
         }
-        diff.x = actor->pos.x - arg0->x;
-        diff.y = actor->pos.y - arg0->y;
-        diff.z = actor->pos.z - arg0->z;
+        diff.x = actor->pos.x - start->x;
+        diff.y = actor->pos.y - start->y;
+        diff.z = actor->pos.z - start->z;
         actorPos = &actor->pos;
-        if (vec3Dot(&diff, &ray) < 0.0) {
+        if (vec3Dot(&diff, &rayDir) < 0.0) {
             continue;
         }
-        diff.x = actor->pos.x - arg1->x;
-        diff.y = actor->pos.y - arg1->y;
-        diff.z = actor->pos.z - arg1->z;
-        if (vec3Dot(&diff, &ray) > 0.0 || actor->state == 1) {
+        diff.x = actor->pos.x - end->x;
+        diff.y = actor->pos.y - end->y;
+        diff.z = actor->pos.z - end->z;
+        if (vec3Dot(&diff, &rayDir) > 0.0 || actor->state == 1) {
             continue;
         }
-        closestPointOnSegment(&actor->pos, arg0, arg1, &hit);
-        d = hit.x - actor->pos.x;
-        if (d < 0.0f) d = -d;
-        if (d > 91.44) continue;
-        d = hit.y - actor->pos.y;
-        if (d < 0.0f) d = -d;
-        if (d > 91.44) continue;
-        d = hit.z - actor->pos.z;
-        if (d > 182.88) continue;
-        part2 = getObjPart(actor, 2);
-        part3 = getObjPart(actor, 3);
-        bones = part2->bones;
-        skel = part2->skel;
+        closestPointOnSegment(&actor->pos, start, end, &hit);
+        dist = hit.x - actor->pos.x;
+        if (dist < 0.0f) dist = -dist;
+        if (dist > 91.44) continue;
+        dist = hit.y - actor->pos.y;
+        if (dist < 0.0f) dist = -dist;
+        if (dist > 91.44) continue;
+        dist = hit.z - actor->pos.z;
+        if (dist > 182.88) continue;
+        partA = getObjPart(actor, 2);
+        partB = getObjPart(actor, 3);
+        bones = partA->bones;
+        skel = partA->skel;
         if (actor->flags & 2) {
             actor->flags &= ~2;
             buildEulerMatrix(&actor->mtx, actor->rot.x, actor->rot.y, actor->rot.z + 90.0);
             setMatrixTranslation(&actor->mtx, actor->pos.x, actor->pos.y, actor->pos.z);
             mtxScale(&actor->mtx, actor->scale.x, actor->scale.y, actor->scale.z);
-            applyBoneOverrides(part2->anim, bones);
-            applyBoneOverrides(part3->anim, bones);
-            func_8001BB64(skel, bones, &actor->mtx);
+            applyBoneOverrides(partA->anim, bones);
+            applyBoneOverrides(partB->anim, bones);
+            refreshPartMatrix(skel, bones, &actor->mtx);
             updateBoneTree(skel, bones);
         }
-        nPts = 0;
+        ptCount = 0;
         for (j = 0; j < 25; j++) {
-            s16 a = D_80081560[j].a;
-            s16 b = D_80081560[j].b;
+            s16 a = gHitSpheres[j].a;
+            s16 b = gHitSpheres[j].b;
             if (a == b) {
-                pts[j].x = bones[b].pos.x;
-                pts[j].y = bones[D_80081560[j].a].pos.y;
-                pts[j].z = bones[D_80081560[j].a].pos.z;
+                hitPts[j].x = bones[b].pos.x;
+                hitPts[j].y = bones[gHitSpheres[j].a].pos.y;
+                hitPts[j].z = bones[gHitSpheres[j].a].pos.z;
             } else {
                 Bone *ba = &bones[a];
                 Bone *bb = &bones[b];
-                pts[j].x = ba->pos.x + (bb->pos.x - ba->pos.x) * 0.5;
-                pts[j].y = ba->pos.y + (bb->pos.y - ba->pos.y) * 0.5;
-                pts[j].z = ba->pos.z + (bb->pos.z - ba->pos.z) * 0.5;
+                hitPts[j].x = ba->pos.x + (bb->pos.x - ba->pos.x) * 0.5;
+                hitPts[j].y = ba->pos.y + (bb->pos.y - ba->pos.y) * 0.5;
+                hitPts[j].z = ba->pos.z + (bb->pos.z - ba->pos.z) * 0.5;
             }
-            nPts++;
+            ptCount++;
         }
         Vec3f_Sub(&delta, &bones[4].pos, &bones[3].pos);
         vec3fNormalize(&delta);
-        pts[nPts].x = bones[4].pos.x + delta.x * 2.54 * 6.0;
-        pts[nPts].y = bones[4].pos.y + delta.y * 2.54 * 6.0;
-        pts[nPts].z = bones[4].pos.z + delta.z * 2.54 * 6.0;
-        nPts++;
-        for (k = 0; k < nPts; k++) {
-            if (D_80083F0C != 0) {
+        hitPts[ptCount].x = bones[4].pos.x + delta.x * 2.54 * 6.0;
+        hitPts[ptCount].y = bones[4].pos.y + delta.y * 2.54 * 6.0;
+        hitPts[ptCount].z = bones[4].pos.z + delta.z * 2.54 * 6.0;
+        ptCount++;
+        for (k = 0; k < ptCount; k++) {
+            if (gHitDebugEnabled != 0) {
                 up.x = 0.0f;
                 up.y = 0.0f;
                 up.z = 1.0f;
-                dbgPos.x = pts[k].x + actor->dirX * 5.0f * 30.48;
-                dbgPos.y = pts[k].y + actor->dirY * 5.0f * 30.48;
-                dbgPos.z = pts[k].z;
+                dbgPos.x = hitPts[k].x + actor->dirX * 5.0f * 30.48;
+                dbgPos.y = hitPts[k].y + actor->dirY * 5.0f * 30.48;
+                dbgPos.z = hitPts[k].z;
                 spawnSparkEffect(&dbgPos, &up);
             }
-            closestPointOnSegment(&pts[k], arg0, arg1, &hit);
-            if (vec3fDistance(&pts[k], &hit) < D_80081560[k].radius) {
-                d = vec3fDistance(actorPos, arg0);
-                if (d < bestDist) {
+            closestPointOnSegment(&hitPts[k], start, end, &hit);
+            if (vec3fDistance(&hitPts[k], &hit) < gHitSpheres[k].radius) {
+                dist = vec3fDistance(actorPos, start);
+                if (dist < bestDist) {
                     bestActor = actor;
                     bestPos.x = hit.x;
                     bestPos.y = hit.y;
                     bestPos.z = hit.z;
-                    bestDist = d;
-                    bestBone = D_80081560[k].a;
+                    bestDist = dist;
+                    bestBone = gHitSpheres[k].a;
                     break;
                 }
             }

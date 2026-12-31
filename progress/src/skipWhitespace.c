@@ -1,4 +1,4 @@
-s32 func_80045EE8(void *);
+s32 isSeparatorChar(void *);
 void skipToTerminator(void *);
 
 /* Skips one space at the cursor, or a whole comment line; returns 1 if it advanced past a character. */ s32 skipWhitespace(void *parser) {
@@ -12,7 +12,7 @@ void skipToTerminator(void *);
         skipToTerminator(parser);
         ch = **(u8 **)((s8 *)parser + 0x50);
     }
-    if (func_80045EE8(parser) & 0xFF) {
+    if (isSeparatorChar(parser) & 0xFF) {
         if (**(u8 **)((s8 *)parser + 0x50) == 0xA) {
             *(s32 *)((s8 *)parser + 0x54) += 1;
         }

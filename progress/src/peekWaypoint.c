@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *peekWaypoint(void *arg0) {
-    s32 temp_v0;
+/* Returns the entry after the last waypoint (16-byte entries at 0x2C4, count at 0x6F4), or NULL when the count is zero. */ void *peekWaypoint(void *actor) {
+    s32 waypointCount;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x6F4);
-    if (temp_v0 == 0) {
+    waypointCount = M2C_FIELD(actor, s32 *, 0x6F4);
+    if (waypointCount == 0) {
         return NULL;
     }
-    return arg0 + ((temp_v0 * 0x10) + 0x2C4);
+    return actor + ((waypointCount * 0x10) + 0x2C4);
 }

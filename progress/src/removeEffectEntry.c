@@ -18,6 +18,6 @@ typedef s32 M2C_UNK32;
 M2C_UNK nodeListRemove(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK gEffectList;
 
-void removeEffectEntry(s32 arg0) {
-    nodeListRemove(&gEffectList, arg0);
+/* Unlinks an effect from the global effect list. */ void removeEffectEntry(s32 effect) {
+    nodeListRemove(&gEffectList, effect);
 }

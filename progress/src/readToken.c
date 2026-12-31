@@ -6,10 +6,10 @@ typedef struct {
     s32 line;
 } Parser;
 
-u8 func_80045F10(Parser *);
-u8 func_80045F38(Parser *);
+u8 isDelimiterChar(Parser *);
+u8 isTextParserAtEnd(Parser *);
 u8 atTerminator(Parser *);
-u8 func_80045EE8(Parser *);
+u8 isSeparatorChar(Parser *);
 u8 skipWhitespace(Parser *);
 
 /* Reads the next token (a bare word or a quoted string, or a single delimiter) from the parser into buf, NUL-terminated and at most parser->max characters. Counts newlines into parser->line. Returns 1 if a token was read, 0 at end of input or when it is too long. */ s32 readToken(Parser *parser, u8 *buf) {
@@ -20,13 +20,13 @@ u8 skipWhitespace(Parser *);
 
     while (skipWhitespace(parser)) {
     }
-    if (func_80045F10(parser)) {
+    if (isDelimiterChar(parser)) {
         isDelim = 1;
     }
-    if (func_80045F38(parser)) {
+    if (isTextParserAtEnd(parser)) {
         inQuote = 1;
         parser->cur++;
-        if (func_80045F38(parser)) {
+        if (isTextParserAtEnd(parser)) {
             parser->cur++;
             *writePtr = 0;
             return 1;
@@ -47,16 +47,16 @@ u8 skipWhitespace(Parser *);
             break;
         }
         if (inQuote) {
-            if (func_80045F38(parser)) {
+            if (isTextParserAtEnd(parser)) {
                 parser->cur++;
                 break;
             }
         } else {
-            if (func_80045EE8(parser)) {
+            if (isSeparatorChar(parser)) {
                 *writePtr = 0;
                 return 1;
             }
-            if (func_80045F10(parser)) {
+            if (isDelimiterChar(parser)) {
                 *writePtr = 0;
                 return 1;
             }

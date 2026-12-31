@@ -6,7 +6,7 @@ typedef struct {
     s16 *count;
 } MenuItem;
 
-void func_80005448(void);
+void clearCachedRenderRefs(void);
 void applyMaterialState(char *, s32);
 void setFont(s32);
 void setTextStateAndScissor(void);
@@ -44,7 +44,7 @@ void drawMenuItem(MenuItem *arg0, f32 arg1, f32 arg2, u8 arg3, f32 arg4) {
     drawText(getTextById(*obj->label));
     setTextPos(arg1 + 160.0f, (arg2 + (f32)obj->yOff) - 4.0f);
     drawText(getTextById((*obj->count > 0) ? D_8008A1E8 : D_8008A280));
-    func_80005448();
+    clearCachedRenderRefs();
     gHudAlpha = (u8)(arg4 * 255.0f);
     applyMaterialState(gHudMaterial, 1);
     drawTableTexture(D_80089970, 0, (s32)(arg1 + 125.0f), (s32)(arg2 - 4.0f), 0xF, 6, 0xFF, 0xFF, 0xFF, (s32)(arg4 * 255.0f));

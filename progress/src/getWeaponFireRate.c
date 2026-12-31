@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getWeaponFireRate(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x54);
+/* Returns the fire-rate word at offset 0x54 of a weapon record; used by consumeWeaponShot. */ s32 getWeaponFireRate(void *weapon) {
+    return M2C_FIELD(weapon, s32 *, 0x54);
 }

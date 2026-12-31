@@ -43,6 +43,6 @@ extern f32 m2c_fbits;
 
 M2C_UNK guRandom();                            /* extern */
 
-void advanceRandom(void) {
+/* Advances the random number generator state without using the result. */ void advanceRandom(void) {
     guRandom();
 }

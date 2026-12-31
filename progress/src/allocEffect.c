@@ -30,7 +30,7 @@ typedef struct {
     s32 params[6];
 } EffectNode;
 
-void *popFreeNode();                              /* extern */
+void *popFreeEffectNode();                              /* extern */
 extern char gRenderState[];
 
 /* Takes a free effect node and pushes it onto the active list for kind (list heads are
@@ -40,7 +40,7 @@ EffectNode *allocEffect(s32 kind) {
     EffectNode *node;
     s32 headOffset;
 
-    node = popFreeNode();
+    node = popFreeEffectNode();
     if (node != NULL) {
         headOffset = kind * 8;
         node->next = *(void **)(gRenderState + 0x3503C + headOffset);

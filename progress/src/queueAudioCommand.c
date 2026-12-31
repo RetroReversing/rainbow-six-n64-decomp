@@ -1,0 +1,45 @@
+/* identical to func_8002BE98 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_8000FB30 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_8016AF74 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80161D34 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_8019C008 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_8008766C in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_800CE7E8 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_8005BD58 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80064F38 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80012A58 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80097B68 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80033EC8 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80063E8C in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_800FBC48 in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80186EE8 in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80087B58 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_8007D8B8 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80096318 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80065B68 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK ringBufferPush(s8 *);                        /* extern */
+
+/* Queues an audio command (type 1) carrying the given id for the audio ring buffer. */ void queueAudioCommand(s32 soundId) {
+    struct {
+        s8 f10;
+        s32 f14;
+    } __repair_frame;
+
+    __repair_frame.f10 = 1;
+    __repair_frame.f14 = soundId;
+    ringBufferPush(&__repair_frame);
+}

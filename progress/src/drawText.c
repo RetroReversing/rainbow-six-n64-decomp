@@ -67,7 +67,7 @@ extern Font *gTextFont;
 extern Color D_8007E4B4[];
 extern Gfx *gGfxPtr;
 
-void drawText(u8 *arg0) {
+/* Draws a string with the current text font: handles ^ codes for newline, alignment, tabs and color changes, and emits one textured quad per visible glyph. */ void drawText(u8 *arg0) {
     u8 *data;
     Glyph *g;
     f32 ox;

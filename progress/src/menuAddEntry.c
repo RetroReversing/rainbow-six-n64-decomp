@@ -1,8 +1,8 @@
-extern void *gGlobalNameList[];
-extern void func_800463B0(void);
+extern void *gMenuEntryLists[];
+extern void menuEntryFree(void);
 
 void *slabAlloc(s32, void *);
-s32 nodeListPush(void *, void *);
+s32 nodeListPushFront(void *, void *);
 s32 strCompare(s32, s32);
 char *strcpy(char *, char *);
 
@@ -10,8 +10,8 @@ char *strcpy(char *, char *);
     char *node;
     void **cur;
 
-    cur = (void **)gGlobalNameList[listIndex];
-    node = slabAlloc(0x28, func_800463B0);
+    cur = (void **)gMenuEntryLists[listIndex];
+    node = slabAlloc(0x28, menuEntryFree);
     strcpy(node, name);
     *(s32 *)(node + 0x20) = listIndex;
     *(s32 *)(node + 0x24) = value;
@@ -21,5 +21,5 @@ char *strcpy(char *, char *);
             cur = (void **)cur[1];
         } while (cur != NULL);
     }
-    nodeListPush(&gGlobalNameList[listIndex], node);
+    nodeListPushFront(&gMenuEntryLists[listIndex], node);
 }

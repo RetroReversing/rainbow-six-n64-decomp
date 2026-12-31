@@ -14,7 +14,7 @@ typedef struct {
 s32 isNonPlayerActorIdle(void *);
 f32 vec3fDistance(void *, void *);
 s32 isActorAction(void *, s32);
-void func_80034500(void *);
+void restartActorAlert(void *);
 void assignSquadRoute(s32);
 
 extern s32 gActorCount;
@@ -37,7 +37,7 @@ void updateSquadLeaderScan(Obj *leader) {
                     Obj *hit = gActorList[i];
                     best = hit->id;
                     if (hit->m764 != 0) {
-                        func_80034500(hit);
+                        restartActorAlert(hit);
                     }
                 }
             }

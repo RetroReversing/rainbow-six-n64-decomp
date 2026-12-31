@@ -1,4 +1,4 @@
-extern s32 func_8002DAB8(void *);
+extern s32 isNeutralTeamActor(void *);
 extern void pushHistoryIfMoved(void *);
 extern f32 sqrtf(f32);
 
@@ -24,7 +24,7 @@ typedef struct {
     f32 dy;
     s32 idx;
 
-    if (func_8002DAB8(actor) != 0) {
+    if (isNeutralTeamActor(actor) != 0) {
         return 0;
     }
     pushHistoryIfMoved(actor);

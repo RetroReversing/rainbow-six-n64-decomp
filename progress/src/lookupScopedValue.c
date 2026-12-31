@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 s32 strCompare(void *, s32);                     /* extern */
 M2C_UNK strlen();                                   /* extern */
-extern void *gGlobalNameList;
+extern void *gMenuEntryLists;
 extern void *gScopedNameList;
 
 /* Looks up a named entry: the global list is searched by name, then the scoped list by name and key.
@@ -28,7 +28,7 @@ s32 lookupScopedValue(s32 name, s32 key) {
     void *entry;
 
     ((s32 (*)())strlen)();
-    node = gGlobalNameList;
+    node = gMenuEntryLists;
     if (node != NULL) {
 loop_1:
         entry = M2C_FIELD(node, M2C_UNK **, 0);

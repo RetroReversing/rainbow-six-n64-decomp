@@ -3,7 +3,7 @@ extern int gTaskList;
 extern int gTaskCount;
 extern int gMainTask;
 s32 spawnTask();
-s32 func_8001D830();
+s32 saveTaskStackBase();
 s32 func_8001D904();
 extern char gRenderState[];
 
@@ -11,6 +11,6 @@ extern char gRenderState[];
     gTaskList = 0;
     gTaskCount = 0;
     gMainTask = spawnTask(0x100, prio, entry, 0, stackWords);
-    func_8001D830();
+    saveTaskStackBase();
     func_8001D904(gTaskList);
 }

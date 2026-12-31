@@ -29,8 +29,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065EC0(M2C_UNK);                     /* extern */
+M2C_UNK queueAudioValueCommand(M2C_UNK);                     /* extern */
 
-void osAfterPreNMI(void) {
-    func_80065EC0(0);
+/* Post-NMI-reset hook: queues audio value 0 so the audio queue is reset. */ void osAfterPreNMI(void) {
+    queueAudioValueCommand(0);
 }

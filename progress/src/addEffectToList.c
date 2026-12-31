@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK nodeListPush(M2C_UNK *, void *);           /* extern */
+M2C_UNK nodeListPushFront(M2C_UNK *, void *);           /* extern */
 f32 getCurrentTimeSec();                                /* extern */
 extern M2C_UNK gEffectList;
 
 /* Stamps the effect with the current time at +8, then pushes it onto gEffectList. */ void addEffectToList(void *effect) {
     M2C_FIELD(effect, f32 *, 8) = getCurrentTimeSec();
-    nodeListPush(&gEffectList, effect);
+    nodeListPushFront(&gEffectList, effect);
 }

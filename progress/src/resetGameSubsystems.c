@@ -65,15 +65,15 @@ extern s32 drawHudFrame;
 void initNodePool(s32);
 void resetItemTable(s32);
 void resetWorldSlots(void);
-void func_80012F60(void);
-void func_800146C0(s32);
+void clearRenderSlotHeads(void);
+void freeHeapBlockIfSet(s32);
 void removeCallbackNode(s32, void *, s32);
 void buildNodeFreeList(void);
 void nodeListRemove(void *, s32);
 void releaseCallbackSlot(void *, s32);
 void heapFree(s32);
 void heapScan(s32);
-void func_80021EDC(void);
+void busyWaitShort(void);
 void releaseTexture(s32);
 void activateLevel(void);
 void freeObjTextures(void *);
@@ -87,7 +87,7 @@ void resetHudViews(void);
     }
     D_800E6018 = 0;
     gCamViewCount = 0;
-    func_80012F60();
+    clearRenderSlotHeads();
     activateLevel();
     initNodePool(0);
     resetItemTable(0);
@@ -108,9 +108,9 @@ void resetHudViews(void);
     removeCallbackNode(D_800C1BEC, &drawLevelFrame, 0);
     removeCallbackNode(D_800C1BEC, &updateDebugMenu, 0);
     removeCallbackNode(D_800C1BEC, &updateTargetReticle, 0);
-    func_800146C0(D_800C1BEC);
+    freeHeapBlockIfSet(D_800C1BEC);
     removeCallbackNode(D_800EACB0, &drawHudFrame, 0);
-    func_800146C0(D_800EACB0);
+    freeHeapBlockIfSet(D_800EACB0);
     resetHudViews();
     buildNodeFreeList();
     releaseTexture(D_8008948C);
@@ -163,6 +163,6 @@ void resetHudViews(void);
     D_800C40D8 = gFilesOpen;
     heapScan(9);
     if (D_800EAC30 != D_800C1BF0) {
-        func_80021EDC();
+        busyWaitShort();
     }
 }

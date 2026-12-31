@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 getObjRating(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x5C);
+/* Returns the rating byte at offset 0x5C of an object, which actorCanChase and fireWeapon read. */ u8 getObjRating(void *obj) {
+    return M2C_FIELD(obj, u8 *, 0x5C);
 }

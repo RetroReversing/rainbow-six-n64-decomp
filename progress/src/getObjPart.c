@@ -1,16 +1,16 @@
-void *getObjPart(void *arg0, s16 arg1) {
-    void *var_v0;
-    void *var_v1;
-    s16 key;
+/* Walks the object's part list (head at +0x78, next at +0x68) and returns the part whose id at +0x2E matches partId, or NULL. */ void *getObjPart(void *obj, s16 partId) {
+    void *found;
+    void *part;
+    s16 wantedId;
 
-    key = arg1;
-    var_v1 = *(void **)((s8 *)arg0 + 0x78);
-    var_v0 = NULL;
-    while (var_v1 != NULL) {
-        if (*(s16 *)((s8 *)var_v1 + 0x2E) == key) {
-            return var_v1;
+    wantedId = partId;
+    part = *(void **)((s8 *)obj + 0x78);
+    found = NULL;
+    while (part != NULL) {
+        if (*(s16 *)((s8 *)part + 0x2E) == wantedId) {
+            return part;
         }
-        var_v1 = *(void **)((s8 *)var_v1 + 0x68);
+        part = *(void **)((s8 *)part + 0x68);
     }
-    return var_v0;
+    return found;
 }

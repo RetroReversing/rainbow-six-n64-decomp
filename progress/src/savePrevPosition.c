@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void savePrevPosition(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_FIELD(arg0, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x10) = (f32) M2C_FIELD(arg0, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) M2C_FIELD(arg0, f32 *, 8);
+/* Saves the current position (offsets 0x0-0x8) into the previous-position fields (0xC-0x14). */ void savePrevPosition(void *actor) {
+    M2C_FIELD(actor, f32 *, 0xC) = (f32) M2C_FIELD(actor, f32 *, 0);
+    M2C_FIELD(actor, f32 *, 0x10) = (f32) M2C_FIELD(actor, f32 *, 4);
+    M2C_FIELD(actor, f32 *, 0x14) = (f32) M2C_FIELD(actor, f32 *, 8);
 }

@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getSlotActorIndex(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x74);
+/* Returns the actor index stored in a slot record at offset 0x74. */ s32 getSlotActorIndex(void *slot) {
+    return M2C_FIELD(slot, s32 *, 0x74);
 }

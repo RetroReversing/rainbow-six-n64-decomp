@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK layoutWidgetChain();                            /* extern */
 
-void objSetActiveChild(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
+/* Makes child the selected entry of a widget chain (offset 0x2C) and re-lays out the chain. */ void objSetActiveChild(void *widget, s32 child) {
+    M2C_FIELD(widget, s32 *, 0x2C) = child;
     layoutWidgetChain();
 }

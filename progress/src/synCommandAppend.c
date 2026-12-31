@@ -6,12 +6,12 @@
 /* identical to func_800F1CF0 in WIN BACK (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alSynCommandAppend in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Command handler: when cmd == 2, appends val to the list at synth+0x1C and bumps the count at synth+0x14. */
-int synCommandAppend(char *synth, int cmd, int val) {
-    char *items = *(char **)(synth + 0x1C);
-    if (cmd == 2) {
+int synCommandAppend(char *synth, int command, int value) {
+    char *list = *(char **)(synth + 0x1C);
+    if (command == 2) {
         int count = *(int *)(synth + 0x14);
         *(int *)(synth + 0x14) = count + 1;
-        ((int *)items)[count] = val;
+        ((int *)list)[count] = value;
     }
     return 0;
 }

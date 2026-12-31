@@ -19,7 +19,7 @@ typedef struct Seg16 {
     s16 y1;
 } Seg16;
 
-s32 nodeListPush(void **arg0, Seg16 *arg1);
+s32 nodeListPushFront(void **arg0, Seg16 *arg1);
 u8 segmentsMayIntersect(Seg16 *arg0, Seg16 *arg1);
 
 /* Clears the node list, then pushes every segment in one map region that
@@ -48,7 +48,7 @@ void collectRegionCrossings(void **outList, Vec2f *from, Vec2f *to, RegionIndex 
     entry += 2;
     for (i = 0; i < segCount; i++, entry += 8) {
         if (segmentsMayIntersect(&query, (Seg16 *)entry)) {
-            nodeListPush(outList, (Seg16 *)entry);
+            nodeListPushFront(outList, (Seg16 *)entry);
         }
     }
 }

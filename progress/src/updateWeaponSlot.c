@@ -16,10 +16,10 @@ typedef struct {
     s32 curSlot;
 } Actor;
 
-void func_8000DB94(void *);
-void func_800333EC(void *);
+void queueWeaponSlotEvent(void *);
+void startObjPart2FireAnim(void *);
 void runWeaponSlotAction(void *, void *, s32);
-u8 func_80039DA4(void *);
+u8 getWeaponObjState(void *);
 s32 isWeaponReady(void *);
 void fireWeapon(void *, void *, void *, void *);
 
@@ -42,7 +42,7 @@ void updateWeaponSlot(Actor *actor, s32 triggerHeld) {
             runWeaponSlotAction(actor, slot->obj, 1);
             break;
         }
-        if (func_80039DA4(slot->obj) == 2) {
+        if (getWeaponObjState(slot->obj) == 2) {
             if (slot->active != 0) {
                 if (actor->unk764 == 0) {
                     slot->active = 0;
@@ -51,7 +51,7 @@ void updateWeaponSlot(Actor *actor, s32 triggerHeld) {
             }
             slot->active = 1;
         }
-        func_800333EC(actor);
+        startObjPart2FireAnim(actor);
         fireWeapon(slot->obj, actor, actor->pos714, actor);
         break;
     case 10:
@@ -73,7 +73,7 @@ void updateWeaponSlot(Actor *actor, s32 triggerHeld) {
             break;
         }
         slot->active = 1;
-        func_800333EC(actor);
+        startObjPart2FireAnim(actor);
         fireWeapon(slot->obj, actor, actor->pos714, actor);
         break;
     case 1:
@@ -107,7 +107,7 @@ void updateWeaponSlot(Actor *actor, s32 triggerHeld) {
             break;
         }
         slot->active = 1;
-        func_8000DB94(actor);
+        queueWeaponSlotEvent(actor);
         break;
     case 2:
     case 3:

@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 getSlotBestValue(void *arg0) {
-    return M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x52) + arg0), u8 *, 0x41);
+/* Returns the byte at offset 0x41 of the table selected by the index byte stored at slot+0x52. */ u8 getSlotBestValue(void *slot) {
+    return M2C_FIELD((M2C_FIELD(slot, u8 *, 0x52) + slot), u8 *, 0x41);
 }

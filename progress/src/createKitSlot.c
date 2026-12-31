@@ -1,8 +1,8 @@
-extern s32 func_8004232C;
+extern s32 invokeSlabCallback;
 extern s32 releaseKitSlotTexture;
 extern s32 drawKitSlot;
 void *createEffectTimer(void);
-void func_800425E8(void *, s16);
+void resetAnimTween(void *, s16);
 s32 acquireTexture(s32);
 void skipKitSlotEntries(void *, s32);
 void *slabAlloc(s32, void *);
@@ -27,14 +27,14 @@ typedef struct {
     Obj *slot;
     u16 *ownCoords;
 
-    slot = slabAlloc(0x30, &func_8004232C);
+    slot = slabAlloc(0x30, &invokeSlabCallback);
     slot->f0 = &releaseKitSlotTexture;
     slot->f4 = &drawKitSlot;
     slot->fC = createEffectTimer();
     slot->f10 = 0;
     slot->f14 = 0;
     slot->f18 = 0;
-    func_800425E8(slot, 0);
+    resetAnimTween(slot, 0);
     slot->f24 = textureId;
     slot->f28 = acquireTexture(textureId);
     skipKitSlotEntries(slot, 0);

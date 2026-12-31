@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK playSound(M2C_UNK);                     /* extern */
 M2C_UNK hideDeleteDialog();                            /* extern */
 
-void cancelDeleteDialog(void) {
+/* Closes the delete-confirmation dialog without deleting anything, playing the cancel sound. */ void cancelDeleteDialog(void) {
     hideDeleteDialog();
     playSound(0x85);
 }

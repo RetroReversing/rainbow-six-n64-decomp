@@ -18,7 +18,7 @@ void resetActorAlertState(Actor *);
 s32 stepActorAction(Actor *, s32, s32);
 s32 isObjectiveTargetDone(void);
 s32 findNearbyEntity(Actor *);
-s32 func_8003BDC4(Actor *);
+s32 isActorSubObjFlagSet(Actor *);
 s32 findEntryNearActor(Actor *);
 extern Global7E6A0 *gCurLevel;
 
@@ -39,7 +39,7 @@ extern Global7E6A0 *gCurLevel;
         stepActorAction(actor, 1, 0);
         return 1;
     }
-    if (func_8003BDC4(actor) != 0) {
+    if (isActorSubObjFlagSet(actor) != 0) {
         actor->unk2C4 = 1;
         resetActorAlertState(actor);
         stepActorAction(actor, 1, 0);

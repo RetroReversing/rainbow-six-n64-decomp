@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002DAB8(void *); /* matched callee */
+s32 isNeutralTeamActor(void *); /* matched callee */
 M2C_UNK maybeQueueWeaponSoundEvent(void *);                      /* extern */
 M2C_UNK setActorAction(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK cycleWeaponSlot(void *);                      /* extern */
@@ -30,7 +30,7 @@ s32 slotHasValue(M2C_UNK);                         /* extern */
             maybeQueueWeaponSoundEvent(actor);
             return;
         }
-        if (func_8002DAB8(actor) != 0) {
+        if (isNeutralTeamActor(actor) != 0) {
             setActorAction(actor, 0x17, 0);
             return;
         }

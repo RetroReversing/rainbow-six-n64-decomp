@@ -9,7 +9,7 @@ typedef struct {
 } Track;
 
 void animStepNextKey(Track *);
-void animStepPrevKey(Track *);
+void tickAnimCountdown(Track *);
 
 /* Moves the track's key index forward or back until the current sample value lies between the neighbouring keys. */ void animSyncKeyframe(Track *track) {
     f32 val = track->val;
@@ -17,6 +17,6 @@ void animStepPrevKey(Track *);
         animStepNextKey(track);
     }
     while (val < track->table[track->idx] && track->idx > 0) {
-        animStepPrevKey(track);
+        tickAnimCountdown(track);
     }
 }

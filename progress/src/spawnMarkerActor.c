@@ -29,7 +29,7 @@ void setObjPartTexture(Obj *, s32, void *);
 void setObjPartAnim(Obj *, s32, s32);
 void setObjPartWord3C(Obj *, s32, void *);
 void initItemMatrices(Data28 *, s32);
-void func_80004E2C(void);
+void noopMarkerUpdate(void);
 
 extern char D_80063820[];
 extern EntryA8 gActorEntries[];
@@ -42,7 +42,7 @@ Obj *spawnMarkerActor(s32 entryIdx, s32 altEntryIdx, s32 arg2) {
     Data28 data;
     Obj *obj;
 
-    obj = allocObject(0x104, func_80004E2C);
+    obj = allocObject(0x104, noopMarkerUpdate);
     obj->mCC = 5.0f;
     vec3fSet(obj->scale, 0.25f, 0.25f, 0.25f);
     setBoxMin(obj->bounds, -15.24f, -15.24f, 0.0f);

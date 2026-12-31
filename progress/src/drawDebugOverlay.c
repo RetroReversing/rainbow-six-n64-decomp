@@ -25,7 +25,7 @@ typedef struct {
 
 void setTextPos(f32, f32);
 void drawText(char *);
-void func_80024B80(void);
+void reserveDebugOverlayStack(void);
 s32 sprintf(char *, const char *, ...);
 
 extern s32 gCollisionEnabled;
@@ -80,6 +80,6 @@ void drawDebugOverlay(void) {
         if (gDebugPad->button & 0x200) {
             gCollisionEnabled ^= 1;
         }
-        func_80024B80();
+        reserveDebugOverlayStack();
     }
 }

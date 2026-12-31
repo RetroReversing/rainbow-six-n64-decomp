@@ -1,16 +1,16 @@
-s32 memberHasState4Slot(void *arg0) {
-    s32 i;
-    u8 *p;
+/* Returns 1 if any of the team's four 0xC-byte member records has state byte 4 at +0x8EC, else 0. */ s32 memberHasState4Slot(void *team) {
+    s32 index;
+    u8 *member;
 
-    p = (u8 *)arg0;
-    i = 0;
+    member = (u8 *)team;
+    index = 0;
     do {
-        if (*(u8 *)(p + 0x8EC) != 4) {
-            i++;
-            p += 0xC;
+        if (*(u8 *)(member + 0x8EC) != 4) {
+            index++;
+            member += 0xC;
         } else {
             return 1;
         }
-    } while (i < 4);
+    } while (index < 4);
     return 0;
 }

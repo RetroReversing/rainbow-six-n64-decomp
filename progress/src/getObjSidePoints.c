@@ -15,7 +15,7 @@ typedef struct {
     Vec3f pos;
 } Obj;
 
-void Vec3f_Add(Vec3f *, Vec3f *, Vec3f *);
+void vec3Add(Vec3f *, Vec3f *, Vec3f *);
 void vec3fCopy(Vec3f *, Vec3f *);
 void vec3fScale(Vec3f *, f32);
 
@@ -34,6 +34,6 @@ void getObjSidePoints(Obj *obj, s16 *fromId, Vec3f *outA, Vec3f *outB, f32 radiu
     }
     vec3fScale(&a, radius);
     vec3fScale(&b, radius);
-    Vec3f_Add(outA, &obj->pos, &a);
-    Vec3f_Add(outB, &obj->pos, &b);
+    vec3Add(outA, &obj->pos, &a);
+    vec3Add(outB, &obj->pos, &b);
 }

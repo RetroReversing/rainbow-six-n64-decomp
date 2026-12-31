@@ -43,6 +43,6 @@ extern f32 m2c_fbits;
 
 M2C_UNK updateBounceMotion();                            /* extern */
 
-void updateAimLaserMotion(void) {
+/* Per-frame step for the aim laser: forwards to updateBounceMotion. */ void updateAimLaserMotion(void) {
     updateBounceMotion();
 }

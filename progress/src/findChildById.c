@@ -1,14 +1,15 @@
-void *findChildById(void *arg0, s32 arg1) {
-    void *var_v1;
+/* Walks the circular child list of a widget (first child at +0x24, next sibling at +0x3C) and returns the child whose id at +0x28 matches, or NULL. */
+void *findChildById(void *parent, s32 childId) {
+    void *child;
 
-    var_v1 = *(void **)((u8 *)arg0 + 0x24);
-    if (var_v1 != NULL) {
+    child = *(void **)((u8 *)parent + 0x24);
+    if (child != NULL) {
         do {
-            if (*(s32 *)((u8 *)var_v1 + 0x28) == arg1) {
-                return var_v1;
+            if (*(s32 *)((u8 *)child + 0x28) == childId) {
+                return child;
             }
-            var_v1 = *(void **)((u8 *)var_v1 + 0x3C);
-        } while (var_v1 != *(void **)((u8 *)arg0 + 0x24));
+            child = *(void **)((u8 *)child + 0x3C);
+        } while (child != *(void **)((u8 *)parent + 0x24));
     }
     return NULL;
 }

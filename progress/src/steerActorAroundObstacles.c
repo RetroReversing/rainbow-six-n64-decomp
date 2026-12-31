@@ -36,7 +36,7 @@ s32 getActorVar(Actor *, s16);
 s32 isLineClear(f32 *, f32 *, s32);
 void setActorAction(Actor *, s32, s32);
 s32 isActorAction(Actor *, s32);
-void func_80034560(Actor *);
+void restartActorAlertLong(Actor *);
 void beginActorMove(Actor *, void *);
 f32 getActorFloorHeight(Actor *);
 
@@ -164,7 +164,7 @@ void steerActorAroundObstacles(Actor *actor, Vec3f *goal, s32 mode) {
 
     if (actor->f764 != 0) {
         if (actor->f2C4 == 1 || actor->f2C4 == 2) {
-            func_80034560(actor);
+            restartActorAlertLong(actor);
             actor->f928 = getActorFloorHeight(actor);
             actor->f93C = 0x10F005;
             return;

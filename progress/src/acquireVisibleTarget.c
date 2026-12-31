@@ -13,12 +13,12 @@ typedef struct {
 } Obj;
 
 void memSet(void *, s32, s32);
-s32 func_8002DAB8(Obj *);
+s32 isNeutralTeamActor(Obj *);
 void setActorAction(Obj *, s32, s32);
 s32 isActorAction(Obj *, s32);
 void setActorChaseTarget(Obj *, void *);
 s32 canActorSeeTarget(Obj *, void *);
-void func_80039000(void);
+void syncCheatDoneFlag(void);
 s32 isActorIdle(Obj *);
 
 extern s32 gActorAiEnabled;
@@ -71,8 +71,8 @@ void acquireVisibleTarget(Obj *actor) {
         }
     }
     if (count != 0) {
-        if (func_8002DAB8(obj) != 0) {
-            func_80039000();
+        if (isNeutralTeamActor(obj) != 0) {
+            syncCheatDoneFlag();
         }
         if (isActorAction(obj, 0x14) != 0) {
             setActorAction(obj, 0x25, 0);

@@ -6,7 +6,7 @@ typedef struct {
     u8 f2D;
 } Obj;
 
-extern void func_80005448(void);
+extern void clearCachedRenderRefs(void);
 extern void drawTexEntry(s32, f32, f32, f32, f32);
 extern void applyMaterialState(void *, s32);
 extern f32 getAnimRampFraction(f32 *, f32, f32);
@@ -52,7 +52,7 @@ extern f64 D_8008EC08;
         drawRectHorizontalGradient(leftX, topY, midX - leftX, panelH, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0xC0);
         drawRectHorizontalGradient(midX, topY, 0x3C, panelH, 5, 8, 0x1F, 0xC0, 5, 8, 0x1F, 0);
     }
-    func_80005448();
+    clearCachedRenderRefs();
     gHudAlpha = (u8)(alpha * 255.0f);
     applyMaterialState(gHudMaterial, 1);
     drawTexEntry(D_80089950 + 2, leftX, gPanelTopY, 1.0f, 1.0f);

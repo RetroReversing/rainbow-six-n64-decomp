@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void vec3fScale(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) (M2C_FIELD(arg0, f32 *, 0) * arg1);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) (M2C_FIELD(arg0, f32 *, 4) * arg1);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 8) * arg1);
+/* Scales the three f32 components of a vector in place by scale. */ void vec3fScale(void *vec, f32 scale) {
+    M2C_FIELD(vec, f32 *, 0) = (f32) (M2C_FIELD(vec, f32 *, 0) * scale);
+    M2C_FIELD(vec, f32 *, 4) = (f32) (M2C_FIELD(vec, f32 *, 4) * scale);
+    M2C_FIELD(vec, f32 *, 8) = (f32) (M2C_FIELD(vec, f32 *, 8) * scale);
 }

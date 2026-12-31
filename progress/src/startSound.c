@@ -1,7 +1,7 @@
 extern u8 gRenderState[];
 s32 randomUpTo(s32);
-void *func_80065DC0(void *);
-void func_80065FE4(s32);
+void *latchActiveVoice(void *);
+void setPendingSoundBank(s32);
 s32 playBankVoice(s32, s32, s32, s32, s32);
 s32 setOwnerVoiceValue(s32, f32);
 
@@ -27,8 +27,8 @@ s32 startSound(s32 soundId, s32 volume, s32 pan) {
     voice = 0;
     if (index < *(s32 *)(gRenderState + 0x2F984 + bankOffset)) {
         if (bank != 0) {
-            func_80065DC0(*(void **)(gRenderState + 0x2F97C + bankOffset));
-            func_80065FE4(*(s32 *)(gRenderState + 0x2F980 + bankOffset));
+            latchActiveVoice(*(void **)(gRenderState + 0x2F97C + bankOffset));
+            setPendingSoundBank(*(s32 *)(gRenderState + 0x2F980 + bankOffset));
         }
         if (!(vol < 0x100)) {
             vol = 0xFF;

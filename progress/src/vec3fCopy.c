@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void vec3fCopy(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+/* Copies a 3-component float vector (x, y, z) from src to dst. */ void vec3fCopy(void *dst, void *src) {
+    M2C_FIELD(dst, f32 *, 0) = (f32) M2C_FIELD(src, f32 *, 0);
+    M2C_FIELD(dst, f32 *, 4) = (f32) M2C_FIELD(src, f32 *, 4);
+    M2C_FIELD(dst, f32 *, 8) = (f32) M2C_FIELD(src, f32 *, 8);
 }

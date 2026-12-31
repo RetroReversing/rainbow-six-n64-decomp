@@ -18,9 +18,9 @@
 /* identical to proutSprintf in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to proutSprintf in All-Star Baseball 20 (local match library) (matched), with its names changed by decompdecomp */
 volatile char memcpy();
-s32 proutSprintf(s32 arg0, s32 arg1, s32 arg2)
+/* sprintf output helper: copies the chunk through memcpy and returns the advanced output pointer (dst + count). */ s32 proutSprintf(s32 dst, s32 src, s32 count)
 {
   memcpy();
-  return arg0 + arg2;
+  return dst + count;
 }
 

@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void popListHead(void *arg0) {
-    void *temp_v0;
+/* Removes the first node from a list (head at +0x54, next link at +0x24), clears the node's owner at +0x20, and decrements the list count at +0x1C. */ void popListHead(void *list) {
+    void *node;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x54), M2C_UNK **, 0x24);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x54) = temp_v0;
-        M2C_FIELD(temp_v0, s32 *, 0x20) = 0;
-        M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - 1);
+    node = M2C_FIELD(M2C_FIELD(list, M2C_UNK **, 0x54), M2C_UNK **, 0x24);
+    if (node != NULL) {
+        M2C_FIELD(list, M2C_UNK **, 0x54) = node;
+        M2C_FIELD(node, s32 *, 0x20) = 0;
+        M2C_FIELD(list, s32 *, 0x1C) = (s32) (M2C_FIELD(list, s32 *, 0x1C) - 1);
     }
 }

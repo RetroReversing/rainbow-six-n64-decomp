@@ -7,7 +7,7 @@ typedef struct {
 
 void setFont(s32);
 void setTextPos(f32, f32);
-void spriteSetScale(f32, f32);
+void setTextScale(f32, f32);
 void drawText(char *);
 s32 sprintf(char *, const char *, ...);
 extern s32 menuSelection;
@@ -36,7 +36,7 @@ extern int menuRepeatFrames;
     MenuItem *item;
 
     setFont(menuFont);
-    spriteSetScale(1.0f, 1.0f);
+    setTextScale(1.0f, 1.0f);
     count = 0;
     item = items;
     setTextPos(32.0f, 32.0f);

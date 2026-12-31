@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK layoutWidgetChain();                            /* extern */
 
-void setMaxLength(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x3A) = arg1;
+/* Sets the widget's entry limit (the count at +0x3A) and re-lays out its child chain. */ void setMaxLength(void *widget, s16 maxLength) {
+    M2C_FIELD(widget, s16 *, 0x3A) = maxLength;
     layoutWidgetChain();
 }

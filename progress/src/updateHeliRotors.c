@@ -58,11 +58,11 @@ void setRotationY(s32 *, f32);
 void setMatrixTranslation(s32 *, s32, s32, s32);
 f32 sinDeg(f32);
 f32 randomFloat(void);
-void func_8002375C(s32);
+void setLevelEntryFlag8000(s32);
 Particle *allocEffect(s32);
 void updateDebrisParticle(void);
 void drawTexEntryObj(void);
-void func_800090C0(void);
+void noopActorHook(void);
 
 extern u32 gObjAnimTick;
 extern s32 D_800894C8;
@@ -107,13 +107,13 @@ extern Heli *gHeli;
     if (obj->flags & 4) {
         obj->flags = (obj->flags & ~4) | 2;
         queueEffect(&obj->pos, gBounceEffectType, 0, 0x3D);
-        func_8002375C(2);
+        setLevelEntryFlag8000(2);
         p = allocEffect(3);
         if (p != NULL) {
             vec3fCopy(&p->pos, &obj->pos);
             p->fn1 = updateDebrisParticle;
             p->fn2 = drawTexEntryObj;
-            p->fn3 = func_800090C0;
+            p->fn3 = noopActorHook;
             p->type = 0x12;
             p->unk14 = D_800894C8;
             p->unk18 = 1.0f;

@@ -42,6 +42,6 @@ extern f32 m2c_fbits;
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK gContQueue;
 
-void __osSiRelAccess(void) {
+/* Releases the SI access lock by posting a message to the controller queue. */ void __osSiRelAccess(void) {
     osSendMesg(&gContQueue, 0, 0);
 }

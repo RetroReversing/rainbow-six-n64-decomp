@@ -9,7 +9,7 @@ struct TimerNode {
 };
 
 extern s8 gRenderState[];
-void func_80005218(TimerNode *node);
+void pushFreeEffectNode(TimerNode *node);
 
 /* Ticks every timer in the seven timer lists in gRenderState. Each timer counts down; on reaching zero its dtor runs and it is unlinked and freed. Otherwise its tick callback runs. */ void updateTimers(void) {
     s32 count;
@@ -45,7 +45,7 @@ void func_80005218(TimerNode *node);
                         *(TimerNode **)(gRenderState + 0x3503C + row) = node->next;
                     }
                     cur = node->next;
-                    func_80005218(node);
+                    pushFreeEffectNode(node);
                     node = cur;
                 } else {
                     if (node->tick != NULL) {

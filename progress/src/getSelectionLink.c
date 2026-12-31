@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getSelectionLink(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x2C);
+/* Returns the link pointer at offset 0x2C of the selected object, used to follow the selection chain. */ s32 getSelectionLink(void *selected) {
+    return M2C_FIELD(selected, s32 *, 0x2C);
 }

@@ -1,14 +1,15 @@
-typedef struct Node {
-    s32 a;
-    s32 b;
-    struct Node *next;
-} Node;
+typedef struct PoolBlock {
+    s32 unk0;
+    s32 unk4;
+    struct PoolBlock *next;
+} PoolBlock;
 
-extern Node *D_800E61F4;
-extern s32 heapNodeCount;
+extern PoolBlock *blockPoolFreeList;
+extern s32 blockPoolFreeCount;
 
-void blockPoolFree(Node *node) {
-    node->next = D_800E61F4;
-    D_800E61F4 = node;
-    heapNodeCount++;
+/* Returns a block to the front of the free block-pool list. */
+void blockPoolFree(PoolBlock *block) {
+    block->next = blockPoolFreeList;
+    blockPoolFreeList = block;
+    blockPoolFreeCount++;
 }

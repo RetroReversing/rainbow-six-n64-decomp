@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void orAnimFlags(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u16 *, 2) = (u16) (M2C_FIELD(arg0, u16 *, 2) | arg1);
+/* Sets the given bits in the animation's 16-bit flags field at offset 2. */ void orAnimFlags(void *anim, s32 flags) {
+    M2C_FIELD(anim, u16 *, 2) = (u16) (M2C_FIELD(anim, u16 *, 2) | flags);
 }

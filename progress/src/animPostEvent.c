@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void animPostEvent(void *arg0, M2C_UNK arg1) {
-    M2C_FIELD(arg0, u16 *, 2) = (u16) (M2C_FIELD(arg0, u16 *, 2) & ~arg1);
+/* Clears the given event bits in the animation's 16-bit flags field at offset 2. */ void animPostEvent(void *anim, M2C_UNK eventMask) {
+    M2C_FIELD(anim, u16 *, 2) = (u16) (M2C_FIELD(anim, u16 *, 2) & ~eventMask);
 }

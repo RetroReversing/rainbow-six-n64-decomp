@@ -43,10 +43,10 @@ typedef struct {
     u8 pad0[0x94];
 } MapObj;
 
-extern void Vec3f_Add(Vec3f *dst, Vec3f *a, Vec3f *b);
+extern void vec3Add(Vec3f *dst, Vec3f *a, Vec3f *b);
 extern f32 angleFromToXY(Vec3f *from, Vec3f *to);
-extern s32 mapObjGetFloorId(MapObj *e);
-extern void hudBuildFloorGeometry(MapObj *e, s32 floorId);
+extern s32 readMapObjFloorId(MapObj *e);
+extern void buildFloorMapGeometry(MapObj *e, s32 floorId);
 extern void mapObjSetPos(MapObj *e, s32 x, s32 y);
 extern void mapObjSetAngle(MapObj *e, f32 ang);
 
@@ -66,13 +66,13 @@ void hudUpdateMapObj(s32 slot) {
     s32 i;
     s32 floorId;
 
-    Vec3f_Add(&to, &gDebugObj[slot]->a, &gDebugObj[slot]->b);
-    Vec3f_Add(&from, (Vec3f *)gDebugObj[slot], &gDebugObj[slot]->c);
+    vec3Add(&to, &gDebugObj[slot]->a, &gDebugObj[slot]->b);
+    vec3Add(&from, (Vec3f *)gDebugObj[slot], &gDebugObj[slot]->c);
     heading = angleFromToXY(&from, &to);
     owner = gDebugObj[slot]->owner;
     if (owner->sub != NULL) {
         flags = owner->sub->flags;
-        if (flags != gHudCurFloor && flags != mapObjGetFloorId(&gHudMapObjs[slot])) {
+        if (flags != gHudCurFloor && flags != readMapObjFloorId(&gHudMapObjs[slot])) {
             floorId = 0;
             for (i = 0; i < gCurLevel->count; i++) {
                 if ((u16)owner->sub->flags & gCurLevel->entries[i].mask) {
@@ -81,7 +81,7 @@ void hudUpdateMapObj(s32 slot) {
                 }
             }
             if (floorId != 0) {
-                hudBuildFloorGeometry(&gHudMapObjs[slot], floorId);
+                buildFloorMapGeometry(&gHudMapObjs[slot], floorId);
                 gHudCurFloor = floorId;
             }
         }

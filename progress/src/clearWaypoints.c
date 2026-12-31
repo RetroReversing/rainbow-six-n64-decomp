@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void clearWaypoints(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x6F4) = 0;
+/* Clears the waypoint count of an actor's path (field at 0x6F4). */ void clearWaypoints(void *actor) {
+    M2C_FIELD(actor, s32 *, 0x6F4) = 0;
 }

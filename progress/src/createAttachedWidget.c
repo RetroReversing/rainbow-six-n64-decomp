@@ -1,23 +1,23 @@
 s32 createEffectTimer(void);
-void func_800425E8(void *, s16);
+void resetAnimTween(void *, s16);
 void nodeListAppend(void *, void *);
 void *getSelectionLink(s32);
 void *slabAlloc(s32, void *);
-extern void func_8004232C(void);
-extern void func_800437DC(void);
+extern void invokeSlabCallback(void);
+extern void emptyAttachedWidgetUpdate(void);
 extern void retargetAttachedWidget(void);
 
 /* Allocates a widget, finds the object with the given id and attaches the widget to it; linkOwnerFlag also copies the object's field 8 into owner */ void *createAttachedWidget(s32 id, void *owner, u8 linkOwnerFlag) {
     void *widget;
 
-    widget = slabAlloc(0x34, &func_8004232C);
-    *(void **)widget = &func_800437DC;
+    widget = slabAlloc(0x34, &invokeSlabCallback);
+    *(void **)widget = &emptyAttachedWidgetUpdate;
     *(void **)((u8 *)widget + 4) = &retargetAttachedWidget;
     *(s32 *)((u8 *)widget + 0xC) = createEffectTimer();
     *(s32 *)((u8 *)widget + 0x10) = 0;
     *(s32 *)((u8 *)widget + 0x14) = 0;
     *(s16 *)((u8 *)widget + 0x18) = 0;
-    func_800425E8(widget, 0);
+    resetAnimTween(widget, 0);
     *(s32 *)((u8 *)widget + 8) = 0;
     *(s32 *)((u8 *)widget + 0x24) = id;
     *(void **)((u8 *)widget + 0x28) = owner;

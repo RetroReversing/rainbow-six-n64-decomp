@@ -23,10 +23,10 @@ typedef struct {
     f32 f6FC;
 } Obj;
 
-void func_8002E00C(Obj *, s32);
+void setActorHearing(Obj *, s32);
 void clearWaypoints(Obj *);
 void *peekWaypoint(Obj *);
-void func_80037378(Obj *);
+void clearActorStateFields(Obj *);
 s32 replaceActorAction(Obj *, s32, s32);
 s32 tryBuildObstacleRoute(Obj *, Vec3f *);
 s32 steerActorToWaypoint(Obj *);
@@ -45,7 +45,7 @@ void updateActorPathState(Obj *actor) {
 
     switch (actor->state) {
     case 0:
-        func_8002E00C(actor, 0x64);
+        setActorHearing(actor, 0x64);
         actor->f6F8 = 14.0f;
         updatePartAnimByPhase(actor);
         target = actor->items[actor->idx].ptr;
@@ -68,7 +68,7 @@ void updateActorPathState(Obj *actor) {
         }
         actor->state = 1;
     case 1:
-        func_80037378(actor);
+        clearActorStateFields(actor);
         if (peekWaypoint(actor) != NULL) {
             if (actor->f110 == 0) {
                 actor->f6F8 = 14.0f;
@@ -85,7 +85,7 @@ void updateActorPathState(Obj *actor) {
         }
         actor->state = 2;
     case 2:
-        func_80037378(actor);
+        clearActorStateFields(actor);
         replaceActorAction(actor, 0x12, (s32)actor->f6FC);
         break;
     }

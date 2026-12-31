@@ -1,9 +1,9 @@
 s32 queueEffect(void *, s32, f32, s32);
 f32 randomCenteredFloat(void);
 void queueActorRumble(void *, s32, s32, s32);
-u8 func_80039DA4(void *);
+u8 getWeaponObjState(void *);
 u8 getObjRating(void *);
-s32 func_80039E30(void *);
+s32 getWeaponFlag78(void *);
 void consumeWeaponShot(void *);
 void fireHitscan(void *, f32 *, f32 *, void *);
 void spawnWeaponEffects(void *, void *);
@@ -32,12 +32,12 @@ extern u8 gRenderState[];
     muzzlePos[1] = *(f32 *)((u8 *)muzzle + 4);
     pelletCount = 1;
     muzzlePos[2] = (f32)((f64)*(f32 *)((u8 *)muzzle + 8) + D_8008B360);
-    if ((func_80039DA4(weapon) & 0xFF) == 2) {
+    if ((getWeaponObjState(weapon) & 0xFF) == 2) {
         pelletCount = 8;
     }
     queueActorRumble(shooter, 0x40, 5, 0);
     spread = 0.0f;
-    queueEffect(muzzle, *(s32 *)(gRenderState + 0x3294C), 0.0f, func_80039E30(weapon));
+    queueEffect(muzzle, *(s32 *)(gRenderState + 0x3294C), 0.0f, getWeaponFlag78(weapon));
     spawnWeaponEffects(shooter, weapon);
     consumeWeaponShot(weapon);
     if (D_80083F1C == 0) {

@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 extern void *gTextFont;
 
-void setTextPos(f32 arg0, f32 arg1) {
+/* Sets the text cursor x and y in the font state at gTextFont; x is stored at two offsets, 0x20 and 0x28. */ void setTextPos(f32 x, f32 y) {
     if (gTextFont != NULL) {
-        M2C_FIELD(gTextFont, f32 *, 0x20) = arg0;
-        M2C_FIELD(gTextFont, f32 *, 0x28) = arg0;
-        M2C_FIELD(gTextFont, f32 *, 0x24) = arg1;
+        M2C_FIELD(gTextFont, f32 *, 0x20) = x;
+        M2C_FIELD(gTextFont, f32 *, 0x28) = x;
+        M2C_FIELD(gTextFont, f32 *, 0x24) = y;
     }
 }

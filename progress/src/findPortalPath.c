@@ -34,7 +34,7 @@ typedef struct {
 } Actor;
 
 void nodeListRemove(Node **, void *);
-void nodeListPush(Node **, void *);
+void nodeListPushFront(Node **, void *);
 
 extern Level *gCurLevel;
 extern f64 portalMaxOffset;
@@ -92,8 +92,8 @@ s32 findPortalPath(Actor *actor, Node **pathPortals, Node **pathRooms, u8 *visit
                 continue;
             }
             if (nextRoom == target) {
-                nodeListPush(pathPortals, portal);
-                nodeListPush(pathRooms, room);
+                nodeListPushFront(pathPortals, portal);
+                nodeListPushFront(pathRooms, room);
                 while (nextPortals != NULL) {
                     nodeListRemove(&nextPortals, nextPortals->data);
                 }
@@ -102,8 +102,8 @@ s32 findPortalPath(Actor *actor, Node **pathPortals, Node **pathRooms, u8 *visit
                 }
                 return nextDepth;
             }
-            nodeListPush(&nextPortals, portal);
-            nodeListPush(&nextRooms, nextRoom);
+            nodeListPushFront(&nextPortals, portal);
+            nodeListPushFront(&nextRooms, nextRoom);
         }
     }
 
@@ -124,8 +124,8 @@ s32 findPortalPath(Actor *actor, Node **pathPortals, Node **pathRooms, u8 *visit
         if (nextRoom2 == targetRoom) {
             nextRoom2 = &gCurLevel->rooms[portal2->roomB];
         }
-        nodeListPush(pathPortals, portal2);
-        nodeListPush(pathRooms, nextRoom2);
+        nodeListPushFront(pathPortals, portal2);
+        nodeListPushFront(pathRooms, nextRoom2);
     }
 
     while (nextPortals != NULL) {

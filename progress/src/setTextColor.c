@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 extern void *gTextFont;
 
-void setTextColor(s8 arg0, s8 arg1, s8 arg2) {
+/* Sets the text colour bytes (+0x34..+0x36) of the current text font, if one is loaded. */ void setTextColor(s8 r, s8 g, s8 b) {
     if (gTextFont != NULL) {
-        M2C_FIELD(gTextFont, s8 *, 0x34) = arg0;
-        M2C_FIELD(gTextFont, s8 *, 0x35) = arg1;
-        M2C_FIELD(gTextFont, s8 *, 0x36) = arg2;
+        M2C_FIELD(gTextFont, s8 *, 0x34) = r;
+        M2C_FIELD(gTextFont, s8 *, 0x35) = g;
+        M2C_FIELD(gTextFont, s8 *, 0x36) = b;
     }
 }

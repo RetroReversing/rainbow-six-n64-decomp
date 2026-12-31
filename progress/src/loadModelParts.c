@@ -22,13 +22,13 @@ typedef struct ModelObj {
     s16 idx;
 } ModelObj;
 
-s32 func_80011BEC(ModelObj *);
-ModelObj *func_8001A598(void);
+s32 emptyModelPartHook(ModelObj *);
+ModelObj *allocModelObj(void);
 void freeNodeList(void **);
-void func_8001A62C(void **, ModelObj *);
+void animPushToChain(void **, ModelObj *);
 void initModelPart(ModelObj *, s16, s32, s16, void *, void *, void *);
 void pushHeapMode(s32);
-void func_8001E230(void);
+void popHeapMode(void);
 ModelPartTable *getTexTable(s32);
 
 /* Creates one model object per entry of the part table for id, fills each in with initModelPart,
@@ -47,11 +47,11 @@ void loadModelParts(void **list, ModelSlot *slots, s32 id) {
     freeNodeList(list);
     pushHeapMode(0x14);
     table = getTexTable(id);
-    func_8001E230();
+    popHeapMode();
     entry = table->entries;
     for (i = 0; i < table->count; i++) {
-        obj = func_8001A598();
-        func_8001A62C(list, obj);
+        obj = allocModelObj();
+        animPushToChain(list, obj);
         idx = entry->idx;
         type = entry->type;
         p1 = (u8 *)table + entry->off1;
@@ -69,7 +69,7 @@ void loadModelParts(void **list, ModelSlot *slots, s32 id) {
         }
         initModelPart(obj, type, table->base, entry->param, ptr, p1, p2);
         obj->idx = idx;
-        func_80011BEC(obj);
+        emptyModelPartHook(obj);
         entry++;
     }
 }

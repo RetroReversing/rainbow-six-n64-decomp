@@ -51,7 +51,7 @@ void ensureObjPart2Anim(Actor *);
 void resolveBlockedSightLine(Actor *);
 s32 actorHasSightLine(Actor *, Actor *, s32);
 s32 isActorBlockingPath(Actor *, Actor *);
-void func_80037378(Actor *);
+void clearActorStateFields(Actor *);
 void updateWeaponSlot(Actor *, s32);
 f32 sqrtf(f32);
 extern s32 gStatDifficulty;
@@ -192,7 +192,7 @@ to_state4:
         actor->state = 9;
         return 0;
     case 7:
-        func_80037378(actor);
+        clearActorStateFields(actor);
         actor->state = 8;
     case 8:
         if (actor->f748 == 0) {
@@ -206,7 +206,7 @@ to_state4:
         trimTrailingItems(actor);
         return 1;
     case 9:
-        func_80037378(actor);
+        clearActorStateFields(actor);
         point = peekWaypoint(actor);
         if (isNearPoint2D(actor, point, 60.96f) == 0) {
             if (actor->f110 == 0) {

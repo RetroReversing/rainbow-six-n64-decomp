@@ -20,7 +20,7 @@ f32 atan2Deg(f32, f32);
 void *snapToFloor(s32, void *, void *);
 M2C_UNK setActorAction(void *, M2C_UNK, M2C_UNK);
 s32 isActorAction(void *, M2C_UNK);
-M2C_UNK func_80034530(void *);
+M2C_UNK restartActorAlertShort(void *);
 extern void *gCurLevel;
 extern f64 D_8008ABB8;
 
@@ -34,7 +34,7 @@ void updateActorSurface(void *actor, s32 allowDrop) {
     if ((allowDrop == 0) && ((u32) (M2C_FIELD(actor, s32 *, 0x74C) - 1) >= 2U) && ((f64) M2C_FIELD(actor, f32 *, 8) < ((f64) M2C_FIELD(actor, f32 *, 0x14) - D_8008ABB8))) {
         if (isActorAction(actor, 0x2B) == 0) {
             if (M2C_FIELD(actor, s32 *, 0x764) != 0) {
-                func_80034530(actor);
+                restartActorAlertShort(actor);
             } else {
                 setActorAction(actor, 0x2B, 0);
             }

@@ -3296,7 +3296,7 @@ typedef struct {
     ALSynth     drvr;
 } ALGlobals;
 
-extern ALGlobals *D_800860B0;
+extern ALGlobals *gAudioOpen;
 
 void    alInit(ALGlobals *glob, ALSynConfig *c);
 void    alClose(ALGlobals *glob);
@@ -4263,7 +4263,7 @@ static s32 findNextVoice(ALSynth *drvr, ALPlayer **client);
 {
     ALPlayer    *client;
     ALFilter    *output;
-    ALSynth     *drvr = &D_800860B0->drvr;
+    ALSynth     *drvr = &gAudioOpen->drvr;
     s16         tmp = 0;         
     Acmd        *cmdEnd = cmdList;
     Acmd        *cmdPtr;

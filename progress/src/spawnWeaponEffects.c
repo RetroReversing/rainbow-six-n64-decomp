@@ -22,11 +22,11 @@ void *getObjPartEntry();
 void *allocEffect();
 extern f64 D_80087470;
 extern f64 D_80087478;
-extern s32 func_8000B3E0;
+extern s32 transformEffectPoints;
 extern s32 drawFlickerEffect;
 extern s32 stepEffectParticle;
 extern s32 drawEffectQuad;
-extern s32 func_8000B5FC;
+extern s32 queueWeaponEffect;
 
 /* Spawns the muzzle flash and spark effects for a shot, using the weapon's muzzle point and flash scale, unless the shooter's flag bit 2 is set. */ void spawnWeaponEffects(void *shooter, void *weapon) {
     volatile u64 scratch[2];
@@ -39,7 +39,7 @@ extern s32 func_8000B5FC;
         flash = allocEffect(6);
         if (flash != NULL) {
             vec3fCopy(flash + 0x2C, weapon + 0x84);
-            M2C_FIELD(flash, s32 **, 4) = &func_8000B3E0;
+            M2C_FIELD(flash, s32 **, 4) = &transformEffectPoints;
             M2C_FIELD(flash, s32 **, 8) = &drawFlickerEffect;
             M2C_FIELD(flash, s16 *, 0) = 3;
             M2C_FIELD(flash, u8 *, 0x1C) = 0xFF;
@@ -58,7 +58,7 @@ extern s32 func_8000B5FC;
             if (sparks != NULL) {
                 M2C_FIELD(sparks, s32 **, 4) = &stepEffectParticle;
                 M2C_FIELD(sparks, s32 **, 8) = &drawEffectQuad;
-                M2C_FIELD(sparks, s32 **, 0xC) = &func_8000B5FC;
+                M2C_FIELD(sparks, s32 **, 0xC) = &queueWeaponEffect;
                 M2C_FIELD(sparks, s16 *, 0) = 0x10;
                 M2C_FIELD(sparks, u8 *, 0x1C) = 0xFF;
                 M2C_FIELD(sparks, u8 *, 0x1D) = 0xFF;

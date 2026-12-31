@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK nodeListPush(void *, void *);              /* extern */
+M2C_UNK nodeListPushFront(void *, void *);              /* extern */
 void *slabAlloc(M2C_UNK, M2C_UNK *);            /* extern */
 extern M2C_UNK gRenderState;
 extern M2C_UNK removeButtonListener;
@@ -30,6 +30,6 @@ extern M2C_UNK removeButtonListener;
     M2C_FIELD(listener, s8 *, 8) = flagA;
     M2C_FIELD(listener, s8 *, 9) = flagB;
     M2C_FIELD(listener, s16 *, 0xA) = 0;
-    nodeListPush((M2C_FIELD(listener, s32 *, 0) * 4) + ((char *)&gRenderState + 0x24630), listener);
+    nodeListPushFront((M2C_FIELD(listener, s32 *, 0) * 4) + ((char *)&gRenderState + 0x24630), listener);
     return listener;
 }

@@ -26,13 +26,13 @@ Obj *allocObject(s32, void *);
 extern Elem gActorEntries[];
 extern s32 gBoxActorCount;
 extern Global gRenderState;
-extern s32 func_8002E988;
+extern s32 noopActorCallback;
 
 /* Spawns a wide actor for gActorEntries[entryIdx], sets its collision box (wider for entry 0x42), and registers it in gRenderState.objs. */ Obj *spawnWideActor(s32 entryIdx) {
     Obj *obj;
     void *box;
 
-    obj = allocObject(0x964, &func_8002E988);
+    obj = allocObject(0x964, &noopActorCallback);
     vec3fSet(obj->unkA8, 0.75f, 0.75f, 0.75f);
     box = obj->unkB4;
     if (entryIdx == 0x42) {

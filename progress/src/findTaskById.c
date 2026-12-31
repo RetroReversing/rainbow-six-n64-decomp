@@ -1,20 +1,20 @@
 extern u8 gRenderState[];
 
-void *findTaskById(s32 arg0) {
-    void *head;
-    void *p;
-    void *end;
+/* Walks the task list from the list head and returns the task whose id at +0x90 matches taskId, or NULL. */ void *findTaskById(s32 taskId) {
+    void *listHead;
+    void *task;
+    void *listEnd;
 
-    head = *(void **)(gRenderState + 0x30110);
-    p = *(void **)((s8 *)head + 0x98);
-    if (p != head) {
-        end = head;
+    listHead = *(void **)(gRenderState + 0x30110);
+    task = *(void **)((s8 *)listHead + 0x98);
+    if (task != listHead) {
+        listEnd = listHead;
         do {
-            if (*(s32 *)((s8 *)p + 0x90) == arg0) {
-                return p;
+            if (*(s32 *)((s8 *)task + 0x90) == taskId) {
+                return task;
             }
-            p = *(void **)((s8 *)p + 0x98);
-        } while (p != end);
+            task = *(void **)((s8 *)task + 0x98);
+        } while (task != listEnd);
     }
     return NULL;
 }

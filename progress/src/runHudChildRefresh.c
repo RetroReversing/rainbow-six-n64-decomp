@@ -43,6 +43,6 @@ extern f32 m2c_fbits;
 
 M2C_UNK refreshHudChildIfPending();                            /* extern */
 
-void runHudChildRefresh(void) {
+/* Refreshes the HUD child if a refresh is pending; called during match setup. */ void runHudChildRefresh(void) {
     refreshHudChildIfPending();
 }

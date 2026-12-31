@@ -13,7 +13,7 @@ s32 isInSpawnBox(Actor *, s32);
 Actor *findTeamTargetActor(Actor *, s32);
 s32 updatePartAnimByPhase(Actor *);
 void startActorPartAnims(Actor *);
-void *func_800340B8(Actor *);
+void *copyActorPosToScratch(Actor *);
 
 /* Finds a team target actor and walks toward it. Queues action 0x33 if there is no target, stops within 30.48 units, queues 0x38 if the path is blocked, otherwise steers at the target's speed (or 14 if it has none). */ void pursueTeamTarget(Actor *actor) {
     Actor *target;
@@ -25,7 +25,7 @@ void *func_800340B8(Actor *);
         replaceActorAction(actor, 0x33, 0);
         return;
     }
-    targetPos = func_800340B8(target);
+    targetPos = copyActorPosToScratch(target);
     if (isNearPoint2D(actor, targetPos, 30.48f) != 0) {
         startActorPartAnims(actor);
         return;

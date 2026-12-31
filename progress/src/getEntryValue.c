@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 getEntryValue(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x64);
+/* Returns the float value stored at offset 0x64 of an entry record. */ f32 getEntryValue(void *entry) {
+    return M2C_FIELD(entry, f32 *, 0x64);
 }

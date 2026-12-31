@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 isPlayerTeamActor(void *arg0) {
-    s32 var_v0;
+/* Returns 1 if the actor (NULL-safe) is on the player's team (team field at 0x748 equals 1), else 0. */ s32 isPlayerTeamActor(void *actor) {
+    s32 isPlayerTeam;
 
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x748) == 1;
+    isPlayerTeam = 0;
+    if (actor != NULL) {
+        isPlayerTeam = M2C_FIELD(actor, s32 *, 0x748) == 1;
     }
-    return var_v0;
+    return isPlayerTeam;
 }

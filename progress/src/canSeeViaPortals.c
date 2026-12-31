@@ -30,7 +30,7 @@ typedef struct {
 } Obj;
 
 s32 pointInBox(f32 *box, f32 x, f32 y, f32 z);
-s16 func_80024F20(Elem *elem, s16 id);
+s16 getPortalNeighbor(Elem *elem, s16 id);
 s32 rayPlaneIntersect(Vec3f *orig, Vec3f *dir, void *tri, Vec3f *hit);
 
 extern World *gCurLevel;
@@ -68,7 +68,7 @@ s32 canSeeViaPortals(Obj *arg0, Obj *arg1) {
         while (*p != -1) {
             e = &gCurLevel->elems[*p++];
             if (e->flags & 4) {
-                next = &gCurLevel->nodes[func_80024F20(e, cur->id)];
+                next = &gCurLevel->nodes[getPortalNeighbor(e, cur->id)];
                 if (next != prev && rayPlaneIntersect(&orig, &dir, e->poly, &hit) == 1) {
                     box[0] = e->min[0] - 2.0;
                     box[1] = e->min[1] - 2.0;

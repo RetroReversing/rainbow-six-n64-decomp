@@ -1,6 +1,6 @@
 [
  {
-  "function": "func_80004E2C",
+  "function": "noopMarkerUpdate",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829655.434618,
@@ -9,7 +9,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:2a692cffd0242d2375ae9d9cd188104cde6ccdafe26c158c35835a6303db92df"
  },
  {
-  "function": "func_80004E34",
+  "function": "emptyCallback",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829656.009978,
@@ -18,7 +18,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:522bd82c6dcc68d399513b74ccfa690f883220ddcf8f64392ba6b5fc8842a674"
  },
  {
-  "function": "func_80007794",
+  "function": "noopDrawCallback",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829656.588493,
@@ -27,7 +27,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:215eaec1af9665356d339424ec46172fd5ee3e80e7c5b1111ff951a5f9e01ac5"
  },
  {
-  "function": "func_80007CBC",
+  "function": "emptyHandler",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829657.1640089,
@@ -36,7 +36,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:db1c852aabba1ce04f07cf2b0f9303a1c5b7d48018b30ec69f3761cd3bee1e05"
  },
  {
-  "function": "func_800080EC",
+  "function": "noopTableCallback",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829657.726588,
@@ -45,7 +45,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:c4d67e2b49f9bdea483ec8d26f07405ea41b6da1412755e13191479192070194"
  },
  {
-  "function": "func_80008AFC",
+  "function": "emptyStub",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829658.2588422,
@@ -54,7 +54,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:026626de4575fd904f3c4af11295fd81f7c344d99b6ac421c59453255ba94f2d"
  },
  {
-  "function": "func_800090C0",
+  "function": "noopActorHook",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829658.824407,
@@ -63,7 +63,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:a89ddc08602ee9b58764f54f89f6c4bce23fb34858e08f47b631c34cbe460332"
  },
  {
-  "function": "func_800091DC",
+  "function": "emptyUpdate",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829660.497761,
@@ -72,7 +72,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:0d337ea336b38102b37345399ffa7e2e888b194d9b4b4b8a4f60508d9dd0e912"
  },
  {
-  "function": "func_800095BC",
+  "function": "emptyCleanup",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829661.0119438,
@@ -81,7 +81,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:7aeabc45754490e1252630ef2a42e81fb5d1529b6745d7ce2fa5371b91ad89ad"
  },
  {
-  "function": "func_80009A08",
+  "function": "noopSwayCallback",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829661.5427918,
@@ -90,7 +90,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:9c11e0de5ec3344f630854ba77ccd8b6a1eaba8fcc427f22186ebae2bfdc4dac"
  },
  {
-  "function": "func_8000B21C",
+  "function": "emptyCallbackB",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829662.071133,
@@ -99,7 +99,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:692fbd9735cb0e75a0b768a51049c40fd5e9942807f8adb20d78c3ce2f883d21"
  },
  {
-  "function": "func_8000B694",
+  "function": "emptyCallbackC",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829662.600787,
@@ -108,7 +108,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:1c14774b2629df28be5a243ad1a85dbd9091739d1f21ba55683b41a24f9134d3"
  },
  {
-  "function": "func_8000B7B8",
+  "function": "noopCameraCallback",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829663.1747441,
@@ -117,7 +117,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:98fb3f8801bf7aeffb8a6954b9d4467eefdf55f28496db371fc92660968566d5"
  },
  {
-  "function": "func_8000B7C0",
+  "function": "setCameraPoolId",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829663.77121,
@@ -126,7 +126,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:b03189dc619a87db9702a76537c65e78f96253e317569a5e6ff544463cc03b03"
  },
  {
-  "function": "func_8000CAD0",
+  "function": "noopSoundCallback",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829664.349748,
@@ -135,7 +135,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:f7b5739f3354d8861833953d3149cbeb491b31faaaad64da690db0b765f94ddd"
  },
  {
-  "function": "func_8000E598",
+  "function": "getRspSchedulerQueue",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829664.939868,
@@ -153,7 +153,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:af027004ec1e624de10ee28d1180da24cb93815cf62515e50934f58f2f8ae72f"
  },
  {
-  "function": "func_80011BDC",
+  "function": "noopSlotCallback",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829667.340671,
@@ -162,7 +162,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:4feec7f909f99b5bd5c903bf0e514ac70ee68425d1b91615acf6bcf3917490ac"
  },
  {
-  "function": "func_80011BE4",
+  "function": "emptyCallbackD",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829667.957099,
@@ -171,7 +171,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:4659eff788a7624d24223b3ebb20f05e43d6bb6d553cd93ff0a2de9234fbf16b"
  },
  {
-  "function": "func_80011BEC",
+  "function": "emptyModelPartHook",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829668.5181818,
@@ -180,7 +180,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:0544db6e095aa19d898c535e7b68014f9776a1ea1d8cc1e346c4ab5e386eed88"
  },
  {
-  "function": "func_80011C4C",
+  "function": "emptyFrameHook",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829669.060288,
@@ -189,7 +189,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:dd96e5f4db5f62450b51751cf1a60dac58aeb62f4cc8e4d47f892b150915b43c"
  },
  {
-  "function": "func_800133B8",
+  "function": "setCameraWordAtA4",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829669.670308,
@@ -198,7 +198,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:8303263a66c8b3c67b40552d52ab2a861ef7ea4c45050c0eaa4dfb029c3a0b8e"
  },
  {
-  "function": "func_800135C8",
+  "function": "setCameraScale",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829670.231363,
@@ -207,7 +207,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:ce625a605ee423f3d6811f5e65a7c90feaf610f8eac7e0fca6a711a0e0ce39d2"
  },
  {
-  "function": "func_800135E4",
+  "function": "setCameraWordAtB8",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829670.813659,
@@ -216,7 +216,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:3cd980faae1cd53320bd4b519fe30b94381e8a11022f4c4e80c3bc651f783f00"
  },
  {
-  "function": "func_80019360",
+  "function": "emptyYieldHook",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829671.3642979,
@@ -225,7 +225,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:ddf6ed2a4fc12888eeef99528500b46ff4f463689a0c6905647878af0f18df4b"
  },
  {
-  "function": "func_80019484",
+  "function": "setTaskValue",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829671.973415,
@@ -234,7 +234,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:f358957c1183bcfb72fcdda1b63cd25e26c420f7adcf004f900f1cba267a6be6"
  },
  {
-  "function": "func_80019780",
+  "function": "emptyCallbackE",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829673.863432,
@@ -243,7 +243,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:1c63398f16179aa36dec703b44e213c8394b9d8a2ae3e4aa7c89d699c83d455f"
  },
  {
-  "function": "func_80019790",
+  "function": "noopInitStep",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829674.835252,
@@ -252,7 +252,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:1d829f5a2ec2ee7fd676143ad03ce0e38bda8daf573dd74f6a1625da06abb2b6"
  },
  {
-  "function": "func_8001C420",
+  "function": "emptyCallbackF",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829675.43889,
@@ -261,7 +261,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:85d8c1bff8d77a6e5b2255ffb63e62b3aec4930e70b1589fc522ec5ba1b0cc45"
  },
  {
-  "function": "func_8001F2C0",
+  "function": "noopTableStep",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829676.0572522,
@@ -270,7 +270,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:6a80d9aced647c9b8511aebfb9f7ec93c0a97755122dbf7c71d93e852b4b03f7"
  },
  {
-  "function": "func_8002ADA0",
+  "function": "emptyCallbackG",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829676.627318,
@@ -279,7 +279,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:d98264be9f43a83c90ad24ef918111b32282c2365ffa7af4dae50c4ed30bea4f"
  },
  {
-  "function": "func_8002AE10",
+  "function": "noopTableHandler",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829677.201561,
@@ -288,7 +288,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:8e998646d3c6940d2e4bd79e0c27d929c0377e83090410adb8c1f94365b577fd"
  },
  {
-  "function": "func_8002E00C",
+  "function": "setActorHearing",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829677.8202639,
@@ -306,7 +306,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:4dc11cbbe81b56b9d6d32d0441dc996709ee5ed280d0b72661db15d8408a965d"
  },
  {
-  "function": "func_8002E988",
+  "function": "noopActorCallback",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829679.019369,
@@ -324,7 +324,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:8a6cea2e4e7886c72b7c90d6cbd42ce0dcb535ba4a0bf24a9e979daef4fd412a"
  },
  {
-  "function": "func_80032EB0",
+  "function": "emptyFrameStub",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829681.3376472,
@@ -333,7 +333,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:90aca26fd5b01db01a079a50b4e0c2976a84410cf5ec17bee941eb7e89c0655c"
  },
  {
-  "function": "func_800330EC",
+  "function": "noopTableEntry",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829681.911367,
@@ -342,7 +342,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:ac328375e46cbf5f87d03d6510c326a2019184151b7fc0d8f9f460c920a5a1ab"
  },
  {
-  "function": "func_800330F4",
+  "function": "emptyCallbackH",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829682.480063,
@@ -351,7 +351,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:6b3c4645465aec7e6ee85c1194c80884a968f112e7ddc73c7f0a34a79e926e26"
  },
  {
-  "function": "func_80033460",
+  "function": "noopPartAnimHook",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829683.045229,
@@ -360,7 +360,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:52d090d5e6a05dd4ab8c9b2cf67a86fea9ab97f5700797ffe961536d42620690"
  },
  {
-  "function": "func_8003843C",
+  "function": "emptyActorAction",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829683.6206248,
@@ -369,7 +369,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:11848d5956270bd7067418571e704eaefbf1accf47c4a32ffc034c93f8866d0a"
  },
  {
-  "function": "func_80039D94",
+  "function": "returnFirstArg",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829684.2580779,
@@ -378,7 +378,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:9cfc54f3bd4f7455feb5180a3c4f21bba8ab8da1b488b32c4b1a2f7b1f7ff523"
  },
  {
-  "function": "func_80039D9C",
+  "function": "digitToChar",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829684.84196,
@@ -387,7 +387,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:ad34ec9dadb3952c485abdd37bfd1da984edd23eab0358a3e43eccf9513a066a"
  },
  {
-  "function": "func_8003BA00",
+  "function": "noopTaskHook",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829685.441064,
@@ -396,7 +396,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:26772b57260a705e8c4efa3887af41922d6558acc9f2f7a03e4f459a046efb61"
  },
  {
-  "function": "func_80040130",
+  "function": "emptySceneHandler",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829687.235775,
@@ -405,7 +405,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:36034b049fe8c479759a2c7b440e3a61fbb70e12c26d97dc9c0269e4fcf2fda0"
  },
  {
-  "function": "func_80040138",
+  "function": "noopCallback",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829687.835953,
@@ -423,7 +423,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:991f4195478b8b1847dbbe80510c1254c6ea5fa95de98113ad1a776428e43995"
  },
  {
-  "function": "func_80042778",
+  "function": "emptyUiHook",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829688.956466,
@@ -432,7 +432,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:2d4a2bb6219c7db7638e21762dc8bdf207bfe5f203955acfe1cc74a434272e88"
  },
  {
-  "function": "func_80042D40",
+  "function": "noopPreviewUpdate",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829689.5025768,
@@ -441,7 +441,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:c9048767d25e88d3cfcfd11b84d85954a26d7884c09bf9658aecf85f5dc63eb7"
  },
  {
-  "function": "func_80042FB0",
+  "function": "emptyTextWidgetUpdate",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829690.1176488,
@@ -450,7 +450,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:a85edbbd5ee18340e97a68685de99b3cf91095140af212d71a6a3c31ec00c8ce"
  },
  {
-  "function": "func_80043520",
+  "function": "noopWidgetUpdate",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829690.6925209,
@@ -459,7 +459,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:34d5c0b404807650d63b3f5c1d2751b007a69cb08fdcca7ab525a21d9932545d"
  },
  {
-  "function": "func_800437DC",
+  "function": "emptyAttachedWidgetUpdate",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829691.2408671,
@@ -468,7 +468,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:91c25e1b75aec6da18e4e7575a5ab1ab33c63d8ad1886e7cecc583c431970b1f"
  },
  {
-  "function": "func_80043F34",
+  "function": "noopLayoutUpdate",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829691.810514,
@@ -477,7 +477,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:18bc4cdf244886a7fe6a00afbdd7d9ad7174ac8a8b41f560fb9eba1a5c2b8695"
  },
  {
-  "function": "func_80045E9C",
+  "function": "onSlabPoolFull",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829693.517177,
@@ -486,7 +486,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:3f64479a7bf40cd4a51cc84aa7730e715bda2f1636b69ae58826ab5dd38506b4"
  },
  {
-  "function": "func_8004604C",
+  "function": "setParserDoubleQuote",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829694.121817,
@@ -495,7 +495,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:e353cf7647f03297cf53207257e207d660a594dad62e8da36be2c02b16eb1a49"
  },
  {
-  "function": "func_80046054",
+  "function": "setParserQuote1",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829694.707961,
@@ -504,7 +504,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:14fcec9d8e53b98511b85074db2deb618579748e61d20a98ec7773400783dd9f"
  },
  {
-  "function": "func_8004605C",
+  "function": "setParserBlockSize",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829695.285337,
@@ -513,7 +513,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:a6fcab4c580b7d95208fd053bf0e4d2f8fdcd14a4fe4fb101312cd67605407fa"
  },
  {
-  "function": "func_800471E0",
+  "function": "emptyCallbackI",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829696.400287,
@@ -522,7 +522,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:077e5658fa01ed3033b45f19b0d011cd6f6317f9e9458371d987ee149c5d236a"
  },
  {
-  "function": "func_800471E8",
+  "function": "emptyCallbackJ",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829697.491742,
@@ -531,7 +531,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:0323c1fbf52c373ed5494140f6da7e1c7980be2d377bb0a7a572411c1aef5506"
  },
  {
-  "function": "func_80047268",
+  "function": "emptyCallbackK",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829698.060456,
@@ -540,7 +540,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:b23e03f55e75d01c1c278b9817003902c5ac45995530416b7b69301b0ac17809"
  },
  {
-  "function": "func_80047270",
+  "function": "noopUtilCallback",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829698.648202,
@@ -549,7 +549,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:2ab240be8f27a88c87daeb1d2e5fcfd9aca4378008d891b5e08fb65c2101d3f3"
  },
  {
-  "function": "func_80047608",
+  "function": "emptyCallbackL",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829699.2040849,
@@ -558,7 +558,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:5f8eac1f5c5e4a50f4d98a803261c03194d21608fac21f544711c68d5f0c3b22"
  },
  {
-  "function": "func_8004827C",
+  "function": "noopSlotListCallback",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829700.96309,
@@ -567,7 +567,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:985d003367c6ff06ad0e512003ce45b9920985c0b569992f87407181557f8d4e"
  },
  {
-  "function": "func_80052F60",
+  "function": "noopHudFrameHook",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829701.4749691,
@@ -576,7 +576,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:a59cdd69f6f248176d50086bd1cecd7a309aaaa309ef3f0937c2bd17fe44b3b8"
  },
  {
-  "function": "func_80056CBC",
+  "function": "setHudObjField48",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829701.996611,
@@ -585,7 +585,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:f8b84c6934e825b7a7f94cf8eb03f9fcf22d4fbe1c7e1143e876837d0f6fe007"
  },
  {
-  "function": "func_80056CD0",
+  "function": "setHudObjField54",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829702.518421,
@@ -594,7 +594,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:84ba9a782fc2f097a4900e81f002bb98f30903d37fdc44c40c6704681b4a1142"
  },
  {
-  "function": "func_8005A234",
+  "function": "emptyHudViewHook",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829703.0139751,
@@ -603,7 +603,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:545614071e99b6044d07ad227215e384fd361439f022b8fb52a78b3f0ec1256e"
  },
  {
-  "function": "func_8005FB44",
+  "function": "noopPathStepHook",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829703.515397,
@@ -612,7 +612,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:e2beb5dd1eb3cdd0859d3d69204bb5f5dfa71445fd88bd6d8d5ff37af62d48c1"
  },
  {
-  "function": "func_800612C8",
+  "function": "emptyDiskCallback",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829704.071798,
@@ -630,7 +630,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:d06d141477cab4db8c6f486dab571ec9192a8a9f9194838198b8ec02668ba7e5"
  },
  {
-  "function": "func_80063810",
+  "function": "noopAudioCallback",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795829705.268839,
@@ -1752,7 +1752,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:519679dda692af3af85d898b280e18031c91b733f4ad38777d71fde719a8602b"
  },
  {
-  "function": "func_8000D324",
+  "function": "clearWorldSlotWords",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 675 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 770 under its own settings (the saved C: 200); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1795839698.904088,
@@ -1761,7 +1761,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:4bb8298bfff8f4ffdd2dae9e1679e5ea3b2da8b4c797e8ce1f1073fd49d7ac6c"
  },
  {
-  "function": "popFreeNode",
+  "function": "popFreeEffectNode",
   "text": "Profile probe: this saved C scores 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1795839733.226015,
@@ -1770,7 +1770,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:23f4781326a29e6969d3a21928f6c1dad274234a7060ba347e648289abd639c7"
  },
  {
-  "function": "func_80012AD8",
+  "function": "floatSqrt",
   "text": "Profile probe: this saved C scores 680 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1795840756.95242,
@@ -1779,7 +1779,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:782937ff59d061bb8d5e4e71f2123aa712f0e3799e7e3b41479a109a44f427de"
  },
  {
-  "function": "func_8001E7A8",
+  "function": "copySlotWordsToShadow",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1385 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1670 under its own settings (the saved C: 700); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1795841297.5868502,
@@ -2535,7 +2535,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:096a0ab3da8ac94a450e6ba37de99558c812f0d9fea545d486738667d2449ab3"
  },
  {
-  "function": "func_8000CC20",
+  "function": "releaseSoundVoices",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727463.046205,
@@ -2544,7 +2544,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:16352d9af940c78db362e109f73ba9ffb94e015c85b1671ac5a0b6a3c31504aa"
  },
  {
-  "function": "func_800127B8",
+  "function": "updateDebugSoundTest",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727463.507587,
@@ -2553,7 +2553,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:43b1d9035a98bec519d8f33a1fe1d59a2beeb8a10b6d7a81e7da1df8fcc510bd"
  },
  {
-  "function": "func_800127D8",
+  "function": "drawMidiScoreMenuPage",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727463.8089442,
@@ -2571,7 +2571,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:99cb99c1eaadf957550dabf266545ed2656f4ba8be5614a32d8502518b6cac1e"
  },
  {
-  "function": "func_8002D378",
+  "function": "noopFrameUpdate",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727464.427455,
@@ -2580,7 +2580,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:8cd12ff0ec75dc68c0d3cd2148d113023aa8c38c44b43c556c2d6bf3957022d3"
  },
  {
-  "function": "func_80041780",
+  "function": "releaseTimedEffect",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727464.747245,
@@ -2598,7 +2598,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:385452ea5c5088b03cc21f469bdb490d71660dd06620e89d7167e9d87a017a70"
  },
  {
-  "function": "func_8004BF64",
+  "function": "menuRefreshObjChild",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727465.2477078,
@@ -2607,7 +2607,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:7eb29440057240b697d41c561f36eff87a5bb029cb3e5aea2f5982442ce945c9"
  },
  {
-  "function": "func_8004BF84",
+  "function": "refreshObjChildAltButton",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727465.464541,
@@ -2616,7 +2616,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:a68e2247ed6d5865bb01ee6690404a77575b6d80d9c3d643d4f2104ea0630c7d"
  },
  {
-  "function": "func_800527C0",
+  "function": "resetLevelForMatch",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727465.720942,
@@ -2625,7 +2625,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:d89a59c2d71c2bc37a0d67bf8a3e05f1fe15f2bb08035b9d7e2742fcbd04aa25"
  },
  {
-  "function": "func_800527E0",
+  "function": "syncSelectedPanelCursor",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727466.050813,
@@ -2634,7 +2634,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:2a676fec027f183874bee493fddb28ca90e05e71acd5acc94284bd95286f1ab1"
  },
  {
-  "function": "func_80052800",
+  "function": "stepSelectedPanelRoute",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727466.467925,
@@ -2643,7 +2643,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:662795961156b49dd97c1126dfeafe0a1d73b7fb14905b003b8de4d1b8b1aa21"
  },
  {
-  "function": "func_80052820",
+  "function": "refreshHudSelectionOnMatchInit",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727466.945151,
@@ -2652,7 +2652,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:919d223f1fd12dd31bb160703255fc3bb5423a7af20c1bea599d9245a187d010"
  },
  {
-  "function": "func_80052840",
+  "function": "retractScrollOffsetsOnMatchInit",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727467.727082,
@@ -2661,7 +2661,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:d6270eb0f61a9b967e9c89994ad56bcd4f27a08a529f79cf13d0fa0e3a3a5918"
  },
  {
-  "function": "func_80052860",
+  "function": "tickHudScroll",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727468.200133,
@@ -2670,7 +2670,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:4a42cedc4d6c23824238cdf4e3603d4b7025dd6b94f8b35923a576d70b70c3fd"
  },
  {
-  "function": "func_80052880",
+  "function": "initRenderStageFinish",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727468.5256,
@@ -2679,7 +2679,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:76d6b354475afcaf7123042a59eaa920242740cf4e5a783352a3b0632b2b4166"
  },
  {
-  "function": "func_800528A0",
+  "function": "clearHudHighlightOnMatchInit",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727468.8598652,
@@ -2688,7 +2688,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:3df9eb6f26b22cadf1a502e14a9dd447e24e8b02af383b2a3ad8cee9b29b7f5b"
  },
  {
-  "function": "func_800528C0",
+  "function": "initSelectPrevHudPanel",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727469.114002,
@@ -2697,7 +2697,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:fc2d21284e0769c4592c608c79863bd36fb98bb26fdb10aaff24fae49dd1c14f"
  },
  {
-  "function": "func_800528E0",
+  "function": "selectNextHudPanelOnMatchInit",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727469.347009,
@@ -2706,7 +2706,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:6a2405ba3ef0ceb5af8e79e2fc81e9a6639fbaee384f456714282c0238b6cf08"
  },
  {
-  "function": "func_80052900",
+  "function": "initRequestRenderStageFinish",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727470.024401,
@@ -2715,7 +2715,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:1d6b638383beff5fd8483127c0f79f460ecc377061135dce27f495d779002f14"
  },
  {
-  "function": "func_80052920",
+  "function": "clearHudHighlightIfSetOnMatchInit",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727470.420726,
@@ -2724,7 +2724,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:e87c887c07f42cb68047631dfde6bf0837822e5963e5707b69edabdc5b487124"
  },
  {
-  "function": "func_80052940",
+  "function": "initAdvanceSelectedHudPanel",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727470.902991,
@@ -2733,7 +2733,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:dc4390e92e354948aac5711e162b50a9798e70fefc5ab9cc096d30e9be6fc6af"
  },
  {
-  "function": "func_80052960",
+  "function": "advanceSelectedPanelTrackOnMatchInit",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727471.4645278,
@@ -2751,7 +2751,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:8a51d062c697b4ca3e6e67a55fb27901cf5336645a92dd94d958a2001bbbd13b"
  },
  {
-  "function": "func_800529A0",
+  "function": "playChildRefreshSoundOnMatchInit",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727472.264838,
@@ -2760,7 +2760,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:864ecc41200bff5db700c50a1a4e4ced3b9220785a970c4ca6ac01633a65b070"
  },
  {
-  "function": "func_800529C0",
+  "function": "initApplyPendingSelection",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727472.565141,
@@ -2769,7 +2769,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:d740edfe46c0cca3bfb1ac254615ead957a009aba6a8bd6fdcf4a4289f64fb9c"
  },
  {
-  "function": "func_800529E0",
+  "function": "updateHudSelectionRequestsOnMatchInit",
   "text": "Matched with func_80098998 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727473.134822,
@@ -2805,7 +2805,7 @@
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:0e470d0f305fb9310e956d3a7e952e71856bc8d39aeb2d32416d5811208a1d5e"
  },
  {
-  "function": "func_8004BE98",
+  "function": "resetMenuAndRenderSlots",
   "text": "Matched with func_8008F898 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727523.574947,
@@ -2877,7 +2877,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:3b4bd4fb447ff07023b5a0a9c0e9568e4512a444e7c2121d07c277d0fff444ed"
  },
  {
-  "function": "func_80004EB0",
+  "function": "spawnSparkAtSavedPos",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727531.218826,
@@ -2886,7 +2886,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:8253c1d0c08d8927e86f792d652d4b7355fbb267a9b04af09d27460a54419a95"
  },
  {
-  "function": "func_8000DD98",
+  "function": "queueRandomEffectOnTarget",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727531.772544,
@@ -2895,7 +2895,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:7cc49d45444863c9fce265ee6b8fad579a36abbd8ea01f98d0f36080ea133beb"
  },
  {
-  "function": "func_8000DE28",
+  "function": "queueRandomEffectAtSavedPos",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727532.371298,
@@ -2904,7 +2904,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:71621943e0394142bb961ad8e377af10353a4a3577be022f8aa0c8a6312f17b1"
  },
  {
-  "function": "func_800190F8",
+  "function": "cancelTaskListHead",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727532.844873,
@@ -2913,7 +2913,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:ff8044cd1e03d9258e06094f6a3b7238b82c2b5a3b71430c086dcc036a39aa24"
  },
  {
-  "function": "func_8002A190",
+  "function": "freePlayerObject",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727533.3273852,
@@ -2922,7 +2922,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:903f8b59a320df7c57c8ddbb99c807f1aa8fa7f4dcab961e95d17878ca9a4a10"
  },
  {
-  "function": "func_8002A42C",
+  "function": "freeTexScrollSlots2",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727533.790943,
@@ -2931,7 +2931,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:63068ccaafa8f87444eab294c091fd1855455c11b2efeb06d3635ba106ae4437"
  },
  {
-  "function": "func_8002A964",
+  "function": "freeFixedObjs",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727534.368899,
@@ -2940,7 +2940,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:39a69bb75990e1ede9c83b0a1c6d753f4d2a618a54ad1635bea68f2f0a65fa6b"
  },
  {
-  "function": "func_8002AB14",
+  "function": "freeTexScrollObjs",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727534.986433,
@@ -2949,7 +2949,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:748052018083363d6a3142a9532efd4a9c8361f81451af6c592e47a1f75321e9"
  },
  {
-  "function": "func_8002AC5C",
+  "function": "freeTexScrollSlots",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727535.384189,
@@ -2958,7 +2958,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:0c9ecf2cb91aa59c89076c3cdb67c6fb6e93b6d6a277294264e34112198f3291"
  },
  {
-  "function": "func_8002AD78",
+  "function": "freeSpareHeapBlock",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727535.884047,
@@ -2967,7 +2967,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:9fcba4270ec52c55adc4ef2bce31f094ea7bef1a71ea74ee609351432b7d6737"
  },
  {
-  "function": "func_8002ADE8",
+  "function": "freeDebrisObj",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727536.245513,
@@ -2976,7 +2976,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:9f277b345b0dc9188d387b799fc0ecf0de77e48880f85140b02c81c174b962d9"
  },
  {
-  "function": "func_8002AEE4",
+  "function": "freeSwayEffects",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727536.627237,
@@ -2985,7 +2985,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:53ce9a9777eda48b3e33a85a053d8050fd23c1c3c51b99efdd3bba456536f992"
  },
  {
-  "function": "func_8002AFF8",
+  "function": "freeSpinState",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727537.1463418,
@@ -2994,7 +2994,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:90316d3e395147e528094c583c46340b55c0502b468ffd227d14b6291e33400c"
  },
  {
-  "function": "func_8002B204",
+  "function": "freeHeli",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727537.535267,
@@ -3003,7 +3003,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:f9d90f08a409c57729a7c051020ca3453e93eedc14cc3184a43df6314b59427b"
  },
  {
-  "function": "func_8002B9F0",
+  "function": "freeObjEntryTable",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727537.950912,
@@ -3012,7 +3012,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:540b68a4c4bed1e1411c10b567781a0ca9acdf831f69e66cdcb47cc9dde65010"
  },
  {
-  "function": "func_8002C024",
+  "function": "freeObjPool",
   "text": "Matched with func_80036A78 in Tigger's Honey Hunt's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727538.8075469,
@@ -3021,7 +3021,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:47d3559110e0434ce71ad83aee30d12d9085c89da9b7d7fef957ec91d52574bc"
  },
  {
-  "function": "func_80029170",
+  "function": "sweepStaleAssetsAggressive",
   "text": "Matched with func_8004C7F8 in RAMPAGE2's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727539.441737,
@@ -3030,7 +3030,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:dff0663108e17815e9c55712602f85fbe5680cd2879dbe653ac64bdbd1fcf7d6"
  },
  {
-  "function": "func_800466FC",
+  "function": "readConfigValueSlot1",
   "text": "Matched with func_8004C7F8 in RAMPAGE2's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727539.8329868,
@@ -3039,7 +3039,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:76f2b178005174f2d2890ec54627e9e4e7c3be84a66b026606840ce92bd3859d"
  },
  {
-  "function": "func_8002D398",
+  "function": "resetLevelLists",
   "text": "Matched with func_8024D7F4 in SCARS's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727540.4686599,
@@ -3075,7 +3075,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:a4a72a20547ea00fd3523fba0f30b527c170f13c1041e10f76b5e89373a0ee88"
  },
  {
-  "function": "gMenuButtonSlab",
+  "function": "removeMenuButton",
   "text": "Matched with func_80019854 in RAMPAGE2's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727544.880451,
@@ -3084,7 +3084,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:d1a1e27139f222623c6e78763f65e304fb3182616dffce7d06000afb54167741"
  },
  {
-  "function": "toggleSlotFlag",
+  "function": "getObjPart2AnimKey",
   "text": "Matched with func_800766E8 in ROCKETROBOTONWHEELS's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727545.633097,
@@ -3093,7 +3093,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:7aac5a12affda7b8515d1dbe8e4d05fac6e27caf81e9c018b78efd6c2e4c5cc2"
  },
  {
-  "function": "func_800140E4",
+  "function": "setVideoConfig",
   "text": "Matched with func_800876B8 in Big Mountain 2000's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727546.4774709,
@@ -3111,7 +3111,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:8bbe211a7ee9b44dbe5a8597e9b640212a521195527affd45136062584a6be6e"
  },
  {
-  "function": "Letterbox_Init",
+  "function": "resetReplayState",
   "text": "Matched with func_801E294C_code_801E294C in NBA SHOWTIME's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727548.6157389,
@@ -3120,7 +3120,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:9bc83e138a3f3212a2dd0a39bca0765b30688a4d3de796a21aff5517464f3763"
  },
  {
-  "function": "func_800146C0",
+  "function": "freeHeapBlockIfSet",
   "text": "Matched with func_801C0628 in NBA SHOWTIME's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727548.959815,
@@ -3129,7 +3129,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:c151b44ea562fa3b3f60b9ecddf14cadd5c96122f6fc8b4e0adea740963b62ed"
  },
  {
-  "function": "func_8004E34C",
+  "function": "popDefaultSceneLoad",
   "text": "Matched with func_80102004 in World Cup 98's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727549.478368,
@@ -3138,7 +3138,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:5ee03696e8a1e2c880c993067937ac17c7b476769927825ba89b4508f6c72449"
  },
  {
-  "function": "func_8004EDD4",
+  "function": "advanceSceneLoad",
   "text": "Matched with func_80102004 in World Cup 98's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727549.7317078,
@@ -3147,7 +3147,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:23625e2f12f9ec580319d3790c01f87c69f6b5b4252775a4244d21dcac6ec49c"
  },
  {
-  "function": "func_8001945C",
+  "function": "idleTaskLoop",
   "text": "Matched with func_80018BB0 in NHL_BREAKAWAY_98's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727550.23187,
@@ -3156,7 +3156,7 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:1112a2eaef57dd1c39e4aff8de4a8901f1ee80508eb3b2b1a6bff06415cab99f"
  },
  {
-  "function": "func_80050084",
+  "function": "setRosterIndex",
   "text": "Matched with setGfxPumpParam in NHL_BREAKAWAY_98's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727550.7312021,
@@ -3165,7 +3165,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:74ab4eaf0c590181f3de44cce81dfc03559f35d7b6dbcbf3cacab585419ed31d"
  },
  {
-  "function": "func_80050840",
+  "function": "setMenuItemAndRefreshKit",
   "text": "Matched with setGfxPumpParam in NHL_BREAKAWAY_98's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727551.318048,
@@ -3201,7 +3201,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:f8416492855c32214021993fa1e9d16c665dd030e3beb7330515e19bfdd9fad0"
  },
  {
-  "function": "func_80013E74",
+  "function": "setDrawColor",
   "text": "Matched with setPrimColor in RALLY CHALLENGE's C under its own profile, sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727553.1105301,
@@ -3210,7 +3210,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:7f58cd70b7c34d193d3f28d6e487dce4a455da425e1a5419d9df6e871fe4b908"
  },
  {
-  "function": "func_80013E9C",
+  "function": "setPrimColor",
   "text": "Matched with setPrimColor in RALLY CHALLENGE's C under its own profile, sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727553.455369,
@@ -3219,7 +3219,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:a3fa80acd8bda321c2cef0289daca8a7575ecfe4787ae469db706e7ce7d74f20"
  },
  {
-  "function": "func_800140BC",
+  "function": "setAuxColor",
   "text": "Matched with setPrimColor in RALLY CHALLENGE's C under its own profile, sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727553.739927,
@@ -3282,7 +3282,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:0c089554e423d84d9814ed002bd1adf42fde9723b606e8715d653ba681ceb16c"
  },
  {
-  "function": "func_8004BE28",
+  "function": "playMenuButtonSound",
   "text": "Matched with func_8025DA6C in NBA JAM 2000's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727555.984101,
@@ -3291,7 +3291,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:6490e67c7ed273c054d0cf9c582761745e13ff5109ea0e1eae69e3190657ce8e"
  },
  {
-  "function": "func_8004E408",
+  "function": "saveMenuLeftPressed",
   "text": "Matched with func_80082034 in Monaco Grand Prix's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727556.325034,
@@ -3300,7 +3300,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:16e0770e3d441157ef4e9b31c190ad114e22677bea0d328d108c5f8cdcad2888"
  },
  {
-  "function": "func_8004E434",
+  "function": "handleSaveMenuRight",
   "text": "Matched with func_80082034 in Monaco Grand Prix's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727556.662016,
@@ -3309,7 +3309,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:b3d346048a3c4ef90303f70dca2a768f32a79633494e1237566c5e4eb839a77a"
  },
  {
-  "function": "pushAndUnlinkActiveMenuNode",
+  "function": "freeActorPool",
   "text": "Matched with pushAndUnlinkActiveMenuNode in RUGRATS IN PARIS's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797727557.283008,
@@ -3417,7 +3417,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:457efdafb10c8ff19b488d4aa9cfb43da4e165e0f86f8739a0086072a28cd476"
  },
  {
-  "function": "func_8001D830",
+  "function": "saveTaskStackBase",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797727841.0911071,
@@ -3426,7 +3426,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:c3a4a12a2bf36657b51469e74e95c59e4d9e47dae3c4c41f189c9858329b8bd2"
  },
  {
-  "function": "popFreeNode",
+  "function": "popFreeEffectNode",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 810 under its own settings (the saved C: 150); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797727849.9336221,
@@ -3435,7 +3435,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:23f4781326a29e6969d3a21928f6c1dad274234a7060ba347e648289abd639c7"
  },
  {
-  "function": "func_8004232C",
+  "function": "invokeSlabCallback",
   "text": "Profile probe: this saved C scores 105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797727851.9191859,
@@ -3444,7 +3444,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:c52cd6791ef3f5abb2ce1b79af821daf3af83e049e0cd4ffcaa7dc6fd95fe906"
  },
  {
-  "function": "func_80011BB4",
+  "function": "convertMtxAndSpinWait",
   "text": "Profile probe: this saved C scores 205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797727856.199251,
@@ -3453,7 +3453,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:8146d6f1e0ddf7b504dc0e8fc4b35688a4d8928fd9d4487497c61616a864206c"
  },
  {
-  "function": "func_8004A760",
+  "function": "drawMatchPathNodes",
   "text": "Profile probe: this saved C scores 160 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797727859.082432,
@@ -3462,7 +3462,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:0b8347b671e97006b36b2a3db2b207b01d94587e296026d0fa5c2fc54a4c4b3c"
  },
  {
-  "function": "func_8001B950",
+  "function": "pushBoneMtxAbsolute",
   "text": "Profile probe: this saved C scores 450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797727859.11663,
@@ -3471,7 +3471,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:57811c0bf7c293e77ee7a4fd6b37ad918899a7fc3a9fd0bee7f1b8ea69092ed8"
  },
  {
-  "function": "func_80021EB0",
+  "function": "getAssetLastUse",
   "text": "Profile probe: this saved C scores 10 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 170 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797727859.317384,
@@ -3489,7 +3489,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:171a0b825cec7448f883bf1b4177b95ee6ac04215616217bef315bbd5eaf4531"
  },
  {
-  "function": "func_80048D80",
+  "function": "mapObjToScreen",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 208 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), the saved C scores 408 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797727860.207701,
@@ -3498,7 +3498,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:ab238d7c70590f2a81c48511db5a520cf1e09ad190cbc68175a69308e51c745e"
  },
  {
-  "function": "func_80012AD8",
+  "function": "floatSqrt",
   "text": "Profile probe: this saved C scores 600 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797727864.872791,
@@ -3507,7 +3507,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:782937ff59d061bb8d5e4e71f2123aa712f0e3799e7e3b41479a109a44f427de"
  },
  {
-  "function": "func_800340B8",
+  "function": "copyActorPosToScratch",
   "text": "Profile probe: this saved C scores 120 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 280 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797727865.28637,
@@ -3516,7 +3516,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:97ba8502339740cba87b87776b977d353bfdc20dfe69371d6cb76361e86f7471"
  },
  {
-  "function": "func_8004AEBC",
+  "function": "commitEditorObjChange",
   "text": "Profile probe: this saved C scores 15 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 175 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797727868.306646,
@@ -3588,7 +3588,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:c43798ff61d34561a9e0aab361ee23dd076902b0caeb8aa56a9b59fea13b40e6"
  },
  {
-  "function": "func_8002E014",
+  "function": "setVec3ValueIfValid",
   "text": "Profile probe: this saved C scores 600 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 760 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797727872.4361868,
@@ -3597,7 +3597,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:b8a43a51fa6008b92455384d027f6d2f835caeb795bf219b91bb6aa2a41936d9"
  },
  {
-  "function": "func_8005A450",
+  "function": "stampEntryAnimClock",
   "text": "Profile probe: this saved C scores 400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 560 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797727875.413614,
@@ -7773,7 +7773,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:87b2782010d9a9329ef35967f3d132b6133c4db7ee11af7cf635ee86ab403be8"
  },
  {
-  "function": "func_800211F0",
+  "function": "setupLevelScene",
   "text": "Profile probe: this saved C scores 12110 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 15690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728124.182442,
@@ -7782,7 +7782,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:1284cbbfdc12c0c114e94801b65e88f46f7215ee0a6e8a2e1494ad261946d183"
  },
  {
-  "function": "func_8002C664",
+  "function": "parseLevelDefText",
   "text": "Profile probe: this saved C scores 12691 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 22470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728126.203059,
@@ -7791,7 +7791,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:70ad7667efb57992d89602ba6838ca8d2f21155fa89687b87f185d899159f135"
  },
  {
-  "function": "func_80034A50",
+  "function": "updatePlayerActorInput",
   "text": "Profile probe: this saved C scores 6819 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 7939 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728127.310184,
@@ -7800,7 +7800,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:73eac45b1470b620458b965571dcd842b288b0d52d96b0e0cdb8a50cfc4cf292"
  },
  {
-  "function": "func_8005DC6C",
+  "function": "drawPadBindingPanel",
   "text": "Profile probe: this saved C scores 10925 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 14985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728127.395402,
@@ -7809,7 +7809,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:5876dc6ee949d8989f48330650608138bafb3aa126bd92fd820830c63b6ffd19"
  },
  {
-  "function": "func_80048FF0",
+  "function": "parseLevelRouteDefs",
   "text": "Profile probe: this saved C scores 14756 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 16446 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728129.636117,
@@ -7818,7 +7818,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:132989ae62867e919768927bee3302121700c86305b47ce1e54fe49db13cc92b"
  },
  {
-  "function": "func_8005E6D4",
+  "function": "drawSquadSelectScreen",
   "text": "Profile probe: this saved C scores 18563 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (76 functions of this project were built with it), 20755 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728132.463866,
@@ -7836,7 +7836,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:ac09c300bb1580beb23aedad84e8021c17402e55b22ff2fdb975cfb519c62e83"
  },
  {
-  "function": "func_80056FE4",
+  "function": "drawSegmentedHudBar",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 44837 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), the saved C scores 53572 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728132.796813,
@@ -7845,7 +7845,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:3023e8f55327eb186e9678a22628da9e6a8a8f1213b5c00e8f6f7a5b002e74fa"
  },
  {
-  "function": "func_80031010",
+  "function": "runActorAction",
   "text": "Profile probe: this saved C scores 49780 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 73325 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797728132.831114,
@@ -7854,7 +7854,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:ce98adad34c36ca79a211f64155596c64d382530a7f7a8cd8314556cfeb8dc3a"
  },
  {
-  "function": "func_8004232C",
+  "function": "invokeSlabCallback",
   "text": "Profile probe: this saved C scores 105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797786418.429009,
@@ -7863,7 +7863,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:c52cd6791ef3f5abb2ce1b79af821daf3af83e049e0cd4ffcaa7dc6fd95fe906"
  },
  {
-  "function": "func_8001D830",
+  "function": "saveTaskStackBase",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (471 functions of this project were built with it), 300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797786418.442731,
@@ -7872,7 +7872,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:c3a4a12a2bf36657b51469e74e95c59e4d9e47dae3c4c41f189c9858329b8bd2"
  },
  {
-  "function": "func_8004A760",
+  "function": "drawMatchPathNodes",
   "text": "Profile probe: this saved C scores 160 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797786418.4973388,
@@ -7881,7 +7881,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:0b8347b671e97006b36b2a3db2b207b01d94587e296026d0fa5c2fc54a4c4b3c"
  },
  {
-  "function": "func_80011BB4",
+  "function": "convertMtxAndSpinWait",
   "text": "Profile probe: this saved C scores 205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (471 functions of this project were built with it), 295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797786418.556015,
@@ -7890,7 +7890,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:8146d6f1e0ddf7b504dc0e8fc4b35688a4d8928fd9d4487497c61616a864206c"
  },
  {
-  "function": "func_80021EB0",
+  "function": "getAssetLastUse",
   "text": "Profile probe: this saved C scores 10 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (471 functions of this project were built with it), 170 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797786419.918306,
@@ -7899,7 +7899,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:844d2c46eca2a210c28b2aa2a3490814cfb6fae64b4290fa19eed7e55f9648de"
  },
  {
-  "function": "func_80048D80",
+  "function": "mapObjToScreen",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 208 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 408 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797786420.190896,
@@ -7908,7 +7908,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:ab238d7c70590f2a81c48511db5a520cf1e09ad190cbc68175a69308e51c745e"
  },
  {
-  "function": "func_80012AD8",
+  "function": "floatSqrt",
   "text": "Profile probe: this saved C scores 530 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (9 functions of this project were built with it), 800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797786420.321363,
@@ -7926,7 +7926,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:171a0b825cec7448f883bf1b4177b95ee6ac04215616217bef315bbd5eaf4531"
  },
  {
-  "function": "func_800340B8",
+  "function": "copyActorPosToScratch",
   "text": "Profile probe: this saved C scores 120 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 280 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797786420.673923,
@@ -7962,7 +7962,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:91c024ae7391fc472d0056ca69c4457a38a72b440ce52713f576849557ce7ba6"
  },
  {
-  "function": "func_8002E014",
+  "function": "setVec3ValueIfValid",
   "text": "Profile probe: this saved C scores 600 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (471 functions of this project were built with it), 760 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797786423.223535,
@@ -7971,7 +7971,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:b8a43a51fa6008b92455384d027f6d2f835caeb795bf219b91bb6aa2a41936d9"
  },
  {
-  "function": "func_8005A450",
+  "function": "stampEntryAnimClock",
   "text": "Profile probe: this saved C scores 350 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (471 functions of this project were built with it), 510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797786423.2333682,
@@ -11760,7 +11760,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:87b2782010d9a9329ef35967f3d132b6133c4db7ee11af7cf635ee86ab403be8"
  },
  {
-  "function": "func_800211F0",
+  "function": "setupLevelScene",
   "text": "Profile probe: this saved C scores 12110 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (471 functions of this project were built with it), 15690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797787122.8667352,
@@ -11769,7 +11769,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:1284cbbfdc12c0c114e94801b65e88f46f7215ee0a6e8a2e1494ad261946d183"
  },
  {
-  "function": "func_8005DC6C",
+  "function": "drawPadBindingPanel",
   "text": "Profile probe: this saved C scores 10925 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (471 functions of this project were built with it), 14985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797787131.843301,
@@ -11778,7 +11778,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:5876dc6ee949d8989f48330650608138bafb3aa126bd92fd820830c63b6ffd19"
  },
  {
-  "function": "func_80034A50",
+  "function": "updatePlayerActorInput",
   "text": "Profile probe: this saved C scores 6560 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 7690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797787133.761795,
@@ -11796,7 +11796,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:655e4f3bfbdd3684252a199e7b15a4e9dc14bf236d6acdb5909b666d9fdb1730"
  },
  {
-  "function": "func_80056FE4",
+  "function": "drawSegmentedHudBar",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 44197 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), the saved C scores 52822 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797787139.6435719,
@@ -11805,7 +11805,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:3023e8f55327eb186e9678a22628da9e6a8a8f1213b5c00e8f6f7a5b002e74fa"
  },
  {
-  "function": "func_8001D830",
+  "function": "saveTaskStackBase",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (490 functions of this project were built with it), 300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797866738.899329,
@@ -11814,7 +11814,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:c3a4a12a2bf36657b51469e74e95c59e4d9e47dae3c4c41f189c9858329b8bd2"
  },
  {
-  "function": "func_80011BB4",
+  "function": "convertMtxAndSpinWait",
   "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (490 functions of this project were built with it), 295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797866738.906414,
@@ -11823,7 +11823,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:8146d6f1e0ddf7b504dc0e8fc4b35688a4d8928fd9d4487497c61616a864206c"
  },
  {
-  "function": "func_8002E014",
+  "function": "setVec3ValueIfValid",
   "text": "Profile probe: this saved C scores 600 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (490 functions of this project were built with it), 760 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797866742.24644,
@@ -11832,7 +11832,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:b8a43a51fa6008b92455384d027f6d2f835caeb795bf219b91bb6aa2a41936d9"
  },
  {
-  "function": "func_80012AD8",
+  "function": "floatSqrt",
   "text": "Profile probe: this saved C scores 350 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (9 functions of this project were built with it), 800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797866742.250261,
@@ -11841,7 +11841,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:782937ff59d061bb8d5e4e71f2123aa712f0e3799e7e3b41479a109a44f427de"
  },
  {
-  "function": "func_8005A450",
+  "function": "stampEntryAnimClock",
   "text": "Profile probe: this saved C scores 350 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (490 functions of this project were built with it), 510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797866749.0343091,
@@ -14010,7 +14010,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:87b2782010d9a9329ef35967f3d132b6133c4db7ee11af7cf635ee86ab403be8"
  },
  {
-  "function": "func_8005DC6C",
+  "function": "drawPadBindingPanel",
   "text": "Profile probe: this saved C scores 10925 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (490 functions of this project were built with it), 14985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797866878.8749728,
@@ -14019,7 +14019,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:5876dc6ee949d8989f48330650608138bafb3aa126bd92fd820830c63b6ffd19"
  },
  {
-  "function": "func_800211F0",
+  "function": "setupLevelScene",
   "text": "Profile probe: this saved C scores 12110 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (490 functions of this project were built with it), 15690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797866878.953542,
@@ -14834,7 +14834,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:c1d39b5ba2a0e543bf25273456efca1f761b3199b9ecbddfec90bf8c81fac2f6"
  },
  {
-  "function": "func_8001D830",
+  "function": "saveTaskStackBase",
   "text": "Target is a 4-instruction leaf: lui $at + sw $sp, %lo(D_8008F630+0x35028)($at); jr $ra; nop. It stores the raw stack pointer register to a global. No C expression yields $sp for this compiler: a local array's address is a different value and __builtin_frame_address(0) emits no store (score 160, store deleted). Treat as hand-written assembly (not_c).",
   "by": "claude-haiku-131",
   "created_at": 1797886607.284469,
@@ -14860,7 +14860,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:42cbffb1ad5b377c583c3482cc130bcd0564d857d91e671ff04cf6a26b9c3d72"
  },
  {
-  "function": "func_8001A598",
+  "function": "allocModelObj",
   "text": "Tried 3 source forms; none matched. Best current candidate is revision 738fefd9cf9ffccfebd8 (score 505): load head from D_800E2FB0+0x6430 into v1, if non-null read v1->+0x40 into v0, store 0 to v1->+0x40, store v0 to the global via a volatile char** store, return v1. Remaining diff: the target re-materializes `lui $at, %hi(D_800E2FB0+0x6430)` for the store inside the if-block, but the candidate CSEs the address into $a0 from before the branch, which also changes the load and beqz encodings. Variants that did not help: storing the next pointer directly into the global (655), and volatile store alone. Next step: untested, try making the store address a distinct expression in the if-block, e.g. (char **)((char *)D_800E2FB0 + 0x6430) or an intermediate pointer that cannot be CSE'd, or check compiler_experiments for an -O1 profile.",
   "by": "claude-haiku-131",
   "created_at": 1797886740.2562912,
@@ -14878,7 +14878,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:ea78b9f13e0bb9762ac9a6a2bc3e0a839842042cd87fb128a154fc28483397d1"
  },
  {
-  "function": "func_80012AD8",
+  "function": "floatSqrt",
   "text": "Blocked on inline sqrt.s. Target is `sqrt.s $fv0,$fa0; c.eq.s $fv0,$fv0; bc1t skip; jal func_80069D50; skip: ret` with a frame of 0x18 and ra saved. Every candidate calls sqrtf as a function, so the sqrt.s is never emitted. Results: own profile (kmc -O2) with sqrtf() 800 and with __builtin_sqrtf 800 (links to undefined ?sqrtf); sn-n64-272-0001-as0004 -O2 -mgas -meb -mhard-float with sqrtf() 530 (still jal sqrtf). search_flags over 13 kmc variants: best 600 (-g), none inline sqrt.s. Next step (untested): check whether any project file or neighbour in the same unit (code_80001088_text_2120) already calls sqrt as an inline macro or uses a different sqrt declaration/builtin that the original SDK header provides; if none, release as not_c with this reason.",
   "by": "claude-haiku-131",
   "created_at": 1797886925.944745,
@@ -14896,7 +14896,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:620bb217d777a8542df8e26c65cf53b9d9e7cdd86c506531268f0ff9071a6579"
  },
  {
-  "function": "nodeListPush",
+  "function": "nodeListPushFront",
   "text": "Best candidate revision aa946c53e1733f6aca8e (score 745): temp = *(void ***)(D_8008F630+0x352C4); if non-null: next = temp[1]; *(s32*)temp = arg1; global = next; tmp = *arg0; var = 1; temp[1] = tmp; *arg0 = temp; return var (else 0). Order matches the target. Remaining diff is the same as func_8001A598: the candidate CSEs the global's %hi address into $a3 (plus an addiu), and the target re-materializes `lui $at` for the store to the global after the stores to temp. Also the target keeps the pointer in $a2 and uses $v0 for next, so registers differ after that. Tried: array form D_8008F630[0xD4B1] (745, same), char* cast on the store (745, same), extern char vs void* (745). Next step (untested): make the store to the global come after a fresh read of the global, e.g. reload temp from the global in the store statement, or split the non-null branch into two separate statements that re-evaluate the global address; or try the sn-n64-281 profile recorded at score 215 with try_compiler (flags -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64).",
   "by": "claude-haiku-131",
   "created_at": 1797887305.255388,
@@ -14914,7 +14914,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:78e82c53c93c8a53ee75f1e47a7703e133f15dd32c6b3ec7c5da57377c65f3db"
  },
  {
-  "function": "func_8002E014",
+  "function": "setVec3ValueIfValid",
   "text": "Best is 15 (98.9%) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, not a match. Source: `void func_800195EC(s32 a, s32 b, s32 c); void func_8002E014(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { func_800195EC(*(volatile s32 *)&arg1, *(volatile s32 *)&arg2, *(volatile s32 *)&arg3); }`. Key facts: the function takes four params and arg0 ($a0) is unused; the volatile reads of the address-taken params are what produce the sw/lw spill pattern at 0x1c/0x20/0x24 and the 0x18 frame. Under the function's own profile (no -g) the same source scores 175. Remaining diff: the three reloads target $a0/$a1/$a2 but the target reloads into $a1/$a2/$a3 (each into its own argument register). Tried: volatile copies to locals (435, new frame), (void)&arg (630), split statements with -g (15, same). Next step (untested): try_local_repairs / compiler_experiments on the -g profile for register allocation of the volatile reads, or check whether the target's arg0 is used (e.g. passed through) so its register stays reserved.",
   "by": "claude-haiku-131",
   "created_at": 1797887582.624219,
@@ -14923,7 +14923,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:b8a43a51fa6008b92455384d027f6d2f835caeb795bf219b91bb6aa2a41936d9"
  },
  {
-  "function": "func_8003D5A4",
+  "function": "spinLevelEntryCount",
   "text": "Best 305 (78.2%). `s32 pad[2]` (unused) produces the target's 8-byte frame. Source: `n = *(s32*)(D_8007E6A0+0x48); if (n > 0) { bound = n; i = 1; do { c = i < bound; i++; } while (c); }`. The `bound` copy matches the target's a0 copy of n. Remaining diff: target has `blez $v0,0x2c` with `move $v1,$zero` in its delay slot; ours branches to 0x28 with no such move, one instruction short. Tried i=0 before the if, `i += 1`, and `i = 0; i = i + 1` inside the if: all 305 or worse. Next step: a for-loop form, or move the zero so it lands in the blez delay slot, or try_local_repairs on the 305 candidate.",
   "by": "claude-haiku-130",
   "created_at": 1797887610.495174,
@@ -19066,7 +19066,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:c59dcc2b152cf623d955ccafe76b548df27bd60dd23c0e12cc0e4a95bf51e4b0"
  },
  {
-  "function": "func_80012AD8",
+  "function": "floatSqrt",
   "text": "Profile probe: this saved C scores 530 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116526.0546649,
@@ -19075,7 +19075,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:782937ff59d061bb8d5e4e71f2123aa712f0e3799e7e3b41479a109a44f427de"
  },
  {
-  "function": "func_8002E014",
+  "function": "setVec3ValueIfValid",
   "text": "Profile probe: this saved C scores 15 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 175 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116526.123819,
@@ -22144,7 +22144,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:87b2782010d9a9329ef35967f3d132b6133c4db7ee11af7cf635ee86ab403be8"
  },
  {
-  "function": "func_800211F0",
+  "function": "setupLevelScene",
   "text": "Profile probe: this saved C scores 12110 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 15690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116767.218184,
@@ -22153,7 +22153,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:1284cbbfdc12c0c114e94801b65e88f46f7215ee0a6e8a2e1494ad261946d183"
  },
  {
-  "function": "func_8002C664",
+  "function": "parseLevelDefText",
   "text": "Profile probe: the attempt kept under another profile scores 11894 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), the saved C scores 22470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116769.35634,
@@ -22162,7 +22162,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:70ad7667efb57992d89602ba6838ca8d2f21155fa89687b87f185d899159f135"
  },
  {
-  "function": "func_80034A50",
+  "function": "updatePlayerActorInput",
   "text": "Profile probe: this saved C scores 6560 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 7690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116772.02778,
@@ -22171,7 +22171,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:73eac45b1470b620458b965571dcd842b288b0d52d96b0e0cdb8a50cfc4cf292"
  },
  {
-  "function": "func_8005DC6C",
+  "function": "drawPadBindingPanel",
   "text": "Profile probe: this saved C scores 10925 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 14985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798116773.7636192,
@@ -23558,7 +23558,7 @@
   "score_after": 0
  },
  {
-  "function": "func_80012AD8",
+  "function": "floatSqrt",
   "text": "Matched at score 0 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: func_80069D50 is sqrtf (jr ra; sqrt.s fv0, fa0), so `extern f32 sqrtf(f32); f32 func_80012AD8(f32 arg0) { return sqrtf(arg0); }` hits 0 byte-identical on the first compile.",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798302879.038811,
@@ -24714,7 +24714,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8002C664",
+  "function": "parseLevelDefText",
   "text": "Huge drop on 470-insn function: 4388 -> 585 (default -O2, rev 8449366e770ac8c9c54c, 98.7%) and 325 (-O2 -g, 470/470 insns EXACT, 0 missing/extra/stack/operand/opcode!). Decisive finds: D_8008AA50 = 30.48, char buf[0x88] + u8 kind (exact -0xF8 frame), func_80039C60 returning s32 (removes andi 0xFF), pos[0..2] *= 30.48 in 0,1,2 order (fixes all 3 swc1 $f6,0x20($sp)), func_8003BAD0(f32*,f32,s32), spawn_id local (520 -> 325). Remaining diff is ONLY a 3-reg cycle in D_8008A9E4 (target: count=$s5, r=$s4, id=$s1; ours: count=$s4, r=$s1, id=$s5) plus move $a0,$v0 vs nop in j .L8002C86C and move $s1,$v0 right after jal func_80039C60 vs in jal func_8001FCF0 delay slot. Great 1-worker handoff!",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798319126.251101,
@@ -24809,7 +24809,7 @@
   "score_after": 1190
  },
  {
-  "function": "func_8002C664",
+  "function": "parseLevelDefText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Exhausted 2nd-worker attempt on func_8002C664 (stays at 325 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, 470/470 insns exact). Tested dropping spawn_id (520), reusing id/r/count/spawn_id for a1 (540-1010), separate r1/r2 (335), separate i/j (325), moving id=0 before/after r/loops (325/475/720), do-while/while (345-920), ternary/else id=id (325), if(D_8008A9D8||D_8008A9E4) (1826), do_spawn flag (4828), block-scoped decls/reordering (325), arg signedness/types (325). explain_regs shows pseudo 76 (r: 12 refs/28 live, pri 1.29) -> $s1, pseudo 75 (count: 14 refs/34 live, pri 1.24) -> $s4, pseudo 78 (id: 9 refs/27 live, pri 1.00) -> $s5 vs target id=$s1, r=$s4, count=$s5 (plus move $a0,$v0 vs nop at j .L8002C86C and move $s1,$v0 scheduling after func_80039C60). Also note func_80039C60 matched return type u8 gives 660.",
   "by": "manual-33e724d077bf49ea",
   "created_at": 1798320397.873572,
@@ -24857,7 +24857,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8002C664",
+  "function": "parseLevelDefText",
   "text": "[Released without compiling it once; notes not checked by a compile.] On exhausted 2-worker skip list; moving on immediately.",
   "by": "manual-a9049ad2279b4710",
   "created_at": 1798321415.088469,
@@ -24917,7 +24917,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:586c2475c893c0b586fec7169bc2a10b4138e4e8dc8d305dfb6c4d64a16032e1"
  },
  {
-  "function": "func_8002C664",
+  "function": "parseLevelDefText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Exhausted 2-worker skip list / already attempted by this worker.",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798322452.083192,
@@ -25008,7 +25008,7 @@
   "score_after": 0
  },
  {
-  "function": "func_80034A50",
+  "function": "updatePlayerActorInput",
   "text": "HUGE drop on 529-insn monster: 7490 -> 1145 (-O2) / 25 (-O2 -g, rev 00e7381a6619652a9bd4)! 524/529 insns EXACT, 0 missing, 0 extra, 0 reorders, 0 goto, 0 volatile, jump table D_8008AD18 byte-exact under -O2 -g! Decoded all 8 doubles including 0.1 * 0.1 = 0x3f847ae147ae147c. ONLY remaining diff (5 regalloc rows, score 25): ldc1 $f0, 0.01; mtc1 $v0, $f2; cvt.s.w $f2; cvt.d.s $f20, $f2; mul.d $f2, $f20, $f0 vs ours ldc1 $f2, 0.01; mtc1 $v0, $f0; cvt.s.w $f0; cvt.d.s $f20, $f0; mul.d $f2, $f20, $f2. explain_regs: pseudo 130 (mtc1, 6.00) & pseudo 127 (ldc1, 4.00) both local-alloc in block 12, noise pseudo 79 is global $f2 (1.25). Tried 50+ variants around turn/noise/fnoise/dir/0.01/fabs (y/z/a/b/c/d/e batches) and flag checks (-fno-schedule-insns/2, -fno-expensive-optimizations, -fforce-mem); all stayed >=25. Fresh eyes idea: check turn = func_8002974C(idx) macro/inline or statement order/types in the block right before (yaw wrap) or after (turnSpeed/look).",
   "by": "manual-33e724d077bf49ea",
   "created_at": 1798323992.5634491,
@@ -25043,7 +25043,7 @@
   "score_after": 7922
  },
  {
-  "function": "func_80034A50",
+  "function": "updatePlayerActorInput",
   "text": "Clean 2nd-worker release on func_80034A50 (still 25 under -O2 -g, 524/529 insns exact, only 5 regalloc rows: ldc1 $f0, 0.01 / mtc1 $v0, $f2 vs ours ldc1 $f2 / mtc1 $v0, $f0). Tested 66 more variants beyond r6-he-3 50+: s32/s16/f32 turn & func_8002974C proto, 0.01*turn, dir=0/dirVec/maxNoise/fnoise reordering, noise=0.01; noise=turn*noise (280, still $f2), extern/static const/non-const f64 k001 (325, still $f2), my_fabs inline, ternary/if-else abs, register hints on turn/noise/fnoise, yaw 360.0f, stealth 0.01 reorder, and extra GCC flags (-fno-strength-reduce, -fno-cse-skip-blocks, -fno-cse-follow-jumps, -fno-rerun-cse-after-loop, -fno-defer-pop, -fno-caller-saves, -fforce-addr, -fomit-frame-pointer). All stayed >=25; exhausted 2-worker stall (5-row local-alloc tie-break).",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798325489.726175,
@@ -25051,7 +25051,7 @@
   "score_after": 1145
  },
  {
-  "function": "func_80034A50",
+  "function": "updatePlayerActorInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Clean 2nd-worker release on func_80034A50 (still 25 under -O2 -g, 524/529 insns exact, only 5 regalloc rows: ldc1 $f0, 0.01 / mtc1 $v0, $f2 vs ours ldc1 $f2 / mtc1 $v0, $f0). Tested 66 more variants beyond r6-he-3 50+: s32/s16/f32 turn & func_8002974C proto, 0.01*turn, dir=0/dirVec/maxNoise/fnoise reordering, noise=0.01; noise=turn*noise (280, still $f2), extern/static const/non-const f64 k001 (325, still $f2), my_fabs inline, ternary/if-else abs, register hints on turn/noise/fnoise, yaw 360.0f, stealth 0.01 reorder, and extra GCC flags (-fno-strength-reduce, -fno-cse-skip-blocks, -fno-cse-follow-jumps, -fno-rerun-cse-after-loop, -fno-defer-pop, -fno-caller-saves, -fforce-addr, -fomit-frame-pointer). All stayed >=25; exhausted 2-worker stall (5-row local-alloc tie-break).",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798325489.865456,
@@ -25108,7 +25108,7 @@
   "score_after": 9816
  },
  {
-  "function": "func_80034A50",
+  "function": "updatePlayerActorInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Skipped: on coordinator exhausted 2-worker skip list.",
   "by": "manual-a9049ad2279b4710",
   "created_at": 1798326690.442334,
@@ -25200,7 +25200,7 @@
   "score_after": 0
  },
  {
-  "function": "func_80034A50",
+  "function": "updatePlayerActorInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] Exhausted 2-worker skip list; moving on.",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798327805.240715,
@@ -25359,7 +25359,7 @@
   "score_after": 660
  },
  {
-  "function": "func_800211F0",
+  "function": "setupLevelScene",
   "text": "Matched 476 insns (#123, score 0, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g). Clean straight-line level-init function! Key unlocks: (1) separate externs for D_8008F630/D_800E2FB0 fields (15690 -> 1405 on try #1); (2) extern volatile s32 D_8007C6B8 for the interrupt-cleared spin-wait loop (1405 -> 1205); (3) CurLevel struct { s16 f0; s16 f2; s16 f4; } D_800C1F10 so &D_800C1F10 stays in $s0 (1205 -> 700); (4) separate func_800140E4(3/2, ...) calls in if/else (700 -> 200); (5) func_8001E324 takes (void) (confirmed against matched Expansion Pak check \u2014 m2c had hallucinated arg 3 from bne delay slot for func_800140E4!) (200 -> 0).",
   "by": "manual-8755cf68769c43a3",
   "created_at": 1798330100.229176,
@@ -25393,7 +25393,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:bde4ca8c0cf9628ff6663b548631ca87673c5a381b3c7b5348fb1ad6c0e3ca78:beec5ec0f98c04f111cfc0aa7a115178422656b94ac7974e7c35d0dfb0faadd4"
  },
  {
-  "function": "func_80023C6C",
+  "function": "traverseSectorPortals",
   "text": "16191 -> 1530 (-O2) / 360 (-O2 -g), 438/439 insns exact. Key unlocks: D_800CCDD8[(s16)D_8007E6A4++] = arg0->id; (extern u16 D_8007E6A4;), u8 unused[0x40]; (-0xf0 frame), 2-arg func_80023B9C(objId, &arg0->box) with s32 objId, *portalPtr++ in first portal loop, and c1 = (portal->flags & 0x100); c1 = (c1 == 0); c2 = -(res < 3); if (c1 & c2). ONLY remaining diff: objPtr while (*objPtr != -1) hoists addiu $s2, $zero, -1 outside the loop vs target reloading addiu $v0, $zero, -1 inside (also objdiff flags sh $a0, -0x3228($at) vs %lo(D_8008F630+0x3d7a8)($at), same lo16).",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798331068.08546,
@@ -25530,7 +25530,7 @@
   "score_after": 9510
  },
  {
-  "function": "func_80023C6C",
+  "function": "traverseSectorPortals",
   "text": "16191 -> 1530 (-O2) / 360 (-O2 -g), 438/439 insns exact. Remaining: objPtr while (*objPtr != -1) hoists addiu $s2,$zero,-1 outside loop vs target reloading addiu $v0,$zero,-1 inside (and sh $a0,-0x3228($at) vs %lo(D_8008F630+0x3d7a8)($at), same lo16). Next step: prevent -1 loop hoist on first objPtr loop.",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798332622.83482,
@@ -25556,7 +25556,7 @@
   "score_after": null
  },
  {
-  "function": "func_80031010",
+  "function": "runActorAction",
   "text": "Huge 913-insn rewrite: 60935 -> 595 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (0 stack, 0 opcode, 0 operand, 0 reorder, 0 branch diffs; 19 regalloc + 4 missing + 1 extra). Key unlocks: (1) u32 func_80031CE8(Actor *) forces exact binary-search switch tree; (2) separate empty case 0x36: break; case 0x37: break; matches exact tree split (1902 -> 772); (3) case 0x1C f32 v = func_80031D20(arg0); if (arg0->unk924 < v * 30.0f) break; adds exact nop (772 -> 672); (4) block-local Actor *s2, *s0 inside case 4 fixed all 9 case-4 s0/s2 rows (640 -> 595); (5) Vec3f sp40 in case 0xF (instead of f32[2]) hits exact -0x78 frame (note: Vec3f sp10 is unused at 0x10..0x1F \u2014 check if real or DCEd inline); (6) separate BSS externs D_800E61F8 / D_800E94C0. Remaining 4 micro-diffs for 2nd worker: (a) case 0x1E/0x1F cross-jump on jal func_8003249C; move $a2, $v0 (4 missing, 1 extra); (b) case 0x1C $f0/$f2 swap (mul.s/lwc1/c.lt.s); (c) case -2 tmp (3 rows) & case 0x25 list ptr (11 rows) in $s0 instead of $s2; (d) case -2 lw $a1, 0x764($s1) vs lw $v0, 0x764($s1) (2 rows). Tried: -O2 (1732), -O2 -g1 (1700), -O2 -g3 (1510), -O1 -g (26968), sn-n64-272-0004 (38283), 13 -f/-fno- flags.",
   "by": "manual-2688cb8570b64806",
   "created_at": 1798333262.586231,
@@ -26657,6 +26657,46 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Heap-scope helper: saves heap+0x8C into heap+0x70 (limit), sets heap+0x74 = arg0 and heap+0x78 = 1, then calls func_8001D904 (unmatched, so no name yet). Needs func_8001D904 and the heap struct fields named before this can be named.\n\n[Released without compiling it once; notes not checked by a compile.] Same as the previous release: needs func_8001D904 named first (its candidate is empty, so it is not matched yet).\n\n[Released without compiling it once; notes not checked by a compile.] Queue keeps re-offering this one. It needs func_8001D904 named first; that callee has an empty candidate, so it is unmatched.",
   "by": "claude-haiku-264",
   "created_at": 1798393030.877364,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "popDefaultSceneLoad",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Thin wrapper: calls popSceneLoadEntry(0, 0) and ignores a0. Purpose unclear, so left unnamed. Callers pass 0x85 that is dropped.\n\n[Released without compiling it once; notes not checked by a compile.] Still a thin wrapper around popSceneLoadEntry(0, 0). Callers pass 0x85 which is dropped. Needs a look at popSceneLoadEntry's real signature before naming.\n\n[Released without compiling it once; notes not checked by a compile.] claim_readable keeps returning this same wrapper. Its purpose is unclear without popSceneLoadEntry's real signature. Skipped for now.",
+  "by": "claude-haiku-265",
+  "created_at": 1798395546.847491,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "func_800660F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Writes the word at gRenderState+0x2BC70, which is 8 bytes past gCurrentVoiceBank (0x2BC68). No direct callers (table-called). Meaning of the field is unknown; D_800BB2A0 reads as non-data in ROM. Needs a caller table or a reader of 0x2BC70 to name it.\n\n[Released without compiling it once; notes not checked by a compile.] Already tried: no direct callers, neighbor fields checked (gCurrentVoiceBank at 0x2BC68), D_800BB2A0 unreadable as data. Need a reader of gRenderState+0x2BC70 or the function table that calls it to name it. Released to move on; claim was re-issued once, notes already recorded.\n\n[Released without compiling it once; notes not checked by a compile.] Same function re-served on the last two claims. Still no caller or reader found for gRenderState+0x2BC70; skipped and left unnamed.",
+  "by": "claude-haiku-264",
+  "created_at": 1798400011.222229,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "func_800660F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still no reader or caller of gRenderState+0x2BC70. Searched search_rom for lw/sw at -0x4D60 (lo of 0x8011B2A0) and got no hits in matched code. Writer sits beside setPendingSoundBank (+0x2BC6C). Needs a reader found, or a name from the audio dispatch table, before naming.\n\n[Released without compiling it once; notes not checked by a compile.] Re-served again right after release. No reader found in matched code (search_rom for -0x4D60 and 0xB2A0 returned nothing). Needs a reader or caller of gRenderState+0x2BC70, or an audio-side name for that field. Left unnamed. Moving on.\n\n[Released without compiling it once; notes not checked by a compile.] Blocked: claim_readable keeps re-serving this function with no name available. Still no reader or caller of gRenderState+0x2BC70. Needs one of those found before it can be named. Left unnamed.",
+  "by": "claude-haiku-265",
+  "created_at": 1798400175.2213361,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "func_800660F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still no reader or caller. get_callers: 0 direct callers. search_rom for lw/sw/lbu/lhu at 0x6F0C/0x6F10 (the +0x2BC6C neighbour and this field, as the low half of gRenderState+0x2BC70 at 0x80146F10) found 0 matches in matched code. setPendingSoundBank (+0x2BC6C) is the only documented neighbour. Needs a reader, a dispatch-table entry, or a name from the audio dispatch table before naming.",
+  "by": "claude-haiku-265",
+  "created_at": 1798400337.952485,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "func_800660F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stores arg0 at gRenderState+0x2BC70 (8 bytes past gCurrentVoiceBank). No direct callers; no reader of 0x2BC70 found, so the field is not named. Needs the table that calls it, or a reader of the field.",
+  "by": "claude-haiku-264",
+  "created_at": 1798400400.7353559,
   "score_before": 0,
   "score_after": 0
  }

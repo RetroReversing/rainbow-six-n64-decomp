@@ -17,7 +17,7 @@ typedef struct {
     s16 *val;
 } Slider;
 
-void func_80005448(void);
+void clearCachedRenderRefs(void);
 void drawTexEntry(s32, f32, f32, f32, f32);
 void drawTexEntryTinted(s32, f32, f32, f32, f32, u8 *);
 void applyMaterialState(u8 *, s32);
@@ -93,7 +93,7 @@ void drawSlider(Slider *slider, f32 x, f32 y, u8 highlighted, f32 alpha0) {
     x = (f32)barX;
     y += (f32)(s32)(slider->h - barH);
     drawRectHorizontalGradient((s32)(x + 2.0f), (s32)(y + 6.0f), fillW, barH - 0xA, D_80084C28, D_80084C29, D_80084C2A, (s32)((f32)D_80084C2B * alpha0), D_80084C2C, D_80084C2D, D_80084C2E, (s32)((f32)D_80084C2F * alpha0));
-    func_80005448();
+    clearCachedRenderRefs();
     applyMaterialState(gHudMaterial, 1);
     texId = D_80089950;
     drawTexEntryTinted(texId + 6, x, y, 1.0f, 1.0f, D_80085060);

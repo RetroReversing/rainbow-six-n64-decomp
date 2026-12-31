@@ -51,7 +51,7 @@ inline static int inline_fn(int arg0)
   return (*((volatile s32 *) 0xA450000C)) <= arg0;
 }
 
-s32 aiFifoFull(void)
+/* Returns nonzero while the audio interface DMA FIFO is full (AI_STATUS bit 31 set). */ s32 aiFifoFull(void)
 {
   return inline_fn(0 - 1);
 }

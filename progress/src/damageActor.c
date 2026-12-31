@@ -31,10 +31,10 @@ typedef struct {
     Sub *subs[1];
 } GameData;
 
-void func_8000DB38(Obj *);
-void func_8000DB64(Obj *);
-void func_8000DBB8(Obj *);
-void func_8000DBE8(Obj *);
+void queueRandomDamageEvent(Obj *);
+void queueRandomHitEvent(Obj *);
+void queueRandomImpactEvent(Obj *);
+void queueFixedHitEvent(Obj *);
 void maybeQueueHitSoundEvent(Obj *);
 void maybeQueueSweepSound(Obj *);
 f32 vec3DistanceBetween(Obj *, Obj *);
@@ -114,17 +114,17 @@ extern GameData gRenderState;
         switch (target->team) {
         case 0:
             if (attacker != NULL) {
-                func_8000DB38(attacker);
+                queueRandomDamageEvent(attacker);
             }
             break;
         case 1:
             if (attacker != NULL) {
-                func_8000DBE8(attacker);
+                queueFixedHitEvent(attacker);
             }
             break;
         default:
-            func_8000DB64(target);
-            func_8000DBB8(target);
+            queueRandomHitEvent(target);
+            queueRandomImpactEvent(target);
             break;
         }
     } else {

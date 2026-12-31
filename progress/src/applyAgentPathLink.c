@@ -33,8 +33,8 @@ typedef struct {
     f32 x, y, z, w;
 } Vec4;
 
-void func_80048F98(Sub28 *);
-void func_80048FBC(Sub28 *);
+void updateObjBoundsFromId(Sub28 *);
+void refreshObjBounds(Sub28 *);
 void getSegmentEndpoints(void *, void *, void *, f32);
 s32 updateMapMarker(Sub28 *, Sub54 *, s32);
 s32 getZoneTypeAt(Sub54 *, s16);
@@ -55,11 +55,11 @@ void applyAgentPathLink(Arg0 *agent, Arg1 *node, Arg2 *link, s16 *zone) {
         switch (linkType) {
         case 0x10:
         case 0x30:
-            func_80048F98(agent->unk28);
+            updateObjBoundsFromId(agent->unk28);
             break;
         case 0x20:
         case 0x40:
-            func_80048FBC(agent->unk28);
+            refreshObjBounds(agent->unk28);
             break;
         }
         if (linkType == 0x30 || linkType == 0x40) {

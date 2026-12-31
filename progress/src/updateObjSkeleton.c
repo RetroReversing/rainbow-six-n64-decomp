@@ -66,7 +66,7 @@ Part *getObjPart(Obj *, s32);
 void updateSeqChannels(Obj *);
 void animAdvanceChain(void *, f32);
 void applyBoneOverrides(void *, Skel *);
-void func_8001BB64(void *, Skel *, MtxF *);
+void refreshPartMatrix(void *, Skel *, MtxF *);
 void updateBoneTree(void *, Skel *);
 void getTexTable(s32);
 void flagNearbyEntities(Obj *, void *);
@@ -118,7 +118,7 @@ extern s32 gFrameCount;
     node = part2->m48;
     applyBoneOverrides(anim3, skel);
     applyBoneOverrides(anim2, skel);
-    func_8001BB64(node, skel, &obj->mtx);
+    refreshPartMatrix(node, skel, &obj->mtx);
     if (obj->m758 & 1) {
         obj->mD0 += obj->mCC;
         cosVal = cosDeg(obj->mD0);

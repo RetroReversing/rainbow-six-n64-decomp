@@ -20,7 +20,7 @@ typedef struct {
     s32 spawnKind;
 } Obj;
 
-extern s32 func_8002DAB8(Obj *);
+extern s32 isNeutralTeamActor(Obj *);
 extern f32 vec3DistanceBetween(Obj *, Obj *);
 extern s32 pointInTriangle(Obj *, f32 *, f32 *, f32 *, f32 *);
 extern void rotatePointAboutActor(f32 *, Obj *, f32);
@@ -46,7 +46,7 @@ s32 findActorInBox(Obj *arg0, Obj *arg1) {
     if (arg0->spawnKind == 2) {
         return 0;
     }
-    if (func_8002DAB8(arg0) != 0) {
+    if (isNeutralTeamActor(arg0) != 0) {
         return 0;
     }
     ref = arg0;

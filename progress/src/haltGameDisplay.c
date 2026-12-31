@@ -9,7 +9,7 @@ extern void osViSetSpecialFeatures(u32);
 extern void osViSwapBuffer(s32);
 extern void osWritebackDCacheAll(void);
 extern s32 fadeAndStopSound(s32);
-extern void func_800140E4(s32, s32, s32, s32);
+extern void setVideoConfig(s32, s32, s32, s32);
 extern void reallocRenderBuffers(s32);
 extern void clearFrameBuffer(void);
 extern void resetRumbleThread(void);
@@ -27,7 +27,7 @@ extern u8 gInitThread[];
 void haltGameDisplay(void) {
     osStopThread(gInitThread);
     if (gFrameBufferBase[0] == 0) {
-        func_800140E4(2, 0x280, 0x1E0, 0);
+        setVideoConfig(2, 0x280, 0x1E0, 0);
         reallocRenderBuffers(0);
     }
     clearFrameBuffer();

@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setBoxMax(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg3;
+/* Sets the max corner (the three words at offset 0xC) of an axis-aligned box. */ void setBoxMax(void *box, s32 maxX, s32 maxY, s32 maxZ) {
+    M2C_FIELD(box, s32 *, 0xC) = maxX;
+    M2C_FIELD(box, s32 *, 0x10) = maxY;
+    M2C_FIELD(box, s32 *, 0x14) = maxZ;
 }

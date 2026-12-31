@@ -1,6 +1,6 @@
-void func_800133B8(char *, f32);
-void func_800135C8(char *, f32);
-void func_800135D0(void *, f32, f32);
+void setCameraWordAtA4(char *, f32);
+void setCameraScale(char *, f32);
+void setCameraClipPlanes(void *, f32, f32);
 s32 updateCameraProjection(s8 *);
 s32 setViewportRect(s8 *, s32, s32, s32, s32);
 extern u8 gRenderState[];
@@ -24,10 +24,10 @@ loop_1:
     }
     *(s32 *)(cam + 8) = slotIdx;
     setViewportRect(cam, vpX, vpY, vpW, vpH);
-    func_800135D0(cam, 20.0f, 9000.0f);
-    func_800133B8(cam, 35.0f);
-    func_800133B8(cam, 30.0f);
-    func_800135C8(cam, 1.1f);
+    setCameraClipPlanes(cam, 20.0f, 9000.0f);
+    setCameraWordAtA4(cam, 35.0f);
+    setCameraWordAtA4(cam, 30.0f);
+    setCameraScale(cam, 1.1f);
     *(s8 *)(cam + 0x50) = 0;
     *(s8 *)(cam + 0x51) = 0;
     *(s8 *)(cam + 0x52) = 0;

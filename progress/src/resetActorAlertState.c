@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void resetActorAlertState(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x924) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x928) = 0;
-    M2C_FIELD(arg0, s32 *, 0x92C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x930) = 0;
-    M2C_FIELD(arg0, s32 *, 0x934) = 0;
-    M2C_FIELD(arg0, s32 *, 0x938) = 0;
-    M2C_FIELD(arg0, s32 *, 0x93C) = 0;
+/* Clears the actor's alert state: the words at 0x2C0 and 0x924 through 0x93C. */ void resetActorAlertState(void *actor) {
+    M2C_FIELD(actor, s32 *, 0x924) = 0;
+    M2C_FIELD(actor, s32 *, 0x2C0) = 0;
+    M2C_FIELD(actor, s32 *, 0x928) = 0;
+    M2C_FIELD(actor, s32 *, 0x92C) = 0;
+    M2C_FIELD(actor, s32 *, 0x930) = 0;
+    M2C_FIELD(actor, s32 *, 0x934) = 0;
+    M2C_FIELD(actor, s32 *, 0x938) = 0;
+    M2C_FIELD(actor, s32 *, 0x93C) = 0;
 }

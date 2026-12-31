@@ -34,37 +34,37 @@ typedef struct {
     void *msg;
 } OSScTask;
 
-void *func_8000E598(void *);
+void *getRspSchedulerQueue(void *);
 s32 osSendMesg(void *, void *, s32);
 s32 osRecvMesg(void *, void *, s32);
 
 extern u8 gRspBootCode[];
 extern u8 gRspBootCodeEnd[];
-extern OSScTask D_800C1BF8;
-extern u8 D_800CCEF0[];
+extern OSScTask gRspTask;
+extern u8 rspDoneQueue[];
 extern u8 D_800BF040[];
 
-/* Fills the global RSP task from the caller's data and ucode pointers, sends it to the scheduler, then waits for it to finish. */ void runRspUcodeTask(TaskArg *args) {
-    D_800C1BF8.next = NULL;
-    D_800C1BF8.msgQ = D_800CCEF0;
-    D_800C1BF8.msg = NULL;
-    D_800C1BF8.t.data_ptr = args->f0;
-    D_800C1BF8.t.data_size = args->f4;
-    D_800C1BF8.t.type = 2;
-    D_800C1BF8.t.ucode_boot = gRspBootCode;
-    D_800C1BF8.t.ucode_boot_size = gRspBootCodeEnd - gRspBootCode;
-    D_800C1BF8.t.flags = 0;
-    D_800C1BF8.t.ucode = args->f8;
-    D_800C1BF8.t.ucode_data = args->fC;
-    D_800C1BF8.t.ucode_size = 0x1000;
-    D_800C1BF8.t.ucode_data_size = 0x800;
-    D_800C1BF8.t.dram_stack = 0;
-    D_800C1BF8.t.dram_stack_size = 0;
-    D_800C1BF8.t.output_buff = 0;
-    D_800C1BF8.t.output_buff_size = 0;
-    D_800C1BF8.t.yield_data_ptr = 0;
-    D_800C1BF8.t.yield_data_size = 0;
+/* Fills the global RSP task from the caller's data and ucode pointers, sends it to the scheduler, then waits for it to finish. */ /* Fills the global RSP task from the caller's data and ucode pointers, sends it to the scheduler, then waits for it to finish. */ void runRspUcodeTask(TaskArg *taskArgs) {
+    gRspTask.next = NULL;
+    gRspTask.msgQ = rspDoneQueue;
+    gRspTask.msg = NULL;
+    gRspTask.t.data_ptr = taskArgs->f0;
+    gRspTask.t.data_size = taskArgs->f4;
+    gRspTask.t.type = 2;
+    gRspTask.t.ucode_boot = gRspBootCode;
+    gRspTask.t.ucode_boot_size = gRspBootCodeEnd - gRspBootCode;
+    gRspTask.t.flags = 0;
+    gRspTask.t.ucode = taskArgs->f8;
+    gRspTask.t.ucode_data = taskArgs->fC;
+    gRspTask.t.ucode_size = 0x1000;
+    gRspTask.t.ucode_data_size = 0x800;
+    gRspTask.t.dram_stack = 0;
+    gRspTask.t.dram_stack_size = 0;
+    gRspTask.t.output_buff = 0;
+    gRspTask.t.output_buff_size = 0;
+    gRspTask.t.yield_data_ptr = 0;
+    gRspTask.t.yield_data_size = 0;
 
-    osSendMesg(func_8000E598(D_800BF040), &D_800C1BF8, 1);
-    osRecvMesg(D_800CCEF0, NULL, 1);
+    osSendMesg(getRspSchedulerQueue(D_800BF040), &gRspTask, 1);
+    osRecvMesg(rspDoneQueue, NULL, 1);
 }

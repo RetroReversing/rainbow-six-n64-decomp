@@ -16,6 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copyObjNextPtr(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(arg0, s32 *, 0x24);
+/**
+ * Copies the object's next pointer (+0x24) into its current pointer (+0x20).
+ */
+void copyObjNextPtr(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x20) = (s32) M2C_FIELD(obj, s32 *, 0x24);
 }

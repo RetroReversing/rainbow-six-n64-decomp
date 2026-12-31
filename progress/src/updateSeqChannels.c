@@ -27,7 +27,7 @@ typedef struct {
     SeqChannel *channels;
 } Obj;
 
-extern Obj *D_800C46FC;
+extern Obj *gSparkPosPtr;
 extern s16 D_800CC978;
 extern s32 D_800E0FA8;
 
@@ -52,7 +52,7 @@ void updateSeqChannels(Obj *driver) {
     s32 rnd;
 
     chan = driver->channels;
-    D_800C46FC = driver;
+    gSparkPosPtr = driver;
     rnd = advanceRandom();
     while (chan != NULL) {
         chan->ticks++;
@@ -171,7 +171,7 @@ do_jump:
                     pc += 8;
                     break;
                 case SEQ_OP_QUEUE_EFFECT:
-                    queueEffect(D_800C46FC, 0x80, 0.0f, *(s32 *)(pc + 4));
+                    queueEffect(gSparkPosPtr, 0x80, 0.0f, *(s32 *)(pc + 4));
                     pc += 8;
                     break;
                 case SEQ_OP_INIT_TRACK:

@@ -1,5 +1,5 @@
 extern void *peekWaypoint(void *);
-extern void func_80037378(void *);
+extern void clearActorStateFields(void *);
 extern void replaceActorAction(void *, s32, s32);
 extern s32 turnActorToYaw(void *, f32, f32);
 extern void steerActorToWaypoint(void *);
@@ -33,7 +33,7 @@ typedef struct {
     switch (actor->state) {
         case 0:
             actor->timer = 0.0f;
-            func_80037378(actor);
+            clearActorStateFields(actor);
             actor->state = 1;
         case 1:
             if (peekWaypoint(actor) != NULL && actor->flag110 == 0) {

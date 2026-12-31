@@ -31,7 +31,7 @@ void setObjPartTexture(Obj *, s32, void *);
 void setObjPartAnim(Obj *, s32, s32);
 void setObjPartWord3C(Obj *, s32, void *);
 void initItemMatrices(Data28 *, s32);
-void func_8002E988(void);
+void noopActorCallback(void);
 
 extern char D_80063820[];
 extern EntryA8 gActorEntries[];
@@ -43,7 +43,7 @@ Obj *spawnRouteActor(s32 entryIndex, s32 unused, s32 routeParam) {
     Data28 partData;
     Obj *actor;
 
-    actor = allocObject(0x964, func_8002E988);
+    actor = allocObject(0x964, noopActorCallback);
     actor->mCC = 5.0f;
     actor->m10C = 1.0f;
     vec3fSet(actor->mA8, 0.25f, 0.25f, 0.25f);

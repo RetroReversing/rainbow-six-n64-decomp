@@ -43,6 +43,6 @@ extern f32 m2c_fbits;
 
 M2C_UNK lookupNamedValue();                            /* extern */
 
-void findNamedObj(void) {
+/* Looks up a named value; callers read the result left in the return register. */ void findNamedObj(void) {
     lookupNamedValue();
 }

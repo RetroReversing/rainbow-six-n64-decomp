@@ -1,9 +1,3 @@
-/* identical to func_800706D8 in Knockout Kings 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800658C0 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001EBA0 in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8005A38C in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008F460 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001E424 in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,8 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void Vec3f_Sub(void *arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) (M2C_FIELD(arg1, f32 *, 0) - M2C_FIELD(arg2, f32 *, 0));
-    M2C_FIELD(arg0, f32 *, 4) = (f32) (M2C_FIELD(arg1, f32 *, 4) - M2C_FIELD(arg2, f32 *, 4));
-    M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg1, f32 *, 8) - M2C_FIELD(arg2, f32 *, 8));
+/* Stores the component-wise difference a - b into dst. */
+void Vec3f_Sub(Vec3 *dst, Vec3 *a, Vec3 *b) {
+    dst->x = (f32) (a->x - b->x);
+    dst->y = (f32) (a->y - b->y);
+    dst->z = (f32) (a->z - b->z);
 }

@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 atTerminator(void *arg0) {
-    return *M2C_FIELD(arg0, u8 **, 0x50) == M2C_FIELD(arg0, u8 *, 0x41);
+/* Returns nonzero when the character under the parser's read cursor (offset 0x50) is its terminator byte (offset 0x41). */ s32 atTerminator(void *parser) {
+    return *M2C_FIELD(parser, u8 **, 0x50) == M2C_FIELD(parser, u8 *, 0x41);
 }

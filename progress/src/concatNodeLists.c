@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK nodeListRemove(s32 **, s32);                 /* extern */
-M2C_UNK nodeListPush(s32 **, s32);                 /* extern */
+M2C_UNK nodeListPushFront(s32 **, s32);                 /* extern */
 
 /* Appends copies of the nodes of listA and listB to *dest, with listA first if aFirst is set (else listB first); returns how many nodes were added. */ s32 concatNodeLists(s32 **dest, void *listA, void *listB, s32 aFirst) {
     s32 *tempList;
@@ -31,13 +31,13 @@ M2C_UNK nodeListPush(s32 **, s32);                 /* extern */
         tempList = NULL;
         if (node != NULL) {
             do {
-                nodeListPush(&tempList, M2C_FIELD(node, s32 *, 0));
+                nodeListPushFront(&tempList, M2C_FIELD(node, s32 *, 0));
                 node = M2C_FIELD(node, M2C_UNK **, 4);
             } while (node != NULL);
         }
         if (tempList != NULL) {
             do {
-                nodeListPush(dest, *tempList);
+                nodeListPushFront(dest, *tempList);
                 nodeListRemove(&tempList, *tempList);
                 count += 1;
             } while (tempList != NULL);
@@ -46,7 +46,7 @@ M2C_UNK nodeListPush(s32 **, s32);                 /* extern */
         result = count;
         if (node != NULL) {
             do {
-                nodeListPush(dest, M2C_FIELD(node, s32 *, 0));
+                nodeListPushFront(dest, M2C_FIELD(node, s32 *, 0));
                 node = M2C_FIELD(node, M2C_UNK **, 4);
                 count += 1;
             } while (node != NULL);
@@ -59,13 +59,13 @@ M2C_UNK nodeListPush(s32 **, s32);                 /* extern */
     tempList = NULL;
     if (node != NULL) {
         do {
-            nodeListPush(&tempList, M2C_FIELD(node, s32 *, 0));
+            nodeListPushFront(&tempList, M2C_FIELD(node, s32 *, 0));
             node = M2C_FIELD(node, M2C_UNK **, 4);
         } while (node != NULL);
     }
     if (tempList != NULL) {
         do {
-            nodeListPush(dest, *tempList);
+            nodeListPushFront(dest, *tempList);
             nodeListRemove(&tempList, *tempList);
             count += 1;
         } while (tempList != NULL);
@@ -74,7 +74,7 @@ M2C_UNK nodeListPush(s32 **, s32);                 /* extern */
     result = count;
     if (node != NULL) {
         do {
-            nodeListPush(dest, M2C_FIELD(node, s32 *, 0));
+            nodeListPushFront(dest, M2C_FIELD(node, s32 *, 0));
             node = M2C_FIELD(node, M2C_UNK **, 4);
             count += 1;
         } while (node != NULL);

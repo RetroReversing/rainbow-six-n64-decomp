@@ -6,7 +6,7 @@ typedef struct {
     s16 *val;
 } Obj;
 
-void func_80005448(void);
+void clearCachedRenderRefs(void);
 void drawTexEntryTinted(s32, f32, f32, f32, f32, u8 *);
 void applyMaterialState(u8 *, s32);
 void setFont(s32);
@@ -54,7 +54,7 @@ extern s32 D_80089950;
     setTextStateAndScissor();
     setTextPos(arg1, (arg2 + rowData->y) - 8.0f);
     drawText(getTextById(*rowData->ptr));
-    func_80005448();
+    clearCachedRenderRefs();
     applyMaterialState(gHudMaterial, 1);
     arg1 += 135.0f;
     arg2 += 4.0f;

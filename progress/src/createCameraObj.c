@@ -22,10 +22,10 @@ typedef struct {
 } Obj;
 
 void vec3fSet(Vec3f *, f32, f32, f32);
-void func_8000B7C8(Obj *, Vec3f *);
+void setCameraVec3(Obj *, Vec3f *);
 void setIdentityMtx(void *);
 Obj *allocObject(s32, void *);
-extern s32 func_8000B7B8;
+extern s32 noopCameraCallback;
 extern s32 gScreenWidth;
 extern s32 gScreenHeight;
 
@@ -33,14 +33,14 @@ extern s32 gScreenHeight;
     Vec3f sp10;
     Obj *obj;
 
-    obj = allocObject(arg1, &func_8000B7B8);
+    obj = allocObject(arg1, &noopCameraCallback);
     obj->m98 = arg0;
     obj->m80 = 1;
     obj->m88 = 0;
     setIdentityMtx(obj->m9C);
     setIdentityMtx(obj->mDC);
     vec3fSet(&sp10, 0.0f, 0.0f, 1.0f);
-    func_8000B7C8(obj, &sp10);
+    setCameraVec3(obj, &sp10);
     vec3fSet(&obj->m168, 0.0f, 0.0f, 0.0f);
     vec3fSet(&obj->m180, 0.0f, 0.0f, 152.4f);
     obj->m1B4 = 0;

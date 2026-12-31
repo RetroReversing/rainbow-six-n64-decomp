@@ -24,7 +24,7 @@ typedef struct {
     s32 f90;
 } Arg1;
 
-s32 func_8002DAB8(Obj *);
+s32 isNeutralTeamActor(Obj *);
 void spawnSparkEffect(void *, s32);
 s32 randomRange(s32, s32);
 s32 isNonPlayerActorIdle(Obj *);
@@ -55,7 +55,7 @@ void applyHitDamage(Arg0 *hit, Arg1 *shot, s32 weapon, Obj *target) {
     if (obj->f74C == 2) {
         return;
     }
-    if (isNonPlayerActorIdle(target) != 0 && func_8002DAB8(obj) != 0 && shot->f90 != 0) {
+    if (isNonPlayerActorIdle(target) != 0 && isNeutralTeamActor(obj) != 0 && shot->f90 != 0) {
         shot->f90 = 0;
         gHitStats[target->f760].count++;
     }

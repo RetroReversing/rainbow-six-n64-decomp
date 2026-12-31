@@ -42,11 +42,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alSynNewAlt();                            /* extern */
-extern s32 D_800860B0;
+extern s32 gAudioOpen;
 
-void alInit(s32 arg0) {
-    if (D_800860B0 == 0) {
-        D_800860B0 = arg0;
+/* Records the audio globals pointer and starts the synth once; later calls do nothing. */ void alInit(s32 globals) {
+    if (gAudioOpen == 0) {
+        gAudioOpen = globals;
         alSynNewAlt();
     }
 }

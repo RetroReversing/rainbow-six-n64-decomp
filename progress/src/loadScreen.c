@@ -3,7 +3,7 @@ void setSceneHandler(void *, s32);
 void initSceneDefaults(void);
 s32 findNamedObj(void *, s32);
 void loadDataFile(s32, s32);
-void func_8004C044(void);
+void registerMenuEntries(void);
 void setupPakScreen(void);
 void initRepairMenuButtons(void);
 void initSaveMenuButtons(void);
@@ -42,7 +42,7 @@ void loadScreen(s32 screenId) {
     gSceneLoadState = 0;
     initSceneDefaults();
     if (screenId == D_80089604) {
-        func_8004C044();
+        registerMenuEntries();
     } else if (screenId == gScreenIdPak) {
         setupPakScreen();
     } else if (screenId == D_8008962C) {

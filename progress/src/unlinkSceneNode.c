@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 
 M2C_UNK nodeListRemove(s32);                         /* extern */
 
-void unlinkSceneNode(s32 arg0) {
-    nodeListRemove(arg0 + 0x24);
+/* Removes a scene node from its list, using the list link at offset 0x24 of the node. */ void unlinkSceneNode(s32 node) {
+    nodeListRemove(node + 0x24);
 }

@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK gRenderState;
 
-f32 getAnimClock(void) {
+/* Returns the animation clock (a float) kept in the shared render state block. */ f32 getAnimClock(void) {
     return M2C_FIELD(&gRenderState, f32 *, 0x256B0);
 }

@@ -9,7 +9,7 @@ typedef struct {
 } SndSlot;
 
 s32 isSoundActive(s32);
-void func_8000CC20(s32, s32);
+void releaseSoundVoices(s32, s32);
 s32 playBankSound(s32, s32, s32, s32);
 void setSoundPan(s32, s32);
 void setSoundVolume(s32, s32);
@@ -36,7 +36,7 @@ extern SndSlot sfxEmitters[0x18];
                 setSoundVolume(slot->handle, slot->vol);
                 setSoundPan(slot->handle, slot->pan);
             } else {
-                func_8000CC20(slot->handle, 0);
+                releaseSoundVoices(slot->handle, 0);
                 slot->id = 0;
                 slot->vol = 0;
             }

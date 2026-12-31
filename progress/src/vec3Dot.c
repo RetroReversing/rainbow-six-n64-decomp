@@ -24,6 +24,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 vec3Dot(void *arg0, void *arg1) {
-    return (M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 0)) + (M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg1, f32 *, 4)) + (M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg1, f32 *, 8));
+/* Dot product of two 3-float vectors (x, y, z at offsets 0, 4, 8). */ f32 vec3Dot(void *vecA, void *vecB) {
+    return (M2C_FIELD(vecA, f32 *, 0) * M2C_FIELD(vecB, f32 *, 0)) + (M2C_FIELD(vecA, f32 *, 4) * M2C_FIELD(vecB, f32 *, 4)) + (M2C_FIELD(vecA, f32 *, 8) * M2C_FIELD(vecB, f32 *, 8));
 }

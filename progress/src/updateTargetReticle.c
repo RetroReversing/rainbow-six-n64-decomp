@@ -57,18 +57,18 @@ extern f32 D_800BFB64;
 extern Target *gActorList[];
 extern f32 gScreenScaleY;
 
-extern void func_80005448(void);
+extern void clearCachedRenderRefs(void);
 extern void drawTexEntry(s32, f32, f32, f32, f32);
 extern void gfxSetScissor(Cam *);
 extern void applyMaterialState(void *, s32);
 extern s32 isCurrentSlotIdle(Player *);
-extern s32 func_80039B14(Player *);
+extern s32 isCurrentSlotReady(Player *);
 
 /* Updates and draws the targeting reticle for the current object's player: it chases the
    locked target's screen position, eases its spread toward the player's spread (clamped
    6..100), and draws four tick sprites around the centre. The reticle turns red when a
    target is locked, and is hidden when the player is dead or the flag at gPaused is set. */
-/* Updates and draws the targeting reticle for the current object's player: it chases the locked target's screen position, eases its spread toward the player's spread (clamped 6..100), and draws four tick sprites around the centre. While a target is locked and bit 8 of D_8007C6B0 is set, the reticle colours brighten; it is hidden when the player fails the checks in isCurrentSlotIdle/func_80039B14 or when gPaused is set. */ /* Updates and draws the targeting reticle for the current object's player: it chases the locked target's screen position, eases its spread toward the player's spread (clamped 6..100), and draws four tick sprites around the centre. While a target is locked and bit 8 of gObjAnimTick is set, the reticle colours brighten; it is hidden when the player fails the checks in isCurrentSlotIdle/func_80039B14 or when gPaused is set. */ /* Updates and draws the targeting reticle for the current object's player: it chases the locked target's screen position, eases its spread toward the player's spread (clamped 6..100), and draws four tick sprites around the centre. The reticle turns red while a target is locked, and is hidden when the player fails the checks in isCurrentSlotIdle/func_80039B14 or when gPaused is set. */ void updateTargetReticle(void) {
+/* Updates and draws the targeting reticle for the current object's player: it chases the locked target's screen position, eases its spread toward the player's spread (clamped 6..100), and draws four tick sprites around the centre. While a target is locked and bit 8 of D_8007C6B0 is set, the reticle colours brighten; it is hidden when the player fails the checks in isCurrentSlotIdle/isCurrentSlotReady or when gPaused is set. */ /* Updates and draws the targeting reticle for the current object's player: it chases the locked target's screen position, eases its spread toward the player's spread (clamped 6..100), and draws four tick sprites around the centre. While a target is locked and bit 8 of gObjAnimTick is set, the reticle colours brighten; it is hidden when the player fails the checks in isCurrentSlotIdle/isCurrentSlotReady or when gPaused is set. */ /* Updates and draws the targeting reticle for the current object's player: it chases the locked target's screen position, eases its spread toward the player's spread (clamped 6..100), and draws four tick sprites around the centre. The reticle turns red while a target is locked, and is hidden when the player fails the checks in isCurrentSlotIdle/isCurrentSlotReady or when gPaused is set. */ void updateTargetReticle(void) {
     f32 targetX;
     f32 targetY;
     f32 cur;
@@ -98,7 +98,7 @@ extern s32 func_80039B14(Player *);
     cross->tgt = NULL;
     drawReticle = cross->flags & 1;
     if (player != NULL) {
-        if (isCurrentSlotIdle(player) || func_80039B14(player)) {
+        if (isCurrentSlotIdle(player) || isCurrentSlotReady(player)) {
             drawReticle = 0;
         }
         playerSlot = ((Player *)player)->idx - 1;
@@ -146,7 +146,7 @@ extern s32 func_80039B14(Player *);
     if (cross->cur < 6.0) {
         cross->cur = 6.0f;
     }
-    func_80005448();
+    clearCachedRenderRefs();
     applyMaterialState(D_8008A4D0, 0);
     cross->x += (targetX - cross->x) * 0.33;
     cross->y += (targetY - cross->y) * 0.33;

@@ -27,13 +27,13 @@ typedef struct {
     u8 pad2D[7];
 } TimedEffect;
 
-void func_800425E8(void); /* matched callee */
+void resetAnimTween(void); /* matched callee */
 
 /* Resets a timed effect: clears its done flag, resets the shared effect timer,
  * and sets its scale to 1.0 when flag bit 2 is set. */
 void resetTimedEffect(TimedEffect *fx, s16 ignored) {
     fx->done = 0;
-    func_800425E8();
+    resetAnimTween();
     if (fx->flags & 2) {
         fx->scale = 1.0f;
     }

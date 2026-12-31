@@ -1,22 +1,22 @@
-extern s32 func_8004232C;
-extern s32 func_80042D40;
+extern s32 invokeSlabCallback;
+extern s32 noopPreviewUpdate;
 extern s32 drawRotatingPreview;
 s32 createEffectTimer(void);
-void func_800425E8(void *, s16);
+void resetAnimTween(void *, s16);
 s16 *slabAlloc(s32, s32 *);
 
 /* Allocates a rotatable object preview with its update and draw callbacks, the object index, and zeroed yaw, pitch and roll; uses name, or an empty name when it is NULL. */ s16 *createRotatingPreview(s16 *name, s32 objIndex) {
     s16 *preview;
     s16 *emptyName;
 
-    preview = slabAlloc(0x34, &func_8004232C);
-    ((s32 *)preview)[0] = (s32)&func_80042D40;
+    preview = slabAlloc(0x34, &invokeSlabCallback);
+    ((s32 *)preview)[0] = (s32)&noopPreviewUpdate;
     ((s32 *)preview)[1] = (s32)&drawRotatingPreview;
     ((s32 *)preview)[3] = createEffectTimer();
     ((s32 *)preview)[4] = 0;
     ((s32 *)preview)[5] = 0;
     ((s16 *)preview)[12] = 0;
-    func_800425E8(preview, 0);
+    resetAnimTween(preview, 0);
     if (name != NULL) {
         ((s16 **)preview)[2] = name;
     } else {

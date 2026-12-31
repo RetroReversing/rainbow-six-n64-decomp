@@ -10,8 +10,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002DAB8(void *);
-M2C_UNK func_8000DCE4();
+s32 isNeutralTeamActor(void *);
+M2C_UNK queueMoveDoneEvent();
 s32 isNonPlayerActorIdle(void *);
 M2C_UNK setActorAction(void *, M2C_UNK, M2C_UNK);
 M2C_UNK nullActorHook();
@@ -34,7 +34,7 @@ extern M2C_UNK gWorld;
         if (M2C_FIELD(actor, s32 *, 0x778) != 0) {
             setHudBarValue(M2C_FIELD(actor, s32 *, 0x764) - 1, 1.0f);
         }
-        if ((target != NULL) && (isNonPlayerActorIdle(target) != 0) && (func_8002DAB8(actor) != 0)) {
+        if ((target != NULL) && (isNonPlayerActorIdle(target) != 0) && (isNeutralTeamActor(actor) != 0)) {
             countOffset = M2C_FIELD(target, s32 *, 0x760) * 0xC;
             *((M2C_UNK *)(0x800C4708 + countOffset)) = *((M2C_UNK *)(0x800C4708 + countOffset)) + 1;
         }
@@ -43,8 +43,8 @@ extern M2C_UNK gWorld;
         setActorAction(actor, 0xF, 0);
         M2C_FIELD(actor, s32 *, 0x758) = (s32) ((M2C_FIELD(actor, s32 *, 0x758) & ~1) | 2);
         M2C_FIELD(group, s32 *, 0xCC) = (s32) (M2C_FIELD(group, s32 *, 0xCC) - 1);
-        if ((func_8002DAB8(actor) != 0) && (M2C_FIELD(&gWorld, s32 *, 0x650C) == (M2C_FIELD(&gWorld, s32 *, 0x6508) - 1))) {
-            func_8000DCE4();
+        if ((isNeutralTeamActor(actor) != 0) && (M2C_FIELD(&gWorld, s32 *, 0x650C) == (M2C_FIELD(&gWorld, s32 *, 0x6508) - 1))) {
+            queueMoveDoneEvent();
         }
         if (M2C_FIELD(actor, s32 *, 0x748) == 1) {
             setDoneActionFlags(0x40000);

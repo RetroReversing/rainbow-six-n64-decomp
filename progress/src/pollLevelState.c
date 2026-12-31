@@ -1,6 +1,6 @@
 s32 isCurrentActorInAction2C(void);
 s32 allTeamInSpawnBox(s32);
-s32 func_80032AE8(s32);
+s32 getTeamStatus(s32);
 s32 getSlotQueueCount(s32);
 s32 isTeamIdle(s32);
 void processLevelTriggers(void);
@@ -93,7 +93,7 @@ extern f32 gFrameTime;
             pending &= ~0x20;
             doneActionFlags |= 0x20;
         } else if ((pending & 2) && !isCurrentActorInAction2C()) {
-            if (!func_80032AE8(0)) {
+            if (!getTeamStatus(0)) {
                 return 0;
             }
             if (!isTeamIdle(0)) return 0;

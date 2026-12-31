@@ -47,7 +47,7 @@ typedef struct {
     u8 pad;
 } RGB;
 
-void func_80005448(void);
+void clearCachedRenderRefs(void);
 void drawTexEntryTinted(s32, f32, f32, f32, f32, u8 *);
 void gfxSetScissor(Rect *);
 void applyMaterialState(void *, s32);
@@ -63,7 +63,7 @@ s32 getSlotBestValue(SubObj *);
 void drawRectOutline(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 sprintf(char *, const char *, ...);
 
-extern s32 D_80084C24;
+extern s32 gPasswordFont;
 extern u8 D_80084FB0[];
 extern u8 gHudTint[4];
 extern RGB gTeamColors[];
@@ -119,12 +119,12 @@ void drawHudBarSlot(s32 barIndex, f32 alpha) {
         __repair_phase_storage.value = (s32)barRect->lry;
         __repair_phase_storage.value -= 0xF;
         textX += 0x14;
-        func_80005448();
+        clearCachedRenderRefs();
         applyMaterialState(D_80084FB0, 1);
         drawTexEntryTinted(sprite, textX, __repair_phase_storage.value, 1.0f, 1.0f, gHudTint);
         drawRectOutline(textX, __repair_phase_storage.value, iconW - 3, iconH, 1, gTeamColors[barColor].r >> 1, gTeamColors[barColor].g >> 1, gTeamColors[barColor].b >> 1, alpha * 255.0f);
         textX += 0x3E;
-        setFont(D_80084C24);
+        setFont(gPasswordFont);
         setTextRect((s32)barRect->ulx, (s32)barRect->uly, (s32)barRect->lrx, (s32)barRect->lry);
         __repair_phase_storage.value += 0xC;
         setTextColor(0, 0, 0);

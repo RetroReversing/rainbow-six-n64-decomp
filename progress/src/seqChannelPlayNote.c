@@ -115,7 +115,7 @@ s32 alSynSetVol();
 s32 alSynStopVoice();
 void restartSynVoice();
 void updateSeqChannelTarget();
-void func_80067044();
+void startChannelSweep();
 inline static void setEnvelope(Channel *cp, Envelope *envelope)
 {
   Envelope *env = envelope;
@@ -247,7 +247,7 @@ inline static void setEnvelope(Channel *cp, Envelope *envelope)
     }
     if (channel->sweepFlag)
     {
-      func_80067044(channel);
+      startChannelSweep(channel);
     }
     waveIndex = channel->wave;
     if (channel->song)

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK nodeListRemove(s32, M2C_UNK);                /* extern */
-M2C_UNK nodeListPush(s32, M2C_UNK);                /* extern */
+M2C_UNK nodeListPushFront(s32, M2C_UNK);                /* extern */
 M2C_UNK resetTimedEffect(M2C_UNK, M2C_UNK);            /* extern */
 
 /* Resets node via resetTimedEffect, then moves it to the head of the list at owner+0x10. */ void moveNodeToListHead(s32 owner, M2C_UNK node) {
@@ -26,5 +26,5 @@ M2C_UNK resetTimedEffect(M2C_UNK, M2C_UNK);            /* extern */
     resetTimedEffect(node, 0);
     listHead = owner + 0x10;
     nodeListRemove(listHead, node);
-    nodeListPush(listHead, node);
+    nodeListPushFront(listHead, node);
 }

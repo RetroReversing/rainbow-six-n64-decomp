@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void backUpPathOffset(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) (M2C_FIELD(arg0, s32 *, 0x20) - 4);
+/* Moves the path's offset back by one 4-byte step. */ void backUpPathOffset(void *path) {
+    M2C_FIELD(path, s32 *, 0x20) = (s32) (M2C_FIELD(path, s32 *, 0x20) - 4);
 }

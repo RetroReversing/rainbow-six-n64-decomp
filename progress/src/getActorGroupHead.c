@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK gWorld;
 
-s32 getActorGroupHead(void *arg0) {
-    return *((M2C_UNK *)((s8 *)&gWorld + 0x6440 + (M2C_FIELD(arg0, s32 *, 0x748) * 0xD0)));
+/* Returns the head actor of the actor's group: the first word of the 0xD0-byte group record picked by the actor's group id at +0x748. */ s32 getActorGroupHead(void *actor) {
+    return *((M2C_UNK *)((s8 *)&gWorld + 0x6440 + (M2C_FIELD(actor, s32 *, 0x748) * 0xD0)));
 }

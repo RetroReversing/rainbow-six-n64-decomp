@@ -35,7 +35,7 @@ extern Entry *gItems;
 extern s32 D_800894B8;
 extern s32 gItemNextSlot;
 extern s32 gItemCount;
-extern void func_80011150(f32 mtx[4][4], Vec3f *scale);
+extern void buildBasisMatrix(f32 mtx[4][4], Vec3f *scale);
 extern void setMatrixTranslation(f32 mtx[4][4], f32 x, f32 y, f32 z);
 extern void floatMtxToFixed(f32 mf[4][4], s32 *m);
 
@@ -54,7 +54,7 @@ extern void floatMtxToFixed(f32 mf[4][4], s32 *m);
     pos.z = groundPos->z + scale.z * 2.54;
     entry = &gItems[gItemNextSlot];
     entry->kind = D_800894B8;
-    func_80011150(mtx, &scale);
+    buildBasisMatrix(mtx, &scale);
     setMatrixTranslation(mtx, pos.x, pos.y, pos.z);
     floatMtxToFixed(mtx, entry->mtx);
     entry->scale = 1.0f;

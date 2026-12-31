@@ -15,7 +15,7 @@ void updateTimers(void);
 void fadeAndStopSound(s32);
 void resetWorldSlots(void);
 void resetSfxEmitters(void);
-void func_80013E74(s8, s8, s8, s8);
+void setDrawColor(s8, s8, s8, s8);
 s32 advanceRandom(void);
 void initLevelData(s32);
 void acquireTexture(s32);
@@ -35,7 +35,7 @@ void startMission(s32 missionIdx) {
     fadeAndStopSound(0);
     resetWorldSlots();
     resetSfxEmitters();
-    func_80013E74(0, 0, 0, 1);
+    setDrawColor(0, 0, 0, 1);
     while (missionTable[idx].m0 == 0) {
         idx++;
         idx &= -(idx < 0xD);

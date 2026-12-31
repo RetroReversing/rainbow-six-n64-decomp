@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK nodeListPush(M2C_UNK *, s32);              /* extern */
+M2C_UNK nodeListPushFront(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK gSceneLoadList;
 
-void pushSceneLoadNode(s32 arg0) {
-    nodeListPush(&gSceneLoadList, arg0);
+/* Adds a node to the scene-load list. */ void pushSceneLoadNode(s32 node) {
+    nodeListPushFront(&gSceneLoadList, node);
 }

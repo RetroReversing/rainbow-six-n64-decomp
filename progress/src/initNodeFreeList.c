@@ -5,7 +5,7 @@ typedef struct Node {
 
 extern s32 gMainAnimChain;
 extern Node *gNodePoolBase;
-extern Node *gNodeFreeHead;
+extern Node *gFreeModelObjs;
 
 Node *heapAlloc(s32);
 void heapFree(void *);
@@ -22,5 +22,5 @@ void heapFree(void *);
     }
     gMainAnimChain = 0;
     gNodePoolBase[count - 1].next = NULL;
-    gNodeFreeHead = gNodePoolBase;
+    gFreeModelObjs = gNodePoolBase;
 }

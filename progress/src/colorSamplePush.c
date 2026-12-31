@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK nodeListPush(M2C_UNK *, void *);           /* extern */
+M2C_UNK nodeListPushFront(M2C_UNK *, void *);           /* extern */
 M2C_UNK averageColorSamples();                            /* extern */
 extern s32 gColorSampleCount;
 extern M2C_UNK gColorSampleList;
@@ -27,7 +27,7 @@ extern void *gColorScaleTotal;
     void *sizeSource;
     void *scaleSource;
 
-    nodeListPush(&gColorSampleList, sample);
+    nodeListPushFront(&gColorSampleList, sample);
     sizeSource = M2C_FIELD(sample, M2C_UNK **, 0);
     if (sizeSource != NULL) {
         M2C_FIELD(gColorSizeTotal, u16 *, 0) = (u16) (M2C_FIELD(gColorSizeTotal, u16 *, 0) + M2C_FIELD(sizeSource, u16 *, 0));

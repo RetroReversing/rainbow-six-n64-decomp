@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 extern void *gTextFont;
 
-void setTextAlpha(s8 arg0) {
+/* Sets the alpha byte of the loaded text font state, if the font is loaded. */ void setTextAlpha(s8 alpha) {
     if (gTextFont != NULL) {
-        M2C_FIELD(gTextFont, s8 *, 0x37) = arg0;
+        M2C_FIELD(gTextFont, s8 *, 0x37) = alpha;
     }
 }

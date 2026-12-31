@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void animStepNextKey(void *arg0) {
-    s16 temp_v1;
+/* Advances the anim's current keyframe index by one, stopping one short of the last key. */ void animStepNextKey(void *anim) {
+    s16 keyIndex;
 
-    temp_v1 = M2C_FIELD(arg0, s16 *, 6);
-    if (temp_v1 < (M2C_FIELD(arg0, s16 *, 0x10) - 2)) {
-        M2C_FIELD(arg0, s16 *, 6) = (s16) (temp_v1 + 1);
+    keyIndex = M2C_FIELD(anim, s16 *, 6);
+    if (keyIndex < (M2C_FIELD(anim, s16 *, 0x10) - 2)) {
+        M2C_FIELD(anim, s16 *, 6) = (s16) (keyIndex + 1);
     }
 }

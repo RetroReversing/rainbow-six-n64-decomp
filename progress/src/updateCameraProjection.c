@@ -1,5 +1,5 @@
 void scaleMatrixAxes(void *, f32, f32, f32);
-f32 func_80012BD0(f32);
+f32 tanDeg(f32);
 f32 atan2Deg(f32, f32);
 
 typedef struct {
@@ -69,11 +69,11 @@ typedef struct {
     if (aspect < 0.01) {
         fov = 3.0f;
     } else {
-        fov = 2.0 * atan2Deg(func_80012BD0((f32)(halfWidth / 2.0)), aspect);
+        fov = 2.0 * atan2Deg(tanDeg((f32)(halfWidth / 2.0)), aspect);
     }
     near = cam->near;
     far = cam->far;
-    top = func_80012BD0((f32)(fov / 2.0)) * near;
+    top = tanDeg((f32)(fov / 2.0)) * near;
     right = top * aspect;
     left = -right;
     m00 = ((f64)near * -2.0) / (f64)(right - left);

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void restartTimedEffect(void *); /* matched callee */
-void func_80045048(void); /* matched callee */
+void clearMenuScrollState(void); /* matched callee */
 void setButtonSuppressed(s32, s8); /* matched callee */
 void updateCurrentMarker(void *); /* matched callee */
 void refreshObjMapMarker(void *); /* matched callee */
@@ -46,7 +46,7 @@ extern M2C_UNK gRenderState;
             updateLandmarkSelection();
         }
         setRgbaColor(M2C_FIELD(M2C_FIELD(&gRenderState, M2C_UNK **, 0x25694), s32 *, 0xC), 0x65, 0x94, 0xAF, 0xFF);
-        func_80045048();
+        clearMenuScrollState();
         setButtonSuppressed(0xE, 0);
         setButtonSuppressed(0xF, 0);
         setButtonSuppressed(0x10, 0);

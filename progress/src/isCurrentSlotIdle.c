@@ -16,6 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 isCurrentSlotIdle(void *arg0) {
-    return M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x91C) * 0xC) + arg0), u8 *, 0x8EC) == 0;
+/* Returns 1 if the entry selected by the owner's current slot index (+0x91C) has a zero state byte, i.e. the slot is idle. */ s32 isCurrentSlotIdle(void *owner) {
+    return M2C_FIELD(((M2C_FIELD(owner, s32 *, 0x91C) * 0xC) + owner), u8 *, 0x8EC) == 0;
 }
